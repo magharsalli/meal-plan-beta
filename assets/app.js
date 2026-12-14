@@ -562,11 +562,13 @@
     const aisles = ["produce", "dairy", "protein", "grains", "frozen", "pantry", "spices"];
     const buy = items.filter((x) => x.packs > 0), stock = items.filter((x) => x.packs === 0);
     const lasts = (x) => { const wk = Math.min(x.product.pack_g * x.packs / x.need, x.product.shelf_weeks || 1e9); return wk >= 1.95 ? ` · ${esc(T("shop.lasts", { n: fmtN(Math.floor(wk)) }))}` : ""; };
+    const shopKey = `shopTicks-${s}-${state.week}`;
     const row = (x) => {
       const p = x.product;
       const flags = [p.estimated ? `<span class="flag">${esc(T("shop.estimated"))}</span>` : "", p.source !== "superu" ? `<span class="flag alt">${esc(T("shop.other_shop"))}</span>` : ""].join(" ");
       const name = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
-      return `<tr data-ing="${x.ing}"><td><label><input type="checkbox"> <b>${esc(T("i." + x.ing))}</b></label>${iswButton(x.ing)}<br><span class="muted small">${name} ${flags}</span>${p.tip ? `<br><span class="tip small">❄️ ${esc(T(p.tip))}</span>` : ""}</td>
+      const got = !!store.get(shopKey, {})[x.ing];
+      return `<tr data-ing="${x.ing}" class="shoprow ${got ? "got" : ""}"><td><label><input type="checkbox" ${got ? "checked" : ""}> <b>${esc(T("i." + x.ing))}</b></label>${iswButton(x.ing)}<br><span class="muted small">${name} ${flags}</span>${p.tip ? `<br><span class="tip small">❄️ ${esc(T(p.tip))}</span>` : ""}</td>
         <td class="num">${fmtQty(x.ing, x.need)}${x.cooked ? `<br><span class="muted small">${esc(T("shop.dry", { n: fmtQty(x.ing, x.cooked) }))}</span>` : ""}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
     };
     // one section per shop (Super U first), aisles inside; subtotals only when there is more than one shop
@@ -589,6 +591,16 @@
     const nsw = Object.keys(swapsFor(s)).length;
     setTimeout(() => {
       document.querySelectorAll("[data-week]").forEach((b) => b.addEventListener("click", () => { state.week = b.dataset.week; store.set("week", state.week); render(); }));
+      // the whole row toggles the tick (links, buttons and the swap picker keep their own click)
+      document.querySelectorAll("tr.shoprow").forEach((tr) => {
+        const c = tr.querySelector("input[type=checkbox]");
+        const save = () => { const t = store.get(shopKey, {}); if (c.checked) t[tr.dataset.ing] = 1; else delete t[tr.dataset.ing]; store.set(shopKey, t); tr.classList.toggle("got", c.checked); };
+        c.addEventListener("change", save);
+        tr.addEventListener("click", (e) => {
+          if (e.target.closest("a,button,input,select,textarea,label,.isw,.iswopt,fieldset,details")) return;
+          c.checked = !c.checked; save();
+        });
+      });
       const pb = $("#printBtn"); if (pb) pb.addEventListener("click", () => window.print());
       const rc = $("#restartCycle"); if (rc) rc.addEventListener("click", () => { store.set("cycleStart", THIS_WEEK); state.week = THIS_WEEK; store.set("week", THIS_WEEK); render(); });
     });

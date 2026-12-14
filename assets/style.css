@@ -98,6 +98,9 @@ thead th{background:var(--chip);font-size:.88rem}
 .totals b{font-size:1.3rem}
 .shop .aisle th{background:var(--chip);font-size:.9rem}
 .shop input{accent-color:var(--ok)}
+.shop tr.shoprow{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.shop tr.shoprow.got{opacity:.5}
+.shop tr.shoprow.got b{text-decoration:line-through}
 .flag{font-size:.72rem;background:#fff3cd;color:#664d03;border-radius:6px;padding:0 6px}
 .flag.alt{background:#e3f2fd;color:#0d47a1}
 tfoot th{font-size:1.05rem}
