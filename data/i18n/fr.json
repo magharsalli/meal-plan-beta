@@ -409,7 +409,7 @@
  "shop.title": "Liste de courses",
  "shop.week": "Semaine",
  "shop.intro": "Prix relevés chez Super U Paris Clichy (coursesu.com) une seule fois, le {date}. Les produits d'épicerie, les épices et les surgelés durent plusieurs semaines : ils n'apparaissent que les semaines où il faut les racheter. Les produits frais s'achètent chaque semaine.",
- "shop.total": "Total de la semaine",
+ "shop.total": "Total de la semaine (coché / prévu)",
  "shop.avg": "Moyenne par semaine sur {n} semaines",
  "shop.need": "Besoin cette semaine",
  "shop.buy": "À acheter",

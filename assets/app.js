@@ -568,7 +568,7 @@
       const flags = [p.estimated ? `<span class="flag">${esc(T("shop.estimated"))}</span>` : "", p.source !== "superu" ? `<span class="flag alt">${esc(T("shop.other_shop"))}</span>` : ""].join(" ");
       const name = p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.name)}</a>` : esc(p.name);
       const got = !!store.get(shopKey, {})[x.ing];
-      return `<tr data-ing="${x.ing}" class="shoprow ${got ? "got" : ""}"><td><label><input type="checkbox" ${got ? "checked" : ""}> <b>${esc(T("i." + x.ing))}</b></label>${iswButton(x.ing)}<br><span class="muted small">${name} ${flags}</span>${p.tip ? `<br><span class="tip small">❄️ ${esc(T(p.tip))}</span>` : ""}</td>
+      return `<tr data-ing="${x.ing}" class="shoprow ${got ? "got" : ""}" data-cost="${x.cost}"><td><label><input type="checkbox" ${got ? "checked" : ""}> <b>${esc(T("i." + x.ing))}</b></label>${iswButton(x.ing)}<br><span class="muted small">${name} ${flags}</span>${p.tip ? `<br><span class="tip small">❄️ ${esc(T(p.tip))}</span>` : ""}</td>
         <td class="num">${fmtQty(x.ing, x.need)}${x.cooked ? `<br><span class="muted small">${esc(T("shop.dry", { n: fmtQty(x.ing, x.cooked) }))}</span>` : ""}${fmtPieces(x.ing, x.need) ? `<br><span class="pc">${esc(fmtPieces(x.ing, x.need))}</span>` : ""}</td><td class="num">${x.packs} × ${fmtEur(p.price_eur)}<br><span class="muted small">${esc(T("shop.pack"))} ${fmtQty(x.ing, p.pack_g)}${lasts(x)}</span></td><td class="num"><b>${fmtEur(x.cost)}</b></td></tr>`;
     };
     // one section per shop (Super U first), aisles inside; subtotals only when there is more than one shop
@@ -591,10 +591,11 @@
     const nsw = Object.keys(swapsFor(s)).length;
     setTimeout(() => {
       document.querySelectorAll("[data-week]").forEach((b) => b.addEventListener("click", () => { state.week = b.dataset.week; store.set("week", state.week); render(); }));
+      const updGot = () => { const g = $("#shopGot"); if (g) g.textContent = fmtEur([...document.querySelectorAll("tr.shoprow.got")].reduce((a, r) => a + (+r.dataset.cost || 0), 0)); };
       // the whole row toggles the tick (links, buttons and the swap picker keep their own click)
       document.querySelectorAll("tr.shoprow").forEach((tr) => {
         const c = tr.querySelector("input[type=checkbox]");
-        const save = () => { const t = store.get(shopKey, {}); if (c.checked) t[tr.dataset.ing] = 1; else delete t[tr.dataset.ing]; store.set(shopKey, t); tr.classList.toggle("got", c.checked); };
+        const save = () => { const t = store.get(shopKey, {}); if (c.checked) t[tr.dataset.ing] = 1; else delete t[tr.dataset.ing]; store.set(shopKey, t); tr.classList.toggle("got", c.checked); updGot(); };
         c.addEventListener("change", save);
         tr.addEventListener("click", (e) => {
           if (e.target.closest("a,button,input,select,textarea,label,.isw,.iswopt,fieldset,details")) return;
@@ -609,7 +610,7 @@
       <button type="button" class="tg noprint" id="restartCycle">${esc(T("shop.restart"))}</button></p>
       <p><b>${esc(T("plan.week_of", { date: fmtDate(state.week) }))}</b>${nsw ? ` — ⭐ ${esc(T("batch.swaps"))} (${nsw})` : ""}</p>
       <div class="weeks">${tabs}</div>
-      <div class="totals"><div><span>${esc(T("shop.total"))}</span><b id="shopTotal">${fmtEur(total)}</b></div>
+      <div class="totals"><div><span>${esc(T("shop.total"))}</span><b id="shopTotal"><span id="shopGot">${fmtEur(buy.filter((x) => store.get(shopKey, {})[x.ing]).reduce((a, x) => a + x.cost, 0))}</span> / ${fmtEur(total)}</b></div>
         <div><span>${esc(T("shop.avg", { n: CYCLE_WEEKS }))}</span><b>${fmtEur(avg)}</b></div>
         <button type="button" class="tg noprint" id="printBtn">🖨️ ${esc(T("shop.print"))}</button></div>
       <div class="tablewrap"><table class="shop"><thead><tr><th></th><th>${esc(T("shop.need"))}</th><th>${esc(T("shop.buy"))}</th><th>${esc(T("shop.price"))}</th></tr></thead>

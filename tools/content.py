@@ -866,7 +866,7 @@ UI = {
     "batch.component": "Component", "batch.days": "Eaten on",
     "shop.title": "Shopping list", "shop.week": "Week",
     "shop.intro": "Prices from Super U Paris Clichy (coursesu.com), stored once on {date}. Pantry items, spices and frozen packs last several weeks, so they only appear in the weeks you need to restock. Fresh items are bought every week.",
-    "shop.total": "Total this week", "shop.avg": "Average per week over {n} weeks",
+    "shop.total": "Total this week (ticked / planned)", "shop.avg": "Average per week over {n} weeks",
     "shop.need": "Needed this week", "shop.buy": "Buy", "shop.price": "Price", "shop.stock": "Still in stock — nothing to buy",
     "shop.estimated": "estimated price", "shop.other_shop": "not at Super U",
     "shop.pack": "pack", "shop.lasts": "lasts ~{n} weeks", "shop.print": "Print",
