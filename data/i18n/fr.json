@@ -420,6 +420,8 @@
  "shop.pack": "paquet",
  "shop.lasts": "dure ~{n} semaines",
  "shop.print": "Imprimer",
+ "shop.hide_got": "👁️ Masquer les cochés",
+ "shop.show_got": "👁️ Afficher les cochés",
  "shop.cycle": "La liste se répète sur un cycle de {n} semaines : la semaine 1 correspond aux grosses courses de départ.",
  "home.targets": "Objectifs quotidiens",
  "home.targets.text": "Environ 1 750-1 800 kcal et ~140 g de protéines par jour, glucides à index glycémique bas (≈140-160 g nets), 40 g+ de fibres, œufs limités à ~14 par semaine.",

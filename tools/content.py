@@ -869,7 +869,7 @@ UI = {
     "shop.total": "Total this week (ticked / planned)", "shop.avg": "Average per week over {n} weeks",
     "shop.need": "Needed this week", "shop.buy": "Buy", "shop.price": "Price", "shop.stock": "Still in stock — nothing to buy",
     "shop.estimated": "estimated price", "shop.other_shop": "not at Super U",
-    "shop.pack": "pack", "shop.lasts": "lasts ~{n} weeks", "shop.print": "Print",
+    "shop.pack": "pack", "shop.lasts": "lasts ~{n} weeks", "shop.print": "Print", "shop.hide_got": "👁️ Hide ticked", "shop.show_got": "👁️ Show ticked",
     "shop.cycle": "The list repeats in a {n}-week cycle: week 1 is the big first shop.",
     "home.targets": "Daily targets", "home.targets.text": "About 1,700 kcal and 135-140 g protein a day, low-glycaemic carbs (≈150-165 g net), 40 g+ fibre, eggs capped at ~14 a week.",
     "home.how": "How it works",

@@ -640,6 +640,8 @@
  "shop.pack": "pack",
  "shop.lasts": "lasts ~{n} weeks",
  "shop.print": "Print",
+ "shop.hide_got": "👁️ Hide ticked",
+ "shop.show_got": "👁️ Show ticked",
  "shop.cycle": "The list repeats in a {n}-week cycle: week 1 is the big first shop.",
  "home.targets": "Daily targets",
  "home.targets.text": "About 1,750-1,800 kcal and ~140 g protein a day, low-glycaemic carbs (≈140-160 g net), 40 g+ fibre, eggs capped at ~14 a week.",

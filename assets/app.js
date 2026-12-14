@@ -602,6 +602,11 @@
           c.checked = !c.checked; save();
         });
       });
+      const hg = $("#hideGotBtn"); if (hg) hg.addEventListener("click", () => {
+        const on = !store.get("hideGot", false); store.set("hideGot", on);
+        const tb = document.querySelector("table.shop"); if (tb) tb.classList.toggle("hidegot", on);
+        hg.classList.toggle("on", on); hg.textContent = T(on ? "shop.show_got" : "shop.hide_got");
+      });
       const pb = $("#printBtn"); if (pb) pb.addEventListener("click", () => window.print());
       const rc = $("#restartCycle"); if (rc) rc.addEventListener("click", () => { store.set("cycleStart", THIS_WEEK); state.week = THIS_WEEK; store.set("week", THIS_WEEK); render(); });
     });
@@ -612,8 +617,9 @@
       <div class="weeks">${tabs}</div>
       <div class="totals"><div><span>${esc(T("shop.total"))}</span><b id="shopTotal"><span id="shopGot">${fmtEur(buy.filter((x) => store.get(shopKey, {})[x.ing]).reduce((a, x) => a + x.cost, 0))}</span> / ${fmtEur(total)}</b></div>
         <div><span>${esc(T("shop.avg", { n: CYCLE_WEEKS }))}</span><b>${fmtEur(avg)}</b></div>
+        <button type="button" class="tg noprint ${store.get("hideGot", false) ? "on" : ""}" id="hideGotBtn">${esc(T(store.get("hideGot", false) ? "shop.show_got" : "shop.hide_got"))}</button>
         <button type="button" class="tg noprint" id="printBtn">🖨️ ${esc(T("shop.print"))}</button></div>
-      <div class="tablewrap"><table class="shop"><thead><tr><th></th><th>${esc(T("shop.need"))}</th><th>${esc(T("shop.buy"))}</th><th>${esc(T("shop.price"))}</th></tr></thead>
+      <div class="tablewrap"><table class="shop ${store.get("hideGot", false) ? "hidegot" : ""}"><thead><tr><th></th><th>${esc(T("shop.need"))}</th><th>${esc(T("shop.buy"))}</th><th>${esc(T("shop.price"))}</th></tr></thead>
       <tbody>${body}</tbody><tfoot><tr><th colspan="3">${esc(T("shop.total"))}</th><th class="num">${fmtEur(total)}</th></tr></tfoot></table></div>
       ${stock.length ? `<h2>${esc(T("shop.stock"))}</h2><p class="muted">${stock.map((x) => esc(T("i." + x.ing))).join(" · ")}</p>` : ""}`;
   }
