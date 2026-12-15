@@ -86,7 +86,8 @@
      "text": "Rinse the dried fava beans and soak them in plenty of cold water overnight.",
      "active": 2,
      "passive": 600,
-     "after": []
+     "after": [],
+     "overnight": true
     },
     {
      "id": "b2",
@@ -2584,7 +2585,8 @@
      "text": "Rinse the dried chickpeas and soak them in plenty of cold water overnight.",
      "active": 2,
      "passive": 600,
-     "after": []
+     "after": [],
+     "overnight": true
     },
     {
      "id": "b2",
@@ -3091,7 +3093,8 @@
      "text": "Rinse the split fava beans and soak them in cold water overnight.",
      "active": 2,
      "passive": 600,
-     "after": []
+     "after": [],
+     "overnight": true
     },
     {
      "id": "b2",

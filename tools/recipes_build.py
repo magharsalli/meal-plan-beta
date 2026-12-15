@@ -156,7 +156,7 @@ def schedule(steps):
             done_at[s["id"]] = t + a + p
             running.append((t + a + p, s.get("equip"), s["id"], t))
             out.append(dict(s, start=t, end=t + a + p, meanwhile=meanwhile))
-            cook_free = t + a
+            cook_free = max(cook_free, t + a)   # a 0-min hands-on start must not free the cook
             continue
         nxt = [x[0] for x in running if x[0] > t] + ([cook_free] if cook_free > t else [])
         nxt += [done_at[d] for s in steps if s["id"] not in started for d in s.get("after", [])
@@ -173,6 +173,14 @@ def schedule(steps):
             if late > o["start"]:
                 o["start"], o["end"] = late, need
     out.sort(key=lambda o: (o["start"], order[o["id"]]))
+    # "Meanwhile," once per background job: on the first hands-on step that starts while it runs
+    announced = set()
+    for o in out:
+        bg = [x["id"] for x in out if x is not o and x.get("passive", 0) > 0 and x["id"] not in announced
+              and x["start"] + x.get("active", 0) <= o["start"] < x["end"]]
+        o["meanwhile"] = bool(bg) and o.get("active", 0) > 0
+        if o["meanwhile"]:
+            announced.update(bg)
     total = max((o["end"] for o in out), default=0)
     return out, total
 
@@ -188,6 +196,24 @@ def equip_free(e, running):
             return True
         return temps == {e} and len(busy) < OVEN_TRAYS
     return len(busy) < CAPACITY.get(kind, 99)
+
+
+def split_phase(steps, phase):
+    """Steps of one phase, split into (evening_before, main). Overnight steps (soaking, overnight jars) are done
+    the evening before and never count in that phase's time; main steps drop dependencies on them and on
+    earlier phases (those are finished by definition)."""
+    st = [s for s in steps if s.get("phase") == phase]
+    eve = [s for s in st if s.get("overnight")]
+    main = [s for s in st if not s.get("overnight")]
+    ids_e, ids_m = {s["id"] for s in eve}, {s["id"] for s in main}
+    eve = [dict(s, after=[a for a in s.get("after", []) if a in ids_e]) for s in eve]
+    main = [dict(s, after=[a for a in s.get("after", []) if a in ids_m]) for s in main]
+    return eve, main
+
+
+def phase_minutes(steps, phase):
+    eve, main = split_phase(steps, phase)
+    return (schedule(main)[1] if main else 0), (schedule(eve)[1] if eve else 0)
 
 
 def render(sched):
@@ -290,11 +316,14 @@ def check_file(path, ING, quiet=False):
             try:
                 bs = [s for s in steps if s.get("phase") == "batch"]
                 ss = [s for s in steps if s.get("phase") == "serve"]
-                ids_b = {s["id"] for s in bs}
-                ss2 = [dict(s, after=[d for d in s.get("after", []) if d not in ids_b]) for s in ss]
-                sb, tb = schedule(bs) if bs else ([], 0)
-                sv, tv = schedule(ss2) if ss2 else ([], 0)
-                serve_active = sum(s.get("active", 0) for s in ss)
+                tb, _ = phase_minutes(steps, "batch")
+                tv, _ = phase_minutes(steps, "serve")
+                for s in steps:
+                    if s.get("overnight") and s.get("passive", 0) < 240:
+                        warns.append(f"{tag}/{s['id']}: overnight step with only {s.get('passive')} min passive")
+                    if not s.get("overnight") and s.get("passive", 0) >= 360:
+                        errs.append(f"{tag}/{s['id']}: {s['passive']} min background step must be marked overnight")
+                serve_active = sum(s.get("active", 0) for s in ss if not s.get("overnight"))
                 if r.get("batch") in ("full", "partial") and not bs:
                     errs.append(f"{tag}: batch={r['batch']} but no batch-phase steps")
                 if r.get("batch") == "fresh" and bs:
@@ -359,7 +388,7 @@ CREATE TABLE recipe(id TEXT PRIMARY KEY, cuisine_id TEXT, name TEXT, description
   taste_flags TEXT, note TEXT);
 CREATE TABLE recipe_ingredient(recipe_id TEXT, ingredient_id TEXT, grams REAL, pos INTEGER);
 CREATE TABLE step(recipe_id TEXT, step_id TEXT, pos INTEGER, phase TEXT, text TEXT, active_min REAL, passive_min REAL,
-  equip TEXT, PRIMARY KEY(recipe_id, step_id));
+  equip TEXT, overnight INTEGER, PRIMARY KEY(recipe_id, step_id));
 CREATE TABLE step_dep(recipe_id TEXT, step_id TEXT, after_step_id TEXT);
 CREATE TABLE variant(recipe_id TEXT, id TEXT, type TEXT, label TEXT, diet TEXT, spec_json TEXT, PRIMARY KEY(recipe_id, id));
 CREATE TABLE recipe_macro(recipe_id TEXT, variant_id TEXT, kcal REAL, protein REAL, carbs REAL, fat REAL, fibre REAL,
@@ -403,18 +432,15 @@ def build():
             for n, (i, g) in enumerate(r["ingredients"]):
                 con.execute("INSERT INTO recipe_ingredient VALUES(?,?,?,?)", (r["id"], i, g, n))
             for n, s in enumerate(r["steps"]):
-                con.execute("INSERT INTO step VALUES(?,?,?,?,?,?,?,?)", (r["id"], s["id"], n, s["phase"], s["text"],
-                            s["active"], s["passive"], s.get("equip")))
+                con.execute("INSERT INTO step VALUES(?,?,?,?,?,?,?,?,?)", (r["id"], s["id"], n, s["phase"], s["text"],
+                            s["active"], s["passive"], s.get("equip"), int(bool(s.get("overnight")))))
                 for a in s.get("after", []):
                     con.execute("INSERT INTO step_dep VALUES(?,?,?)", (r["id"], s["id"], a))
             for vid in [None] + [v["id"] for v in r.get("variants", [])]:
                 vi, vs = resolve(r, vid)
                 m = macros(vi, ING2)
-                bs = [s for s in vs if s["phase"] == "batch"]
-                ss = [dict(s, after=[x for x in s.get("after", []) if x not in {b["id"] for b in bs}])
-                      for s in vs if s["phase"] == "serve"]
-                tb = schedule(bs)[1] if bs else 0
-                tv = schedule(ss)[1] if ss else 0
+                tb, _ = phase_minutes(vs, "batch")
+                tv, _ = phase_minutes(vs, "serve")
                 con.execute("INSERT INTO recipe_macro VALUES(?,?,?,?,?,?,?,?,?)",
                             (r["id"], vid or "default", m["kcal"], m["p"], m["c"], m["f"], m["fib"], tb, tv))
                 if vid:
@@ -439,15 +465,14 @@ def show(rid, vid=None):
                 for i, g in ings:
                     print(f"  {g:>6} g  {ING[i]['name']}")
                 for ph in PHASES:
-                    st = [s for s in steps if s["phase"] == ph]
-                    if not st:
-                        continue
-                    ids = {s["id"] for s in st}
-                    st = [dict(s, after=[a for a in s.get("after", []) if a in ids]) for s in st]
-                    sc, tot = schedule(st)
-                    print(f" -- {ph} ({tot:.0f} min)")
-                    for o, line in zip(sc, render(sc)):
-                        print(f"  [{o['start']:>4.0f}-{o['end']:>4.0f}] {line}")
+                    eve, main = split_phase(steps, ph)
+                    for label, st in ((f"{ph}: the evening before", eve), (ph, main)):
+                        if not st:
+                            continue
+                        sc, tot = schedule(st)
+                        print(f" -- {label} ({tot:.0f} min)")
+                        for o, line in zip(sc, render(sc)):
+                            print(f"  [{o['start']:>4.0f}-{o['end']:>4.0f}] {line}")
                 return
     print("not found")
 

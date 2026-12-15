@@ -71,7 +71,8 @@
      "passive": 480,
      "after": [
       "s1"
-     ]
+     ],
+     "overnight": true
     },
     {
      "id": "s3",

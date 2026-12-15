@@ -45,6 +45,9 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
 - `passive` = minutes that run on their own AFTER the hands-on part: oven, simmering/cooking on low, pressure cooker, soaking, marinating, pressing tofu, salting aubergine/cucumber, resting, cooling, rising, chilling/setting, steaming roasted peppers in a closed box, infusing, bringing water to the boil, preheating.
   A step like "Simmer 25 min" = `active 1-2, passive 25`. "Bake 30 min" = `active 1, passive 30, equip oven:200`.
 - Split a task when it changes nature: "fry onions (active 6)" then "add tomatoes and simmer (active 1, passive 20)".
+- `overnight: true`: the step is done the evening before (overnight soaking of beans, overnight oat jars). It is shown
+  under "The evening before" and never counts in Sunday or meal time; later steps may still list it in `after`.
+  Any background step of 6 h or more must be overnight.
 - `equip`: `hob` (4 burners), `oven:<°C>` (one temperature at a time, 2 dishes max), `micro`, or omit.
 - `after`: ONLY real dependencies (what must be finished before this step can start). Independent prep must NOT
   depend on each other, so the scheduler can run it during background steps. Preheating the oven is its own step
