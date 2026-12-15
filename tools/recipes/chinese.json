@@ -1,43 +1,7 @@
 {
  "cuisine": "chinese",
  "name": "Chinese",
- "new_ingredients": {
-  "black_tea": {
-   "name": "Black tea leaves",
-   "aisle": "pantry",
-   "kcal": 0,
-   "p": 0,
-   "c": 0,
-   "f": 0,
-   "fib": 0,
-   "flags": [],
-   "gf_alt": null
-  },
-  "bamboo_shoot": {
-   "name": "Bamboo shoots, canned, drained",
-   "aisle": "pantry",
-   "kcal": 19,
-   "p": 1.7,
-   "c": 3.2,
-   "f": 0.4,
-   "fib": 1.4,
-   "flags": [],
-   "gf_alt": null
-  },
-  "wonton_wrapper": {
-   "name": "Wonton wrappers",
-   "aisle": "grains",
-   "kcal": 291,
-   "p": 9.8,
-   "c": 57.9,
-   "f": 1.5,
-   "fib": 1.8,
-   "flags": [
-    "gluten"
-   ],
-   "gf_alt": "rice_paper"
-  }
- },
+ "new_ingredients": {},
  "recipes": [
   {
    "id": "cn_congee",

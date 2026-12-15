@@ -1,19 +1,7 @@
 {
  "cuisine": "indian",
  "name": "Indian",
- "new_ingredients": {
-  "cauliflower": {
-   "name": "Cauliflower",
-   "aisle": "produce",
-   "kcal": 27,
-   "p": 2.0,
-   "c": 3.0,
-   "f": 0.3,
-   "fib": 2.2,
-   "flags": [],
-   "gf_alt": null
-  }
- },
+ "new_ingredients": {},
  "recipes": [
   {
    "id": "in_besan_chilla",

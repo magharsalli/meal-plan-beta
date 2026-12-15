@@ -1,41 +1,7 @@
 {
  "cuisine": "american",
  "name": "American",
- "new_ingredients": {
-  "ketchup": {
-   "name": "Ketchup",
-   "aisle": "pantry",
-   "kcal": 100,
-   "p": 1.2,
-   "c": 24,
-   "f": 0.2,
-   "fib": 0.3,
-   "flags": [],
-   "gf_alt": null
-  },
-  "baking_powder": {
-   "name": "Baking powder (gluten-free)",
-   "aisle": "pantry",
-   "kcal": 50,
-   "p": 0,
-   "c": 25,
-   "f": 0,
-   "fib": 0.2,
-   "flags": [],
-   "gf_alt": null
-  },
-  "nutritional_yeast": {
-   "name": "Nutritional yeast flakes",
-   "aisle": "pantry",
-   "kcal": 380,
-   "p": 50,
-   "c": 36,
-   "f": 5,
-   "fib": 20,
-   "flags": [],
-   "gf_alt": null
-  }
- },
+ "new_ingredients": {},
  "recipes": [
   {
    "id": "us_protein_pancakes",

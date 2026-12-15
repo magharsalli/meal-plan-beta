@@ -1,19 +1,7 @@
 {
  "cuisine": "italian",
  "name": "Italian",
- "new_ingredients": {
-  "nutritional_yeast": {
-   "name": "Nutritional yeast flakes",
-   "aisle": "pantry",
-   "kcal": 380,
-   "p": 50,
-   "c": 30,
-   "f": 5,
-   "fib": 20,
-   "flags": [],
-   "gf_alt": null
-  }
- },
+ "new_ingredients": {},
  "recipes": [
   {
    "id": "it_tofu_ricotta_toast",

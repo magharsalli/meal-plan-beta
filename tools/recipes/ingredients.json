@@ -2874,5 +2874,130 @@
    "alcohol"
   ],
   "gf_alt": null
+ },
+ "ketchup": {
+  "name": "Ketchup",
+  "aisle": "pantry",
+  "kcal": 100,
+  "p": 1.2,
+  "c": 24,
+  "f": 0.2,
+  "fib": 0.3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "baking_powder": {
+  "name": "Baking powder (gluten-free)",
+  "aisle": "pantry",
+  "kcal": 50,
+  "p": 0,
+  "c": 25,
+  "f": 0,
+  "fib": 0.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "nutritional_yeast": {
+  "name": "Nutritional yeast flakes",
+  "aisle": "pantry",
+  "kcal": 380,
+  "p": 50,
+  "c": 33,
+  "f": 5,
+  "fib": 20,
+  "flags": [],
+  "gf_alt": null
+ },
+ "fava_whole_dry": {
+  "name": "Whole dried fava beans (ful)",
+  "aisle": "protein",
+  "kcal": 341,
+  "p": 26,
+  "c": 33,
+  "f": 1.5,
+  "fib": 25,
+  "flags": [],
+  "gf_alt": null
+ },
+ "chickpea_dry": {
+  "name": "Chickpeas, dry",
+  "aisle": "protein",
+  "kcal": 355,
+  "p": 20.5,
+  "c": 49,
+  "f": 5.5,
+  "fib": 13,
+  "flags": [],
+  "gf_alt": null
+ },
+ "black_tea": {
+  "name": "Black tea leaves",
+  "aisle": "pantry",
+  "kcal": 0,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fib": 0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "bamboo_shoot": {
+  "name": "Bamboo shoots, canned, drained",
+  "aisle": "pantry",
+  "kcal": 19,
+  "p": 1.7,
+  "c": 3.2,
+  "f": 0.4,
+  "fib": 1.4,
+  "flags": [],
+  "gf_alt": null
+ },
+ "wonton_wrapper": {
+  "name": "Wonton wrappers",
+  "aisle": "grains",
+  "kcal": 291,
+  "p": 9.8,
+  "c": 57.9,
+  "f": 1.5,
+  "fib": 1.8,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "rice_paper"
+ },
+ "chives": {
+  "name": "Chives, fresh",
+  "aisle": "produce",
+  "kcal": 30,
+  "p": 3.3,
+  "c": 1.9,
+  "f": 0.7,
+  "fib": 2.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cauliflower": {
+  "name": "Cauliflower",
+  "aisle": "produce",
+  "kcal": 27,
+  "p": 2.0,
+  "c": 3.0,
+  "f": 0.3,
+  "fib": 2.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "bsissa_flour": {
+  "name": "Bsissa (roasted barley & chickpea flour)",
+  "aisle": "grains",
+  "kcal": 380,
+  "p": 14,
+  "c": 62,
+  "f": 4,
+  "fib": 10,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "chickpea_flour"
  }
 }

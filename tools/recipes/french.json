@@ -1,19 +1,7 @@
 {
  "cuisine": "french",
  "name": "French",
- "new_ingredients": {
-  "chives": {
-   "name": "Chives, fresh",
-   "aisle": "produce",
-   "kcal": 30,
-   "p": 3.3,
-   "c": 1.9,
-   "f": 0.7,
-   "fib": 2.5,
-   "flags": [],
-   "gf_alt": null
-  }
- },
+ "new_ingredients": {},
  "recipes": [
   {
    "id": "fr_tartine_fromage_blanc",

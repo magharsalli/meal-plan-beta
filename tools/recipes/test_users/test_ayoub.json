@@ -1,0 +1,340 @@
+{
+ "id": "test_ayoub",
+ "description": "Test user whose preferences must make the generator reproduce the current hand-made Tunisian plan (live site, Dec 2026). Days are Sunday..Saturday; Sunday is batch day.",
+ "preferences": {
+  "cuisines": [
+   "tunisian"
+  ],
+  "diet": "vegetarian",
+  "avoid": [],
+  "gluten_free": false,
+  "pork": false,
+  "alcohol": false,
+  "mild_dinners": true,
+  "meals": [
+   "breakfast",
+   "lunch",
+   "snack",
+   "dinner"
+  ],
+  "batch_day": "sunday",
+  "kcal_target": 1780,
+  "eggs_per_week_max": 14,
+  "_note": "starting guess; the generator task may add/adjust preference fields and must document each"
+ },
+ "expected_plan": {
+  "winter": [
+   {
+    "breakfast": {
+     "recipe": "tn_oat_jar",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_ojja_spinach",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_fruit_fb",
+     "variants": []
+    },
+    "dinner": {
+     "recipe": "tn_chorba_frik",
+     "variants": [
+      "veg",
+      "mild"
+     ]
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_tofu_scramble",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_lablabi",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_dip_crudites",
+     "variants": []
+    },
+    "dinner": {
+     "recipe": "tn_bulgur_bowl_w",
+     "variants": [
+      "veg",
+      "mild"
+     ]
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_oat_jar",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_winter_salad",
+     "variants": []
+    },
+    "snack": {
+     "recipe": "tn_fruit_fb",
+     "variants": []
+    },
+    "dinner": {
+     "recipe": "tn_tofu_broccoli",
+     "variants": []
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_tofu_scramble",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_chorba_frik",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_dip_crudites",
+     "variants": []
+    },
+    "dinner": {
+     "recipe": "tn_tajine_spinach",
+     "variants": []
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_oat_jar",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_winter_salad",
+     "variants": []
+    },
+    "snack": {
+     "recipe": "tn_fruit_fb",
+     "variants": []
+    },
+    "dinner": {
+     "recipe": "tn_markat",
+     "variants": [
+      "veg"
+     ]
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_tofu_scramble",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_bulgur_bowl_w",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_dip_crudites",
+     "variants": []
+    },
+    "dinner": {
+     "recipe": "tn_leek_chickpea",
+     "variants": []
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_oat_jar",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_couscous_express",
+     "variants": [
+      "vg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_dip_crudites",
+     "variants": []
+    },
+    "dinner": {
+     "recipe": "tn_chorba_frik",
+     "variants": [
+      "veg",
+      "mild"
+     ]
+    }
+   }
+  ],
+  "summer": [
+   {
+    "breakfast": {
+     "recipe": "tn_oat_jar",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_chakchouka",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_fruit_fb",
+     "variants": [
+      "summer"
+     ]
+    },
+    "dinner": {
+     "recipe": "tn_lentil_courgette",
+     "variants": []
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_tofu_scramble",
+     "variants": [
+      "summer"
+     ]
+    },
+    "lunch": {
+     "recipe": "tn_bulgur_bowl_s",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_dip_crudites",
+     "variants": [
+      "summer"
+     ]
+    },
+    "dinner": {
+     "recipe": "tn_felfel_mahchi",
+     "variants": [
+      "veg"
+     ]
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_oat_jar",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_salade_tunisienne",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_fruit_fb",
+     "variants": [
+      "summer"
+     ]
+    },
+    "dinner": {
+     "recipe": "tn_tofu_courgette",
+     "variants": []
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_tofu_scramble",
+     "variants": [
+      "summer"
+     ]
+    },
+    "lunch": {
+     "recipe": "tn_lentil_salad",
+     "variants": []
+    },
+    "snack": {
+     "recipe": "tn_dip_crudites",
+     "variants": [
+      "summer"
+     ]
+    },
+    "dinner": {
+     "recipe": "tn_tajine_courgette",
+     "variants": []
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_oat_jar",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_salade_tunisienne",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_fruit_fb",
+     "variants": [
+      "summer"
+     ]
+    },
+    "dinner": {
+     "recipe": "tn_kafteji",
+     "variants": [
+      "veg"
+     ]
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_tofu_scramble",
+     "variants": [
+      "summer"
+     ]
+    },
+    "lunch": {
+     "recipe": "tn_bulgur_bowl_s",
+     "variants": [
+      "veg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_dip_crudites",
+     "variants": [
+      "summer"
+     ]
+    },
+    "dinner": {
+     "recipe": "tn_chickpea_courgette",
+     "variants": []
+    }
+   },
+   {
+    "breakfast": {
+     "recipe": "tn_oat_jar",
+     "variants": []
+    },
+    "lunch": {
+     "recipe": "tn_couscous_salad",
+     "variants": [
+      "vg"
+     ]
+    },
+    "snack": {
+     "recipe": "tn_dip_crudites",
+     "variants": [
+      "summer"
+     ]
+    },
+    "dinner": {
+     "recipe": "tn_lentil_courgette",
+     "variants": []
+    }
+   }
+  ]
+ }
+}

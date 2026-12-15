@@ -1,0 +1,157 @@
+"""Publish the recipe database: validated JSON sources -> static snapshot (+ Supabase when configured).
+
+  python tools/supabase_sync.py --snapshot     write data/recipes.json (the site's offline copy)
+  python tools/supabase_sync.py --push         snapshot + replace all rows in Supabase (needs env vars)
+  python tools/supabase_sync.py --ping         one read request (keeps the free project awake)
+
+Env (read from the process or from C:/Users/Na/AppData/Local/hermes/.env):
+  SUPABASE_URL                 https://<ref>.supabase.co
+  SUPABASE_ANON_KEY            public read key (also embedded in the site)
+  SUPABASE_SERVICE_ROLE_KEY    secret write key (never printed, never committed)
+The schema (db/schema.sql) is applied once in the Supabase SQL editor.
+"""
+import json, os, sys, time, urllib.request, urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import recipes_build as rb  # noqa: E402
+
+ROOT = rb.ROOT
+SNAP = os.path.join(ROOT, "data", "recipes.json")
+ENV_FILE = os.path.join(os.path.expanduser("~"), "AppData", "Local", "hermes", ".env")
+
+
+def env(k):
+    if os.environ.get(k):
+        return os.environ[k]
+    if os.path.exists(ENV_FILE):
+        for line in open(ENV_FILE, encoding="utf-8"):
+            if line.strip().startswith(k + "="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return None
+
+
+def load_all():
+    ING = rb.load_ing()
+    datas = []
+    for f in rb.cuisine_files():
+        d, errs, _ = rb.check_file(f, ING, quiet=True)
+        if errs:
+            raise SystemExit(f"{os.path.basename(f)} has {len(errs)} validator errors: fix them first")
+        datas.append(d)
+        ING.update({k: dict(v, gf_alt=v.get("gf_alt")) for k, v in d.get("new_ingredients", {}).items()})
+    return ING, datas
+
+
+def tables():
+    ING, datas = load_all()
+    T = {k: [] for k in ("cuisine", "ingredient", "recipe", "recipe_ingredient", "step", "variant", "recipe_macro", "text_i18n", "meta")}
+    for k, v in ING.items():
+        T["ingredient"].append(dict(id=k, name=v["name"], aisle=v["aisle"], kcal=v["kcal"], protein=v["p"], carbs=v["c"],
+                                    fat=v["f"], fibre=v["fib"], flags=v["flags"], gf_alt=v.get("gf_alt")))
+        T["text_i18n"].append(dict(key=f"i.{k}", lang="en", text=v["name"]))
+    for d in datas:
+        T["cuisine"].append(dict(id=d["cuisine"], name=d.get("name", d["cuisine"])))
+        for r in d["recipes"]:
+            ings, steps = rb.resolve(r)
+            T["recipe"].append(dict(id=r["id"], cuisine_id=d["cuisine"], name=r["name"], description=r.get("desc", ""),
+                                    slot=r["slot"], also_slots=r.get("also_slots", []), season=r["season"], batch=r["batch"],
+                                    keeps_days=r.get("keeps_days"), freezes=bool(r.get("freezes")),
+                                    cook_servings=r.get("cook_servings", 1), taste_flags=r.get("flags", []),
+                                    diet_specific=r.get("diet_specific"), default_diet=rb.diet_of(ings, ING)[0], note=r.get("note")))
+            T["text_i18n"] += [dict(key=f"r.{r['id']}.name", lang="en", text=r["name"]),
+                               dict(key=f"r.{r['id']}.desc", lang="en", text=r.get("desc", ""))]
+            for n, (i, g) in enumerate(r["ingredients"]):
+                T["recipe_ingredient"].append(dict(recipe_id=r["id"], pos=n, ingredient_id=i, grams=g))
+            for n, s in enumerate(r["steps"]):
+                T["step"].append(dict(recipe_id=r["id"], id=s["id"], pos=n, phase=s["phase"], text=s["text"],
+                                      active_min=s["active"], passive_min=s["passive"], equip=s.get("equip"),
+                                      overnight=bool(s.get("overnight")), after=s.get("after", [])))
+                T["text_i18n"].append(dict(key=f"r.{r['id']}.s.{s['id']}", lang="en", text=s["text"]))
+            for vid in [None] + [v["id"] for v in r.get("variants", [])]:
+                vi, vs = rb.resolve(r, vid)
+                m = rb.macros(vi, ING)
+                tb, _ = rb.phase_minutes(vs, "batch")
+                tv, _ = rb.phase_minutes(vs, "serve")
+                T["recipe_macro"].append(dict(recipe_id=r["id"], variant_id=vid or "default", kcal=m["kcal"], protein=m["p"],
+                                              carbs=m["c"], fat=m["f"], fibre=m["fib"], batch_min=tb, serve_min=tv))
+                if vid:
+                    v = next(v for v in r["variants"] if v["id"] == vid)
+                    spec = {k: v[k] for k in ("replace", "add", "remove", "steps", "add_steps", "remove_steps") if k in v}
+                    T["variant"].append(dict(recipe_id=r["id"], id=vid, type=v["type"], label=v.get("label", ""),
+                                             diet=rb.diet_of(vi, ING)[0], spec=spec))
+                    T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.label", lang="en", text=v.get("label", "")))
+                    for sid, o in v.get("steps", {}).items():
+                        if o.get("text"):
+                            T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.s.{sid}", lang="en", text=o["text"]))
+                    for s in v.get("add_steps", []):
+                        T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.s.{s['id']}", lang="en", text=s["text"]))
+    # translations kept next to the sources: tools/recipes/i18n/<lang>.json  {key: text}
+    for lang in ("fr", "ar"):
+        p = os.path.join(rb.RDIR, "i18n", f"{lang}.json")
+        if os.path.exists(p):
+            for k, v in json.load(open(p, encoding="utf-8")).items():
+                T["text_i18n"].append(dict(key=k, lang=lang, text=v))
+    T["meta"].append(dict(key="built_at", value=time.strftime("%Y-%m-%dT%H:%M:%S")))
+    return T
+
+
+def snapshot(T=None):
+    T = T or tables()
+    json.dump(T, open(SNAP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"wrote {SNAP}: " + ", ".join(f"{k} {len(v)}" for k, v in T.items()))
+    return T
+
+
+def rest(method, path, body=None, key=None):
+    url = (env("SUPABASE_URL") or "").rstrip("/") + "/rest/v1/" + path
+    key = key or env("SUPABASE_SERVICE_ROLE_KEY") or ""
+    req = urllib.request.Request(url, method=method, data=None if body is None else json.dumps(body).encode(),
+                                 headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                          "Prefer": "return=minimal"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.status, r.read()
+    except urllib.error.HTTPError as e:
+        raise SystemExit(f"{method} {path}: HTTP {e.code} {e.read()[:300]!r}")
+
+
+ORDER = ["cuisine", "ingredient", "recipe", "recipe_ingredient", "step", "variant", "recipe_macro", "text_i18n", "meta"]
+DELETE_FILTER = {"cuisine": "id=not.is.null", "ingredient": "id=not.is.null", "recipe": "id=not.is.null",
+                 "recipe_ingredient": "recipe_id=not.is.null", "step": "recipe_id=not.is.null", "variant": "recipe_id=not.is.null",
+                 "recipe_macro": "recipe_id=not.is.null", "text_i18n": "key=not.is.null", "meta": "key=not.is.null"}
+
+
+def push():
+    if not (env("SUPABASE_URL") and env("SUPABASE_SERVICE_ROLE_KEY")):
+        raise SystemExit("SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY missing (see the docstring)")
+    T = snapshot()
+    for t in reversed(ORDER):
+        rest("DELETE", f"{t}?{DELETE_FILTER[t]}")
+    for t in ORDER:
+        rows = T[t]
+        if t == "ingredient":   # gf_alt references other ingredients: insert without, then patch
+            rows = [dict(r, gf_alt=None) for r in rows]
+        for i in range(0, len(rows), 500):
+            rest("POST", t, rows[i:i + 500])
+        if t == "ingredient":
+            for r in T[t]:
+                if r["gf_alt"]:
+                    rest("PATCH", f"ingredient?id=eq.{r['id']}", {"gf_alt": r["gf_alt"]})
+        print(f"pushed {t}: {len(T[t])}")
+
+
+def ping():
+    code, body = rest("GET", "meta?select=key,value", key=env("SUPABASE_ANON_KEY"))
+    print("ping", code, body[:120])
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a[:1] == ["--snapshot"]:
+        snapshot()
+    elif a[:1] == ["--push"]:
+        push()
+    elif a[:1] == ["--ping"]:
+        ping()
+    else:
+        print(__doc__)

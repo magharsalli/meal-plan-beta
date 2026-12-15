@@ -1,21 +1,7 @@
 {
  "cuisine": "tunisian",
  "name": "Tunisian",
- "new_ingredients": {
-  "bsissa_flour": {
-   "name": "Bsissa (roasted barley & chickpea flour)",
-   "aisle": "grains",
-   "kcal": 380,
-   "p": 14,
-   "c": 62,
-   "f": 4,
-   "fib": 10,
-   "flags": [
-    "gluten"
-   ],
-   "gf_alt": "chickpea_flour"
-  }
- },
+ "new_ingredients": {},
  "recipes": [
   {
    "id": "tn_oat_jar",
