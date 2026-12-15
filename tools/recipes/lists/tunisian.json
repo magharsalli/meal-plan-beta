@@ -1,0 +1,270 @@
+{
+ "cuisine": "tunisian",
+ "name": "Tunisian",
+ "rows": [
+  {
+   "dish": "Overnight fromage blanc & oat jar (port bf_jar exactly)",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Bsissa with fromage blanc & dates",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Tofu scramble, spinach (winter) / peppers (summer) & tomato (port bf_scramble_w/_s; seasonal veg as a note or two recipes)",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "tofu",
+   "switches": "V: eggs",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Fromage blanc & seasonal fruit (port sn_fruit_w/_s)",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Spicy dip & crudités (port sn_dip_w/_s)",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "fromage blanc + harissa",
+   "switches": "Vg: white-bean dip",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Chorba frik (port lu_chorba + di_chorba_mild as ONE recipe, slot lunch, with a 'spice' variant 'mild, no harissa' usable at dinner)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "lamb",
+   "switches": "M: chicken · Vg: lentils & TVP (= current recipe)",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Spinach ojja (port di_ojja)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "eggs",
+   "switches": "M: merguez · P: prawns (ojja crevettes) · Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Light lablabi (port di_lablabi)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "egg + tuna",
+   "switches": "V: egg only (= current) · Vg: chickpeas only",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Spicy makarouna with broccoli (port di_makarouna_w)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "lamb or beef",
+   "switches": "M: chicken · P: tuna · Vg: TVP (= current)",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Oven briks + carrot-orange salad (port di_brik_w)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "tuna + egg",
+   "switches": "V: egg & potato · Vg: tofu & potato",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Express couscous (port di_couscous_w)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "lamb or chicken",
+   "switches": "P: fish couscous (Sfax style) · Vg: chickpeas & harissa tofu (= current)",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Bulgur bowl, spiced mince & omek houria (port lu_bowl_w + di_bowl_w as ONE recipe, slot lunch, 'spice' variant mild for dinner)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "beef mince",
+   "switches": "Vg: TVP (= current)",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Warm winter salad (port lu_winter_salad)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "egg",
+   "switches": "Vg: tofu · P: tuna",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Cumin tofu, broccoli & bulgur + herb fromage blanc (port di_tofu_broccoli)",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "tofu",
+   "switches": "M: chicken",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Spinach tajine tunisien + salad (port di_tajine_w)",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "eggs + cheese",
+   "switches": "M: chicken (tajine djej) · Vg: tofu & chickpea flour",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Marqet sebnakh (port di_markat)",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "lamb",
+   "switches": "M: beef · Vg: tofu & chickpeas",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Leek, carrot & chickpea stew (port di_leek_chickpea)",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "tofu",
+   "switches": "M: chicken · P: cod",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Chakchouka (port di_chakchouka)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "eggs",
+   "switches": "M: merguez · Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Spicy makarouna with courgette (port di_makarouna_s)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "lamb or beef",
+   "switches": "M: chicken · P: tuna · Vg: TVP",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Oven briks + salade tunisienne (port di_brik_s)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "tuna + egg",
+   "switches": "V: egg & potato · Vg: tofu & potato",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Cold couscous salad (port di_couscous_s)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "tuna",
+   "switches": "Vg: grilled harissa tofu · M: chicken",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Cold lentil salad + cucumber fromage blanc (port lu_lentil_salad)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: soy yogurt · P: tuna",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Bulgur bowl, spiced mince & mechouia (port lu_bowl_s; 'spice' variant mild for dinner)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "beef mince",
+   "switches": "Vg: TVP",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Salade tunisienne (port lu_salade_tunisienne)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "tuna + egg",
+   "switches": "Vg: chickpeas & tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Warm cumin lentils & courgette + herb fromage blanc (port di_lentil_courgette)",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Felfel mahchi (port di_felfel)",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "beef mince + rice",
+   "switches": "Vg: TVP & bulgur",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Cumin tofu, courgette & bulgur (port di_tofu_courgette)",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "tofu",
+   "switches": "M: chicken · P: prawns",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Courgette tajine tunisien + cucumber salad (port di_tajine_s)",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "eggs + cheese",
+   "switches": "M: chicken · Vg: tofu & chickpea flour",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Mild kafteji (port di_kafteji)",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "egg",
+   "switches": "Vg: tofu · M: merguez",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Courgette, pepper & chickpea stew (port di_chickpea_courgette)",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "tofu",
+   "switches": "M: chicken · P: cod",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Tajine malsouqa with spinach (port w_quiche + wb_quiche)",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "eggs + cheese",
+   "switches": "M: chicken · Vg: tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Grilled sea bream + mechouia",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "sea bream",
+   "switches": "Fish only",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Kamounia (mild cumin beef stew)",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "beef",
+   "switches": "Meat only",
+   "gluten_free_as_is": true
+  }
+ ]
+}

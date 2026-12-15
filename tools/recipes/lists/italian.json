@@ -1,0 +1,190 @@
+{
+ "cuisine": "italian",
+ "name": "Italian",
+ "rows": [
+  {
+   "dish": "Tofu-ricotta toast, cherry tomatoes & basil",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "V: ricotta + egg",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Tiramisù overnight oats",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Rosemary roasted chickpeas",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Ricotta, berries & toasted almonds",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "ricotta",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Tagliatelle bolognese (wholewheat)",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "beef ragù",
+   "switches": "Vg: lentil ragù · V: + parmesan · Pork: half pork mince · Alc: splash of red wine",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Lasagne alla bolognese",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "beef ragù + béchamel",
+   "switches": "Vg: tofu-ricotta & spinach · V: ricotta & spinach",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Chicken cacciatore + farro",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu · Alc: white wine",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Ribollita (Tuscan bean & cavolo nero soup)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "vegan + parmesan",
+   "switches": "Vg: no parmesan",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Sausage, cavolo nero & cannellini",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "pork sausage",
+   "switches": "M: chicken sausage · Vg: tofu sausage",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Polenta with sausage & mushroom ragù",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "pork sausage",
+   "switches": "M: chicken sausage · Vg: borlotti beans",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Caprese pasta salad with chickpeas",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "mozzarella",
+   "switches": "Vg: tofu · P: tuna",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Panzanella with white beans & tuna",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "tuna",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Peperoni ripieni (stuffed peppers)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "beef mince",
+   "switches": "Vg: TVP",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Pasta e ceci (chickpea pasta soup)",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "vegan + parmesan",
+   "switches": "Vg: no parmesan",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Minestrone with cannellini & pesto",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "vegan + parmesan pesto",
+   "switches": "Vg: vegan pesto",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Spaghetti puttanesca with white beans",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "anchovies + tuna",
+   "switches": "Vg: capers & olives only",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Mushroom farro-otto",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "parmesan + egg",
+   "switches": "Vg: tofu · P: prawns · M: chicken · Alc: white wine",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Pumpkin & sage gnocchi with white beans",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "parmesan",
+   "switches": "Vg: no parmesan",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Baked cod, fennel & orange",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "cod",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Courgette-lemon farro with prawns",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "prawns",
+   "switches": "Vg: chickpeas",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Farro salad, grilled vegetables & tofu",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "tofu",
+   "switches": "P: prawns · V: mozzarella",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Sea bream all'acqua pazza",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "sea bream",
+   "switches": "Fish only",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Chicken piccata + green beans",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Meat only · Alc: white wine",
+   "gluten_free_as_is": false
+  }
+ ]
+}

@@ -1,0 +1,2878 @@
+{
+ "fromage_blanc": {
+  "name": "Fromage blanc 0%",
+  "aisle": "dairy",
+  "kcal": 46,
+  "p": 7.5,
+  "c": 4,
+  "f": 0.2,
+  "fib": 0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "egg": {
+  "name": "Eggs",
+  "aisle": "dairy",
+  "kcal": 140,
+  "p": 12.5,
+  "c": 0.5,
+  "f": 10,
+  "fib": 0,
+  "flags": [
+   "egg"
+  ],
+  "gf_alt": null
+ },
+ "cottage": {
+  "name": "Cottage cheese",
+  "aisle": "dairy",
+  "kcal": 100,
+  "p": 11,
+  "c": 3,
+  "f": 4.5,
+  "fib": 0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "ricotta": {
+  "name": "Ricotta",
+  "aisle": "dairy",
+  "kcal": 140,
+  "p": 9.5,
+  "c": 3,
+  "f": 10,
+  "fib": 0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "baby_spinach": {
+  "name": "Baby spinach",
+  "aisle": "produce",
+  "kcal": 23,
+  "p": 2.9,
+  "c": 1.5,
+  "f": 0.4,
+  "fib": 2.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "shallot": {
+  "name": "Shallots",
+  "aisle": "produce",
+  "kcal": 72,
+  "p": 2.5,
+  "c": 14,
+  "f": 0.1,
+  "fib": 3.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "pepitas": {
+  "name": "Pumpkin seeds (pepitas)",
+  "aisle": "pantry",
+  "kcal": 560,
+  "p": 30,
+  "c": 5,
+  "f": 49,
+  "fib": 6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "flax": {
+  "name": "Ground flaxseed (linseed)",
+  "aisle": "pantry",
+  "kcal": 534,
+  "p": 18,
+  "c": 1.6,
+  "f": 42,
+  "fib": 27,
+  "flags": [],
+  "gf_alt": null
+ },
+ "rapeseed_oil": {
+  "name": "Rapeseed (colza) oil",
+  "aisle": "pantry",
+  "kcal": 900,
+  "p": 0,
+  "c": 0,
+  "f": 100,
+  "fib": 0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "salt": {
+  "name": "Iodised salt",
+  "aisle": "pantry",
+  "kcal": 0,
+  "p": 0,
+  "c": 0,
+  "f": 0,
+  "fib": 0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "vinegar": {
+  "name": "Red wine vinegar",
+  "aisle": "pantry",
+  "kcal": 20,
+  "p": 0,
+  "c": 0.3,
+  "f": 0,
+  "fib": 0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "mustard": {
+  "name": "Dijon mustard",
+  "aisle": "pantry",
+  "kcal": 150,
+  "p": 7,
+  "c": 4,
+  "f": 11,
+  "fib": 4,
+  "flags": [],
+  "gf_alt": null
+ },
+ "skyr": {
+  "name": "Skyr 0%",
+  "aisle": "dairy",
+  "kcal": 60,
+  "p": 10,
+  "c": 4,
+  "f": 0.2,
+  "fib": 0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "apple": {
+  "name": "Apples",
+  "aisle": "produce",
+  "kcal": 52,
+  "p": 0.3,
+  "c": 12,
+  "f": 0.2,
+  "fib": 2.4,
+  "flags": [],
+  "gf_alt": null
+ },
+ "grana": {
+  "name": "Grated Grana Padano",
+  "aisle": "dairy",
+  "kcal": 390,
+  "p": 33,
+  "c": 0,
+  "f": 28,
+  "fib": 0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "emmental": {
+  "name": "Grated emmental",
+  "aisle": "dairy",
+  "kcal": 380,
+  "p": 28,
+  "c": 0,
+  "f": 30,
+  "fib": 0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "tofu": {
+  "name": "Firm tofu",
+  "aisle": "protein",
+  "kcal": 125,
+  "p": 13,
+  "c": 1.5,
+  "f": 7.5,
+  "fib": 1,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "tvp": {
+  "name": "Textured soy protein (TVP), dry",
+  "aisle": "protein",
+  "kcal": 340,
+  "p": 50,
+  "c": 15,
+  "f": 1.5,
+  "fib": 17,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "lentil": {
+  "name": "Green lentils, dry",
+  "aisle": "protein",
+  "kcal": 340,
+  "p": 24,
+  "c": 46,
+  "f": 1.5,
+  "fib": 12,
+  "flags": [],
+  "gf_alt": null
+ },
+ "chickpea": {
+  "name": "Chickpeas, cooked",
+  "aisle": "protein",
+  "kcal": 130,
+  "p": 7.5,
+  "c": 17,
+  "f": 2.5,
+  "fib": 7,
+  "flags": [],
+  "gf_alt": null
+ },
+ "oats": {
+  "name": "Rolled oats",
+  "aisle": "grains",
+  "kcal": 370,
+  "p": 13,
+  "c": 58,
+  "f": 7,
+  "fib": 10,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "gf_oats"
+ },
+ "bulgur": {
+  "name": "Bulgur, dry",
+  "aisle": "grains",
+  "kcal": 350,
+  "p": 12,
+  "c": 64,
+  "f": 1.5,
+  "fib": 10,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "quinoa"
+ },
+ "quinoa": {
+  "name": "Quinoa, dry",
+  "aisle": "grains",
+  "kcal": 368,
+  "p": 14,
+  "c": 57,
+  "f": 6,
+  "fib": 7,
+  "flags": [],
+  "gf_alt": null
+ },
+ "pasta": {
+  "name": "Wholewheat pasta, dry",
+  "aisle": "grains",
+  "kcal": 350,
+  "p": 13,
+  "c": 62,
+  "f": 2.5,
+  "fib": 8,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "gf_pasta"
+ },
+ "couscous": {
+  "name": "Semi-wholewheat couscous, dry",
+  "aisle": "grains",
+  "kcal": 355,
+  "p": 12,
+  "c": 68,
+  "f": 1.8,
+  "fib": 6,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "quinoa"
+ },
+ "bread": {
+  "name": "Wholegrain bread",
+  "aisle": "grains",
+  "kcal": 250,
+  "p": 9,
+  "c": 42,
+  "f": 4,
+  "fib": 6,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "gf_bread"
+ },
+ "brick": {
+  "name": "Brick pastry sheets",
+  "aisle": "grains",
+  "kcal": 300,
+  "p": 8,
+  "c": 62,
+  "f": 1.5,
+  "fib": 2,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "rice_paper"
+ },
+ "tomato_pulp": {
+  "name": "Canned diced tomatoes",
+  "aisle": "pantry",
+  "kcal": 22,
+  "p": 1.1,
+  "c": 3.5,
+  "f": 0.2,
+  "fib": 1.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "tomato_paste": {
+  "name": "Tomato paste",
+  "aisle": "pantry",
+  "kcal": 85,
+  "p": 4.5,
+  "c": 14,
+  "f": 0.4,
+  "fib": 4,
+  "flags": [],
+  "gf_alt": null
+ },
+ "harissa": {
+  "name": "Harissa",
+  "aisle": "pantry",
+  "kcal": 70,
+  "p": 3,
+  "c": 8,
+  "f": 3,
+  "fib": 5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "capers": {
+  "name": "Capers",
+  "aisle": "pantry",
+  "kcal": 23,
+  "p": 2.4,
+  "c": 1.7,
+  "f": 0.9,
+  "fib": 3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "oil": {
+  "name": "Olive oil",
+  "aisle": "pantry",
+  "kcal": 900,
+  "p": 0,
+  "c": 0,
+  "f": 100,
+  "fib": 0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "walnut": {
+  "name": "Walnuts",
+  "aisle": "pantry",
+  "kcal": 690,
+  "p": 15,
+  "c": 7,
+  "f": 65,
+  "fib": 6.5,
+  "flags": [
+   "nuts"
+  ],
+  "gf_alt": null
+ },
+ "stock": {
+  "name": "Vegetable stock cube",
+  "aisle": "pantry",
+  "kcal": 250,
+  "p": 10,
+  "c": 30,
+  "f": 10,
+  "fib": 0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cumin": {
+  "name": "Ground cumin",
+  "aisle": "spices",
+  "kcal": 375,
+  "p": 18,
+  "c": 34,
+  "f": 22,
+  "fib": 10,
+  "flags": [],
+  "gf_alt": null
+ },
+ "carvi": {
+  "name": "Caraway (carvi)",
+  "aisle": "spices",
+  "kcal": 330,
+  "p": 20,
+  "c": 12,
+  "f": 15,
+  "fib": 38,
+  "flags": [],
+  "gf_alt": null
+ },
+ "coriander": {
+  "name": "Ground coriander",
+  "aisle": "spices",
+  "kcal": 300,
+  "p": 12,
+  "c": 13,
+  "f": 18,
+  "fib": 42,
+  "flags": [],
+  "gf_alt": null
+ },
+ "paprika": {
+  "name": "Paprika",
+  "aisle": "spices",
+  "kcal": 280,
+  "p": 14,
+  "c": 20,
+  "f": 13,
+  "fib": 35,
+  "flags": [],
+  "gf_alt": null
+ },
+ "ras": {
+  "name": "Ras el hanout",
+  "aisle": "spices",
+  "kcal": 300,
+  "p": 12,
+  "c": 30,
+  "f": 12,
+  "fib": 30,
+  "flags": [],
+  "gf_alt": null
+ },
+ "mint_dried": {
+  "name": "Dried mint",
+  "aisle": "spices",
+  "kcal": 280,
+  "p": 20,
+  "c": 20,
+  "f": 6,
+  "fib": 40,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cinnamon": {
+  "name": "Ground cinnamon",
+  "aisle": "spices",
+  "kcal": 250,
+  "p": 4,
+  "c": 30,
+  "f": 1.2,
+  "fib": 53,
+  "flags": [],
+  "gf_alt": null
+ },
+ "oregano": {
+  "name": "Dried oregano",
+  "aisle": "spices",
+  "kcal": 270,
+  "p": 9,
+  "c": 26,
+  "f": 4,
+  "fib": 42,
+  "flags": [],
+  "gf_alt": null
+ },
+ "strawberry_frozen": {
+  "name": "Frozen strawberries",
+  "aisle": "frozen",
+  "kcal": 32,
+  "p": 0.7,
+  "c": 6,
+  "f": 0.3,
+  "fib": 2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "spinach_frozen": {
+  "name": "Frozen chopped spinach",
+  "aisle": "frozen",
+  "kcal": 23,
+  "p": 2.9,
+  "c": 1.5,
+  "f": 0.4,
+  "fib": 2.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "couscous_veg_frozen": {
+  "name": "Frozen couscous vegetables",
+  "aisle": "frozen",
+  "kcal": 30,
+  "p": 1.2,
+  "c": 5,
+  "f": 0.2,
+  "fib": 2.3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "broccoli_frozen": {
+  "name": "Frozen broccoli",
+  "aisle": "frozen",
+  "kcal": 34,
+  "p": 2.8,
+  "c": 4,
+  "f": 0.4,
+  "fib": 2.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cauliflower_frozen": {
+  "name": "Frozen cauliflower florets",
+  "aisle": "frozen",
+  "kcal": 25,
+  "p": 1.9,
+  "c": 3,
+  "f": 0.3,
+  "fib": 2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "butternut": {
+  "name": "Butternut squash",
+  "aisle": "produce",
+  "kcal": 45,
+  "p": 1,
+  "c": 10,
+  "f": 0.1,
+  "fib": 2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "carrot": {
+  "name": "Carrots",
+  "aisle": "produce",
+  "kcal": 36,
+  "p": 0.8,
+  "c": 6.5,
+  "f": 0.3,
+  "fib": 2.7,
+  "flags": [],
+  "gf_alt": null
+ },
+ "turnip": {
+  "name": "Turnips",
+  "aisle": "produce",
+  "kcal": 22,
+  "p": 0.8,
+  "c": 3.5,
+  "f": 0.2,
+  "fib": 2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cabbage": {
+  "name": "Savoy cabbage",
+  "aisle": "produce",
+  "kcal": 28,
+  "p": 1.5,
+  "c": 4,
+  "f": 0.2,
+  "fib": 2.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "leek": {
+  "name": "Frozen sliced leeks",
+  "aisle": "frozen",
+  "kcal": 30,
+  "p": 1.5,
+  "c": 4.5,
+  "f": 0.3,
+  "fib": 2.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "onion": {
+  "name": "Onions",
+  "aisle": "produce",
+  "kcal": 34,
+  "p": 1.2,
+  "c": 6,
+  "f": 0.2,
+  "fib": 1.8,
+  "flags": [],
+  "gf_alt": null
+ },
+ "lemon": {
+  "name": "Lemons",
+  "aisle": "produce",
+  "kcal": 29,
+  "p": 1,
+  "c": 6,
+  "f": 0.3,
+  "fib": 2.8,
+  "flags": [],
+  "gf_alt": null
+ },
+ "parsley": {
+  "name": "Flat parsley",
+  "aisle": "produce",
+  "kcal": 36,
+  "p": 3,
+  "c": 4,
+  "f": 0.8,
+  "fib": 3.3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "garlic": {
+  "name": "Garlic",
+  "aisle": "produce",
+  "kcal": 130,
+  "p": 6,
+  "c": 26,
+  "f": 0.5,
+  "fib": 2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "clementine": {
+  "name": "Clementines",
+  "aisle": "produce",
+  "kcal": 47,
+  "p": 0.9,
+  "c": 10,
+  "f": 0.2,
+  "fib": 1.7,
+  "flags": [],
+  "gf_alt": null
+ },
+ "orange": {
+  "name": "Oranges",
+  "aisle": "produce",
+  "kcal": 47,
+  "p": 0.9,
+  "c": 9.5,
+  "f": 0.1,
+  "fib": 2.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "pear": {
+  "name": "Pears",
+  "aisle": "produce",
+  "kcal": 57,
+  "p": 0.4,
+  "c": 12,
+  "f": 0.1,
+  "fib": 3.1,
+  "flags": [],
+  "gf_alt": null
+ },
+ "fennel": {
+  "name": "Fennel",
+  "aisle": "produce",
+  "kcal": 25,
+  "p": 1.2,
+  "c": 3,
+  "f": 0.2,
+  "fib": 3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "radish": {
+  "name": "Radishes",
+  "aisle": "produce",
+  "kcal": 16,
+  "p": 0.7,
+  "c": 2,
+  "f": 0.1,
+  "fib": 1.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "celery": {
+  "name": "Celery sticks",
+  "aisle": "produce",
+  "kcal": 16,
+  "p": 0.7,
+  "c": 2,
+  "f": 0.2,
+  "fib": 1.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "tomato": {
+  "name": "Tomatoes",
+  "aisle": "produce",
+  "kcal": 18,
+  "p": 0.9,
+  "c": 3,
+  "f": 0.2,
+  "fib": 1.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "pepper": {
+  "name": "Peppers",
+  "aisle": "produce",
+  "kcal": 26,
+  "p": 1,
+  "c": 4.5,
+  "f": 0.3,
+  "fib": 1.8,
+  "flags": [],
+  "gf_alt": null
+ },
+ "courgette": {
+  "name": "Courgettes",
+  "aisle": "produce",
+  "kcal": 17,
+  "p": 1.2,
+  "c": 2.2,
+  "f": 0.3,
+  "fib": 1,
+  "flags": [],
+  "gf_alt": null
+ },
+ "aubergine": {
+  "name": "Aubergine",
+  "aisle": "produce",
+  "kcal": 25,
+  "p": 1,
+  "c": 3,
+  "f": 0.2,
+  "fib": 3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cucumber": {
+  "name": "Cucumbers",
+  "aisle": "produce",
+  "kcal": 13,
+  "p": 0.6,
+  "c": 2,
+  "f": 0.1,
+  "fib": 0.7,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cherry_tomato": {
+  "name": "Cherry tomatoes",
+  "aisle": "produce",
+  "kcal": 20,
+  "p": 1,
+  "c": 3.5,
+  "f": 0.2,
+  "fib": 1.3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "mint_fresh": {
+  "name": "Fresh mint",
+  "aisle": "produce",
+  "kcal": 44,
+  "p": 3.3,
+  "c": 5,
+  "f": 0.7,
+  "fib": 6.8,
+  "flags": [],
+  "gf_alt": null
+ },
+ "nectarine": {
+  "name": "Nectarines / peaches",
+  "aisle": "produce",
+  "kcal": 44,
+  "p": 1,
+  "c": 9,
+  "f": 0.3,
+  "fib": 1.7,
+  "flags": [],
+  "gf_alt": null
+ },
+ "apricot": {
+  "name": "Apricots",
+  "aisle": "produce",
+  "kcal": 48,
+  "p": 1.4,
+  "c": 9,
+  "f": 0.4,
+  "fib": 2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "watermelon": {
+  "name": "Watermelon",
+  "aisle": "produce",
+  "kcal": 30,
+  "p": 0.6,
+  "c": 7.5,
+  "f": 0.2,
+  "fib": 0.4,
+  "flags": [],
+  "gf_alt": null
+ },
+ "red_lentil": {
+  "name": "Red lentils, dry",
+  "aisle": "protein",
+  "kcal": 345,
+  "p": 24,
+  "c": 52,
+  "f": 1.5,
+  "fib": 11,
+  "flags": [],
+  "gf_alt": null
+ },
+ "kidney_bean": {
+  "name": "Red kidney beans, canned (drained)",
+  "aisle": "protein",
+  "kcal": 110,
+  "p": 7.5,
+  "c": 14,
+  "f": 0.5,
+  "fib": 6.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "white_bean": {
+  "name": "White beans, canned (drained)",
+  "aisle": "protein",
+  "kcal": 100,
+  "p": 7,
+  "c": 13,
+  "f": 0.5,
+  "fib": 6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "peanut_butter": {
+  "name": "Peanut butter (100% peanuts)",
+  "aisle": "pantry",
+  "kcal": 600,
+  "p": 25,
+  "c": 12,
+  "f": 50,
+  "fib": 6,
+  "flags": [
+   "peanut"
+  ],
+  "gf_alt": null
+ },
+ "soy_sauce": {
+  "name": "Soy sauce",
+  "aisle": "pantry",
+  "kcal": 60,
+  "p": 8,
+  "c": 5,
+  "f": 0.1,
+  "fib": 0.8,
+  "flags": [
+   "soy",
+   "gluten"
+  ],
+  "gf_alt": "tamari"
+ },
+ "curry": {
+  "name": "Curry powder",
+  "aisle": "spices",
+  "kcal": 325,
+  "p": 14,
+  "c": 25,
+  "f": 14,
+  "fib": 33,
+  "flags": [],
+  "gf_alt": null
+ },
+ "ginger": {
+  "name": "Ground ginger",
+  "aisle": "spices",
+  "kcal": 335,
+  "p": 9,
+  "c": 58,
+  "f": 4,
+  "fib": 14,
+  "flags": [],
+  "gf_alt": null
+ },
+ "chicken_breast": {
+  "name": "Chicken breast, raw",
+  "aisle": "meat",
+  "kcal": 110.0,
+  "p": 23.0,
+  "c": 0.0,
+  "f": 1.5,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "poultry"
+  ],
+  "gf_alt": null
+ },
+ "chicken_thigh": {
+  "name": "Chicken thigh, skinless, raw",
+  "aisle": "meat",
+  "kcal": 120.0,
+  "p": 20.0,
+  "c": 0.0,
+  "f": 4.5,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "poultry"
+  ],
+  "gf_alt": null
+ },
+ "turkey_breast": {
+  "name": "Turkey breast, raw",
+  "aisle": "meat",
+  "kcal": 105.0,
+  "p": 24.0,
+  "c": 0.0,
+  "f": 1.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "poultry"
+  ],
+  "gf_alt": null
+ },
+ "turkey_mince": {
+  "name": "Turkey mince 5%, raw",
+  "aisle": "meat",
+  "kcal": 130.0,
+  "p": 21.0,
+  "c": 0.0,
+  "f": 5.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "poultry"
+  ],
+  "gf_alt": null
+ },
+ "turkey_bacon": {
+  "name": "Turkey bacon",
+  "aisle": "meat",
+  "kcal": 110.0,
+  "p": 20.0,
+  "c": 1.0,
+  "f": 3.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "poultry"
+  ],
+  "gf_alt": null
+ },
+ "turkey_ham": {
+  "name": "Chicken/turkey ham",
+  "aisle": "meat",
+  "kcal": 105.0,
+  "p": 19.0,
+  "c": 1.5,
+  "f": 2.5,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "poultry"
+  ],
+  "gf_alt": null
+ },
+ "chicken_sausage": {
+  "name": "Chicken sausage",
+  "aisle": "meat",
+  "kcal": 165.0,
+  "p": 15.0,
+  "c": 2.0,
+  "f": 11.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "poultry"
+  ],
+  "gf_alt": null
+ },
+ "duck_breast": {
+  "name": "Duck breast, skinless, raw",
+  "aisle": "meat",
+  "kcal": 120.0,
+  "p": 20.0,
+  "c": 0.0,
+  "f": 4.5,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "poultry"
+  ],
+  "gf_alt": null
+ },
+ "beef_mince": {
+  "name": "Beef mince 5%, raw",
+  "aisle": "meat",
+  "kcal": 125.0,
+  "p": 21.0,
+  "c": 0.0,
+  "f": 5.0,
+  "fib": 0.0,
+  "flags": [
+   "meat"
+  ],
+  "gf_alt": null
+ },
+ "beef_stew": {
+  "name": "Lean stewing beef, raw",
+  "aisle": "meat",
+  "kcal": 140.0,
+  "p": 21.0,
+  "c": 0.0,
+  "f": 6.0,
+  "fib": 0.0,
+  "flags": [
+   "meat"
+  ],
+  "gf_alt": null
+ },
+ "beef_steak": {
+  "name": "Lean beef steak, raw",
+  "aisle": "meat",
+  "kcal": 125.0,
+  "p": 22.0,
+  "c": 0.0,
+  "f": 4.0,
+  "fib": 0.0,
+  "flags": [
+   "meat"
+  ],
+  "gf_alt": null
+ },
+ "veal_stew": {
+  "name": "Lean stewing veal, raw",
+  "aisle": "meat",
+  "kcal": 130.0,
+  "p": 20.0,
+  "c": 0.0,
+  "f": 5.5,
+  "fib": 0.0,
+  "flags": [
+   "meat"
+  ],
+  "gf_alt": null
+ },
+ "lamb_lean": {
+  "name": "Lean lamb shoulder, trimmed, raw",
+  "aisle": "meat",
+  "kcal": 165.0,
+  "p": 20.0,
+  "c": 0.0,
+  "f": 9.0,
+  "fib": 0.0,
+  "flags": [
+   "meat"
+  ],
+  "gf_alt": null
+ },
+ "merguez": {
+  "name": "Merguez sausage",
+  "aisle": "meat",
+  "kcal": 280.0,
+  "p": 15.0,
+  "c": 1.0,
+  "f": 24.0,
+  "fib": 0.0,
+  "flags": [
+   "meat"
+  ],
+  "gf_alt": null
+ },
+ "pork_mince": {
+  "name": "Lean pork mince 10%, raw",
+  "aisle": "meat",
+  "kcal": 160.0,
+  "p": 19.0,
+  "c": 0.0,
+  "f": 9.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "pork"
+  ],
+  "gf_alt": null
+ },
+ "pork_shoulder": {
+  "name": "Lean pork shoulder, raw",
+  "aisle": "meat",
+  "kcal": 140.0,
+  "p": 20.0,
+  "c": 0.0,
+  "f": 6.5,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "pork"
+  ],
+  "gf_alt": null
+ },
+ "pork_sausage": {
+  "name": "Pork sausage (Toulouse/Italian)",
+  "aisle": "meat",
+  "kcal": 270.0,
+  "p": 15.0,
+  "c": 1.0,
+  "f": 23.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "pork"
+  ],
+  "gf_alt": null
+ },
+ "morteau": {
+  "name": "Morteau sausage",
+  "aisle": "meat",
+  "kcal": 300.0,
+  "p": 16.0,
+  "c": 1.0,
+  "f": 26.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "pork"
+  ],
+  "gf_alt": null
+ },
+ "andouille": {
+  "name": "Smoked pork sausage (andouille style)",
+  "aisle": "meat",
+  "kcal": 250.0,
+  "p": 16.0,
+  "c": 1.0,
+  "f": 20.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "pork"
+  ],
+  "gf_alt": null
+ },
+ "ham": {
+  "name": "Cooked ham, reduced fat",
+  "aisle": "meat",
+  "kcal": 110.0,
+  "p": 20.0,
+  "c": 1.0,
+  "f": 3.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "pork"
+  ],
+  "gf_alt": null
+ },
+ "cured_ham": {
+  "name": "Cured ham (jambon de Bayonne)",
+  "aisle": "meat",
+  "kcal": 240.0,
+  "p": 29.0,
+  "c": 0.5,
+  "f": 13.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "pork"
+  ],
+  "gf_alt": null
+ },
+ "bacon": {
+  "name": "Smoked bacon lardons",
+  "aisle": "meat",
+  "kcal": 240.0,
+  "p": 15.0,
+  "c": 0.5,
+  "f": 20.0,
+  "fib": 0.0,
+  "flags": [
+   "meat",
+   "pork"
+  ],
+  "gf_alt": null
+ },
+ "cod": {
+  "name": "Cod fillet, raw",
+  "aisle": "fish",
+  "kcal": 77.0,
+  "p": 18.0,
+  "c": 0.0,
+  "f": 0.6,
+  "fib": 0.0,
+  "flags": [
+   "fish"
+  ],
+  "gf_alt": null
+ },
+ "white_fish": {
+  "name": "White fish fillet (hake/pollock), raw",
+  "aisle": "fish",
+  "kcal": 80.0,
+  "p": 17.5,
+  "c": 0.0,
+  "f": 1.0,
+  "fib": 0.0,
+  "flags": [
+   "fish"
+  ],
+  "gf_alt": null
+ },
+ "sea_bream": {
+  "name": "Sea bream fillet, raw",
+  "aisle": "fish",
+  "kcal": 120.0,
+  "p": 20.0,
+  "c": 0.0,
+  "f": 4.5,
+  "fib": 0.0,
+  "flags": [
+   "fish"
+  ],
+  "gf_alt": null
+ },
+ "salmon": {
+  "name": "Salmon fillet, raw",
+  "aisle": "fish",
+  "kcal": 190.0,
+  "p": 20.0,
+  "c": 0.0,
+  "f": 12.5,
+  "fib": 0.0,
+  "flags": [
+   "fish"
+  ],
+  "gf_alt": null
+ },
+ "tuna": {
+  "name": "Tuna in water, drained",
+  "aisle": "fish",
+  "kcal": 110.0,
+  "p": 25.0,
+  "c": 0.0,
+  "f": 1.0,
+  "fib": 0.0,
+  "flags": [
+   "fish"
+  ],
+  "gf_alt": null
+ },
+ "anchovy": {
+  "name": "Anchovy fillets in oil, drained",
+  "aisle": "fish",
+  "kcal": 210.0,
+  "p": 29.0,
+  "c": 0.0,
+  "f": 10.0,
+  "fib": 0.0,
+  "flags": [
+   "fish"
+  ],
+  "gf_alt": null
+ },
+ "smoked_mackerel": {
+  "name": "Smoked mackerel",
+  "aisle": "fish",
+  "kcal": 300.0,
+  "p": 19.0,
+  "c": 0.0,
+  "f": 25.0,
+  "fib": 0.0,
+  "flags": [
+   "fish"
+  ],
+  "gf_alt": null
+ },
+ "smoked_haddock": {
+  "name": "Smoked haddock",
+  "aisle": "fish",
+  "kcal": 100.0,
+  "p": 23.0,
+  "c": 0.0,
+  "f": 0.6,
+  "fib": 0.0,
+  "flags": [
+   "fish"
+  ],
+  "gf_alt": null
+ },
+ "prawns": {
+  "name": "Prawns, peeled, raw",
+  "aisle": "fish",
+  "kcal": 80.0,
+  "p": 18.0,
+  "c": 0.0,
+  "f": 1.0,
+  "fib": 0.0,
+  "flags": [
+   "fish",
+   "shellfish"
+  ],
+  "gf_alt": null
+ },
+ "mussels": {
+  "name": "Mussels in shell (25% edible)",
+  "aisle": "fish",
+  "kcal": 22.0,
+  "p": 3.0,
+  "c": 1.0,
+  "f": 0.6,
+  "fib": 0.0,
+  "flags": [
+   "fish",
+   "shellfish"
+  ],
+  "gf_alt": null
+ },
+ "fish_balls": {
+  "name": "Fish balls",
+  "aisle": "fish",
+  "kcal": 110.0,
+  "p": 10.0,
+  "c": 10.0,
+  "f": 3.0,
+  "fib": 0.0,
+  "flags": [
+   "fish",
+   "gluten"
+  ],
+  "gf_alt": "white_fish"
+ },
+ "mozzarella_light": {
+  "name": "Light mozzarella",
+  "aisle": "dairy",
+  "kcal": 165.0,
+  "p": 19.0,
+  "c": 1.5,
+  "f": 9.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "feta_light": {
+  "name": "Light feta",
+  "aisle": "dairy",
+  "kcal": 180.0,
+  "p": 16.0,
+  "c": 1.0,
+  "f": 12.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "halloumi_light": {
+  "name": "Light halloumi",
+  "aisle": "dairy",
+  "kcal": 250.0,
+  "p": 24.0,
+  "c": 2.0,
+  "f": 16.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "paneer": {
+  "name": "Paneer",
+  "aisle": "dairy",
+  "kcal": 290.0,
+  "p": 20.0,
+  "c": 3.0,
+  "f": 22.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "greek_yogurt": {
+  "name": "Greek-style yogurt 0%",
+  "aisle": "dairy",
+  "kcal": 57.0,
+  "p": 10.0,
+  "c": 3.5,
+  "f": 0.3,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "yogurt": {
+  "name": "Natural yogurt 0%",
+  "aisle": "dairy",
+  "kcal": 45.0,
+  "p": 4.5,
+  "c": 6.0,
+  "f": 0.1,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "buttermilk": {
+  "name": "Buttermilk (lait ribot)",
+  "aisle": "dairy",
+  "kcal": 40.0,
+  "p": 3.3,
+  "c": 4.5,
+  "f": 1.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "labneh": {
+  "name": "Light labneh",
+  "aisle": "dairy",
+  "kcal": 100.0,
+  "p": 9.0,
+  "c": 4.0,
+  "f": 5.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "cheddar_light": {
+  "name": "Light cheddar",
+  "aisle": "dairy",
+  "kcal": 300.0,
+  "p": 28.0,
+  "c": 0.0,
+  "f": 20.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "blue_cheese": {
+  "name": "Blue cheese",
+  "aisle": "dairy",
+  "kcal": 350.0,
+  "p": 21.0,
+  "c": 0.5,
+  "f": 29.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "milk": {
+  "name": "Semi-skimmed milk",
+  "aisle": "dairy",
+  "kcal": 46.0,
+  "p": 3.3,
+  "c": 4.8,
+  "f": 1.6,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "butter": {
+  "name": "Butter",
+  "aisle": "dairy",
+  "kcal": 740.0,
+  "p": 0.7,
+  "c": 0.6,
+  "f": 82.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "cream_light": {
+  "name": "Light cream 15%",
+  "aisle": "dairy",
+  "kcal": 160.0,
+  "p": 2.7,
+  "c": 4.0,
+  "f": 15.0,
+  "fib": 0.0,
+  "flags": [
+   "dairy"
+  ],
+  "gf_alt": null
+ },
+ "soy_milk": {
+  "name": "Soy milk, unsweetened",
+  "aisle": "protein",
+  "kcal": 33.0,
+  "p": 3.3,
+  "c": 0.3,
+  "f": 1.8,
+  "fib": 0.5,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "soy_yogurt": {
+  "name": "Soy yogurt, plain unsweetened",
+  "aisle": "protein",
+  "kcal": 45.0,
+  "p": 4.2,
+  "c": 2.0,
+  "f": 2.2,
+  "fib": 0.5,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "silken_tofu": {
+  "name": "Silken tofu",
+  "aisle": "protein",
+  "kcal": 55.0,
+  "p": 5.5,
+  "c": 1.5,
+  "f": 3.0,
+  "fib": 0.3,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "smoked_tofu": {
+  "name": "Smoked tofu",
+  "aisle": "protein",
+  "kcal": 160.0,
+  "p": 16.0,
+  "c": 1.0,
+  "f": 10.0,
+  "fib": 1.0,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "tempeh": {
+  "name": "Tempeh",
+  "aisle": "protein",
+  "kcal": 190.0,
+  "p": 19.0,
+  "c": 9.0,
+  "f": 11.0,
+  "fib": 5.0,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "veg_sausage": {
+  "name": "Plant-based sausage",
+  "aisle": "protein",
+  "kcal": 220.0,
+  "p": 17.0,
+  "c": 5.0,
+  "f": 14.0,
+  "fib": 2.0,
+  "flags": [
+   "soy",
+   "gluten"
+  ],
+  "gf_alt": "smoked_tofu"
+ },
+ "edamame": {
+  "name": "Edamame, shelled, frozen",
+  "aisle": "frozen",
+  "kcal": 120.0,
+  "p": 11.0,
+  "c": 8.0,
+  "f": 5.0,
+  "fib": 5.0,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "black_bean": {
+  "name": "Black beans, canned (drained)",
+  "aisle": "protein",
+  "kcal": 110.0,
+  "p": 7.5,
+  "c": 14.0,
+  "f": 0.5,
+  "fib": 7.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "borlotti": {
+  "name": "Borlotti beans, canned (drained)",
+  "aisle": "protein",
+  "kcal": 105.0,
+  "p": 7.5,
+  "c": 14.0,
+  "f": 0.5,
+  "fib": 6.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "fava_dry": {
+  "name": "Split fava beans, dry",
+  "aisle": "protein",
+  "kcal": 340.0,
+  "p": 26.0,
+  "c": 48.0,
+  "f": 1.5,
+  "fib": 25.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "split_pea": {
+  "name": "Split peas, dry",
+  "aisle": "protein",
+  "kcal": 345.0,
+  "p": 24.0,
+  "c": 50.0,
+  "f": 1.2,
+  "fib": 22.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "moong_dal": {
+  "name": "Yellow moong dal, dry",
+  "aisle": "protein",
+  "kcal": 350.0,
+  "p": 24.0,
+  "c": 57.0,
+  "f": 1.2,
+  "fib": 10.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "chana_dal": {
+  "name": "Chana dal, dry",
+  "aisle": "protein",
+  "kcal": 360.0,
+  "p": 22.0,
+  "c": 58.0,
+  "f": 5.0,
+  "fib": 12.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "mung_sprouts": {
+  "name": "Mung bean sprouts",
+  "aisle": "produce",
+  "kcal": 30.0,
+  "p": 3.0,
+  "c": 4.0,
+  "f": 0.2,
+  "fib": 1.8,
+  "flags": [],
+  "gf_alt": null
+ },
+ "chickpea_flour": {
+  "name": "Chickpea flour (besan)",
+  "aisle": "grains",
+  "kcal": 380.0,
+  "p": 22.0,
+  "c": 58.0,
+  "f": 6.0,
+  "fib": 11.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "legume_pasta": {
+  "name": "Red lentil/chickpea pasta, dry",
+  "aisle": "grains",
+  "kcal": 340.0,
+  "p": 22.0,
+  "c": 50.0,
+  "f": 2.5,
+  "fib": 8.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "seitan": {
+  "name": "Seitan",
+  "aisle": "protein",
+  "kcal": 120.0,
+  "p": 25.0,
+  "c": 4.0,
+  "f": 2.0,
+  "fib": 1.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "tofu"
+ },
+ "gf_pasta": {
+  "name": "Gluten-free pasta, dry",
+  "aisle": "grains",
+  "kcal": 350.0,
+  "p": 7.0,
+  "c": 75.0,
+  "f": 1.5,
+  "fib": 3.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "gf_bread": {
+  "name": "Gluten-free bread",
+  "aisle": "grains",
+  "kcal": 240.0,
+  "p": 4.0,
+  "c": 45.0,
+  "f": 5.0,
+  "fib": 6.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "gf_oats": {
+  "name": "Gluten-free oats",
+  "aisle": "grains",
+  "kcal": 370.0,
+  "p": 13.0,
+  "c": 58.0,
+  "f": 7.0,
+  "fib": 10.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "tamari": {
+  "name": "Tamari (gluten-free soy sauce)",
+  "aisle": "pantry",
+  "kcal": 70.0,
+  "p": 10.0,
+  "c": 6.0,
+  "f": 0.1,
+  "fib": 0.8,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "rice_paper": {
+  "name": "Rice paper sheets",
+  "aisle": "grains",
+  "kcal": 330.0,
+  "p": 6.0,
+  "c": 80.0,
+  "f": 0.5,
+  "fib": 1.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "rice": {
+  "name": "Basmati rice, dry",
+  "aisle": "grains",
+  "kcal": 355.0,
+  "p": 8.0,
+  "c": 78.0,
+  "f": 1.0,
+  "fib": 1.3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "brown_rice": {
+  "name": "Brown rice, dry",
+  "aisle": "grains",
+  "kcal": 360.0,
+  "p": 7.5,
+  "c": 75.0,
+  "f": 2.7,
+  "fib": 3.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "rice_noodles": {
+  "name": "Rice noodles, dry",
+  "aisle": "grains",
+  "kcal": 360.0,
+  "p": 6.0,
+  "c": 80.0,
+  "f": 0.6,
+  "fib": 1.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "wheat_noodles": {
+  "name": "Wheat noodles, dry",
+  "aisle": "grains",
+  "kcal": 350.0,
+  "p": 12.0,
+  "c": 70.0,
+  "f": 1.5,
+  "fib": 3.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "rice_noodles"
+ },
+ "glass_noodles": {
+  "name": "Glass (mung bean) noodles, dry",
+  "aisle": "grains",
+  "kcal": 350.0,
+  "p": 0.2,
+  "c": 86.0,
+  "f": 0.1,
+  "fib": 0.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "farro": {
+  "name": "Farro (spelt), dry",
+  "aisle": "grains",
+  "kcal": 340.0,
+  "p": 14.0,
+  "c": 65.0,
+  "f": 2.5,
+  "fib": 10.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "quinoa"
+ },
+ "freekeh": {
+  "name": "Frik (green wheat), dry",
+  "aisle": "grains",
+  "kcal": 350.0,
+  "p": 12.0,
+  "c": 68.0,
+  "f": 2.5,
+  "fib": 12.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "quinoa"
+ },
+ "polenta": {
+  "name": "Polenta, dry",
+  "aisle": "grains",
+  "kcal": 360.0,
+  "p": 8.0,
+  "c": 77.0,
+  "f": 1.5,
+  "fib": 3.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "gnocchi": {
+  "name": "Potato gnocchi",
+  "aisle": "grains",
+  "kcal": 150.0,
+  "p": 3.5,
+  "c": 32.0,
+  "f": 0.5,
+  "fib": 2.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "potato"
+ },
+ "potato": {
+  "name": "Potatoes",
+  "aisle": "produce",
+  "kcal": 77.0,
+  "p": 2.0,
+  "c": 16.0,
+  "f": 0.1,
+  "fib": 2.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "sweet_potato": {
+  "name": "Sweet potatoes",
+  "aisle": "produce",
+  "kcal": 86.0,
+  "p": 1.6,
+  "c": 20.0,
+  "f": 0.1,
+  "fib": 3.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "tortilla": {
+  "name": "Wholewheat tortilla",
+  "aisle": "grains",
+  "kcal": 300.0,
+  "p": 9.0,
+  "c": 48.0,
+  "f": 7.0,
+  "fib": 6.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "corn_tortilla"
+ },
+ "corn_tortilla": {
+  "name": "Corn tortilla",
+  "aisle": "grains",
+  "kcal": 220.0,
+  "p": 5.7,
+  "c": 45.0,
+  "f": 2.8,
+  "fib": 6.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "pita": {
+  "name": "Wholewheat pita",
+  "aisle": "grains",
+  "kcal": 270.0,
+  "p": 10.0,
+  "c": 52.0,
+  "f": 2.0,
+  "fib": 7.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "gf_bread"
+ },
+ "filo": {
+  "name": "Filo pastry",
+  "aisle": "grains",
+  "kcal": 300.0,
+  "p": 8.0,
+  "c": 60.0,
+  "f": 3.0,
+  "fib": 2.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "rice_paper"
+ },
+ "poha": {
+  "name": "Flattened rice (poha)",
+  "aisle": "grains",
+  "kcal": 350.0,
+  "p": 6.5,
+  "c": 77.0,
+  "f": 1.2,
+  "fib": 1.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "flour": {
+  "name": "Wheat flour",
+  "aisle": "grains",
+  "kcal": 340.0,
+  "p": 10.0,
+  "c": 71.0,
+  "f": 1.2,
+  "fib": 3.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "rice_flour"
+ },
+ "rice_flour": {
+  "name": "Rice flour",
+  "aisle": "grains",
+  "kcal": 360.0,
+  "p": 6.0,
+  "c": 80.0,
+  "f": 1.4,
+  "fib": 2.4,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cornflour": {
+  "name": "Cornflour",
+  "aisle": "pantry",
+  "kcal": 360.0,
+  "p": 0.3,
+  "c": 88.0,
+  "f": 0.0,
+  "fib": 1.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "granola": {
+  "name": "Granola",
+  "aisle": "grains",
+  "kcal": 450.0,
+  "p": 10.0,
+  "c": 64.0,
+  "f": 15.0,
+  "fib": 8.0,
+  "flags": [
+   "gluten"
+  ],
+  "gf_alt": "gf_oats"
+ },
+ "mushroom": {
+  "name": "Mushrooms",
+  "aisle": "produce",
+  "kcal": 22.0,
+  "p": 3.1,
+  "c": 0.5,
+  "f": 0.3,
+  "fib": 1.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "kale": {
+  "name": "Kale / cavolo nero",
+  "aisle": "produce",
+  "kcal": 35.0,
+  "p": 3.0,
+  "c": 4.5,
+  "f": 1.0,
+  "fib": 4.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "napa_cabbage": {
+  "name": "Napa (Chinese) cabbage",
+  "aisle": "produce",
+  "kcal": 16.0,
+  "p": 1.2,
+  "c": 2.0,
+  "f": 0.2,
+  "fib": 1.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "bok_choy": {
+  "name": "Bok choy",
+  "aisle": "produce",
+  "kcal": 13.0,
+  "p": 1.5,
+  "c": 1.2,
+  "f": 0.2,
+  "fib": 1.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "daikon": {
+  "name": "Daikon radish",
+  "aisle": "produce",
+  "kcal": 18.0,
+  "p": 0.6,
+  "c": 3.0,
+  "f": 0.1,
+  "fib": 1.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "green_beans": {
+  "name": "Green beans (fresh or frozen)",
+  "aisle": "frozen",
+  "kcal": 31.0,
+  "p": 1.8,
+  "c": 4.3,
+  "f": 0.2,
+  "fib": 3.4,
+  "flags": [],
+  "gf_alt": null
+ },
+ "peas": {
+  "name": "Frozen peas",
+  "aisle": "frozen",
+  "kcal": 70.0,
+  "p": 5.0,
+  "c": 9.0,
+  "f": 0.4,
+  "fib": 5.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "corn": {
+  "name": "Sweetcorn, canned (drained)",
+  "aisle": "pantry",
+  "kcal": 80.0,
+  "p": 2.5,
+  "c": 14.0,
+  "f": 1.2,
+  "fib": 2.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "okra": {
+  "name": "Frozen okra",
+  "aisle": "frozen",
+  "kcal": 33.0,
+  "p": 2.0,
+  "c": 4.0,
+  "f": 0.2,
+  "fib": 3.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "endive": {
+  "name": "Chicory (endives)",
+  "aisle": "produce",
+  "kcal": 17.0,
+  "p": 1.0,
+  "c": 2.5,
+  "f": 0.1,
+  "fib": 1.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "spring_onion": {
+  "name": "Spring onions",
+  "aisle": "produce",
+  "kcal": 32.0,
+  "p": 1.8,
+  "c": 5.0,
+  "f": 0.2,
+  "fib": 2.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "ginger_fresh": {
+  "name": "Fresh ginger",
+  "aisle": "produce",
+  "kcal": 80.0,
+  "p": 1.8,
+  "c": 16.0,
+  "f": 0.8,
+  "fib": 2.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "chilli_fresh": {
+  "name": "Fresh chilli",
+  "aisle": "produce",
+  "kcal": 40.0,
+  "p": 2.0,
+  "c": 7.0,
+  "f": 0.4,
+  "fib": 1.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "coriander_fresh": {
+  "name": "Fresh coriander",
+  "aisle": "produce",
+  "kcal": 23.0,
+  "p": 2.1,
+  "c": 0.9,
+  "f": 0.5,
+  "fib": 2.8,
+  "flags": [],
+  "gf_alt": null
+ },
+ "basil": {
+  "name": "Fresh basil",
+  "aisle": "produce",
+  "kcal": 23.0,
+  "p": 3.2,
+  "c": 1.0,
+  "f": 0.6,
+  "fib": 1.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "lettuce": {
+  "name": "Lettuce / romaine",
+  "aisle": "produce",
+  "kcal": 17.0,
+  "p": 1.2,
+  "c": 1.5,
+  "f": 0.3,
+  "fib": 2.1,
+  "flags": [],
+  "gf_alt": null
+ },
+ "rocket": {
+  "name": "Rocket",
+  "aisle": "produce",
+  "kcal": 25.0,
+  "p": 2.6,
+  "c": 2.0,
+  "f": 0.7,
+  "fib": 1.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "avocado": {
+  "name": "Avocado",
+  "aisle": "produce",
+  "kcal": 160.0,
+  "p": 2.0,
+  "c": 1.8,
+  "f": 15.0,
+  "fib": 6.7,
+  "flags": [],
+  "gf_alt": null
+ },
+ "olives": {
+  "name": "Olives",
+  "aisle": "pantry",
+  "kcal": 145.0,
+  "p": 1.0,
+  "c": 0.5,
+  "f": 15.0,
+  "fib": 3.3,
+  "flags": [],
+  "gf_alt": null
+ },
+ "molokhia": {
+  "name": "Frozen jute leaves (molokhia)",
+  "aisle": "frozen",
+  "kcal": 35.0,
+  "p": 4.5,
+  "c": 3.0,
+  "f": 0.3,
+  "fib": 2.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "dates": {
+  "name": "Dates",
+  "aisle": "pantry",
+  "kcal": 280.0,
+  "p": 2.5,
+  "c": 66.0,
+  "f": 0.4,
+  "fib": 8.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "banana": {
+  "name": "Bananas",
+  "aisle": "produce",
+  "kcal": 90.0,
+  "p": 1.1,
+  "c": 20.0,
+  "f": 0.3,
+  "fib": 2.6,
+  "flags": [],
+  "gf_alt": null
+ },
+ "berries_frozen": {
+  "name": "Frozen mixed berries",
+  "aisle": "frozen",
+  "kcal": 45.0,
+  "p": 0.9,
+  "c": 8.0,
+  "f": 0.3,
+  "fib": 4.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "lime": {
+  "name": "Limes",
+  "aisle": "produce",
+  "kcal": 30.0,
+  "p": 0.7,
+  "c": 8.0,
+  "f": 0.2,
+  "fib": 2.8,
+  "flags": [],
+  "gf_alt": null
+ },
+ "preserved_lemon": {
+  "name": "Preserved lemon",
+  "aisle": "pantry",
+  "kcal": 30.0,
+  "p": 0.5,
+  "c": 3.0,
+  "f": 0.5,
+  "fib": 3.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "wood_ear": {
+  "name": "Dried wood-ear mushrooms",
+  "aisle": "pantry",
+  "kcal": 280.0,
+  "p": 10.0,
+  "c": 65.0,
+  "f": 1.0,
+  "fib": 65.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "tahini": {
+  "name": "Tahini",
+  "aisle": "pantry",
+  "kcal": 600.0,
+  "p": 17.0,
+  "c": 10.0,
+  "f": 54.0,
+  "fib": 9.0,
+  "flags": [
+   "sesame"
+  ],
+  "gf_alt": null
+ },
+ "sesame_oil": {
+  "name": "Toasted sesame oil",
+  "aisle": "pantry",
+  "kcal": 900.0,
+  "p": 0.0,
+  "c": 0.0,
+  "f": 100.0,
+  "fib": 0.0,
+  "flags": [
+   "sesame"
+  ],
+  "gf_alt": null
+ },
+ "sesame": {
+  "name": "Sesame seeds",
+  "aisle": "pantry",
+  "kcal": 570.0,
+  "p": 18.0,
+  "c": 12.0,
+  "f": 50.0,
+  "fib": 12.0,
+  "flags": [
+   "sesame"
+  ],
+  "gf_alt": null
+ },
+ "peanuts": {
+  "name": "Peanuts, unsalted",
+  "aisle": "pantry",
+  "kcal": 590.0,
+  "p": 26.0,
+  "c": 10.0,
+  "f": 50.0,
+  "fib": 8.0,
+  "flags": [
+   "peanut"
+  ],
+  "gf_alt": null
+ },
+ "almonds": {
+  "name": "Almonds / ground almonds",
+  "aisle": "pantry",
+  "kcal": 600.0,
+  "p": 21.0,
+  "c": 9.0,
+  "f": 50.0,
+  "fib": 12.0,
+  "flags": [
+   "nuts"
+  ],
+  "gf_alt": null
+ },
+ "pesto": {
+  "name": "Basil pesto (with parmesan)",
+  "aisle": "pantry",
+  "kcal": 450.0,
+  "p": 5.0,
+  "c": 5.0,
+  "f": 45.0,
+  "fib": 2.0,
+  "flags": [
+   "dairy",
+   "nuts"
+  ],
+  "gf_alt": null
+ },
+ "vegan_pesto": {
+  "name": "Vegan basil pesto",
+  "aisle": "pantry",
+  "kcal": 430.0,
+  "p": 4.0,
+  "c": 5.0,
+  "f": 43.0,
+  "fib": 2.0,
+  "flags": [
+   "nuts"
+  ],
+  "gf_alt": null
+ },
+ "bbq_sauce": {
+  "name": "BBQ sauce",
+  "aisle": "pantry",
+  "kcal": 170.0,
+  "p": 1.0,
+  "c": 40.0,
+  "f": 0.5,
+  "fib": 1.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "hot_sauce": {
+  "name": "Hot sauce (buffalo style)",
+  "aisle": "pantry",
+  "kcal": 20.0,
+  "p": 0.5,
+  "c": 4.0,
+  "f": 0.5,
+  "fib": 0.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "doubanjiang": {
+  "name": "Chilli bean paste (doubanjiang)",
+  "aisle": "pantry",
+  "kcal": 180.0,
+  "p": 8.0,
+  "c": 15.0,
+  "f": 10.0,
+  "fib": 5.0,
+  "flags": [
+   "soy",
+   "gluten"
+  ],
+  "gf_alt": "gf_doubanjiang"
+ },
+ "black_bean_sauce": {
+  "name": "Fermented black-bean sauce",
+  "aisle": "pantry",
+  "kcal": 150.0,
+  "p": 7.0,
+  "c": 20.0,
+  "f": 4.0,
+  "fib": 3.0,
+  "flags": [
+   "soy",
+   "gluten"
+  ],
+  "gf_alt": "gf_black_bean_sauce"
+ },
+ "shaoxing": {
+  "name": "Shaoxing rice wine",
+  "aisle": "pantry",
+  "kcal": 130.0,
+  "p": 1.5,
+  "c": 5.0,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [
+   "alcohol",
+   "gluten"
+  ],
+  "gf_alt": "dry_sherry"
+ },
+ "red_wine": {
+  "name": "Red wine",
+  "aisle": "pantry",
+  "kcal": 85.0,
+  "p": 0.1,
+  "c": 2.6,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [
+   "alcohol"
+  ],
+  "gf_alt": null
+ },
+ "white_wine": {
+  "name": "Dry white wine",
+  "aisle": "pantry",
+  "kcal": 82.0,
+  "p": 0.1,
+  "c": 2.6,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [
+   "alcohol"
+  ],
+  "gf_alt": null
+ },
+ "rice_vinegar": {
+  "name": "Rice vinegar",
+  "aisle": "pantry",
+  "kcal": 20.0,
+  "p": 0.0,
+  "c": 0.5,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "tamarind": {
+  "name": "Tamarind paste",
+  "aisle": "pantry",
+  "kcal": 240.0,
+  "p": 2.8,
+  "c": 62.0,
+  "f": 0.6,
+  "fib": 5.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "coconut_milk": {
+  "name": "Light coconut milk",
+  "aisle": "pantry",
+  "kcal": 75.0,
+  "p": 0.8,
+  "c": 2.0,
+  "f": 7.0,
+  "fib": 0.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "honey": {
+  "name": "Honey",
+  "aisle": "pantry",
+  "kcal": 300.0,
+  "p": 0.3,
+  "c": 82.0,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [
+   "honey"
+  ],
+  "gf_alt": null
+ },
+ "sugar": {
+  "name": "Sugar",
+  "aisle": "pantry",
+  "kcal": 400.0,
+  "p": 0.0,
+  "c": 100.0,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cocoa": {
+  "name": "Unsweetened cocoa powder",
+  "aisle": "pantry",
+  "kcal": 360.0,
+  "p": 20.0,
+  "c": 15.0,
+  "f": 13.0,
+  "fib": 30.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "coffee": {
+  "name": "Espresso / strong coffee",
+  "aisle": "pantry",
+  "kcal": 2.0,
+  "p": 0.1,
+  "c": 0.0,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "mayo_light": {
+  "name": "Light mayonnaise",
+  "aisle": "pantry",
+  "kcal": 280.0,
+  "p": 0.9,
+  "c": 7.0,
+  "f": 27.0,
+  "fib": 0.0,
+  "flags": [
+   "egg"
+  ],
+  "gf_alt": null
+ },
+ "passata": {
+  "name": "Tomato passata",
+  "aisle": "pantry",
+  "kcal": 30.0,
+  "p": 1.3,
+  "c": 5.0,
+  "f": 0.2,
+  "fib": 1.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cornichons": {
+  "name": "Gherkins",
+  "aisle": "pantry",
+  "kcal": 15.0,
+  "p": 0.6,
+  "c": 2.0,
+  "f": 0.2,
+  "fib": 1.2,
+  "flags": [],
+  "gf_alt": null
+ },
+ "sichuan_pepper": {
+  "name": "Sichuan pepper",
+  "aisle": "spices",
+  "kcal": 300.0,
+  "p": 10.0,
+  "c": 30.0,
+  "f": 9.0,
+  "fib": 25.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "five_spice": {
+  "name": "Five-spice powder",
+  "aisle": "spices",
+  "kcal": 330.0,
+  "p": 10.0,
+  "c": 40.0,
+  "f": 10.0,
+  "fib": 35.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "chilli_flakes": {
+  "name": "Chilli flakes / powder",
+  "aisle": "spices",
+  "kcal": 300.0,
+  "p": 13.0,
+  "c": 50.0,
+  "f": 14.0,
+  "fib": 34.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "garam_masala": {
+  "name": "Garam masala",
+  "aisle": "spices",
+  "kcal": 380.0,
+  "p": 14.0,
+  "c": 45.0,
+  "f": 15.0,
+  "fib": 30.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "turmeric": {
+  "name": "Ground turmeric",
+  "aisle": "spices",
+  "kcal": 310.0,
+  "p": 10.0,
+  "c": 65.0,
+  "f": 3.0,
+  "fib": 22.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "mustard_seeds": {
+  "name": "Mustard seeds",
+  "aisle": "spices",
+  "kcal": 500.0,
+  "p": 26.0,
+  "c": 28.0,
+  "f": 36.0,
+  "fib": 12.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "fenugreek": {
+  "name": "Dried fenugreek leaves (kasuri methi)",
+  "aisle": "spices",
+  "kcal": 300.0,
+  "p": 23.0,
+  "c": 30.0,
+  "f": 6.0,
+  "fib": 25.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cardamom": {
+  "name": "Cardamom",
+  "aisle": "spices",
+  "kcal": 310.0,
+  "p": 11.0,
+  "c": 68.0,
+  "f": 7.0,
+  "fib": 28.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "zaatar": {
+  "name": "Za'atar",
+  "aisle": "spices",
+  "kcal": 280.0,
+  "p": 9.0,
+  "c": 30.0,
+  "f": 15.0,
+  "fib": 30.0,
+  "flags": [
+   "sesame"
+  ],
+  "gf_alt": null
+ },
+ "sumac": {
+  "name": "Sumac",
+  "aisle": "spices",
+  "kcal": 280.0,
+  "p": 5.0,
+  "c": 40.0,
+  "f": 13.0,
+  "fib": 30.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "baharat": {
+  "name": "Baharat / seven spices",
+  "aisle": "spices",
+  "kcal": 300.0,
+  "p": 10.0,
+  "c": 50.0,
+  "f": 10.0,
+  "fib": 30.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "cajun": {
+  "name": "Cajun spice mix",
+  "aisle": "spices",
+  "kcal": 300.0,
+  "p": 12.0,
+  "c": 45.0,
+  "f": 10.0,
+  "fib": 30.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "thyme": {
+  "name": "Dried thyme",
+  "aisle": "spices",
+  "kcal": 270.0,
+  "p": 9.0,
+  "c": 64.0,
+  "f": 7.0,
+  "fib": 37.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "rosemary": {
+  "name": "Dried rosemary",
+  "aisle": "spices",
+  "kcal": 330.0,
+  "p": 5.0,
+  "c": 64.0,
+  "f": 15.0,
+  "fib": 43.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "herbes_provence": {
+  "name": "Herbes de Provence",
+  "aisle": "spices",
+  "kcal": 270.0,
+  "p": 9.0,
+  "c": 40.0,
+  "f": 7.0,
+  "fib": 37.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "sage": {
+  "name": "Dried sage",
+  "aisle": "spices",
+  "kcal": 315.0,
+  "p": 11.0,
+  "c": 61.0,
+  "f": 13.0,
+  "fib": 40.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "nutmeg": {
+  "name": "Ground nutmeg",
+  "aisle": "spices",
+  "kcal": 525.0,
+  "p": 6.0,
+  "c": 50.0,
+  "f": 36.0,
+  "fib": 21.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "fennel_seeds": {
+  "name": "Fennel seeds",
+  "aisle": "spices",
+  "kcal": 345.0,
+  "p": 16.0,
+  "c": 52.0,
+  "f": 15.0,
+  "fib": 40.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "black_pepper": {
+  "name": "Black pepper",
+  "aisle": "spices",
+  "kcal": 250.0,
+  "p": 10.0,
+  "c": 64.0,
+  "f": 3.0,
+  "fib": 25.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "bay_leaf": {
+  "name": "Bay leaves",
+  "aisle": "spices",
+  "kcal": 0.0,
+  "p": 0.0,
+  "c": 0.0,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "saffron": {
+  "name": "Saffron",
+  "aisle": "spices",
+  "kcal": 0.0,
+  "p": 0.0,
+  "c": 0.0,
+  "f": 0.0,
+  "fib": 0.0,
+  "flags": [],
+  "gf_alt": null
+ },
+ "gf_doubanjiang": {
+  "name": "Gluten-free chilli bean paste",
+  "aisle": "pantry",
+  "kcal": 180.0,
+  "p": 8.0,
+  "c": 15.0,
+  "f": 10.0,
+  "fib": 5.0,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "gf_black_bean_sauce": {
+  "name": "Gluten-free black-bean sauce",
+  "aisle": "pantry",
+  "kcal": 150.0,
+  "p": 7.0,
+  "c": 20.0,
+  "f": 4.0,
+  "fib": 3.0,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null
+ },
+ "dry_sherry": {
+  "name": "Dry sherry",
+  "aisle": "pantry",
+  "kcal": 120,
+  "p": 0.2,
+  "c": 1.5,
+  "f": 0,
+  "fib": 0,
+  "flags": [
+   "alcohol"
+  ],
+  "gf_alt": null
+ }
+}

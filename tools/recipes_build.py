@@ -1,0 +1,423 @@
+"""Recipe database builder, validator and step scheduler.
+
+Sources (git-tracked, hand/agent-written JSON):
+  tools/recipes/ingredients.json      shared ingredient table (per 100 g + flags + gf_alt)
+  tools/recipes/<cuisine>.json        one file per cuisine (see tools/recipes/SCHEMA.md)
+
+Usage:
+  python tools/recipes_build.py --check tools/recipes/italian.json   validate one file (no DB write)
+  python tools/recipes_build.py --check-all                          validate every cuisine file
+  python tools/recipes_build.py --build                              validate all + write data/recipes.db
+  python tools/recipes_build.py --show <recipe_id> [variant]          print the scheduled recipe
+"""
+import glob, json, os, sqlite3, sys
+from collections import defaultdict
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RDIR = os.path.join(ROOT, "tools", "recipes")
+
+SLOTS = ("breakfast", "lunch", "dinner", "snack")
+SEASONS = ("all", "winter", "summer")
+BATCH = ("full", "partial", "fresh")
+PHASES = ("batch", "serve")
+VTYPES = ("vegan", "vegetarian", "pescatarian", "meat", "pork", "alcohol", "spice", "other")
+DIETS = ("vegan", "vegetarian", "pescatarian", "omnivore")
+ANIMAL = {"meat", "poultry", "pork", "fish", "shellfish", "dairy", "egg", "honey"}
+FORBID = {"vegan": ANIMAL, "vegetarian": {"meat", "poultry", "pork", "fish", "shellfish"},
+          "pescatarian": {"meat", "poultry", "pork"}, "omnivore": set()}
+# per-serving targets: kcal (min, max), protein min
+TARGET = {"breakfast": ((330, 500), 22), "snack": ((100, 260), 8),
+          "lunch": ((520, 680), 33), "dinner": ((520, 680), 33)}
+FAT_MAX = {"breakfast": 22, "snack": 14, "lunch": 30, "dinner": 30}
+SERVE_ACTIVE_MAX = {"full": 6, "partial": 15, "fresh": 25}   # hands-on minutes at meal time
+# kitchen model for the scheduler
+CAPACITY = {"hob": 4, "micro": 1, "oven": 1}                  # oven: one temperature at a time,
+OVEN_TRAYS = 2                                               # up to 2 dishes at the same temperature
+
+
+def load_ing():
+    return json.load(open(os.path.join(RDIR, "ingredients.json"), encoding="utf-8"))
+
+
+def cuisine_files():
+    return sorted(f for f in glob.glob(os.path.join(RDIR, "*.json")) if not f.endswith("ingredients.json"))
+
+
+# ------------------------------------------------------------------ variants
+def resolve(r, vid=None):
+    """Return (ingredients [[id, g]], steps [dict]) for the default or one variant."""
+    ings = [list(x) for x in r["ingredients"]]
+    steps = [dict(s) for s in r["steps"]]
+    if not vid:
+        return ings, steps
+    v = next((v for v in r.get("variants", []) if v["id"] == vid), None)
+    if v is None:
+        raise KeyError(f"{r['id']}: no variant {vid}")
+    for old, new in v.get("replace", {}).items():
+        idx = [i for i, x in enumerate(ings) if x[0] == old]
+        if not idx:
+            raise KeyError(f"{r['id']}/{vid}: replace target {old} not in ingredients")
+        i = idx[0]
+        ings[i:i + 1] = [list(n) for n in new]
+    rm = set(v.get("remove", []))
+    ings = [x for x in ings if x[0] not in rm]
+    for a in v.get("add", []):
+        hit = [x for x in ings if x[0] == a[0]]
+        if hit:
+            hit[0][1] += a[1]
+        else:
+            ings.append(list(a))
+    rs = set(v.get("remove_steps", []))
+    steps = [s for s in steps if s["id"] not in rs]
+    for s in steps:
+        s.update(v.get("steps", {}).get(s["id"], {}))
+        s["after"] = [d for d in s.get("after", []) if d not in rs]
+    steps += [dict(s) for s in v.get("add_steps", [])]
+    return ings, steps
+
+
+def macros(ings, ING):
+    t = dict(kcal=0, p=0, c=0, f=0, fib=0)
+    for i, g in ings:
+        for k in t:
+            t[k] += ING[i][k] * g / 100
+    return {k: round(v, 1) for k, v in t.items()}
+
+
+def diet_of(ings, ING):
+    fl = set().union(*[set(ING[i]["flags"]) for i, _ in ings]) if ings else set()
+    for d in DIETS:
+        if not (fl & FORBID[d]):
+            return d, fl
+    return "omnivore", fl
+
+
+# ------------------------------------------------------------------ scheduler
+def schedule(steps):
+    """List-schedule steps for one cook.
+
+    Each step: active (hands-on min, the cook is busy), passive (min that run on their own afterwards),
+    equip ('hob' | 'micro' | 'oven:<temp>' | None), after [step ids].
+    Foreground parts never overlap; background parts overlap with anything, limited by equipment.
+    Priority = longest remaining chain, so long background jobs (soaking, oven) start first.
+    Returns list of dicts with start/end/meanwhile, in start order, and the total minutes.
+    """
+    by = {s["id"]: s for s in steps}
+    succ = defaultdict(list)
+    for s in steps:
+        for d in s.get("after", []):
+            succ[d].append(s["id"])
+    memo = {}
+
+    def tail(i):
+        if i not in memo:
+            s = by[i]
+            memo[i] = s.get("active", 0) + s.get("passive", 0) + max([tail(j) for j in succ[i]], default=0)
+        return memo[i]
+
+    done_at, started, out = {}, set(), []
+    running = []          # (end, equip, id)
+    t, cook_free = 0.0, 0.0
+    order = {s["id"]: n for n, s in enumerate(steps)}
+    guard = 0
+    while len(started) < len(steps):
+        guard += 1
+        if guard > 10000:
+            raise RuntimeError("scheduler loop")
+        running = [x for x in running if x[0] > t]
+        ready = [s for s in steps if s["id"] not in started
+                 and all(d in done_at and done_at[d] <= t for d in s.get("after", []))
+                 and equip_free(s.get("equip"), running)]
+        ready = [s for s in ready if t >= cook_free or s.get("active", 0) == 0]
+        if ready:
+            s = max(ready, key=lambda s: (tail(s["id"]), -order[s["id"]]))
+            a, p = s.get("active", 0), s.get("passive", 0)
+            meanwhile = any(x[0] > t and x[3] < t for x in running)
+            started.add(s["id"])
+            done_at[s["id"]] = t + a + p
+            running.append((t + a + p, s.get("equip"), s["id"], t))
+            out.append(dict(s, start=t, end=t + a + p, meanwhile=meanwhile))
+            cook_free = t + a
+            continue
+        nxt = [x[0] for x in running if x[0] > t] + ([cook_free] if cook_free > t else [])
+        nxt += [done_at[d] for s in steps if s["id"] not in started for d in s.get("after", [])
+                if d in done_at and done_at[d] > t]
+        if not nxt:
+            raise RuntimeError("deadlock: " + ", ".join(s["id"] for s in steps if s["id"] not in started))
+        t = min(nxt)
+    total = max((o["end"] for o in out), default=0)
+    return out, total
+
+
+def equip_free(e, running):
+    if not e:
+        return True
+    kind = e.split(":")[0]
+    busy = [x for x in running if x[1] and x[1].split(":")[0] == kind]
+    if kind == "oven":
+        temps = {x[1] for x in busy}
+        if not busy:
+            return True
+        return temps == {e} and len(busy) < OVEN_TRAYS
+    return len(busy) < CAPACITY.get(kind, 99)
+
+
+def render(sched):
+    lines = []
+    for o in sched:
+        txt = o["text"]
+        if o["meanwhile"] and not txt.lower().startswith(("meanwhile", "while")):
+            txt = "Meanwhile, " + txt[0].lower() + txt[1:]
+        lines.append(txt)
+    return lines
+
+
+# ------------------------------------------------------------------ validation
+def check_steps(rid, steps, errs):
+    ids = [s["id"] for s in steps]
+    if len(ids) != len(set(ids)):
+        errs.append(f"{rid}: duplicate step ids")
+    for s in steps:
+        for k in ("id", "text", "active", "passive", "phase"):
+            if k not in s:
+                errs.append(f"{rid}/{s.get('id')}: step missing '{k}'")
+        if s.get("phase") not in PHASES:
+            errs.append(f"{rid}/{s.get('id')}: bad phase {s.get('phase')}")
+        e = s.get("equip")
+        if e and not (e in ("hob", "micro") or (e.startswith("oven:") and e[5:].isdigit())):
+            errs.append(f"{rid}/{s['id']}: bad equip {e}")
+        for d in s.get("after", []):
+            if d not in ids:
+                errs.append(f"{rid}/{s['id']}: unknown dependency {d}")
+        if any(ch.isdigit() for ch in s.get("text", "")) and " g " in f" {s.get('text', '')} ":
+            errs.append(f"{rid}/{s['id']}: gram quantity in step text (quantities belong in the ingredient list)")
+    # phase order: serve steps may depend on batch steps, never the reverse
+    ph = {s["id"]: s.get("phase") for s in steps}
+    for s in steps:
+        if s.get("phase") == "batch" and any(ph.get(d) == "serve" for d in s.get("after", [])):
+            errs.append(f"{rid}/{s['id']}: batch step depends on a serve step")
+
+
+def check_file(path, ING, quiet=False):
+    data = json.load(open(path, encoding="utf-8"))
+    errs, warns, rows = [], [], []
+    ING = dict(ING)
+    for k, v in data.get("new_ingredients", {}).items():
+        if k in ING and ING[k] != v:
+            errs.append(f"new ingredient {k} already exists in ingredients.json (reuse it)")
+        for f in ("name", "aisle", "kcal", "p", "c", "f", "fib", "flags"):
+            if f not in v:
+                errs.append(f"new ingredient {k}: missing {f}")
+        ING[k] = dict(v, gf_alt=v.get("gf_alt"))
+    seen = set()
+    for r in data["recipes"]:
+        rid = r.get("id", "?")
+        if rid in seen:
+            errs.append(f"{rid}: duplicate recipe id")
+        seen.add(rid)
+        for k, allowed in (("slot", SLOTS), ("season", SEASONS), ("batch", BATCH)):
+            if r.get(k) not in allowed:
+                errs.append(f"{rid}: bad {k} {r.get(k)}")
+        if r.get("batch") != "fresh" and not r.get("keeps_days"):
+            errs.append(f"{rid}: batch recipe needs keeps_days")
+        if r.get("slot") == "dinner" and "spicy" in r.get("flags", []):
+            errs.append(f"{rid}: dinners must be mild (no 'spicy' flag); move it to lunch or add a mild default")
+        for i, g in r.get("ingredients", []):
+            if i not in ING:
+                errs.append(f"{rid}: unknown ingredient {i}")
+        vids = [None] + [v["id"] for v in r.get("variants", [])]
+        for v in r.get("variants", []):
+            if v.get("type") not in VTYPES:
+                errs.append(f"{rid}/{v['id']}: bad variant type {v.get('type')}")
+        diets_avail = set()
+        for vid in vids:
+            tag = f"{rid}/{vid or 'default'}"
+            try:
+                ings, steps = resolve(r, vid)
+            except KeyError as e:
+                errs.append(str(e)); continue
+            unknown = [i for i, _ in ings if i not in ING]
+            if unknown:
+                errs.append(f"{tag}: unknown ingredients {unknown}"); continue
+            check_steps(tag, steps, errs)
+            m = macros(ings, ING)
+            d, fl = diet_of(ings, ING)
+            v = next((v for v in r.get("variants", []) if v["id"] == vid), {})
+            vt = v.get("type")
+            if vt in ("vegan", "vegetarian", "pescatarian") and FORBID[vt] & fl:
+                errs.append(f"{tag}: variant type {vt} but contains {sorted(FORBID[vt] & fl)}")
+            diets_avail.add(d)
+            (lo, hi), pmin = TARGET[r["slot"]]
+            if not (lo <= m["kcal"] <= hi):
+                errs.append(f"{tag}: {m['kcal']} kcal outside {lo}-{hi}")
+            if m["p"] < pmin:
+                errs.append(f"{tag}: protein {m['p']} g < {pmin}")
+            if m["f"] > FAT_MAX[r["slot"]]:
+                warns.append(f"{tag}: fat {m['f']} g > {FAT_MAX[r['slot']]}")
+            if r["slot"] in ("lunch", "dinner") and m["fib"] < 6:
+                warns.append(f"{tag}: fibre {m['fib']} g < 6")
+            gl = [i for i, _ in ings if "gluten" in ING[i]["flags"] and not ING[i].get("gf_alt")]
+            if gl:
+                errs.append(f"{tag}: gluten ingredient without gf_alt {gl}")
+            try:
+                bs = [s for s in steps if s.get("phase") == "batch"]
+                ss = [s for s in steps if s.get("phase") == "serve"]
+                ids_b = {s["id"] for s in bs}
+                ss2 = [dict(s, after=[d for d in s.get("after", []) if d not in ids_b]) for s in ss]
+                sb, tb = schedule(bs) if bs else ([], 0)
+                sv, tv = schedule(ss2) if ss2 else ([], 0)
+                serve_active = sum(s.get("active", 0) for s in ss)
+                if r.get("batch") in ("full", "partial") and not bs:
+                    errs.append(f"{tag}: batch={r['batch']} but no batch-phase steps")
+                if r.get("batch") == "fresh" and bs:
+                    errs.append(f"{tag}: fresh recipe has batch-phase steps")
+                if serve_active > SERVE_ACTIVE_MAX[r["batch"]]:
+                    errs.append(f"{tag}: {serve_active} hands-on min at meal time > {SERVE_ACTIVE_MAX[r['batch']]} for batch={r['batch']}")
+                if not ss:
+                    errs.append(f"{tag}: no serve-phase step")
+            except RuntimeError as e:
+                errs.append(f"{tag}: {e}"); tb = tv = 0
+            if vid is None:
+                rows.append((rid, r["slot"][0].upper(), r["season"][:3], d, m["kcal"], m["p"], m["f"], m["fib"], round(tb), round(tv)))
+        if "vegan" not in diets_avail and not r.get("diet_specific"):
+            errs.append(f"{rid}: no vegan version (add a vegan variant or set diet_specific)")
+    # coverage: per season, vegan-capable lunches/dinners >= 6 each, breakfasts>=2, snacks>=2
+    for season in ("winter", "summer"):
+        for slot, need in (("lunch", 6), ("dinner", 6), ("breakfast", 2), ("snack", 2)):
+            n = sum(1 for r in data["recipes"] if r.get("season") in ("all", season)
+                    and (r.get("slot") == slot or slot in r.get("also_slots", []))
+                    and not r.get("diet_specific"))
+            if n < need:
+                errs.append(f"coverage {season} {slot}: {n} < {need}")
+    if not quiet:
+        print(f"{'recipe':34} sl sea diet         kcal    P     F   fib  batch serve")
+        for x in rows:
+            print(f"{x[0]:34} {x[1]:2} {x[2]:3} {x[3]:11} {x[4]:6} {x[5]:5} {x[6]:5} {x[7]:5} {x[8]:5} {x[9]:5}")
+        for w in warns:
+            print("WARN ", w)
+        for e in errs:
+            print("ERROR", e)
+        print(f"{os.path.basename(path)}: {len(data['recipes'])} recipes, {len(errs)} errors, {len(warns)} warnings")
+    return data, errs, warns
+
+
+# ------------------------------------------------------------------ database
+SCHEMA = """
+CREATE TABLE cuisine(id TEXT PRIMARY KEY, name TEXT);
+CREATE TABLE ingredient(id TEXT PRIMARY KEY, name TEXT, aisle TEXT, kcal REAL, protein REAL, carbs REAL, fat REAL,
+  fibre REAL, gf_alt TEXT);
+CREATE TABLE ingredient_flag(ingredient_id TEXT, flag TEXT, PRIMARY KEY(ingredient_id, flag));
+CREATE TABLE recipe(id TEXT PRIMARY KEY, cuisine_id TEXT, name TEXT, description TEXT, slot TEXT, season TEXT,
+  batch TEXT, keeps_days INTEGER, freezes INTEGER, cook_servings INTEGER, default_diet TEXT, diet_specific TEXT,
+  taste_flags TEXT, note TEXT);
+CREATE TABLE recipe_ingredient(recipe_id TEXT, ingredient_id TEXT, grams REAL, pos INTEGER);
+CREATE TABLE step(recipe_id TEXT, step_id TEXT, pos INTEGER, phase TEXT, text TEXT, active_min REAL, passive_min REAL,
+  equip TEXT, PRIMARY KEY(recipe_id, step_id));
+CREATE TABLE step_dep(recipe_id TEXT, step_id TEXT, after_step_id TEXT);
+CREATE TABLE variant(recipe_id TEXT, id TEXT, type TEXT, label TEXT, diet TEXT, spec_json TEXT, PRIMARY KEY(recipe_id, id));
+CREATE TABLE recipe_macro(recipe_id TEXT, variant_id TEXT, kcal REAL, protein REAL, carbs REAL, fat REAL, fibre REAL,
+  batch_min REAL, serve_min REAL);
+"""
+
+
+def build():
+    ING = load_ing()
+    all_errs = 0
+    datas = []
+    for f in cuisine_files():
+        d, errs, _ = check_file(f, ING, quiet=True)
+        print(f"{os.path.basename(f)}: {len(d['recipes'])} recipes, {len(errs)} errors")
+        all_errs += len(errs)
+        datas.append(d)
+    if all_errs:
+        print("not writing the DB: fix the errors first (--check-all for details)")
+        return 1
+    db = os.path.join(ROOT, "data", "recipes.db")
+    if os.path.exists(db):
+        os.remove(db)
+    con = sqlite3.connect(db)
+    con.executescript(SCHEMA)
+    ING2 = dict(ING)
+    for d in datas:
+        ING2.update(d.get("new_ingredients", {}))
+    for k, v in ING2.items():
+        con.execute("INSERT INTO ingredient VALUES(?,?,?,?,?,?,?,?,?)",
+                    (k, v["name"], v["aisle"], v["kcal"], v["p"], v["c"], v["f"], v["fib"], v.get("gf_alt")))
+        for fl in v["flags"]:
+            con.execute("INSERT INTO ingredient_flag VALUES(?,?)", (k, fl))
+    for d in datas:
+        con.execute("INSERT INTO cuisine VALUES(?,?)", (d["cuisine"], d.get("name", d["cuisine"])))
+        for r in d["recipes"]:
+            ings, steps = resolve(r)
+            con.execute("INSERT INTO recipe VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (r["id"], d["cuisine"], r["name"], r.get("desc", ""), r["slot"], r["season"], r["batch"],
+                         r.get("keeps_days"), int(bool(r.get("freezes"))), r.get("cook_servings", 1),
+                         diet_of(ings, ING2)[0], r.get("diet_specific"), ",".join(r.get("flags", [])), r.get("note")))
+            for n, (i, g) in enumerate(r["ingredients"]):
+                con.execute("INSERT INTO recipe_ingredient VALUES(?,?,?,?)", (r["id"], i, g, n))
+            for n, s in enumerate(r["steps"]):
+                con.execute("INSERT INTO step VALUES(?,?,?,?,?,?,?,?)", (r["id"], s["id"], n, s["phase"], s["text"],
+                            s["active"], s["passive"], s.get("equip")))
+                for a in s.get("after", []):
+                    con.execute("INSERT INTO step_dep VALUES(?,?,?)", (r["id"], s["id"], a))
+            for vid in [None] + [v["id"] for v in r.get("variants", [])]:
+                vi, vs = resolve(r, vid)
+                m = macros(vi, ING2)
+                bs = [s for s in vs if s["phase"] == "batch"]
+                ss = [dict(s, after=[x for x in s.get("after", []) if x not in {b["id"] for b in bs}])
+                      for s in vs if s["phase"] == "serve"]
+                tb = schedule(bs)[1] if bs else 0
+                tv = schedule(ss)[1] if ss else 0
+                con.execute("INSERT INTO recipe_macro VALUES(?,?,?,?,?,?,?,?,?)",
+                            (r["id"], vid or "default", m["kcal"], m["p"], m["c"], m["f"], m["fib"], tb, tv))
+                if vid:
+                    v = next(v for v in r["variants"] if v["id"] == vid)
+                    con.execute("INSERT INTO variant VALUES(?,?,?,?,?,?)", (r["id"], vid, v["type"], v.get("label", ""),
+                                diet_of(vi, ING2)[0], json.dumps(v, ensure_ascii=False)))
+    con.commit()
+    n = con.execute("SELECT count(*) FROM recipe").fetchone()[0]
+    print(f"wrote {db}: {n} recipes")
+    return 0
+
+
+def show(rid, vid=None):
+    ING = load_ing()
+    for f in cuisine_files():
+        d = json.load(open(f, encoding="utf-8"))
+        ING.update(d.get("new_ingredients", {}))
+        for r in d["recipes"]:
+            if r["id"] == rid:
+                ings, steps = resolve(r, vid)
+                print(r["name"], f"[{vid or 'default'}]", macros(ings, ING))
+                for i, g in ings:
+                    print(f"  {g:>6} g  {ING[i]['name']}")
+                for ph in PHASES:
+                    st = [s for s in steps if s["phase"] == ph]
+                    if not st:
+                        continue
+                    ids = {s["id"] for s in st}
+                    st = [dict(s, after=[a for a in s.get("after", []) if a in ids]) for s in st]
+                    sc, tot = schedule(st)
+                    print(f" -- {ph} ({tot:.0f} min)")
+                    for o, line in zip(sc, render(sc)):
+                        print(f"  [{o['start']:>4.0f}-{o['end']:>4.0f}] {line}")
+                return
+    print("not found")
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if a and a[0] == "--check":
+        _, e, _ = check_file(a[1], load_ing())
+        sys.exit(1 if e else 0)
+    if a and a[0] == "--check-all":
+        bad = 0
+        for f in cuisine_files():
+            bad += len(check_file(f, load_ing())[1])
+        sys.exit(1 if bad else 0)
+    if a and a[0] == "--build":
+        sys.exit(build())
+    if a and a[0] == "--show":
+        show(a[1], a[2] if len(a) > 2 else None)
+        sys.exit(0)
+    print(__doc__)

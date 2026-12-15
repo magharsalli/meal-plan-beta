@@ -1,0 +1,185 @@
+{
+ "cuisine": "example",
+ "name": "Example",
+ "new_ingredients": {},
+ "recipes": [
+  {
+   "id": "it_cacciatore",
+   "name": "Chicken cacciatore with farro",
+   "desc": "Chicken braised with peppers, mushrooms, tomato, olives and rosemary, over farro.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chicken_thigh",
+     170
+    ],
+    [
+     "farro",
+     65
+    ],
+    [
+     "tomato_pulp",
+     150
+    ],
+    [
+     "pepper",
+     100
+    ],
+    [
+     "mushroom",
+     80
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "olives",
+     15
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "rosemary",
+     0.5
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Slice the onion, peppers and mushrooms and crush the garlic.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the chicken pieces in half the oil in a large casserole over high heat, 3 minutes a side, then set aside.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "In the same pan, soften the onion, peppers, mushrooms and garlic in the rest of the oil.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the tomatoes, olives, rosemary and salt, put the chicken back, cover and simmer on low until the chicken is tender.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide the stew and farro between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "tofu",
+        160
+       ],
+       [
+        "white_bean",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Cut the tofu into cubes and brown them in half the oil over high heat, then set aside.",
+       "active": 8
+      },
+      "s5": {
+       "text": "Add the tomatoes, beans, olives, rosemary and salt, put the tofu back and simmer on low for the flavours to blend.",
+       "passive": 15
+      }
+     }
+    },
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With white wine",
+     "add": [
+      [
+       "white_wine",
+       25
+      ]
+     ],
+     "steps": {
+      "s4": {
+       "text": "In the same pan, soften the onion, peppers, mushrooms and garlic in the rest of the oil, then pour in the wine and let it bubble for a minute."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

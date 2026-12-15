@@ -1,0 +1,182 @@
+{
+ "cuisine": "american",
+ "name": "American",
+ "rows": [
+  {
+   "dish": "Protein pancakes",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "eggs + fromage blanc",
+   "switches": "Vg: soy milk & chickpea flour",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Breakfast burrito",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "egg + bacon",
+   "switches": "M: turkey bacon · V: egg only · Vg: tofu scramble",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Apple & peanut butter",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Greek-yogurt parfait",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "Greek yogurt",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Chili con carne, three beans",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "beef",
+   "switches": "Vg: TVP (sin carne)",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "BBQ pulled-pork bowl, slaw & sweet potato",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "pork",
+   "switches": "M: chicken · Vg: tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Burrito bowl (black beans, rice, corn)",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: beans only · V: cheese · P: shrimp",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Buffalo chicken wraps",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Chicken pot pie (filo top)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "chicken",
+   "switches": "Vg: lentils & vegetables",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Jambalaya",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "chicken + andouille",
+   "switches": "P: shrimp · Vg: beans & tofu sausage",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Tuna salad sandwiches",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "tuna",
+   "switches": "V: egg salad · Vg: chickpea 'tuna'",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Southwest quinoa salad, black beans",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "vegan",
+   "switches": "P: shrimp",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Cobb salad",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "chicken + egg + bacon",
+   "switches": "V: egg + blue cheese · Vg: tofu & chickpeas",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Sloppy joes",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "beef",
+   "switches": "Vg: lentils",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Mac & cheese with white beans & broccoli",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "cheddar",
+   "switches": "Vg: soy-based sauce",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Chicken noodle soup",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Split-pea soup with ham",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "ham",
+   "switches": "Vg: smoked tofu · M: chicken",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Stuffed sweet potatoes, black beans & feta",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "feta",
+   "switches": "Vg: no feta",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Burger bowls, corn & tomato",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "beef patty",
+   "switches": "M: turkey · Vg: grilled tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Fish tacos, pico de gallo",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "white fish",
+   "switches": "M: chicken · Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Cajun salmon, corn & greens",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "salmon",
+   "switches": "Fish only",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Turkey meatloaf + green beans",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "turkey",
+   "switches": "Meat only",
+   "gluten_free_as_is": false
+  }
+ ]
+}

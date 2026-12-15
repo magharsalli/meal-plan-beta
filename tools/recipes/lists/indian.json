@@ -1,0 +1,182 @@
+{
+ "cuisine": "indian",
+ "name": "Indian",
+ "rows": [
+  {
+   "dish": "Besan chilla with paneer",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "paneer",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Poha with peanuts, peas & dahi",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "dahi",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Roasted chana",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Masala chaas",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "buttermilk",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Chana masala + rice",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Rajma + rice",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Chicken tikka masala",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu · V: paneer · P: prawns",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Chicken biryani",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: soy chunks · V: egg · P: prawns",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Aloo gobi with chickpeas",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Keema mattar",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "lamb or chicken mince",
+   "switches": "Vg: soy keema",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Baingan bharta with chana",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Courgette chana dal",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Dal tadka (existing favourite)",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "vegan + tofu",
+   "switches": "V: paneer",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Saag paneer",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "paneer",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Moong dal khichdi",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "vegan + tofu",
+   "switches": "V: + dahi",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Mattar paneer",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "paneer",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Sambar (lentils & winter veg)",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Gajar-mattar sabzi with paneer",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "paneer",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Moong-sprout chaat & kachumber",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "paneer",
+   "switches": "Vg: tofu · P: prawns",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Tandoori chicken skewers + raita",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu · V: paneer · P: fish tikka",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Goan fish curry",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "white fish",
+   "switches": "Fish only",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Chicken korma (mild)",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Meat only",
+   "gluten_free_as_is": true
+  }
+ ]
+}

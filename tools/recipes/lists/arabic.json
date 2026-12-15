@@ -1,0 +1,182 @@
+{
+ "cuisine": "arabic",
+ "name": "Arabic (Levant, Egypt, Morocco)",
+ "rows": [
+  {
+   "dish": "Ful medames with tahini & egg",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "egg",
+   "switches": "Vg: no egg",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Za'atar toast with labneh",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "labneh + egg",
+   "switches": "Vg: soy labneh",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Hummus & crudités",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Za'atar roasted chickpeas",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "V: labneh balls",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Koshari (Egypt)",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Harira (Morocco)",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "lamb",
+   "switches": "M: chicken · Vg: extra lentils & tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Chicken tagine, olives & preserved lemon",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu & vegetables · P: fish mqualli",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Kofta in tomato sauce",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "beef/lamb",
+   "switches": "Vg: lentil-TVP · P: fish kofta",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Mahshi cabbage rolls",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "beef + rice",
+   "switches": "Vg: TVP & rice",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Molokhia (Egypt)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "chicken",
+   "switches": "P: prawns (Alexandria style) · Vg: chickpeas & tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Fattoush with chickpeas",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "vegan + tofu",
+   "switches": "V: halloumi · P: tuna",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Bamia (okra stew)",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "lamb",
+   "switches": "Vg: chickpeas",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Mujaddara + yogurt-cucumber salad",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "yogurt",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Baked falafel bowl, tahini",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Chickpea fatteh",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "yogurt",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Shish tawook, garlic sauce",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu · P: fish skewers",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Bissara (fava soup, Morocco)",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Shorbat adas (lentil soup) + egg",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "egg",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Tabbouleh + grilled halloumi",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "halloumi",
+   "switches": "Vg: grilled tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Baba ghanouj bowl, lentils",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "tofu",
+   "switches": "P: grilled fish",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Sayadieh (fish & spiced rice)",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "white fish",
+   "switches": "Fish only",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Musakhan-style sumac chicken",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Meat only",
+   "gluten_free_as_is": false
+  }
+ ]
+}

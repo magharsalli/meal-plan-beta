@@ -1,0 +1,190 @@
+{
+ "cuisine": "french",
+ "name": "French",
+ "rows": [
+  {
+   "dish": "Tartine with herbed fromage blanc & radish",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: tofu spread",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Fines-herbes omelette",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "eggs",
+   "switches": "Vg: chickpea batter",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Fromage blanc & fruit",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: soy yogurt",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Crudités with cervelle de canut",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "fromage blanc",
+   "switches": "Vg: white-bean herb dip",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Lentilles du Puy salad with Morteau sausage",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "pork sausage",
+   "switches": "Vg: smoked tofu · V: egg · P: smoked mackerel",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Hachis parmentier (cauliflower-potato mash)",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "beef",
+   "switches": "Vg: lentils",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Light blanquette",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "veal",
+   "switches": "M: chicken · Vg: tofu & mushrooms",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Bœuf bourguignon",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "beef",
+   "switches": "Vg: mushroom & tempeh · Alc: red wine (or none)",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Light cassoulet",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "pork sausage + chicken",
+   "switches": "M: duck · Vg: tofu sausage",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Garbure (bean & cabbage soup)",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "ham + duck",
+   "switches": "M: chicken · Vg: smoked tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Salade niçoise",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "tuna + egg",
+   "switches": "Vg: chickpeas & tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Ratatouille, white beans & quinoa",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "vegan",
+   "switches": "V: baked eggs · P: cod",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Pan bagnat",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "tuna + egg",
+   "switches": "Vg: chickpea 'tuna'",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Crustless vegetable flan",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "eggs",
+   "switches": "Vg: tofu · M: chicken",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Soupe au pistou with white beans",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "parmesan pistou",
+   "switches": "Vg: vegan pistou",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Leek & white-bean gratin",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "emmental",
+   "switches": "Vg: tofu béchamel · P: smoked haddock",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Cod en papillote with vegetables",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "cod",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Pot-au-feu",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "beef",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Endives au jambon, light gratin",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "ham",
+   "switches": "M: chicken ham · Vg: tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Piperade with eggs",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "eggs",
+   "switches": "Pork: + jambon de Bayonne · Vg: tofu · M: chicken",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Tian provençal with lentils",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "emmental",
+   "switches": "Vg: no cheese",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Moules marinières, light",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "mussels",
+   "switches": "Fish only · Alc: white wine",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Herb roast chicken + haricots verts",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Meat only",
+   "gluten_free_as_is": true
+  }
+ ]
+}

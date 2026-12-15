@@ -1,0 +1,190 @@
+{
+ "cuisine": "chinese",
+ "name": "Chinese",
+ "rows": [
+  {
+   "dish": "Ginger congee with greens",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "egg",
+   "switches": "Vg: tofu · P: fish · M: chicken",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Scallion egg pancake + soy milk",
+   "slot": "breakfast",
+   "season": "all",
+   "default_protein": "egg",
+   "switches": "Vg: chickpea batter",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Edamame with sea salt",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "vegan",
+   "switches": "—",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Tea eggs",
+   "slot": "snack",
+   "season": "all",
+   "default_protein": "egg",
+   "switches": "Vg: five-spice tofu bites",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Kung pao chicken + rice",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu · P: prawns",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Hot and sour soup",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "pork + tofu + egg",
+   "switches": "Vg: tofu only · M: chicken",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Red-braised pork & mushrooms (hong shao)",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "lean pork shoulder",
+   "switches": "Vg: tofu · M: chicken · Alc: Shaoxing",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Mapo tofu (existing favourite)",
+   "slot": "lunch",
+   "season": "all",
+   "default_protein": "tofu + pork mince",
+   "switches": "Vg: no meat · M: beef mince",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Dan dan noodles",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "pork mince",
+   "switches": "Vg: TVP · M: beef mince",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Red-braised beef & daikon",
+   "slot": "lunch",
+   "season": "winter",
+   "default_protein": "beef",
+   "switches": "Vg: tempeh · Alc: Shaoxing",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Cold sesame noodles, shredded chicken & smacked cucumber",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Yuxiang aubergine",
+   "slot": "lunch",
+   "season": "summer",
+   "default_protein": "pork mince",
+   "switches": "Vg: tofu · M: beef mince",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Egg fried rice with peas",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "egg",
+   "switches": "Vg: tofu · P: prawns · M: chicken",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Steamed fish, ginger-scallion & bok choy",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "white fish",
+   "switches": "Vg: silken/firm tofu · Alc: Shaoxing",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Tomato & egg stir-fry",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "egg",
+   "switches": "Vg: tofu",
+   "gluten_free_as_is": true
+  },
+  {
+   "dish": "Napa cabbage hotpot, glass noodles",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu · P: fish balls",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Beef & broccoli in black-bean sauce",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "beef",
+   "switches": "Vg: tofu · P: prawns",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Pork & prawn wonton soup (batch, frozen)",
+   "slot": "dinner",
+   "season": "winter",
+   "default_protein": "pork + prawn",
+   "switches": "Vg: tofu-mushroom · M: chicken · P: prawn only",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Dry-fried green beans with pork mince",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "pork mince",
+   "switches": "Vg: TVP · M: beef mince",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Cold tofu & edamame rice bowl",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "tofu",
+   "switches": "P: prawns",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Stir-fried chicken, cucumber & wood-ear",
+   "slot": "dinner",
+   "season": "summer",
+   "default_protein": "chicken",
+   "switches": "Vg: tofu · P: prawns",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "Salmon in black-bean sauce",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "salmon",
+   "switches": "Fish only",
+   "gluten_free_as_is": false
+  },
+  {
+   "dish": "White-cut chicken, ginger-scallion oil",
+   "slot": "dinner",
+   "season": "all",
+   "default_protein": "chicken",
+   "switches": "Meat only · Alc: Shaoxing",
+   "gluten_free_as_is": true
+  }
+ ]
+}
