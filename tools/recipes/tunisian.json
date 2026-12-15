@@ -6939,17 +6939,29 @@
      "doneness": false
     },
     {
+     "id": "s9a",
+     "phase": "serve",
+     "text": "Preheat the oven to 180 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:180",
+     "after": [],
+     "end_text": "The oven is hot.",
+     "doneness": false
+    },
+    {
      "id": "s9",
      "phase": "serve",
-     "text": "Reheat a slice for 2 minutes in the microwave, or 8 minutes in the oven for a crisper top.",
+     "text": "Reheat a slice in the oven for about 8 minutes, until hot with a crisp top (in a hurry: 2 minutes in the microwave).",
      "active": 1,
-     "passive": 2,
-     "equip": "micro",
+     "passive": 8,
+     "equip": "oven:180",
      "after": [
-      "s8"
+      "s8",
+      "s9a"
      ],
-     "end_text": "The malsouqa slice is hot: serve.",
-     "doneness": false
+     "end_text": "The malsouqa is hot and crisp: serve it.",
+     "doneness": true
     },
     {
      "id": "s10",

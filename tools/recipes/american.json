@@ -285,14 +285,14 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Unwrap, cover with a damp paper towel and microwave until hot in the centre (a minute longer from frozen), turning once.",
+     "text": "Unwrap, cover with a damp paper towel and microwave until hot in the centre, turning once: about 2 minutes from the fridge, 3 from the freezer.",
      "active": 1,
      "passive": 2,
      "equip": "micro",
      "after": [
       "s6"
      ],
-     "end_text": "Check the burrito: it should be hot in the centre.",
+     "end_text": "Check the burrito: is it hot in the centre? If it came from the freezer, add a minute.",
      "doneness": true,
      "checks": [
       {

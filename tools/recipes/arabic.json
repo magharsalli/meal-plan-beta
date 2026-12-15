@@ -848,14 +848,12 @@
      "id": "b6",
      "phase": "batch",
      "text": "Whisk the flour with a little cold water, stir it into the soup with the salt and simmer, stirring, until silky; stir in the rest of the herbs.",
-     "active": 4,
-     "passive": 3,
+     "active": 7,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "b5"
-     ],
-     "end_text": "Check the harira: it should be silky. Then stir in the rest of the herbs.",
-     "doneness": true
+     ]
     },
     {
      "id": "b7",
@@ -1908,14 +1906,12 @@
      "id": "b4",
      "phase": "batch",
      "text": "Bring the broth back to a simmer and stir in the frozen molokhia; cook uncovered without letting it boil hard.",
-     "active": 3,
-     "passive": 5,
+     "active": 8,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "b3"
-     ],
-     "end_text": "The molokhia is cooked: take it off the heat.",
-     "doneness": false
+     ]
     },
     {
      "id": "b5",
@@ -2046,8 +2042,8 @@
       },
       "b4": {
        "text": "Bring the broth back to a simmer and stir in the frozen molokhia, the tofu and the chickpeas; cook uncovered without letting it boil hard.",
-       "end_text": "The molokhia is cooked: take it off the heat.",
-       "doneness": false
+       "active": 8,
+       "passive": 0
       },
       "b7": {
        "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest.",
@@ -2875,15 +2871,26 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Warm the falafel in a dry non-stick pan, turning, until crisp; warm the lentils in the microwave.",
-     "active": 2,
-     "passive": 5,
-     "equip": "hob",
+     "text": "Warm the lentils in the microwave.",
+     "active": 0.5,
+     "passive": 2,
+     "equip": "micro",
      "after": [
       "b8"
      ],
-     "end_text": "Check the falafel: they should be crisp, and the lentils warm.",
-     "doneness": true
+     "end_text": "The lentils are warm.",
+     "doneness": false
+    },
+    {
+     "id": "s1b",
+     "phase": "serve",
+     "text": "Warm the falafel in a dry non-stick pan, turning, until crisp.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "b8"
+     ]
     },
     {
      "id": "s2",
@@ -2901,7 +2908,8 @@
      "passive": 0,
      "after": [
       "s1",
-      "s2"
+      "s2",
+      "s1b"
      ]
     }
    ],
@@ -3415,14 +3423,12 @@
      "id": "s1",
      "phase": "serve",
      "text": "Reheat a box of soup in a small pan with a splash of water, whisking until smooth and hot.",
-     "active": 2,
-     "passive": 4,
+     "active": 6,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "b7"
-     ],
-     "end_text": "Check the soup: it should be smooth and hot.",
-     "doneness": true
+     ]
     },
     {
      "id": "s2",
@@ -3852,14 +3858,24 @@
     {
      "id": "b4",
      "phase": "batch",
-     "text": "Scoop out the aubergine flesh, drain it in a sieve and mash it with the tahini, lemon juice, crushed garlic and half the salt.",
-     "active": 6,
+     "text": "Scoop out the aubergine flesh and leave it to drain in a sieve.",
+     "active": 3,
      "passive": 10,
      "after": [
       "b2"
      ],
-     "end_text": "The aubergine has drained: mash it with the tahini, lemon and garlic.",
+     "end_text": "The aubergine has drained: mash it next.",
      "doneness": false
+    },
+    {
+     "id": "b4b",
+     "phase": "batch",
+     "text": "Mash the aubergine with the tahini, lemon juice, crushed garlic and half the salt.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "b4"
+     ]
     },
     {
      "id": "b5",
@@ -3869,7 +3885,7 @@
      "passive": 15,
      "after": [
       "b3",
-      "b4"
+      "b4b"
      ],
      "end_text": "The baba ghanouj and lentils have cooled: box them.",
      "doneness": false

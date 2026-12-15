@@ -293,27 +293,23 @@
      "id": "s3",
      "phase": "serve",
      "text": "Heat the oil in a non-stick pan, pour in the batter, spread it thin and cook until golden underneath.",
-     "active": 2,
-     "passive": 2,
+     "active": 4,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "s2"
-     ],
-     "end_text": "Check the pancake: it should be golden underneath. Then flip it.",
-     "doneness": true
+     ]
     },
     {
      "id": "s4",
      "phase": "serve",
      "text": "Flip, cook until set, then cut into wedges and serve with the soy milk.",
-     "active": 2,
-     "passive": 1,
+     "active": 3,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "s3"
-     ],
-     "end_text": "Check the pancake: it should be set. Cut it into wedges.",
-     "doneness": true
+     ]
     }
    ],
    "variants": [
@@ -348,15 +344,13 @@
       },
       "s3": {
        "text": "Heat the oil in a non-stick pan, pour in the batter, spread it thin and cook until golden underneath.",
-       "passive": 3,
-       "end_text": "Check the pancake: it should be golden underneath. Then flip it.",
-       "doneness": true
+       "passive": 0,
+       "active": 5
       },
       "s4": {
        "text": "Flip, cook until firm, then cut into wedges and serve with the soy milk.",
-       "passive": 2,
-       "end_text": "Check the pancake: it should be firm. Cut it into wedges.",
-       "doneness": true
+       "passive": 0,
+       "active": 4
       }
      }
     }

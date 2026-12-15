@@ -2434,13 +2434,26 @@
        "doneness": false
       },
       "s9": {
-       "text": "Tip the ratatouille into a microwave dish, heat until hot, make two hollows and crack in the eggs, then cover and microwave in short bursts until the whites are set; tear over the basil.",
-       "active": 2,
-       "passive": 5,
-       "end_text": "Check the eggs: the whites should be set. Tear over the basil.",
-       "doneness": true
+       "text": "Tip the ratatouille into a microwave dish and heat it until hot.",
+       "active": 1,
+       "passive": 3,
+       "end_text": "The ratatouille is hot: now add the eggs.",
+       "doneness": false
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s9b",
+       "phase": "serve",
+       "text": "Make two hollows, crack in the eggs, cover and microwave in 30-second bursts, checking each time, until the whites are set; tear over the basil.",
+       "active": 4,
+       "passive": 0,
+       "equip": "micro",
+       "after": [
+        "s9"
+       ]
+      }
+     ]
     },
     {
      "id": "p",

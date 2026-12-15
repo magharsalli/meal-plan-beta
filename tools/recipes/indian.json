@@ -2898,19 +2898,11 @@
      "id": "s6",
      "phase": "serve",
      "text": "Reheat a portion of khichdi with a splash of hot water, stirring, until loose and bubbling.",
-     "active": 1,
-     "passive": 4,
+     "active": 5,
+     "passive": 0,
      "equip": "micro",
      "after": [
       "s5"
-     ],
-     "end_text": "Check the khichdi: it should be loose and bubbling.",
-     "doneness": true,
-     "checks": [
-      {
-       "at": 0.5,
-       "text": "Stir the khichdi."
-      }
      ]
     },
     {

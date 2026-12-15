@@ -2997,8 +2997,8 @@
     },
     {
      "id": "s3",
-     "phase": "serve",
-     "text": "Slice the mushrooms and finely chop the onion and garlic.",
+     "phase": "batch",
+     "text": "Slice the mushrooms, finely chop the onion and garlic, and keep them in a box in the fridge.",
      "active": 4,
      "passive": 0,
      "after": []
@@ -3032,12 +3032,10 @@
      "id": "s6",
      "phase": "serve",
      "text": "Poach or fry the eggs in a small pan.",
-     "active": 2,
-     "passive": 3,
+     "active": 5,
+     "passive": 0,
      "equip": "hob",
-     "after": [],
-     "end_text": "Check the eggs: they should be cooked how you like them.",
-     "doneness": true
+     "after": []
     },
     {
      "id": "s7",
@@ -3073,16 +3071,8 @@
      "steps": {
       "s6": {
        "text": "Cube the tofu and brown it in a small non-stick pan over high heat, turning once.",
-       "active": 3,
-       "passive": 4,
-       "end_text": "Check the tofu: it should be browned.",
-       "doneness": true,
-       "checks": [
-        {
-         "at": 0.5,
-         "text": "Turn the tofu."
-        }
-       ]
+       "active": 7,
+       "passive": 0
       },
       "s7": {
        "text": "Stir the yeast flakes and parsley into the farro and serve with the tofu on top."
@@ -3110,10 +3100,8 @@
      "steps": {
       "s6": {
        "text": "Sear the prawns in a hot pan with the extra oil until pink.",
-       "active": 3,
-       "passive": 1,
-       "end_text": "Check the prawns: they should be pink.",
-       "doneness": true
+       "active": 4,
+       "passive": 0
       },
       "s7": {
        "text": "Stir the parmesan and parsley into the farro and serve with the prawns on top."
@@ -3141,10 +3129,8 @@
      "steps": {
       "s6": {
        "text": "Slice the chicken thinly and sear it in a hot pan with the extra oil until cooked through.",
-       "active": 3,
-       "passive": 3,
-       "end_text": "Check the chicken: it should be cooked through.",
-       "doneness": true
+       "active": 6,
+       "passive": 0
       },
       "s7": {
        "text": "Stir the parmesan and parsley into the farro and serve with the chicken on top."
