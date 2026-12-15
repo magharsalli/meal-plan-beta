@@ -1,0 +1,106 @@
+# Voice cooking mode
+
+Plain-English notes for the site owner. Unpublished (branch `recipes-db`); the live site does not
+load any of it.
+
+| file | what it is |
+|---|---|
+| `assets/engine/cooking.js` | the step player: a pure state machine (no DOM, no timers), clock / speech / chime injected |
+| `assets/engine/voice.js` | Web Speech wrapper: reads aloud, chime (Web Audio), "next" / "two more minutes" (SpeechRecognition), screen Wake Lock |
+| `assets/engine/settings.js` | settings in `localStorage["mp.settings"]` + the settings form |
+| `cook.html` + `assets/cook.css` | demo page: recipe / version / part picker, this week's Sunday guide, big Done button, countdown cards, settings (`cook.html#settings`) |
+| `tests/cooking.test.mjs` | `node tests/cooking.test.mjs` (fake clock; `-v` prints the Sunday session line by line) |
+
+The demo needs an http server (`python -m http.server` in the repo, then `/cook.html`) because it
+fetches `data/recipes.json`.
+
+## 1. How a session runs
+
+* The player **reads the current hands-on step** aloud and shows it with a countdown of its
+  hands-on minutes (it turns into "+0:40 over" if the cook is slower; nothing happens by itself).
+  The big **Done** button (or Space/Enter, or saying "next") moves on. **Auto-advance** (go on when
+  the minutes are up) is a setting, off by default.
+* When the cook taps Done on a step with a waiting part (simmer, bake, cool...), that part starts
+  as a **countdown card** — also for 1-minute waits.
+* **One hands-on step at a time.** The next step is chosen with exactly the engine's scheduler rule
+  (ready steps, longest remaining chain first, 4 burners / 1 microwave / 1 oven at one temperature
+  with 2 dishes, preheats just in time). Steps with 0 hands-on minutes (preheat, "let it cool") are
+  just announced ("Preheat the oven to 220 °C") and start by themselves, even while the cook is busy.
+* **Pause.** When nothing hands-on can start (only background work left), the screen shows
+  "Nothing to do right now" with the countdowns and the player stays silent.
+* **A wait ends:** chime + its `end_text` immediately ("The lentils are tender: drain them."), even
+  in the middle of a hands-on step; then "Back to: <first words of the current step>". If the step
+  has `doneness`, the card offers **+2 / +5 min** (also by voice: "two more minutes", "five more
+  minutes") for 5 minutes or until the next step that depends on it is done. +2 re-opens the wait;
+  a step that had already started because of it (the cook hasn't finished it) is put back.
+* **Wait reminders** (setting, on by default): each `checks` text at its `at` fraction or every
+  `every` minutes; for waits without checks a generic "The lentils: about 9 minutes left." at
+  halfway for waits of 14-27 min, and every 7 min (not in the last 3 min) for waits of 28 min or
+  more. Cooling waits (a step followed by `<id>_box`) get no generic reminder. The subject comes from
+  the English `end_text` ("The farro is cooked..." -> "The farro"); otherwise the dish name.
+* **Overnight steps** never block: they are listed as "Tonight ... / next morning: <end_text>".
+* **Timers survive tab sleep.** Every deadline is a `Date.now()` timestamp; each tick replays what
+  happened since the last one (ends are always announced, even late; reminders more than 2 minutes
+  late are dropped). The whole session is saved in `localStorage["mp.cook.<id>"]` after every tick
+  and action, so a reload (or closing the tab) resumes; the picker lists sessions in progress.
+* **Language**: the settings language, or the site's (`?lang=`, `mp.lang`). Step, end and check
+  texts are looked up in the snapshot's `text_i18n` rows (fr/ar from `tools/recipes/i18n/<lang>.json`
+  when they exist; today the snapshot has English only), else spoken in English with an English
+  voice. The player's own sentences ("Back to", "about N minutes left", "Meanwhile,") exist in
+  en/fr/ar.
+
+## 2. The merged Sunday session
+
+`weekSession(plan, prefs, {db})` asks the engine for exactly the Sunday guide it already builds
+(`weekBatchGuide(plan, prefs, {withSteps: true})`, the one small export added to engine.js): all
+batch steps of the week's dishes, ids prefixed by recipe (`tn_chorba_frik:s5`), identical steps of
+two versions of a dish shared (one pot), hands-on minutes scaled by sqrt(servings / 4), overnight
+steps moved to "the evening before". The player then runs those steps with the same scheduler rule,
+equipment limits and preheat timing, and reads the dish name in front of each step
+("Chorba frik: Dice the onion..."). If Done is tapped right on time it reproduces the printed guide
+to the minute: test_ayoub's generated winter week = 57 steps from 10 dishes, 158 min, the same as
+the guide (summer 145 min).
+
+## 3. How it stays equal to the engine
+
+The player is the engine's list scheduler run online: at each moment it applies the same choice to
+the steps whose predecessors are really finished. Two details make it exact:
+* the cook is "busy" until Done is tapped (instead of start + hands-on minutes);
+* a preheat that the engine shifts "just in time" is held, for the scheduler's bookkeeping, from the
+  moment the greedy rule picks it, and really announced at (first use - preheat minutes); that first
+  use is found by simulating the rest of the session with every step on time.
+
+The tests check, for each of the 426 versions (default + every variant) and both parts (batch /
+meal time, 762 sessions) and the merged weeks: the session finishes; total = engine total; each step
+starts and ends where `engine.schedule` puts it; "Meanwhile," on the same steps; every `end_text` is
+spoken once, at its end; reminders exactly at the expected times and none when switched off; never
+two hands-on steps at once; a pause only when no hands-on step could start, and never with nothing
+running. Plus reload mid-session (identical result), tab sleep, +2 / +5, auto-advance and the
+language fallback.
+
+## 4. Player API (cooking.js)
+
+```js
+const def = C.recipeSession("tn_markat", ["v"], "batch", { db });  // or C.weekSession(plan, prefs, { db })
+const p = C.createPlayer(def, { clock: Date.now, speak, chime, settings: () => s, texts: C.buildTexts(raw), lang: "fr" });
+p.start(); p.tick(); p.done(); p.extend(stepId, 2); p.extendLatest(5); p.dismissOffer(stepId);
+p.view();          // {status: hands|paused|finished, current, timers, offers, evening, done, total, elapsedMs, plannedMs}
+p.toJSON();        // saved as localStorage[C.storageKey(def)];  C.restorePlayer(saved, deps) resumes
+```
+`speak(u)`: `u.kind` = `step` (new hands-on step), `end` (a wait ended: interrupts), `start` (a
+0-minute step starts by itself), `check` / `reminder`, `resume` ("Back to"), `more` (+N confirmed),
+`info` ("All done").
+
+## 5. Limits
+
+* Speech recognition: Chrome / Edge (desktop and Android) and Safari (`webkitSpeechRecognition`,
+  online, needs microphone permission). Firefox has none, so the microphone hint is hidden and only
+  the Done button works. Chrome stops listening after a while or when the tab is hidden; voice.js
+  restarts it, but a phone in a pocket will not hear "next".
+* Speech synthesis needs a first tap (Start) on iOS/Android; voices depend on the device (Arabic
+  voices are missing on many desktops: then it speaks with the default voice).
+* Wake Lock: Chrome/Edge/Safari 16.4+; Firefox recent only. Without it the screen may sleep: timers
+  stay right (timestamps) but a sleeping phone may not speak until it wakes.
+* A background tab's timers are throttled: chimes may arrive a few seconds late; ends are never lost.
+* Hands-on steps have no timed sub-prompts: "2 minutes a side" or "turn once" inside a hands-on step
+  is read once, not timed.

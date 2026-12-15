@@ -476,7 +476,9 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
     line: renderLine(o), meanwhile: o.meanwhile, active: o.active || 0, passive: o.passive || 0,
     equip: o.equip || null, servings: o.servings });
   return { evening: se.items.map(fmt), eveningTotal: se.total, timeline: sm.items.map(fmt), total: sm.total,
-    portions, warnings, topUp: topUp.length ? { day: prefs.midweek_top_up, steps: topUp } : null };
+    portions, warnings, topUp: topUp.length ? { day: prefs.midweek_top_up, steps: topUp } : null,
+    // opts.withSteps: the merged, namespaced batch steps themselves (voice cooking player, cooking.js)
+    ...(opts.withSteps ? { steps: all } : {}) };
 }
 
 /** Days between the batch day and day index d (0 = Sunday) of the plan week. */

@@ -1,0 +1,38 @@
+/* Voice cooking mode demo (cook.html). Colours come from style.css variables (season palettes, dark mode). */
+.ck{max-width:760px;margin:0 auto;padding:12px 14px 120px;font-size:17px;line-height:1.45}
+.ck h1{font-size:1.35rem;margin:.2em 0 .6em}
+.ck h2{font-size:1.1rem;margin:1.2em 0 .5em}
+.ck .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.ck .muted{color:var(--muted,#666)}
+.ck .card{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:var(--radius,12px);
+  padding:12px 14px;margin:10px 0;box-shadow:var(--shadow,none)}
+.ck label.row{display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap}
+.ck select,.ck input[type=range]{font:inherit;max-width:100%}
+.ck select{padding:6px 8px;border-radius:8px;border:1px solid var(--line,#ccc);background:var(--card,#fff);color:inherit}
+.ck .btn{font:inherit;border:0;border-radius:10px;padding:9px 16px;background:var(--btn,#c0392b);color:#fff;cursor:pointer}
+.ck .btn.ghost{background:transparent;color:inherit;border:1px solid var(--line,#ccc)}
+.ck .btn:disabled{opacity:.45;cursor:default}
+.ck .step{font-size:1.45rem;line-height:1.35;margin:.3em 0 .5em}
+.ck .dish{font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:var(--accent2,#e67e22);font-weight:600}
+.ck .clock{font-variant-numeric:tabular-nums;font-size:1.1rem}
+.ck .over{color:var(--accent,#c0392b)}
+.ck .done{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  background:linear-gradient(transparent,var(--bg,#fff) 30%)}
+.ck .done button{display:block;width:100%;max-width:760px;margin:0 auto;font-size:1.6rem;font-weight:700;padding:22px;
+  border-radius:16px;border:0;background:var(--ok,#2e7d32);color:#fff;cursor:pointer}
+.ck .done button:disabled{background:var(--line,#bbb);color:var(--muted,#666)}
+.ck .timers{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.ck .timer{background:var(--chip,#f3ece1);border-radius:12px;padding:10px 12px}
+.ck .timer b{display:block;font-size:1.8rem;font-variant-numeric:tabular-nums}
+.ck .timer .lbl{font-size:.92rem}
+.ck .timer.soon b{color:var(--accent,#c0392b)}
+.ck .timer.upcoming{opacity:.75;border:1px dashed var(--line,#ccc)}
+.ck .prog{height:6px;border-radius:3px;background:var(--line,#ddd);overflow:hidden;margin-top:6px}
+.ck .prog i{display:block;height:100%;background:var(--accent2,#e67e22)}
+.ck .offer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--warnbg,#fff3cd);color:var(--warnfg,#664d03);
+  border-radius:12px;padding:10px 12px;margin:8px 0}
+.ck .paused{font-size:1.25rem;margin:.4em 0}
+.ck .mic{font-size:.85rem;padding:2px 8px;border-radius:10px;background:var(--infobg,#e3f2fd);color:var(--infofg,#0d47a1)}
+.ck ul.eve{padding-left:1.2em;margin:.3em 0}
+.ck ul.eve li{margin:.35em 0}
+[dir=rtl] .ck ul.eve{padding-left:0;padding-right:1.2em}
