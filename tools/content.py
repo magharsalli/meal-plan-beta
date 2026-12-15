@@ -97,6 +97,9 @@ ING = {
     "soy_sauce": ("pantry", 60, 8, 5, 0.1, 0.8, "Soy sauce"),
     "curry": ("spices", 325, 14, 25, 14, 33, "Curry powder"),
     "ginger": ("spices", 335, 9, 58, 4, 14, "Ground ginger"),
+    # mapo tofu chilli paste: switch between harissa (default) and doubanjiang
+    "mapo_chilli": ("pantry", 70, 3, 8, 3, 5, "Chilli paste for mapo tofu"),
+    "doubanjiang": ("pantry", 180, 8, 15, 10, 5, "Chilli bean paste (doubanjiang)"),
 }
 for k, v in ING.items():
     t(f"i.{k}", v[6])
@@ -550,7 +553,7 @@ def world(id, season, name, desc, base_name, base_ings, base_steps, meal_ings, m
 world("mapo", "both", "Mapo tofu (vegan) with broccoli & bulgur",
       "Sichuan-style soft tofu in a spicy, garlicky soy sauce. Chilli bean paste is replaced by harissa + paprika.",
       "Mapo tofu sauce (batch)",
-      [("tofu", 200), ("onion", 40), ("garlic", 4), ("ginger", 0.5), ("oil", 5), ("soy_sauce", 12), ("harissa", 8),
+      [("tofu", 200), ("onion", 40), ("garlic", 4), ("ginger", 0.5), ("oil", 5), ("soy_sauce", 12), ("mapo_chilli", 8),
        ("paprika", 1), ("stock", 3)],
       ["Fry the chopped onion, garlic and ginger in the oil 2 min; add harissa, paprika and soy sauce.",
        "Add the stock cube and 100 ml water per portion, then the tofu cut in big cubes.",
@@ -965,6 +968,8 @@ for k, (g, en, fr, ar) in PIECES.items():
         EXTRA["ar"][f"pc.{k}.{form}"] = f"{word} {ar[1]}"
 
 EXTRA["fr"]["src.superu"] = "Supermarché uniquement"
+EXTRA["fr"]["i.mapo_chilli"] = "Pâte de piment du mapo tofu"; EXTRA["ar"]["i.mapo_chilli"] = "معجون الفلفل الحار لتوفو مابو"
+EXTRA["fr"]["i.doubanjiang"] = "Pâte de piment aux fèves (doubanjiang)"; EXTRA["ar"]["i.doubanjiang"] = "معجون الفول الحار (دوبانجيانغ)"
 EXTRA["fr"]["g.chick.soak"] = "Samedi soir : faites tremper {chickpeas} de pois chiches secs dans 3 fois leur volume d'eau froide."
 EXTRA["ar"]["g.chick.soak"] = "مساء السبت: انقع {chickpeas} من الحمص الجاف في ثلاثة أضعاف حجمه من الماء البارد."
 EXTRA["fr"]["g.chick.cook"] = "Égouttez les pois chiches, couvrez d'eau fraîche (sans sel) et faites cuire 25 min à l'autocuiseur, ou 1 h 30 à petit feu jusqu'à ce qu'ils soient tendres. Égouttez et mettez en boîtes : réfrigérateur pour dimanche-mercredi, congélateur pour jeudi-samedi. Cela donne {cooked} de pois chiches cuits."
@@ -1013,10 +1018,18 @@ ISW = [
                                   {"id": "cabbage", "to": "cabbage", "f": 1}]},
     {"ing": "radish", "options": [{"id": "radish"}, {"id": "celery", "to": "celery", "f": 1},
                                   {"id": "pepper", "to": "pepper", "f": 1}]},
+    {"ing": "mapo_chilli", "scoped": True, "options": [
+        {"id": "harissa", "to": "harissa", "f": 1, "name": "Harissa + paprika (Super U)",
+         "note": "The supermarket stand-in: hot and smoky, without the fermented depth."},
+        {"id": "doubanjiang", "to": "doubanjiang", "f": 1.5, "name": "Chilli bean paste (doubanjiang), Asian grocery",
+         "note": "The authentic Sichuan paste of fermented broad beans and chilli: deeper and saltier, so the recipe uses half the soy sauce. A 500 g jar keeps months in the fridge. Contains wheat.",
+         "steps": {"r.wb_mapo.s1": "Fry the chopped onion, garlic and ginger in the oil 2 min; add the chilli bean paste and fry 1 min until the oil turns red, then the paprika and half the soy sauce (the paste is already salty).", "r.w_mapo.desc": "Sichuan-style soft tofu in a spicy, garlicky sauce made with chilli bean paste (doubanjiang).", "r.wb_mapo.desc": "Sichuan-style soft tofu in a spicy, garlicky sauce made with chilli bean paste (doubanjiang)."}}]},
     {"ing": "fromage_blanc", "options": [{"id": "fromage_blanc"},
         {"id": "skyr", "to": "skyr", "f": 0.75, "note": "Three quarters of the quantity gives the same protein; thicker."}]},
 ]
-ISW_FR = {"bulgur.quinoa": (None, "Même poids sec. Rincez-le, puis faites-le cuire 12-15 min à frémissement (le tremper ne suffit pas). Sans gluten ; un peu plus de protéines et de lipides, un peu moins de fibres."),
+ISW_FR = {"mapo_chilli.harissa": ("Harissa + paprika (Super U)", "Le remplaçant du supermarché : piquant et fumé, sans la profondeur fermentée."),
+          "mapo_chilli.doubanjiang": ("Pâte de piment aux fèves (doubanjiang), épicerie asiatique", "La vraie pâte du Sichuan, à base de fèves fermentées et de piment : plus profonde et plus salée, la recette utilise donc moitié moins de sauce soja. Un pot de 500 g se garde des mois au réfrigérateur. Contient du blé."),
+          "bulgur.quinoa": (None, "Même poids sec. Rincez-le, puis faites-le cuire 12-15 min à frémissement (le tremper ne suffit pas). Sans gluten ; un peu plus de protéines et de lipides, un peu moins de fibres."),
           "bread.supermarket": ("Pain de mie complet Super U (congelé)", "Sachet de 550 g : congelez-le dès l'achat et faites griller les tranches surgelées. Un sachet dure environ 4-5 semaines."),
           "bread.bakery": ("Pain complet de boulangerie", "Un demi-pain chaque semaine (se garde 3-4 jours). Prix estimé."),
           "cottage.tofu_cream": ("Crème de tofu (tofu ferme mixé avec un peu d'eau)", "Sans produit laitier ; à peu près autant de protéines que le cottage cheese. Le tofu vient du magasin choisi dans le choix « Tofu »."),
@@ -1032,7 +1045,9 @@ ISW_FR = {"bulgur.quinoa": (None, "Même poids sec. Rincez-le, puis faites-le cu
           "parsley.fresh": ("Botte fraîche", "Le moins cher au gramme, mais se garde environ une semaine."),
           "parsley.frozen": ("Surgelé haché", "Aucun gaspillage, se garde des mois ; plus cher au gramme."),
           "fromage_blanc.skyr": (None, "Les trois quarts de la quantité donnent autant de protéines ; plus épais.")}
-ISW_AR = {"bulgur.quinoa": (None, "نفس الوزن الجاف. اغسلها ثم اطبخها 12-15 دقيقة على نار هادئة (النقع لا يكفي). خالية من الغلوتين؛ بروتين ودهون أكثر بقليل وألياف أقل بقليل."),
+ISW_AR = {"mapo_chilli.harissa": ("هريسة + بابريكا (Super U)", "البديل المتوفر في السوبرماركت: حار ومدخّن، دون عمق التخمير."),
+          "mapo_chilli.doubanjiang": ("معجون الفول الحار (دوبانجيانغ)، محل آسيوي", "المعجون الأصلي من سيتشوان، من الفول المخمّر والفلفل الحار: أعمق نكهة وأكثر ملوحة، لذلك تستعمل الوصفة نصف كمية صلصة الصويا. علبة 500 غ تبقى أشهرًا في الثلاجة. يحتوي على القمح."),
+          "bulgur.quinoa": (None, "نفس الوزن الجاف. اغسلها ثم اطبخها 12-15 دقيقة على نار هادئة (النقع لا يكفي). خالية من الغلوتين؛ بروتين ودهون أكثر بقليل وألياف أقل بقليل."),
           "bread.supermarket": ("خبز صندويتش كامل من Super U (مجمّد)", "كيس 550 غ: جمّده فور الشراء وحمّص الشرائح وهي مجمّدة. الكيس يكفي نحو 4-5 أسابيع."),
           "bread.bakery": ("خبز كامل من المخبزة", "نصف خبزة كل أسبوع (تدوم 3-4 أيام). سعر تقديري."),
           "cottage.tofu_cream": ("كريمة التوفو (توفو صلب مخلوط مع قليل من الماء)", "بلا حليب؛ بروتين قريب من الكوتاج. يأتي التوفو من المحل المختار في خيار «التوفو»."),
@@ -1051,6 +1066,9 @@ ISW_AR = {"bulgur.quinoa": (None, "نفس الوزن الجاف. اغسلها ث
 # word swaps applied to recipe and guide texts when the option is on ("old>new|Old>New")
 ISW_WORDS = {"bulgur.quinoa": ("bulgur>quinoa|Bulgur>Quinoa", "boulgour>quinoa|Boulgour>Quinoa", "برغل>كينوا")}
 ISW_STEPS_FR = {
+ "mapo_chilli.doubanjiang|r.wb_mapo.s1": "Faites revenir l'oignon haché, l'ail et le gingembre dans l'huile 2 min ; ajoutez la pâte de piment aux fèves et faites-la revenir 1 min jusqu'à ce que l'huile rougisse, puis le paprika et la moitié de la sauce soja (la pâte est déjà salée).",
+ "mapo_chilli.doubanjiang|r.w_mapo.desc": "Tofu fondant à la sichuanaise dans une sauce épicée et aillée à la pâte de piment aux fèves (doubanjiang).",
+ "mapo_chilli.doubanjiang|r.wb_mapo.desc": "Tofu fondant à la sichuanaise dans une sauce épicée et aillée à la pâte de piment aux fèves (doubanjiang).",
  "r.bulgur.s1": "Rincez bien le quinoa dans une passoire. Faites-le cuire à couvert dans deux fois son volume d'eau salée, 12-15 min à frémissement, jusqu'à absorption. Laissez reposer 5 min hors du feu, puis égrenez à la fourchette.",
  "r.lentil_salad_base.s1": "Faites cuire les lentilles 20 min à frémissement dans de l'eau salée, juste tendres. Ajoutez le quinoa rincé pour les 12 dernières minutes.",
  "r.felfel_mahchi.s1": "Faites gonfler les PST 10 min dans de l'eau bouillante et égouttez. Faites cuire le quinoa rincé 10 min dans de l'eau et égouttez.",
@@ -1063,6 +1081,9 @@ ISW_STEPS_FR = {
  "g.summer.4": "Lentilles pour la salade dans la casserole 2 : laissez mijoter 20 min, ajoutez le quinoa rincé pour les 12 dernières minutes."
 }
 ISW_STEPS_AR = {
+ "mapo_chilli.doubanjiang|r.wb_mapo.s1": "اقلِ البصل المفروم والثوم والزنجبيل في الزيت دقيقتين؛ أضف معجون الفول الحار وحرّكه دقيقة حتى يحمرّ الزيت، ثم البابريكا ونصف صلصة الصويا (المعجون مالح أصلًا).",
+ "mapo_chilli.doubanjiang|r.w_mapo.desc": "توفو طري على طريقة سيتشوان في صلصة حارة بالثوم ومعجون الفول الحار (دوبانجيانغ).",
+ "mapo_chilli.doubanjiang|r.wb_mapo.desc": "توفو طري على طريقة سيتشوان في صلصة حارة بالثوم ومعجون الفول الحار (دوبانجيانغ).",
  "r.bulgur.s1": "اغسل الكينوا جيدًا في مصفاة. اطبخها مغطاة في ضعف حجمها من الماء المملح على نار هادئة 12-15 دقيقة حتى يُمتص الماء. اتركها 5 دقائق بعيدًا عن النار ثم فكّكها بالشوكة.",
  "r.lentil_salad_base.s1": "اسلق العدس 20 دقيقة في ماء مملح حتى ينضج بالكاد. أضف الكينوا المغسولة في آخر 12 دقيقة.",
  "r.felfel_mahchi.s1": "انقع بروتين الصويا المحبب في ماء مغلي 10 دقائق وصفّه. اسلق الكينوا المغسولة 10 دقائق وصفّها.",
@@ -1074,10 +1095,15 @@ ISW_STEPS_AR = {
  "g.summer.3.su": "العدس للمفروم والفلفل المحشي: قدر واحد، ماء كثير، 20 دقيقة. أضف الكينوا المغسولة للفلفل في آخر 12 دقيقة.",
  "g.summer.4": "عدس السلاطة في القدر 2: اتركه يغلي بهدوء 20 دقيقة، وأضف الكينوا المغسولة في آخر 12 دقيقة."
 }
+def _isw_step_key(k):  # "sw.opt|orig" -> isw.step.sw.opt.orig (plain keys belong to bulgur.quinoa)
+    sw, orig = k.split("|") if "|" in k else ("bulgur.quinoa", k)
+    return f"isw.step.{sw}.{orig}"
+
+
 for _k, _v in ISW_STEPS_FR.items():
-    EXTRA["fr"][f"isw.step.bulgur.quinoa.{_k}"] = _v
+    EXTRA["fr"][_isw_step_key(_k)] = _v
 for _k, _v in ISW_STEPS_AR.items():
-    EXTRA["ar"][f"isw.step.bulgur.quinoa.{_k}"] = _v
+    EXTRA["ar"][_isw_step_key(_k)] = _v
 for sw in ISW:
     for o in sw["options"]:
         k = f'{sw["ing"]}.{o["id"]}'
