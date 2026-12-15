@@ -1497,6 +1497,30 @@
        "text": "Fry the beef mince in the oil over high heat until browned and crumbly."
       }
      }
+    },
+    {
+     "id": "doubanjiang",
+     "type": "other",
+     "label": "Chilli bean paste (doubanjiang) instead of harissa",
+     "replace": {
+      "harissa": [
+       [
+        "doubanjiang",
+        12
+       ]
+      ],
+      "soy_sauce": [
+       [
+        "soy_sauce",
+        6
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Add the onion, garlic and ginger and fry for 2 minutes, then stir in the chilli bean paste and fry for 1 minute until the oil turns red; add the paprika and the soy sauce."
+      }
+     }
     }
    ]
   },
