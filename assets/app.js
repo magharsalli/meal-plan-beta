@@ -245,8 +245,8 @@
     return DATA.plan[season].map((day, d) => day.map((rid, m) => sw[d + "." + m] || rid));
   }
   const FLAG_IC = { spicy: "🌶️", acidic: "🍅", rich: "🧈" };
-  const flagIcons = (r) => (r.reflux || []).map((f) => FLAG_IC[f]).join("");
-  const flagNames = (r) => (r.reflux || []).map((f) => T("flag." + f)).join(state.lang === "ar" ? "، " : ", ");
+  const flagIcons = (r) => (r.flags || []).map((f) => FLAG_IC[f]).join("");
+  const flagNames = (r) => (r.flags || []).map((f) => T("flag." + f)).join(state.lang === "ar" ? "، " : ", ");
 
   function dayNutrition(season, d) {
     const map = {};
@@ -322,7 +322,7 @@
         <div class="card"><h2>${esc(T("home.how"))}</h2><ol>${[1, 2, 3, 4, 5].map((i) => `<li>${esc(T("home.how." + i))}</li>`).join("")}</ol>
           <p><a class="cta" href="plan.html">${esc(T("nav.plan"))} →</a> <a class="cta" href="batch.html">${esc(T("nav.batch"))} →</a> <a class="cta" href="shopping.html">${esc(T("nav.shopping"))} →</a></p></div>
         <div class="card"><h2>${esc(T("home.move"))}</h2><p>${esc(T("home.move.text"))}</p></div>
-        <div class="card"><h2>🔥 ${esc(T("home.reflux"))}</h2><p>${esc(T("home.reflux.text"))}</p></div>
+        <div class="card"><h2>🔥 ${esc(T("home.mild"))}</h2><p>${esc(T("home.mild.text"))}</p></div>
         <div class="card"><h2>${esc(T("home.safety"))}</h2><p>${esc(T("home.safety.text"))}</p></div>
         <div class="card"><h2>🥗 ${esc(T("home.nutri"))}</h2><ul>${[1, 2, 3, 4].map((i) => `<li>${esc(T("home.nutri." + i))}</li>`).join("")}</ul></div>
       </div>`;
@@ -354,13 +354,13 @@
         const r = R(rid), orig = DATA.plan[s][d][m], swapped = rid !== orig;
         const icons = r.uses.map(([b]) => storagePlace(R(b), d) === "freezer" ? "🧊" : "🍲");
         const ic = icons.length ? (icons.includes("🧊") ? "🧊" : "🍲") : "⚡";
-        const warn = m === 3 && (r.reflux || []).length
+        const warn = m === 3 && (r.flags || []).length
           ? `<div class="rwarn" role="note">⚠️ ${esc(T("world.warn_dinner", { flags: flagNames(r) }))}</div>` : "";
-        const opt = (x, star) => `<option value="${x.id}"${swapped && x.id === rid ? " selected" : ""}>${star ? "⭐ " : ""}${esc(T(x.name))}${x.reflux ? " " + flagIcons(x) : ""}${x.id === orig ? " · " + esc(T("world.planned")) : ""}</option>`;
+        const opt = (x, star) => `<option value="${x.id}"${swapped && x.id === rid ? " selected" : ""}>${star ? "⭐ " : ""}${esc(T(x.name))}${x.flags ? " " + flagIcons(x) : ""}${x.id === orig ? " · " + esc(T("world.planned")) : ""}</option>`;
         const opts = `<option value=""${swapped ? "" : " selected"}>↩ ${esc(T("world.planned"))}: ${esc(T(R(orig).name))}</option>` +
           `<optgroup label="⭐ ${esc(T("kind.world"))}">${worlds.map((w) => opt(w, true)).join("")}</optgroup>` +
           `<optgroup label="🍽️ ${esc(T("plan.group_regular"))}">${regularFor(s).map((id) => opt(R(id), false)).join("")}</optgroup>`;
-        return `<td class="${swapped ? "swapped" : ""}">${swapped ? (r.kind === "world" ? `<span class="wbadge">⭐ ${esc(T("world.badge"))}</span> ` : `<span class="wbadge">↔ ${esc(T("plan.moved"))}</span> `) : ""}<a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span>${r.reflux && m !== 3 ? ` <span class="ic" title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}
+        return `<td class="${swapped ? "swapped" : ""}">${swapped ? (r.kind === "world" ? `<span class="wbadge">⭐ ${esc(T("world.badge"))}</span> ` : `<span class="wbadge">↔ ${esc(T("plan.moved"))}</span> `) : ""}<a href="${link("recipe.html", { id: rid })}">${esc(T(r.name))}</a> <span class="ic" title="${ic === "⚡" ? "fresh" : ic === "🧊" ? "freezer" : "batch"}">${ic}</span>${r.flags && m !== 3 ? ` <span class="ic" title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}
           ${warn}${SWAP_MEALS.includes(m) ? `<select class="wsel noprint" data-d="${d}" data-m="${m}" aria-label="${esc(T("world.swap") + " — " + T("day." + d) + ", " + T("meal." + m))}" title="${esc(T("world.swap"))}">${opts}</select>` : ""}</td>`;
       }).join("");
       const mv = DATA.move[d];
@@ -377,7 +377,7 @@
       }));
     });
     return `<h1>${esc(T("plan.title"))} ${s === "winter" ? "❄️" : "☀️"}</h1><p>${esc(T("plan.intro"))}</p>
-      <p class="note reflux">🔥 ${esc(T("plan.reflux"))}</p>
+      <p class="note mild">🔥 ${esc(T("plan.mild"))}</p>
       ${weekNav(true)}
       <p class="legend">🍲 ${esc(T("legend.batch"))} · 🧊 ${esc(T("legend.freezer"))} · ⚡ ${esc(T("legend.fresh"))}</p>
       <p class="legend">⭐ ${esc(T("world.legend"))} ${esc(T("world.flags"))}</p>
@@ -389,7 +389,7 @@
   function recipeCard(r) {
     const n = nutrition(expand(r.id, 1));
     return `<a class="rcard" href="${link("recipe.html", { id: r.id })}">
-      <h3>${esc(T(r.name))}${r.reflux ? ` <span title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}</h3><p>${esc(T(r.desc))}</p>
+      <h3>${esc(T(r.name))}${r.flags ? ` <span title="${esc(flagNames(r))}">${flagIcons(r)}</span>` : ""}</h3><p>${esc(T(r.desc))}</p>
       <p class="muted">⏱ ${r.time} ${esc(T("r.min"))} · ${fmtN(n.kcal)} ${esc(T("n.kcal"))} · ${fmtN(n.p)} g ${esc(T("n.protein"))}${r.kind === "base" ? " / " + esc(T("r.portion")) : ""}</p></a>`;
   }
   function pageRecipes() {
@@ -416,7 +416,7 @@
     const on = state.batch && hasBatch;
     let html = `<p><a href="recipes.html">← ${esc(T("r.back"))}</a></p>
       <h1>${esc(T(r.name))}</h1><p class="lead">${esc(T(r.desc))}</p>`;
-    if (r.reflux) html += `<p class="rwarn">${flagIcons(r)} ${esc(flagNames(r))} — ${esc(T("world.flags"))}</p>`;
+    if (r.flags) html += `<p class="rwarn">${flagIcons(r)} ${esc(flagNames(r))} — ${esc(T("world.flags"))}</p>`;
     if (r.kind === "world") html += `<p class="muted">⭐ ${esc(T("world.legend"))} <a href="plan.html">${esc(T("nav.plan"))} →</a></p>`;
     if (!inSeason(r)) html += `<p class="warn">${r.season === "winter" ? "❄️ " + esc(T("season.winter")) : "☀️ " + esc(T("season.summer"))}</p>`;
     if (hasBatch) {

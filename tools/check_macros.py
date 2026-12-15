@@ -45,4 +45,4 @@ for mode in ("asian", "superu"):
             for ing, g in expand(r["id"], 1, mode).items():
                 for j, k in enumerate(["kcal", "p", "c", "f", "fib"]):
                     tot[j] += I[ing][k] * g / 100
-            print("WORLD", mode, r["season"], r["id"], ",".join(r.get("reflux", [])) or "mild", [round(x) for x in tot])
+            print("WORLD", mode, r["season"], r["id"], ",".join(r.get("flags", [])) or "mild", [round(x) for x in tot])

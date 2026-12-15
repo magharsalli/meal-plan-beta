@@ -11,5 +11,5 @@ Super U Paris Clichy (prices scraped once, see `data/prices.db`).
 
 Local preview: `python -m http.server` then open http://localhost:8000
 
-Acid reflux: spicy/tomato/citrus dishes are planned at lunch, dinners stay mild. Any plan slot can be swapped
+Mild dinners: spicy/tomato/citrus dishes are planned at lunch. Any plan slot can be swapped
 for a "world dish" (stored per week in localStorage); the batch guide and shopping list follow the swaps.

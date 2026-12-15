@@ -113,12 +113,12 @@ R = []
 
 def recipe(id, season, kind, name, desc, ings, steps, uses=(), time=10, batch_portions=None,
            storage=None, steps_superu=None, fresh_only=False, keeps_days=None, freezes=None,
-           reflux=(), world=False):
+           flags=(), world=False):
     r = dict(id=id, season=season, kind=kind, ingredients=[list(x) for x in ings], uses=[list(u) for u in uses],
              time=time, name=t(f"r.{id}.name", name), desc=t(f"r.{id}.desc", desc),
              steps=[t(f"r.{id}.s{i+1}", s) for i, s in enumerate(steps)])
-    if reflux:   # reflux triggers: "spicy", "acidic" (tomato/citrus/garlic-heavy), "rich" (fatty)
-        r["reflux"] = list(reflux)
+    if flags:    # strong-dish flags (kept for lunch): "spicy", "acidic" (tomato/citrus/garlic-heavy), "rich" (fatty)
+        r["flags"] = list(flags)
     if world:    # world-dish component (base) or meal; bases are hidden from the recipe index
         r["world"] = True
     if steps_superu:
@@ -362,7 +362,7 @@ recipe("sn_dip_s", "summer", "snack", "Spicy dip & summer crudités",
        [("cucumber", 70), ("pepper", 50), ("cherry_tomato", 60)],
        ["Cut the vegetables into sticks and dip."], uses=[("dip", 1)], time=3)
 
-# ---- spicy Tunisian mains: kept for LUNCH (acid reflux: dinners stay mild)
+# ---- spicy Tunisian mains: kept for LUNCH (dinners stay mild)
 recipe("di_ojja", "winter", "lunch", "Spinach ojja with tofu",
        "Eggs poached in a spicy tomato-spinach sauce with tofu cubes. Sunday lunch (too spicy and tomato-rich for dinner).",
        [("tomato_pulp", 400), ("spinach_frozen", 150), ("onion", 40), ("garlic", 5), ("oil", 5), ("harissa", 10),
@@ -371,7 +371,7 @@ recipe("di_ojja", "winter", "lunch", "Spinach ojja with tofu",
         "Add the diced tomatoes and spinach; simmer 5 min.",
         "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook 5 min.",
         "Eat with the bread.",
-        "Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."], time=15, fresh_only=True, reflux=("spicy", "acidic"))
+        "Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."], time=15, fresh_only=True, flags=("spicy", "acidic"))
 recipe("lablabi_broth", "winter", "base", "Lablabi broth",
        "Chickpeas simmered with garlic, cumin and stock, ready for a 3-minute lablabi at lunch.",
        [("chickpea", 220), ("garlic", 5), ("cumin", 2), ("stock", 1.5)],
@@ -385,14 +385,14 @@ recipe("di_lablabi", "winter", "lunch", "Light lablabi",
         "Tear the bread into the bowl, ladle chickpeas and broth over it.",
         "Top with the halved egg, oil, harissa, capers, cumin and lemon. Fromage blanc with cumin on the side.",
         "The oil on top is 1 tsp rapeseed (colza) oil, used raw. Add 1 level tbsp toasted pumpkin seeds."],
-       uses=[("lablabi_broth", 1), ("boiled_egg", 1)], time=5, reflux=("spicy", "acidic"))
+       uses=[("lablabi_broth", 1), ("boiled_egg", 1)], time=5, flags=("spicy", "acidic"))
 recipe("di_makarouna_w", "winter", "lunch", "Spicy makarouna with broccoli",
        "Wholewheat pasta with the kefta-style mince and broccoli. A weekend lunch idea (too spicy for dinner).",
        [("pasta", 50), ("broccoli_frozen", 250), ("grana", 10), ("harissa", 8)],
        ["Boil the pasta; add the broccoli for the last 4 min.",
         "Reheat the mince with the harissa and a splash of pasta water.",
         "Toss everything together and top with the cheese."],
-       uses=[("tvp_mince", 1)], time=12, reflux=("spicy", "acidic"))
+       uses=[("tvp_mince", 1)], time=12, flags=("spicy", "acidic"))
 recipe("di_brik_w", "winter", "lunch", "Oven briks + carrot-orange salad",
        "Two crisp baked briks with egg, tofu and capers, with a Tunisian carrot-orange salad. A weekend lunch idea.",
        [("brick", 30), ("egg", 110), ("tofu", 100), ("parsley", 5), ("capers", 5), ("harissa", 5), ("oil", 5),
@@ -401,7 +401,7 @@ recipe("di_brik_w", "winter", "lunch", "Oven briks + carrot-orange salad",
         "On each brick sheet put crumbled tofu, parsley, capers and harissa, make a hollow and crack in an egg.",
         "Fold into a triangle, brush with oil, bake 8-10 min until golden (yolk stays soft).",
         "Salad: grated carrot, orange pieces, carvi, lemon, a pinch of chilli.",
-        "Dessert: fromage blanc with cinnamon."], time=15, fresh_only=True, reflux=("spicy", "acidic"))
+        "Dessert: fromage blanc with cinnamon."], time=15, fresh_only=True, flags=("spicy", "acidic"))
 recipe("di_couscous_w", "winter", "lunch", "Express winter couscous with harissa tofu",
        "Couscous with the winter vegetable broth and browned harissa tofu. Saturday lunch.",
        [("couscous", 25), ("tofu", 200), ("oil", 2), ("harissa", 5), ("salt", 0.3), ("rapeseed_oil", 5), ("pepitas", 8)],
@@ -409,9 +409,9 @@ recipe("di_couscous_w", "winter", "lunch", "Express winter couscous with harissa
         "Brown the tofu cubes in the oil with harissa, 5 min.",
         "Reheat the broth; ladle it over the couscous and top with the tofu.",
         "Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."],
-       uses=[("couscous_broth", 1)], time=10, reflux=("spicy",))
+       uses=[("couscous_broth", 1)], time=10, flags=("spicy",))
 
-# ---- mild dinners winter (reflux: no harissa/chilli, little tomato/garlic/citrus, low fat)
+# ---- mild dinners winter (no harissa/chilli, little tomato/garlic/citrus, low fat)
 recipe("di_chorba_mild", "winter", "dinner", "Mild chorba + carrot-mint fromage blanc",
        "The Sunday chorba without harissa or lemon, with a cool, minty fromage blanc side.",
        [("fromage_blanc", 250), ("carrot", 100), ("mint_dried", 0.5), ("parsley", 5), ("salt", 0.2)],
@@ -460,14 +460,14 @@ recipe("di_chakchouka", "summer", "lunch", "Chakchouka with tofu & eggs",
        ["Heat the chakchouka sauce in a pan.",
         "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook 5 min.",
         "Eat with the bread.",
-        "Grate ½ carrot on the side. Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."], uses=[("chakchouka_base", 1)], time=8, reflux=("spicy", "acidic"))
+        "Grate ½ carrot on the side. Before eating, drizzle 1 tsp rapeseed (colza) oil over it (raw, not cooked) and sprinkle 1 level tbsp toasted pumpkin seeds on top."], uses=[("chakchouka_base", 1)], time=8, flags=("spicy", "acidic"))
 recipe("di_makarouna_s", "summer", "lunch", "Spicy makarouna with courgette",
        "Wholewheat pasta with the kefta-style mince and courgette. A weekend lunch idea (too spicy for dinner).",
        [("pasta", 50), ("courgette", 250), ("grana", 10), ("harissa", 8)],
        ["Boil the pasta; add the sliced courgette for the last 3 min.",
         "Reheat the mince with the harissa and a splash of pasta water.",
         "Toss everything together and top with the cheese."],
-       uses=[("tvp_mince", 1)], time=12, reflux=("spicy", "acidic"))
+       uses=[("tvp_mince", 1)], time=12, flags=("spicy", "acidic"))
 recipe("di_brik_s", "summer", "lunch", "Oven briks + salade tunisienne",
        "Two crisp baked briks with egg, tofu and capers, with a small chopped salad. A weekend lunch idea.",
        [("brick", 30), ("egg", 110), ("tofu", 100), ("parsley", 10), ("capers", 5), ("harissa", 5), ("oil", 5),
@@ -476,7 +476,7 @@ recipe("di_brik_s", "summer", "lunch", "Oven briks + salade tunisienne",
         "On each brick sheet put crumbled tofu, parsley, capers and harissa, make a hollow and crack in an egg.",
         "Fold into a triangle, brush with oil, bake 8-10 min until golden (yolk stays soft).",
         "Salad: dice tomato, cucumber and onion; dress with lemon and salt.",
-        "Dessert: fromage blanc with cinnamon."], time=15, fresh_only=True, reflux=("spicy", "acidic"))
+        "Dessert: fromage blanc with cinnamon."], time=15, fresh_only=True, flags=("spicy", "acidic"))
 recipe("di_couscous_s", "summer", "lunch", "Cold couscous salad with grilled harissa tofu",
        "A Tunisian-style tabbouleh: couscous, chickpeas, tomato, cucumber, mint and grilled tofu. Saturday lunch.",
        [("couscous", 35), ("chickpea", 120), ("tofu", 200), ("tomato", 120), ("cucumber", 100), ("mint_fresh", 3),
@@ -486,7 +486,7 @@ recipe("di_couscous_s", "summer", "lunch", "Cold couscous salad with grilled har
         "Dice tomato and cucumber; chop the herbs.",
         "Mix everything with chickpeas, the rest of the oil, lemon and salt.",
         "Grate ½ carrot into the salad. Use 1 tsp rapeseed (colza) oil, raw, for the dressing, and top with 1 level tbsp toasted pumpkin seeds."], time=12, fresh_only=True,
-       reflux=("spicy", "acidic"))
+       flags=("spicy", "acidic"))
 
 # ---- mild dinners summer
 recipe("di_lentil_courgette", "summer", "dinner", "Warm cumin lentils & courgette + herb fromage blanc",
@@ -540,11 +540,11 @@ WORLD_STORE = "Fridge 4 days, freezer 3 months."
 
 
 def world(id, season, name, desc, base_name, base_ings, base_steps, meal_ings, meal_steps, meal_uses=(),
-          reflux=(), base_time=25, meal_time=5, keeps=4, freezes=True, storage=WORLD_STORE):
+          flags=(), base_time=25, meal_time=5, keeps=4, freezes=True, storage=WORLD_STORE):
     recipe("wb_" + id, season, "base", base_name, desc, base_ings, base_steps, time=base_time,
            keeps_days=keeps, freezes=freezes, storage=storage, world=True)
     recipe("w_" + id, season, "world", name, desc, meal_ings, meal_steps,
-           uses=[("wb_" + id, 1)] + list(meal_uses), time=meal_time, reflux=reflux, world=True)
+           uses=[("wb_" + id, 1)] + list(meal_uses), time=meal_time, flags=flags, world=True)
 
 
 world("mapo", "both", "Mapo tofu (vegan) with broccoli & bulgur",
@@ -558,7 +558,7 @@ world("mapo", "both", "Mapo tofu (vegan) with broccoli & bulgur",
       [("broccoli_frozen", 200), ("fromage_blanc", 100), ("cinnamon", 0.3)],
       ["Reheat the mapo tofu until bubbling.", "Steam or microwave the broccoli 4 min.", "Serve over the bulgur.",
        "Dessert: fromage blanc with cinnamon (it also cools the chilli)."],
-      meal_uses=[("bulgur", 1)], reflux=("spicy",), base_time=15)
+      meal_uses=[("bulgur", 1)], flags=("spicy",), base_time=15)
 world("curry", "both", "Chickpea & spinach curry with raita",
       "Indian-style chickpea, spinach and tofu curry, with a minty fromage blanc raita.",
       "Chickpea & spinach curry (batch)",
@@ -570,7 +570,7 @@ world("curry", "both", "Chickpea & spinach curry with raita",
       [("fromage_blanc", 150), ("mint_dried", 0.5), ("cucumber", 50)],
       ["Reheat the curry until bubbling.", "Raita: grate the cucumber into the fromage blanc with mint and salt.",
        "Serve with the bulgur."],
-      meal_uses=[("bulgur", 1)], reflux=("spicy",), base_time=25)
+      meal_uses=[("bulgur", 1)], flags=("spicy",), base_time=25)
 world("dal", "both", "Red lentil dal with spinach & cumin tofu",
       "A mild Indian dal (dal palak): red lentils, spinach, cumin, a little ginger. Gentle enough for dinner.",
       "Red lentil dal (batch)",
@@ -604,7 +604,7 @@ world("maffe", "winter", "Maffé (West African peanut stew) with tofu",
        "Stir in the peanut butter and the tofu cubes; simmer 5 min until thick."],
       [("fromage_blanc", 100), ("cinnamon", 0.3)],
       ["Reheat the maffé until bubbling.", "Dessert: fromage blanc with cinnamon."],
-      reflux=("spicy", "rich"), base_time=35)
+      flags=("spicy", "rich"), base_time=35)
 world("chili", "winter", "Chili sin carne",
       "Tex-Mex bean, lentil and tofu chili with cumin and paprika, a spoon of fromage blanc instead of sour cream.",
       "Chili sin carne (batch)",
@@ -616,7 +616,7 @@ world("chili", "winter", "Chili sin carne",
        "Add the drained beans and cook 10 min more until thick."],
       [("fromage_blanc", 150), ("parsley", 5), ("bread", 20)],
       ["Reheat the chili until bubbling.", "Serve with fromage blanc, parsley and the toasted bread."],
-      reflux=("spicy", "acidic"), base_time=40)
+      flags=("spicy", "acidic"), base_time=40)
 world("ribollita", "winter", "Ribollita (Tuscan bean & cabbage soup)",
       "Thick Italian winter soup of white beans, cabbage, carrot and leek with bread and parmesan. Mild.",
       "Ribollita (batch)",
@@ -652,7 +652,7 @@ world("gazpacho", "summer", "Gazpacho + cumin tofu, egg & chickpeas",
       ["Shake the gazpacho jar and pour into a bowl.",
        "Brown the tofu cubes and chickpeas with cumin in the oil, 4 min.",
        "Serve with the halved egg and the fromage blanc."],
-      meal_uses=[("boiled_egg", 1)], reflux=("acidic",), base_time=10, keeps=3,
+      meal_uses=[("boiled_egg", 1)], flags=("acidic",), base_time=10, keeps=3,
       storage="Fridge 3 days, freezer 2 months (shake well after thawing).")
 world("thai", "summer", "Thai-style crunchy tofu salad with peanut dressing",
       "Cabbage, carrot, cucumber and noodles with soy-glazed tofu and a spicy peanut-lemon dressing.",
@@ -665,7 +665,7 @@ world("thai", "summer", "Thai-style crunchy tofu salad with peanut dressing",
       ["Boil the pasta (as noodles), rinse it cold.",
        "Shred the cabbage, grate the carrot, cut the cucumber into sticks; chop the mint.",
        "Dressing: peanut butter, soy sauce, lemon juice, harissa, grated garlic and 2 tbsp water. Toss everything with the tofu."],
-      reflux=("spicy", "acidic"), base_time=10, meal_time=12)
+      flags=("spicy", "acidic"), base_time=10, meal_time=12)
 world("ratatouille", "summer", "Ratatouille with tofu & bulgur",
       "Provençal stewed courgette, aubergine and pepper with herbs, served with tofu and bulgur. Mild.",
       "Ratatouille (batch)",
@@ -688,7 +688,7 @@ world("beans", "summer", "Mexican bean & pepper bowl with salsa",
       ["Reheat the beans with the crumbled tofu.",
        "Salsa: dice the tomato and onion, mix with lemon, parsley and salt.",
        "Serve over the bulgur with the salsa and fromage blanc."],
-      meal_uses=[("bulgur", 1)], reflux=("spicy", "acidic"), base_time=20)
+      meal_uses=[("bulgur", 1)], flags=("spicy", "acidic"), base_time=20)
 
 # clean zero-quantity placeholder
 for r in R:
@@ -705,7 +705,7 @@ world("spinach_salad", "both", "Baby spinach salad with pepitas, radishes & shal
        "Toast the pumpkin seeds in a dry pan 2-3 min until they pop.",
        "Slice the radishes. Put the spinach, radishes, chickpeas and tofu in a bowl.",
        "Pour over the vinaigrette, toss and top with the seeds."],
-      reflux=("acidic",), base_time=5, meal_time=8, keeps=7, freezes=False,
+      flags=("acidic",), base_time=5, meal_time=8, keeps=7, freezes=False,
       storage="Fridge 1 week in a closed jar.")
 world("quiche", "both", "Tajine malsouqa with spinach & a green salad",
       "Tunisian tajine malsouqa: a spinach, egg and cottage cheese (or tofu cream) filling baked in crisp brick sheets, with baby spinach on the side.",
@@ -719,14 +719,14 @@ world("quiche", "both", "Tajine malsouqa with spinach & a green salad",
        "Pour into the dish, sprinkle the rest of the cheese, fold the overhanging brick over the top and bake 30-35 min until set and golden. Cut into portions once cool."],
       [("baby_spinach", 60), ("oil", 4), ("fromage_blanc", 150), ("cinnamon", 0.3)],
       ["Reheat a slice 2 min in the microwave or 8 min in the oven (crisper).",
-       "Dress the baby spinach with the oil and a pinch of salt (no vinegar at dinner if reflux).",
+       "Dress the baby spinach with the oil and a pinch of salt (no vinegar at dinner, to keep it mild).",
        "Dessert: fromage blanc with cinnamon."],
       base_time=45, meal_time=5, keeps=4, freezes=True,
       storage="Fridge 4 days; freezes by the slice (reheat in the oven).")
 
 
 # ---------------------------------------------------------------- plans (Sun..Sat)
-# Acid reflux: spicy/tomato/citrus dishes are at lunch, dinners are mild.
+# Mild dinners: spicy/tomato/citrus dishes are at lunch.
 PLAN = {
     "winter": [
         ["bf_jar", "di_ojja", "sn_fruit_w", "di_chorba_mild"],
@@ -871,7 +871,7 @@ UI = {
     "shop.estimated": "estimated price", "shop.other_shop": "not at Super U",
     "shop.pack": "pack", "shop.lasts": "lasts ~{n} weeks", "shop.print": "Print", "shop.hide_got": "👁️ Hide ticked", "shop.show_got": "👁️ Show ticked",
     "shop.cycle": "The list repeats in a {n}-week cycle: week 1 is the big first shop.",
-    "home.targets": "Daily targets", "home.targets.text": "About 1,700 kcal and 135-140 g protein a day, low-glycaemic carbs (≈150-165 g net), 40 g+ fibre, eggs capped at ~14 a week.",
+    "home.targets": "Daily targets", "home.targets.text": "About 1,700 kcal and 135-140 g protein a day, slow carbs from whole grains and legumes (≈150-165 g net), 40 g+ fibre, eggs capped at ~14 a week.",
     "home.how": "How it works",
     "home.how.1": "Sunday: follow the batch-cooking guide (≈1 h 45).",
     "home.how.2": "Weekdays: breakfasts and lunches take 1-6 minutes, dinners 5-15.",
@@ -887,22 +887,18 @@ UI = {
     "legend.batch": "from the Sunday batch (fridge)",
     "legend.freezer": "from the freezer: move it to the fridge the night before",
     "legend.fresh": "made fresh",
-    "plan.reflux": "Acid reflux: dinners are kept mild (no harissa or chilli, little tomato, garlic or citrus, low fat); the spicy Tunisian dishes are at lunch. Finish eating 3 hours before going to bed.",
     "plan.week_of": "Week of {date}", "plan.this_week": "this week",
     "plan.prev": "Previous week", "plan.next": "Next week",
     "world.swap": "Replace this meal", "world.planned": "Planned dish",
     "world.badge": "Favourite dish", "world.reset": "Undo this week's swaps",
     "world.legend": "Lunch and dinner, any day, can be replaced with the selector under them: by a favourite dish, or by another dish of the plan to change the order (say couscous on Monday and the ojja on Saturday). The choice is saved for that week, and the batch-cooking guide and shopping list follow it.",
-    "world.flags": "🌶️ spicy · 🍅 acidic (tomato, citrus, garlic) · 🧈 rich: keep these for lunch.",
-    "world.warn_dinner": "Reflux warning: this dish is {flags}. Better at lunch than at dinner.",
-    "flag.spicy": "spicy", "flag.acidic": "acidic", "flag.rich": "rich",
+    "flag.spicy": "spicy", "flag.rich": "rich",
     "kind.world": "Favourite dishes",
     "world.intro": "Your favourite vegetarian dishes, from Tunisia and around the world, adapted to the same targets (about 550-650 kcal and 35-50 g protein a portion). Swap them into any meal from the weekly plan.",
     "batch.world_step": "Favourite dish of the week: {name} — {n} portion(s)",
     "batch.swaps": "Includes this week's favourite-dish swaps; steps for dishes you swapped out are hidden.",
     "shop.restart": "Restart the cycle this week",
     "home.how.5": "Bored of a dish? On the meal plan, swap any meal for a favourite dish (mapo tofu, curry, dal, maffé, tajine malsouqa...). The batch guide and the shopping list update automatically.",
-    "home.reflux": "Acid reflux", "home.reflux.text": "Dinners are mild: no harissa or chilli, little tomato, garlic or citrus, low fat. Spicy dishes are eaten at lunch. Finish eating 3 hours before bed.",
 }
 for k, v in UI.items():
     t(k, v)
@@ -1180,7 +1176,7 @@ EXTRA['fr'].update({
  "r.w_quiche.name": "Quiche aux épinards et salade verte",
  "r.w_quiche.desc": "Une quiche légère sur fond croustillant de feuilles de brick : épinards, œufs et cottage cheese (ou crème de tofu), avec des pousses d'épinard à côté.",
  "r.w_quiche.s1": "Réchauffez une part 2 min au micro-ondes ou 8 min au four (plus croustillant).",
- "r.w_quiche.s2": "Assaisonnez les pousses d'épinard avec l'huile et une pincée de sel (pas de vinaigre au dîner en cas de reflux).",
+ "r.w_quiche.s2": "Assaisonnez les pousses d'épinard avec l'huile et une pincée de sel (pas de vinaigre au dîner, pour rester doux).",
  "r.w_quiche.s3": "Dessert : fromage blanc à la cannelle.",
  "i.baby_spinach": "Jeunes pousses d'épinard",
  "i.shallot": "Échalotes",
@@ -1219,7 +1215,7 @@ EXTRA['ar'].update({
  "r.w_quiche.name": "كيش السبانخ مع سلاطة خضراء",
  "r.w_quiche.desc": "كيش خفيف على قاعدة مقرمشة من ورق البريك: سبانخ وبيض وجبن كوتاج (أو كريمة توفو)، مع أوراق سبانخ صغيرة بجانبه.",
  "r.w_quiche.s1": "سخّن قطعة دقيقتين في الميكروويف أو 8 دقائق في الفرن (أكثر قرمشة).",
- "r.w_quiche.s2": "تبّل أوراق السبانخ بالزيت ورشة ملح (بلا خل في العشاء في حالة الارتجاع).",
+ "r.w_quiche.s2": "تبّل أوراق السبانخ بالزيت ورشة ملح (بلا خل في العشاء ليبقى خفيفًا).",
  "r.w_quiche.s3": "تحلية: جبن أبيض طري بالقرفة.",
  "i.baby_spinach": "أوراق سبانخ صغيرة",
  "i.shallot": "شالوط",
@@ -1268,6 +1264,24 @@ for _r in R:
 _HALF_FR = " (moitié de la dose habituelle, ou un cube allégé en sel)"
 _HALF_AR = " (نصف الكمية المعتادة، أو مكعب قليل الملح)"
 NUTRI = {
+    "home.mild": ("Mild dinners",
+        "Dîners doux",
+        "عشاء خفيف"),
+    "home.mild.text": ("Dinners are mild: no harissa or chilli, little tomato, garlic or citrus, low fat. Spicy dishes are eaten at lunch. Finish eating about 3 hours before bed.",
+        "Les dîners sont doux : pas de harissa ni de piment, peu de tomate, d'ail ou d'agrumes, peu gras. Les plats épicés se mangent au déjeuner. Finissez de manger environ 3 heures avant le coucher.",
+        "وجبات العشاء خفيفة: بدون هريسة ولا فلفل حار، وقليل من الطماطم والثوم والحمضيات، وقليلة الدهون. الأطباق الحارة تؤكل في الغداء. أنهِ الأكل قبل النوم بحوالي 3 ساعات."),
+    "plan.mild": ("Mild dinners: no harissa or chilli, little tomato, garlic or citrus, low fat; the spicy Tunisian dishes are at lunch. Finish eating about 3 hours before bed.",
+        "Dîners doux : pas de harissa ni de piment, peu de tomate, d'ail ou d'agrumes, peu gras ; les plats tunisiens épicés sont au déjeuner. Finissez de manger environ 3 heures avant le coucher.",
+        "عشاء خفيف: بدون هريسة ولا فلفل حار، وقليل من الطماطم والثوم والحمضيات، وقليل الدهون؛ الأطباق التونسية الحارة في الغداء. أنهِ الأكل قبل النوم بحوالي 3 ساعات."),
+    "world.warn_dinner": ("This dish is {flags}: better at lunch than at dinner.",
+        "Ce plat est {flags} : mieux au déjeuner qu'au dîner.",
+        "هذا الطبق {flags}: الأفضل في الغداء لا في العشاء."),
+    "flag.acidic": ("tangy",
+        "acidulé",
+        "حمضي"),
+    "world.flags": ("🌶️ spicy · 🍅 tangy (tomato, citrus, garlic) · 🧈 rich: keep these for lunch.",
+        "🌶️ épicé · 🍅 acidulé (tomate, agrumes, ail) · 🧈 riche : à garder pour le déjeuner.",
+        "🌶️ حار · 🍅 حمضي (طماطم، حمضيات، ثوم) · 🧈 دسم: الأفضل في الغداء."),
     "i.flax": (None, "Graines de lin moulues", "بذور الكتان المطحونة"),
     "i.rapeseed_oil": (None, "Huile de colza", "زيت الكولزا (السلجم)"),
     "i.salt": (None, "Sel iodé", "ملح مُيوَّد"),
@@ -1287,9 +1301,9 @@ NUTRI = {
     "shop.tip.fridge": ("Once opened, keep it in a closed jar in the fridge (ground flax goes rancid at room temperature).",
                         "Une fois ouvert, à garder en bocal fermé au réfrigérateur (le lin moulu rancit à température ambiante).",
                         "بعد الفتح، احفظه في برطمان مغلق في الثلاجة (بذور الكتان المطحونة تتزنّخ في حرارة الغرفة)."),
-    "home.targets.text": ("About 1,750-1,800 kcal and ~140 g protein a day, low-glycaemic carbs (≈140-160 g net), 40 g+ fibre, eggs capped at ~14 a week.",
-                          "Environ 1 750-1 800 kcal et ~140 g de protéines par jour, glucides à index glycémique bas (≈140-160 g nets), 40 g+ de fibres, œufs limités à ~14 par semaine.",
-                          "حوالي 1750-1800 سعرة و~140 غ بروتين يوميًا، كربوهيدرات منخفضة المؤشر الغلايسيمي (≈140-160 غ صافية)، 40 غ ألياف أو أكثر، والبيض محدود بحوالي 14 بيضة في الأسبوع."),
+    "home.targets.text": ("About 1,750-1,800 kcal and ~140 g protein a day, slow carbs from whole grains and legumes (≈140-160 g net), 40 g+ fibre, eggs capped at ~14 a week.",
+                          "Environ 1 750-1 800 kcal et ~140 g de protéines par jour, glucides lents issus des céréales complètes et des légumineuses (≈140-160 g nets), 40 g+ de fibres, œufs limités à ~14 par semaine.",
+                          "حوالي 1750-1800 سعرة و~140 غ بروتين يوميًا، كربوهيدرات بطيئة من الحبوب الكاملة والبقول (≈140-160 غ صافية)، 40 غ ألياف أو أكثر، والبيض محدود بحوالي 14 بيضة في الأسبوع."),
     "home.nutri": ("Nutrient coverage", "Couverture en nutriments", "التغطية الغذائية"),
     "home.nutri.1": ("Protein and all 9 essential amino acids: fully covered (2.5 to 5 times the needs) by dairy, eggs, soy and legumes.",
                      "Protéines et les 9 acides aminés essentiels : entièrement couverts (2,5 à 5 fois les besoins) grâce aux laitages, aux œufs, au soja et aux légumineuses.",
@@ -1297,9 +1311,9 @@ NUTRI = {
     "home.nutri.2": ("Added to the plan: 1½ tbsp ground flaxseed at breakfast and 1 tsp rapeseed (colza) oil instead of olive oil at lunch (omega-3 ALA); 1 tbsp pumpkin seeds at lunch (zinc, magnesium); in summer, ½ grated carrot at lunch (vitamin A). Iodised salt for any salt you add, and half a stock cube (or a low-salt one) in winter soups, to stay under 2 g of sodium a day.",
                      "Ajouté au menu : 1 c. à s. et demie de graines de lin moulues au petit-déjeuner et 1 c. à c. d'huile de colza à la place de l'huile d'olive au déjeuner (oméga-3 ALA) ; 1 c. à s. de graines de courge au déjeuner (zinc, magnésium) ; en été, ½ carotte râpée au déjeuner (vitamine A). Sel iodé pour tout sel ajouté, et un demi-cube de bouillon (ou un cube allégé en sel) dans les soupes d'hiver, pour rester sous 2 g de sodium par jour.",
                      "أُضيف إلى البرنامج: ملعقة كبيرة ونصف من بذور الكتان المطحونة في الفطور، وملعقة صغيرة من زيت الكولزا بدل زيت الزيتون في الغداء (أوميغا 3 ALA)؛ وملعقة كبيرة من بذور القرع في الغداء (زنك، مغنيسيوم)؛ وفي الصيف نصف جزرة مبشورة في الغداء (فيتامين أ). ملح مُيوَّد لأي ملح تضيفه، ونصف مكعب مرق (أو مكعب قليل الملح) في شوربات الشتاء، لتبقى تحت 2 غ صوديوم يوميًا."),
-    "home.nutri.3": ("Ask your GP or pharmacist about: vitamin D (October-March; usually 10-25 µg a day or a prescribed vial, ideally after a 25(OH)D blood test); vitamin B12 (25-100 µg a day or 1,000 µg once or twice a week, or a blood test first); optionally, microalgae oil with 250-500 mg EPA+DHA a day.",
-                     "À demander à votre médecin ou pharmacien : vitamine D (d'octobre à mars ; souvent 10-25 µg par jour ou une ampoule prescrite, idéalement après un dosage de 25(OH)D) ; vitamine B12 (25-100 µg par jour ou 1 000 µg une à deux fois par semaine, ou une prise de sang d'abord) ; en option, huile de microalgues apportant 250-500 mg d'EPA+DHA par jour.",
-                     "اسأل طبيبك أو الصيدلي عن: فيتامين د (من أكتوبر إلى مارس؛ عادةً 10-25 ميكروغرام يوميًا أو أمبولة بوصفة، ويُفضّل بعد تحليل 25(OH)D)؛ فيتامين ب12 (25-100 ميكروغرام يوميًا أو 1000 ميكروغرام مرة أو مرتين في الأسبوع، أو تحليل دم أولًا)؛ واختياريًا زيت الطحالب الدقيقة بـ250-500 ملغ EPA+DHA يوميًا."),
+    "home.nutri.3": ("Food alone doesn't fully cover these; a pharmacist or doctor can advise on supplements: vitamin D (October-March; usually 10-25 µg a day or a prescribed vial, ideally after a 25(OH)D blood test); vitamin B12 (25-100 µg a day or 1,000 µg once or twice a week, or a blood test first); optionally, microalgae oil with 250-500 mg EPA+DHA a day.",
+                     "L'alimentation seule ne les couvre pas entièrement ; un pharmacien ou un médecin peut conseiller des compléments : vitamine D (d'octobre à mars ; souvent 10-25 µg par jour ou une ampoule prescrite, idéalement après un dosage de 25(OH)D) ; vitamine B12 (25-100 µg par jour ou 1 000 µg une à deux fois par semaine, ou une prise de sang d'abord) ; en option, huile de microalgues apportant 250-500 mg d'EPA+DHA par jour.",
+                     "الغذاء وحده لا يغطي هذه العناصر بالكامل؛ يمكن للصيدلي أو الطبيب أن ينصح بمكمّلات: فيتامين د (من أكتوبر إلى مارس؛ عادةً 10-25 ميكروغرام يوميًا أو أمبولة بوصفة، ويُفضّل بعد تحليل 25(OH)D)؛ فيتامين ب12 (25-100 ميكروغرام يوميًا أو 1000 ميكروغرام مرة أو مرتين في الأسبوع، أو تحليل دم أولًا)؛ واختياريًا زيت الطحالب الدقيقة بـ250-500 ملغ EPA+DHA يوميًا."),
     "home.nutri.4": ("Iron: have lemon or peppers with meals, and keep tea and coffee at least an hour away from meals.",
                      "Fer : du citron ou des poivrons aux repas, et pas de thé ni de café dans l'heure autour des repas.",
                      "الحديد: تناول الليمون أو الفلفل مع الوجبات، وأبعد الشاي والقهوة ساعة على الأقل عن الوجبات."),

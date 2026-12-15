@@ -2185,7 +2185,7 @@
     "r.di_ojja.s4",
     "r.di_ojja.s5"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -2283,7 +2283,7 @@
     "r.di_lablabi.s3",
     "r.di_lablabi.s4"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -2325,7 +2325,7 @@
     "r.di_makarouna_w.s2",
     "r.di_makarouna_w.s3"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -2400,7 +2400,7 @@
     "r.di_brik_w.s4",
     "r.di_brik_w.s5"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -2455,7 +2455,7 @@
     "r.di_couscous_w.s3",
     "r.di_couscous_w.s4"
    ],
-   "reflux": [
+   "flags": [
     "spicy"
    ],
    "fresh_only": false
@@ -2761,7 +2761,7 @@
     "r.di_chakchouka.s3",
     "r.di_chakchouka.s4"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -2803,7 +2803,7 @@
     "r.di_makarouna_s.s2",
     "r.di_makarouna_s.s3"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -2878,7 +2878,7 @@
     "r.di_brik_s.s4",
     "r.di_brik_s.s5"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -2957,7 +2957,7 @@
     "r.di_couscous_s.s4",
     "r.di_couscous_s.s5"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -3350,7 +3350,7 @@
     "r.w_mapo.s3",
     "r.w_mapo.s4"
    ],
-   "reflux": [
+   "flags": [
     "spicy"
    ],
    "world": true,
@@ -3457,7 +3457,7 @@
     "r.w_curry.s2",
     "r.w_curry.s3"
    ],
-   "reflux": [
+   "flags": [
     "spicy"
    ],
    "world": true,
@@ -3750,7 +3750,7 @@
     "r.w_maffe.s1",
     "r.w_maffe.s2"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "rich"
    ],
@@ -3861,7 +3861,7 @@
     "r.w_chili.s1",
     "r.w_chili.s2"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -4163,7 +4163,7 @@
     "r.w_gazpacho.s2",
     "r.w_gazpacho.s3"
    ],
-   "reflux": [
+   "flags": [
     "acidic"
    ],
    "world": true,
@@ -4265,7 +4265,7 @@
     "r.w_thai.s2",
     "r.w_thai.s3"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -4467,7 +4467,7 @@
     "r.w_beans.s2",
     "r.w_beans.s3"
    ],
-   "reflux": [
+   "flags": [
     "spicy",
     "acidic"
    ],
@@ -4559,7 +4559,7 @@
     "r.w_spinach_salad.s3",
     "r.w_spinach_salad.s4"
    ],
-   "reflux": [
+   "flags": [
     "acidic"
    ],
    "world": true,

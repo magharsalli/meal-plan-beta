@@ -284,7 +284,7 @@ def references(kcal):
     return {
         # key: (value, type, source, upper/limit or None)
         "prot": (0.83 * REF_WEIGHT, "PRI", "EFSA 0.83 g/kg x 100 kg (site target 140 g)", None),
-        "fib": (30, "AI", "ANSES 30 g (EFSA 25 g; skill target 40 g for prediabetes)", None),
+        "fib": (30, "AI", "ANSES 30 g (EFSA 25 g; plan target 40 g)", None),
         "la": (0.04 * kcal / 9, "AI", "EFSA/ANSES 4 % energy", None),
         "ala": (0.01 * kcal / 9, "AI", "ANSES 1 % energy (EFSA 0.5 %)", None),
         "epadha": (0.5, "AI", "ANSES 500 mg/d (EFSA 250 mg)", None),
