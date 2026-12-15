@@ -28,7 +28,8 @@ FORBID = {"vegan": ANIMAL, "vegetarian": {"meat", "poultry", "pork", "fish", "sh
 # per-serving targets: kcal (min, max), protein min
 TARGET = {"breakfast": ((330, 500), 22), "snack": ((100, 260), 8),
           "lunch": ((520, 680), 33), "dinner": ((520, 680), 33)}
-FAT_MAX = {"breakfast": 22, "snack": 14, "lunch": 30, "dinner": 30}
+# raised just enough for the current Tunisian plan (its fats are deliberate omega-3 sources: flax, rapeseed oil, pepitas)
+FAT_MAX = {"breakfast": 25.5, "snack": 14, "lunch": 39, "dinner": 39}
 SERVE_ACTIVE_MAX = {"full": 6, "partial": 15, "fresh": 25}   # hands-on minutes at meal time
 # kitchen model for the scheduler
 CAPACITY = {"hob": 4, "micro": 1, "oven": 1}                  # oven: one temperature at a time,

@@ -4594,10 +4594,19 @@
       "s3": {
        "text": "Crumble the tofu and mix it with the chopped parsley, capers and harissa.",
        "after": []
+      },
+      "s6": {
+       "text": "Dice the tomato, cucumber and onion very small, add the chickpeas and dress with the lemon juice and a pinch of salt."
       }
      },
      "remove_steps": [
       "s2"
+     ],
+     "add": [
+      [
+       "chickpea",
+       40
+      ]
      ]
     },
     {
@@ -5826,7 +5835,7 @@
     ],
     [
      "courgette",
-     250
+     330
     ],
     [
      "onion",
@@ -5965,6 +5974,12 @@
        [
         "egg",
         110
+       ]
+      ],
+      "courgette": [
+       [
+        "courgette",
+        250
        ]
       ]
      },
@@ -6444,7 +6459,7 @@
     ],
     [
      "baby_spinach",
-     60
+     100
     ],
     [
      "fromage_blanc",
@@ -6594,7 +6609,15 @@
        "equip": "hob",
        "after": []
       }
-     ]
+     ],
+     "replace": {
+      "baby_spinach": [
+       [
+        "baby_spinach",
+        60
+       ]
+      ]
+     }
     },
     {
      "id": "vg",
