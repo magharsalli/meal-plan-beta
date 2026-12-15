@@ -111,10 +111,7 @@
       "s3": {
        "text": "In the morning, stir, sprinkle with the pumpkin seeds and eat."
       }
-     },
-     "remove": [
-      "walnut"
-     ]
+     }
     }
    ],
    "note": "Port of bf_jar (default = current)."
@@ -225,7 +222,7 @@
     ],
     [
      "tofu",
-     110
+     150
     ],
     [
      "bread",
@@ -241,7 +238,7 @@
     ],
     [
      "oil",
-     2
+     3
     ],
     [
      "harissa",
@@ -254,10 +251,6 @@
     [
      "flax",
      10
-    ],
-    [
-     "fromage_blanc",
-     100
     ]
    ],
    "steps": [
@@ -284,7 +277,7 @@
     {
      "id": "s3",
      "phase": "serve",
-     "text": "Off the heat, stir in the ground flaxseed and eat with the bread, with the fromage blanc on the side.",
+     "text": "Off the heat, stir in the ground flaxseed and eat with the bread.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -327,30 +320,13 @@
      "add": [
       [
        "tofu",
-       40
+       50
       ]
      ],
      "steps": {
       "s2": {
        "text": "Crumble in the tofu and stir until hot."
-      },
-      "s3": {
-       "text": "Off the heat, stir in the ground flaxseed and eat with the bread, with the soy yogurt on the side."
       }
-     },
-     "replace": {
-      "fromage_blanc": [
-       [
-        "soy_yogurt",
-        150
-       ]
-      ],
-      "oil": [
-       [
-        "oil",
-        1
-       ]
-      ]
      }
     },
     {
@@ -363,21 +339,13 @@
      "add": [
       [
        "egg",
-       55
+       110
       ]
      ],
      "steps": {
       "s2": {
        "text": "Crack in the eggs and stir until just set."
       }
-     },
-     "replace": {
-      "fromage_blanc": [
-       [
-        "fromage_blanc",
-        150
-       ]
-      ]
      }
     }
    ],
@@ -938,7 +906,7 @@
     ],
     [
      "oil",
-     2
+     5
     ],
     [
      "harissa",
@@ -958,7 +926,7 @@
     ],
     [
      "rapeseed_oil",
-     3
+     5
     ],
     [
      "pepitas",
@@ -1041,7 +1009,7 @@
        ],
        [
         "tofu",
-        90
+        150
        ]
       ],
       "bread": [
@@ -1084,12 +1052,6 @@
         "oil",
         2
        ]
-      ],
-      "rapeseed_oil": [
-       [
-        "rapeseed_oil",
-        5
-       ]
       ]
      },
      "steps": {
@@ -1115,18 +1077,6 @@
        [
         "egg",
         55
-       ]
-      ],
-      "oil": [
-       [
-        "oil",
-        5
-       ]
-      ],
-      "rapeseed_oil": [
-       [
-        "rapeseed_oil",
-        5
        ]
       ]
      },
@@ -3274,11 +3224,11 @@
    "ingredients": [
     [
      "egg",
-     110
+     165
     ],
     [
      "cottage",
-     230
+     180
     ],
     [
      "spinach_frozen",
@@ -3422,12 +3372,6 @@
        [
         "egg",
         110
-       ]
-      ],
-      "cottage": [
-       [
-        "cottage",
-        180
        ]
       ]
      },
@@ -3971,7 +3915,7 @@
     ],
     [
      "rapeseed_oil",
-     3
+     5
     ],
     [
      "pepitas",
@@ -4071,7 +4015,7 @@
       "egg": [
        [
         "tofu",
-        100
+        150
        ],
        [
         "egg",
@@ -4123,12 +4067,6 @@
        [
         "bread",
         20
-       ]
-      ],
-      "rapeseed_oil": [
-       [
-        "rapeseed_oil",
-        5
        ]
       ]
      },
@@ -4656,19 +4594,10 @@
       "s3": {
        "text": "Crumble the tofu and mix it with the chopped parsley, capers and harissa.",
        "after": []
-      },
-      "s6": {
-       "text": "Dice the tomato, cucumber and onion very small, add the chickpeas and dress with the lemon juice and a pinch of salt."
       }
      },
      "remove_steps": [
       "s2"
-     ],
-     "add": [
-      [
-       "chickpea",
-       40
-      ]
      ]
     },
     {
@@ -5889,15 +5818,15 @@
    "ingredients": [
     [
      "egg",
-     110
+     165
     ],
     [
      "cottage",
-     230
+     180
     ],
     [
      "courgette",
-     330
+     250
     ],
     [
      "onion",
@@ -6036,18 +5965,6 @@
        [
         "egg",
         110
-       ]
-      ],
-      "cottage": [
-       [
-        "cottage",
-        180
-       ]
-      ],
-      "courgette": [
-       [
-        "courgette",
-        250
        ]
       ]
      },
@@ -6527,7 +6444,7 @@
     ],
     [
      "baby_spinach",
-     100
+     60
     ],
     [
      "fromage_blanc",
@@ -6677,15 +6594,7 @@
        "equip": "hob",
        "after": []
       }
-     ],
-     "replace": {
-      "baby_spinach": [
-       [
-        "baby_spinach",
-        60
-       ]
-      ]
-     }
+     ]
     },
     {
      "id": "vg",
