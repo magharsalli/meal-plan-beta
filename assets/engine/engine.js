@@ -1,0 +1,514 @@
+// Recipe engine: variant resolution, macros, diet, step scheduler, version choice and the
+// weekly Sunday batch guide. Dependency-free ES module (browser + node).
+//
+// Reference semantics: tools/recipes_build.py (resolve/_apply, macros, diet_of, schedule,
+// split_phase, phase_minutes). Keep the two in sync: tests/engine.test.mjs checks parity
+// against data/recipes.json (recipe_macro rows written by the Python builder).
+
+export const SLOTS = ["breakfast", "lunch", "dinner", "snack"];
+export const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+export const DIETS = ["vegan", "vegetarian", "pescatarian", "omnivore"];        // strictest first
+const ANIMAL = ["meat", "poultry", "pork", "fish", "shellfish", "dairy", "egg", "honey"];
+export const FORBID = {
+  vegan: new Set(ANIMAL),
+  vegetarian: new Set(["meat", "poultry", "pork", "fish", "shellfish"]),
+  pescatarian: new Set(["meat", "poultry", "pork"]),
+  omnivore: new Set(),
+};
+export const DIET_VARIANT_TYPES = new Set(["vegan", "vegetarian", "pescatarian", "meat"]);
+export const ADDON_TYPES = new Set(["spice", "alcohol", "pork", "other"]);
+export const CAPACITY = { hob: 4, micro: 1, oven: 1 };   // oven: one temperature at a time,
+export const OVEN_TRAYS = 2;                            // up to 2 dishes at that temperature
+export const EGG_GRAMS = 55;                            // one medium egg (ingredient id "egg")
+export const FREEZE_FROM_OFFSET = 4;                    // day 5 counting the batch day as day 1
+
+let CURRENT = null;
+
+// ------------------------------------------------------------------ snapshot
+/** Index the snapshot written by tools/supabase_sync.py --snapshot (tables as arrays of rows). */
+export function loadSnapshot(json) {
+  if (json && json.__indexed) { CURRENT = json; return json; }
+  const ing = {};
+  for (const r of json.ingredient) {
+    ing[r.id] = { id: r.id, name: r.name, aisle: r.aisle, kcal: r.kcal, p: r.protein, c: r.carbs,
+      f: r.fat, fib: r.fibre, flags: r.flags || [], gf_alt: r.gf_alt || null };
+  }
+  const recipes = {}, list = [];
+  json.recipe.forEach((r, n) => {
+    const x = { id: r.id, cuisine: r.cuisine_id, name: r.name, description: r.description, slot: r.slot,
+      also_slots: r.also_slots || [], season: r.season, batch: r.batch, keeps_days: r.keeps_days,
+      freezes: !!r.freezes, cook_servings: r.cook_servings || 1, flags: r.taste_flags || [],
+      diet_specific: r.diet_specific, default_diet: r.default_diet, order: n,
+      ingredients: [], steps: [], variants: [] };
+    recipes[r.id] = x; list.push(x);
+  });
+  const ri = [...json.recipe_ingredient].sort((a, b) => a.pos - b.pos);
+  for (const r of ri) recipes[r.recipe_id].ingredients.push([r.ingredient_id, r.grams]);
+  const st = [...json.step].sort((a, b) => a.pos - b.pos);
+  for (const s of st) {
+    const o = { id: s.id, phase: s.phase, text: s.text, active: s.active_min, passive: s.passive_min,
+      after: [...(s.after || [])] };
+    if (s.equip) o.equip = s.equip;
+    if (s.overnight) o.overnight = true;
+    recipes[s.recipe_id].steps.push(o);
+  }
+  for (const v of json.variant) {
+    recipes[v.recipe_id].variants.push({ ...v.spec, id: v.id, type: v.type, label: v.label, diet: v.diet });
+  }
+  const macroRef = {};
+  for (const m of json.recipe_macro || []) macroRef[`${m.recipe_id}|${m.variant_id}`] = m;
+  const db = { __indexed: true, ing, recipes, list, macroRef, cuisines: json.cuisine || [] };
+  CURRENT = db;
+  return db;
+}
+
+function getDb(opts) {
+  const db = (opts && opts.db) || CURRENT;
+  if (!db) throw new Error("engine: call loadSnapshot(json) first");
+  return db;
+}
+function getRecipe(r, db) {
+  if (typeof r !== "string") return r;
+  const x = db.recipes[r];
+  if (!x) throw new Error(`unknown recipe ${r}`);
+  return x;
+}
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+// ------------------------------------------------------------------ variants
+/** Resolve the default (variantIds empty), one variant id, or a list applied in order (diet variant
+ *  first, then add-ons). glutenFree swaps every gluten-flagged ingredient for its gf_alt (same grams). */
+export function resolve(recipeId, variantIds = [], opts = {}) {
+  const db = getDb(opts);
+  const r = getRecipe(recipeId, db);
+  const vids = variantIds == null ? [] : Array.isArray(variantIds) ? variantIds : [variantIds];
+  let ings = r.ingredients.map((x) => [x[0], x[1]]);
+  let steps = r.steps.map((s) => clone(s));
+  for (const vid of vids) if (vid) [ings, steps] = applyVariant(r, vid, ings, steps);
+  if (opts.glutenFree) {
+    ings = ings.map(([i, g]) => {
+      const x = db.ing[i];
+      return x && x.flags.includes("gluten") && x.gf_alt ? [x.gf_alt, g] : [i, g];
+    });
+  }
+  return { ingredients: ings, steps };
+}
+
+function applyVariant(r, vid, ings0, steps0) {
+  let ings = ings0.map((x) => [x[0], x[1]]);
+  let steps = steps0.map((s) => clone(s));
+  const v = r.variants.find((v) => v.id === vid);
+  if (!v) throw new Error(`${r.id}: no variant ${vid}`);
+  for (const [old, neu] of Object.entries(v.replace || {})) {
+    const i = ings.findIndex((x) => x[0] === old);
+    if (i < 0) throw new Error(`${r.id}/${vid}: replace target ${old} not in ingredients`);
+    ings.splice(i, 1, ...neu.map((n) => [n[0], n[1]]));
+  }
+  const rm = new Set(v.remove || []);
+  ings = ings.filter((x) => !rm.has(x[0]));
+  for (const a of v.add || []) {
+    const hit = ings.find((x) => x[0] === a[0]);
+    if (hit) hit[1] += a[1]; else ings.push([a[0], a[1]]);
+  }
+  const rs = new Set(v.remove_steps || []);
+  steps = steps.filter((s) => !rs.has(s.id));
+  const over = v.steps || {};
+  for (const s of steps) {
+    Object.assign(s, clone(over[s.id] || {}));
+    s.after = (s.after || []).filter((d) => !rs.has(d));
+  }
+  for (const s of v.add_steps || []) steps.push(clone(s));
+  return [ings, steps];
+}
+
+/** Python round(x, 1): correctly rounded on the exact binary value (toFixed does that), with
+ *  round-half-even on the only exact ties a double can hold (x = m/4, m odd: 0.25, 0.75...). */
+export function round1(x) {
+  if (Number.isInteger(x * 4) && !Number.isInteger(x * 2)) {
+    const f = Math.floor(x * 10);   // exact: x*10 = 2.5m
+    return (f % 2 === 0 ? f : f + 1) / 10;
+  }
+  return Number(x.toFixed(1));
+}
+
+export function macros(ings, opts = {}) {
+  const db = getDb(opts);
+  const t = { kcal: 0, p: 0, c: 0, f: 0, fib: 0 };
+  for (const [i, g] of ings) {
+    const x = db.ing[i];
+    if (!x) throw new Error(`unknown ingredient ${i}`);
+    for (const k of Object.keys(t)) t[k] += (x[k] * g) / 100;
+  }
+  for (const k of Object.keys(t)) t[k] = round1(t[k]);
+  return t;
+}
+
+/** The strictest diet the ingredient list satisfies (vegan < vegetarian < pescatarian < omnivore),
+ *  plus its flag set (python diet_of). */
+export function dietOf(ings, opts = {}) {
+  const db = getDb(opts);
+  const fl = new Set();
+  for (const [i] of ings) for (const f of db.ing[i].flags) fl.add(f);
+  for (const d of DIETS) if (![...FORBID[d]].some((f) => fl.has(f))) return { diet: d, flags: fl };
+  return { diet: "omnivore", flags: fl };
+}
+
+export function eggsOf(ings) {
+  return ings.reduce((n, [i, g]) => n + (i === "egg" ? g / EGG_GRAMS : 0), 0);
+}
+
+// ------------------------------------------------------------------ scheduler
+function equipFree(e, running) {
+  if (!e) return true;
+  const kind = e.split(":")[0];
+  const busy = running.filter((x) => x.equip && x.equip.split(":")[0] === kind);
+  if (kind === "oven") {
+    if (!busy.length) return true;
+    const temps = new Set(busy.map((x) => x.equip));
+    return temps.size === 1 && temps.has(e) && busy.length < OVEN_TRAYS;
+  }
+  return busy.length < (CAPACITY[kind] ?? 99);
+}
+
+/** List-schedule steps for one cook (see recipes_build.schedule). Returns {items, total}; items are
+ *  copies of the steps with start/end/meanwhile, in start order. */
+export function schedule(steps) {
+  const by = {}, succ = {}, order = {};
+  steps.forEach((s, n) => { by[s.id] = s; order[s.id] = n; });
+  for (const s of steps) for (const d of s.after || []) (succ[d] ||= []).push(s.id);
+  const memo = {};
+  const act = (s) => s.active || 0, pas = (s) => s.passive || 0;
+  const tail = (i) => {
+    if (!(i in memo)) {
+      const s = by[i];
+      memo[i] = act(s) + pas(s) + Math.max(0, ...(succ[i] || []).map(tail));
+    }
+    return memo[i];
+  };
+  const doneAt = {}, started = new Set(), out = [];
+  let running = [];   // {end, equip, id, start}
+  let t = 0, cookFree = 0, guard = 0;
+  while (started.size < steps.length) {
+    if (++guard > 10000) throw new Error("scheduler loop");
+    running = running.filter((x) => x.end > t);
+    let ready = steps.filter((s) => !started.has(s.id)
+      && (s.after || []).every((d) => d in doneAt && doneAt[d] <= t)
+      && equipFree(s.equip, running));
+    ready = ready.filter((s) => t >= cookFree || act(s) === 0);
+    if (ready.length) {
+      let s = ready[0];
+      for (const x of ready) {
+        const a = tail(x.id), b = tail(s.id);
+        if (a > b || (a === b && order[x.id] < order[s.id])) s = x;
+      }
+      const a = act(s), p = pas(s);
+      started.add(s.id);
+      doneAt[s.id] = t + a + p;
+      running.push({ end: t + a + p, equip: s.equip, id: s.id, start: t });
+      out.push({ ...clone(s), start: t, end: t + a + p, meanwhile: false });
+      cookFree = Math.max(cookFree, t + a);   // a 0-min hands-on start must not free the cook
+      continue;
+    }
+    const nxt = running.filter((x) => x.end > t).map((x) => x.end);
+    if (cookFree > t) nxt.push(cookFree);
+    for (const s of steps) {
+      if (started.has(s.id)) continue;
+      for (const d of s.after || []) if (d in doneAt && doneAt[d] > t) nxt.push(doneAt[d]);
+    }
+    if (!nxt.length) {
+      throw new Error("deadlock: " + steps.filter((s) => !started.has(s.id)).map((s) => s.id).join(", "));
+    }
+    t = Math.min(...nxt);
+  }
+  // preheats (active 0, oven) run just in time: shift them to end when their first user starts
+  const starts = {};
+  for (const o of out) starts[o.id] = o.start;
+  for (const o of out) {
+    if (act(o) === 0 && (o.equip || "").startsWith("oven") && (succ[o.id] || []).length) {
+      const need = Math.min(...succ[o.id].map((j) => starts[j]));
+      const late = need - pas(o);
+      if (late > o.start) { o.start = late; o.end = need; }
+    }
+  }
+  out.sort((a, b) => a.start - b.start || order[a.id] - order[b.id]);
+  // "Meanwhile," once per background job: on the first hands-on step that starts while it runs
+  const announced = new Set();
+  for (const o of out) {
+    const bg = out.filter((x) => x !== o && pas(x) > 0 && !announced.has(x.id)
+      && x.start + act(x) <= o.start && o.start < x.end).map((x) => x.id);
+    o.meanwhile = bg.length > 0 && act(o) > 0;
+    if (o.meanwhile) bg.forEach((i) => announced.add(i));
+  }
+  const total = out.reduce((m, o) => Math.max(m, o.end), 0);
+  return { items: out, total };
+}
+
+/** Text as shown to the user ("Meanwhile, ..." prefix added by the scheduler). */
+export function renderLine(o) {
+  const txt = o.text || "";
+  if (o.meanwhile && !/^(meanwhile|while)/i.test(txt)) return "Meanwhile, " + txt[0].toLowerCase() + txt.slice(1);
+  return txt;
+}
+
+/** Steps of one phase split into {evening, main}: overnight steps are done the evening before. */
+export function splitPhase(steps, phase) {
+  const st = steps.filter((s) => s.phase === phase);
+  const eve = st.filter((s) => s.overnight), main = st.filter((s) => !s.overnight);
+  const ie = new Set(eve.map((s) => s.id)), im = new Set(main.map((s) => s.id));
+  return {
+    evening: eve.map((s) => ({ ...s, after: (s.after || []).filter((a) => ie.has(a)) })),
+    main: main.map((s) => ({ ...s, after: (s.after || []).filter((a) => im.has(a)) })),
+  };
+}
+
+/** {main, evening} minutes of a phase (python phase_minutes returns (main, evening)). */
+export function phaseMinutes(steps, phase) {
+  const { evening, main } = splitPhase(steps, phase);
+  return { main: main.length ? schedule(main).total : 0, evening: evening.length ? schedule(evening).total : 0 };
+}
+
+// ------------------------------------------------------------------ version choice
+/** Forbidden ingredient flags/ids for a user. */
+export function forbiddenFor(prefs) {
+  const f = new Set(FORBID[prefs.diet || "omnivore"]);
+  if (!prefs.pork) f.add("pork");
+  if (!prefs.alcohol) f.add("alcohol");
+  return f;
+}
+
+function versionInfo(r, variants, prefs, db) {
+  let res;
+  try { res = resolve(r, variants, { glutenFree: !!prefs.gluten_free, db }); } catch (e) { return null; }
+  const { diet, flags } = dietOf(res.ingredients, { db });
+  return { variants, ingredients: res.ingredients, steps: res.steps, diet, flags, macros: macros(res.ingredients, { db }) };
+}
+
+function compatible(info, prefs, db) {
+  const bad = forbiddenFor(prefs);
+  for (const f of info.flags) if (bad.has(f)) return false;
+  const avoid = new Set(prefs.avoid || []);
+  if (avoid.size) {
+    for (const [i] of info.ingredients) {
+      if (avoid.has(i) || db.ing[i].flags.some((f) => avoid.has(f))) return false;
+    }
+  }
+  if (prefs.gluten_free && info.flags.has("gluten")) return false;
+  return true;
+}
+
+/** Effective taste flags of a version: a `spice` add-on makes the dish mild (drops 'spicy'). */
+export function tasteFlags(r, variants, opts = {}) {
+  const db = getDb(opts);
+  r = getRecipe(r, db);
+  const fl = new Set(r.flags);
+  for (const vid of variants || []) {
+    const v = r.variants.find((x) => x.id === vid);
+    if (v && v.type === "spice") fl.delete("spicy");
+  }
+  return fl;
+}
+
+/** Choose the version of a recipe for this user, slot and season. Returns
+ *  {variants, diet, ingredients, steps, macros, flags} or null when no version fits.
+ *
+ *  1. Diet version (default or one diet variant: vegan/vegetarian/pescatarian/meat). A version is
+ *     compatible when its ingredient flags avoid the user's diet bans, pork (unless pork allowed),
+ *     alcohol (unless allowed), every `avoid` entry (ingredient id or flag) and gluten when
+ *     gluten_free (after the automatic gf_alt swap). Among compatible versions take the closest
+ *     diet tier: the user's own diet first, then the next stricter (vegetarian -> vegan). An
+ *     omnivore ("no restriction") also counts the default as own tier. Inside the tier:
+ *     protein_style "high_protein" -> most protein (ties: default, then data order);
+ *     otherwise ("classic") -> the default if present, else the first variant in data order.
+ *  2. Add-ons on top, in data order: spice variant at dinner when mild_dinners and the dish is
+ *     spicy (no spice variant -> not allowed at dinner); a variant whose id is the season name
+ *     ("summer") in that season; alcohol variant when alcohol allowed; pork variant when pork
+ *     allowed and the diet version is omnivore. Add-ons that break compatibility are skipped.
+ *  3. Dinner rules: no spicy dinner when mild_dinners; no 'acidic'/'rich' dinner when light_dinners.
+ */
+export function pickVersion(recipe, prefs, slot, season = prefs.season, opts = {}) {
+  const db = getDb(opts);
+  const r = getRecipe(recipe, db);
+  const diet = prefs.diet || "omnivore";
+  const versions = [null, ...r.variants.filter((v) => DIET_VARIANT_TYPES.has(v.type)).map((v) => v.id)];
+  const infos = [];
+  for (const vid of versions) {
+    const info = versionInfo(r, vid ? [vid] : [], prefs, db);
+    if (info && compatible(info, prefs, db)) infos.push({ vid, info });
+  }
+  if (!infos.length) return null;
+  const tiers = DIETS.slice(0, DIETS.indexOf(diet) + 1).reverse();   // own diet first, then stricter
+  let tier = [];
+  for (const t of tiers) {
+    tier = infos.filter((x) => x.info.diet === t || (diet === "omnivore" && t === "omnivore" && x.vid === null));
+    if (tier.length) break;
+  }
+  if (!tier.length) return null;
+  let pick;
+  if (prefs.protein_style === "high_protein") {
+    pick = tier[0];
+    for (const x of tier) if (x.info.macros.p > pick.info.macros.p) pick = x;
+  } else {
+    pick = tier.find((x) => x.vid === null) || tier[0];
+  }
+  let variants = pick.vid ? [pick.vid] : [];
+  let info = pick.info;
+  const spicy = r.flags.includes("spicy");
+  let needMild = slot === "dinner" && prefs.mild_dinners && spicy;
+  for (const v of r.variants.filter((v) => ADDON_TYPES.has(v.type))) {
+    let want = false;
+    if (v.type === "spice") want = needMild;
+    else if (v.type === "other") want = !!season && v.id === season;
+    else if (v.type === "alcohol") want = !!prefs.alcohol;
+    else if (v.type === "pork") want = !!prefs.pork && info.diet === "omnivore";
+    if (!want) continue;
+    const cand = versionInfo(r, [...variants, v.id], prefs, db);
+    if (!cand || !compatible(cand, prefs, db)) continue;
+    variants = [...variants, v.id]; info = cand;
+    if (v.type === "spice") needMild = false;
+  }
+  if (needMild) return null;
+  const flags = tasteFlags(r, variants, { db });
+  if (slot === "dinner" && prefs.light_dinners && (flags.has("acidic") || flags.has("rich"))) return null;
+  return { variants, diet: info.diet, ingredients: info.ingredients, steps: info.steps, macros: info.macros, flags };
+}
+
+// ------------------------------------------------------------------ weekly batch guide
+const round10 = (x) => Math.round(x * 10) / 10;
+
+/** Merge the batch-phase steps of every recipe of the week into one Sunday guide.
+ *  plan: 7 day objects {slot: {recipe, variants}} (Sunday..Saturday).
+ *  Servings = times the recipe is eaten in the week. Versions of the same recipe share identical
+ *  steps (one pot); steps that differ between versions stay separate. Durations are kept up to
+ *  cook_servings; beyond that active minutes scale by sqrt(servings / cook_servings).
+ *  Returns {evening, timeline, total, eveningTotal, portions, warnings}. */
+export function weekBatchGuide(plan, prefs = {}, opts = {}) {
+  const db = getDb(opts);
+  const days = Array.isArray(plan) ? plan : plan.days;
+  const groups = new Map();   // rid -> Map(vkey -> {variants, servings, days})
+  days.forEach((day, di) => {
+    for (const slot of SLOTS) {
+      const m = day[slot];
+      if (!m) continue;
+      const r = db.recipes[m.recipe];
+      if (!r) throw new Error(`unknown recipe ${m.recipe}`);
+      if (!groups.has(r.id)) groups.set(r.id, new Map());
+      const g = groups.get(r.id), key = (m.variants || []).join("+");
+      if (!g.has(key)) g.set(key, { variants: m.variants || [], servings: 0, days: [] });
+      const e = g.get(key); e.days.push({ day: di, slot });
+      // portions re-made on the mid-week top-up are not cooked on the batch day
+      if (keepsOk(r, dayOffset(di, prefs), prefs) !== "top_up") e.servings += 1;
+    }
+  });
+  const all = [], portions = [], warnings = [], topUp = [];
+  for (const [rid, vers] of groups) {
+    const r = db.recipes[rid];
+    const nodes = [], bySig = new Map(), idCount = {};
+    const perVersion = [];
+    for (const [, v] of vers) {
+      if (!v.servings) continue;              // every portion of this version comes from the top-up
+      const ck = `${rid}|${v.variants.join("+")}|${prefs.gluten_free ? 1 : 0}`;
+      let res = opts.cache && opts.cache.get(ck);
+      if (!res) {
+        res = resolve(r, v.variants, { glutenFree: !!prefs.gluten_free, db });
+        if (opts.cache) opts.cache.set(ck, res);
+      }
+      const { steps } = res;
+      const bs = steps.filter((s) => s.phase === "batch");
+      const idmap = {};
+      for (const s of bs) {
+        const sig = JSON.stringify(s);
+        let node = bySig.get(sig);
+        if (!node) {
+          idCount[s.id] = (idCount[s.id] || 0) + 1;
+          const nid = `${rid}:${s.id}` + (idCount[s.id] > 1 ? `~${idCount[s.id]}` : "");
+          node = { nid, step: s, servings: 0, links: [] };
+          bySig.set(sig, node); nodes.push(node);
+        }
+        node.servings += v.servings;
+        idmap[s.id] = node.nid;
+        node.links.push({ idmapRef: idmap, after: s.after || [] });
+      }
+      perVersion.push({ v, bs });
+    }
+    if (r.batch === "fresh" || (!nodes.length && ![...vers.values()].some((v) => v.days.length))) continue;
+    const cs = r.cook_servings || 1;
+    for (const n of nodes) {
+      const after = new Set();
+      for (const l of n.links) for (const d of l.after) if (l.idmapRef[d]) after.add(l.idmapRef[d]);
+      const s = { ...n.step, id: n.nid, after: [...after], recipe: rid, step_id: n.step.id, servings: n.servings };
+      if (n.servings > cs) s.active = round10((s.active || 0) * Math.sqrt(n.servings / cs));
+      all.push(s);
+    }
+    // portioning: from day 5 (offset >= 4) to the freezer
+    const eaten = [];
+    for (const [, v] of vers) for (const e of v.days) eaten.push(e);
+    eaten.sort((a, b) => a.day - b.day);
+    const fridge = [], freezer = [], topped = [];
+    for (const e of eaten) {
+      const off = dayOffset(e.day, prefs);
+      const label = { day: DAYS[e.day], slot: e.slot };
+      const k = keepsOk(r, off, prefs);
+      if (k === "freezer") freezer.push(label);
+      else if (k === "top_up") topped.push(label);
+      else fridge.push(label);
+      if (!k) {
+        warnings.push(`${rid}: eaten on ${DAYS[e.day]} (${off} days after the batch) but keeps ${r.keeps_days} days and does not freeze`);
+      }
+    }
+    portions.push({ recipe: rid, name: r.name, servings: eaten.length, fridge, freezer, top_up: topped });
+    if (topped.length) {
+      const v0 = [...vers.values()][0];
+      const st = resolve(r, v0.variants, { glutenFree: !!prefs.gluten_free, db }).steps.filter((s) => s.phase === "batch");
+      topUp.push(...st.map((s) => ({ recipe: rid, step: s.id, text: s.text, active: s.active || 0, servings: topped.length })));
+    }
+  }
+  const { evening, main } = splitPhase(all, "batch");
+  const sm = main.length ? schedule(main) : { items: [], total: 0 };
+  const se = evening.length ? schedule(evening) : { items: [], total: 0 };
+  const fmt = (o) => ({ start: o.start, end: o.end, recipe: o.recipe, step: o.step_id, text: o.text,
+    line: renderLine(o), meanwhile: o.meanwhile, active: o.active || 0, passive: o.passive || 0,
+    equip: o.equip || null, servings: o.servings });
+  return { evening: se.items.map(fmt), eveningTotal: se.total, timeline: sm.items.map(fmt), total: sm.total,
+    portions, warnings, topUp: topUp.length ? { day: prefs.midweek_top_up, steps: topUp } : null };
+}
+
+/** Days between the batch day and day index d (0 = Sunday) of the plan week. */
+export function dayOffset(d, prefs = {}) {
+  const b = Math.max(0, DAYS.indexOf(prefs.batch_day || "sunday"));
+  return (d - b + 7) % 7;
+}
+
+/** A recipe's batch part is tiny enough to redo on the mid-week top-up evening: at most
+ *  TOP_UP_MAX_ACTIVE hands-on minutes, no equipment and no waiting time (mixing a dip, filling jars). */
+export const TOP_UP_MAX_ACTIVE = 10;
+export function topUpEligible(r) {
+  const bs = r.steps.filter((s) => s.phase === "batch");
+  if (!bs.length) return false;
+  const act = bs.reduce((n, s) => n + (s.active || 0), 0);
+  return act <= TOP_UP_MAX_ACTIVE && bs.every((s) => !s.equip && !(s.passive > 0) && !s.overnight);
+}
+
+/** Storage of a batch portion eaten `off` days after the batch day:
+ *  "fridge" | "freezer" | "top_up" (re-made on prefs.midweek_top_up) | null (not allowed).
+ *  Fresh recipes are always "fridge" (nothing is stored). Portions eaten from day 5 (Thursday when the
+ *  batch day is Sunday, offset >= FREEZE_FROM_OFFSET) of a freezable recipe go to the freezer. */
+export function keepsOk(r, off, prefs = {}) {
+  if (r.batch === "fresh") return "fridge";
+  if (r.freezes) return off >= FREEZE_FROM_OFFSET ? "freezer" : "fridge";
+  const keeps = r.keeps_days == null ? 99 : r.keeps_days;
+  if (off <= keeps) return "fridge";
+  if (prefs.midweek_top_up && topUpEligible(r)) {
+    const t = dayOffset(DAYS.indexOf(prefs.midweek_top_up), prefs);
+    if (t > 0 && off > t && off - t <= keeps) return "top_up";
+  }
+  return null;
+}
+
+/** True when no two hands-on parts overlap in a scheduled list. */
+export function handsOnOverlaps(items) {
+  const parts = items.filter((o) => (o.active || 0) > 0).map((o) => [o.start, o.start + o.active, o.id || o.step]);
+  parts.sort((a, b) => a[0] - b[0]);
+  const bad = [];
+  for (let i = 1; i < parts.length; i++) if (parts[i][0] < parts[i - 1][1] - 1e-9) bad.push([parts[i - 1][2], parts[i][2]]);
+  return bad;
+}

@@ -1,0 +1,188 @@
+# How the meal-plan generator works
+
+Plain-English notes for the site owner. Code: `assets/engine/engine.js` (recipes, versions, Sunday
+guide) and `assets/engine/generator.js` (the weekly plan). Both are plain JavaScript modules that
+run in the browser and in node, with no dependencies. Tests: `node tests/engine.test.mjs`.
+
+The engine reads the recipe-database snapshot `data/recipes.json` (written by
+`tools/supabase_sync.py --snapshot`) and computes exactly what the Python builder
+`tools/recipes_build.py` computes. The tests check this for every recipe and every version: macros,
+batch and meal-time minutes, and the full step-by-step schedule.
+
+## 1. What a user tells us (preferences)
+
+| field | meaning | default |
+|---|---|---|
+| `cuisines` | cuisines to cook from (empty = all) | all |
+| `diet` | `omnivore`, `pescatarian`, `vegetarian` or `vegan` | omnivore |
+| `gluten_free` | every gluten ingredient is swapped for its gluten-free alternative (`gf_alt`) | false |
+| `pork`, `alcohol` | allow the pork / wine add-on versions | false |
+| `mild_dinners` | dinners must not be spicy | false |
+| `avoid` | ingredient ids or flags never to use (e.g. `pasta`, `nuts`) | none |
+| `meals` | which meals to plan: `breakfast`, `lunch`, `snack`, `dinner` | all four |
+| `batch_day` | the cooking day (the week runs Sunday..Saturday) | sunday |
+| `midweek_top_up` | an evening for a 5-minute top-up (see section 4) | none |
+| `kcal_target`, `kcal_tolerance` | every day must land within target ± tolerance | 1800, 7 % |
+| `protein_min_g` | daily protein floor | sum of the per-meal minimum every recipe meets (22 g breakfast, 33 g lunch/dinner, 8 g snack) |
+| `eggs_per_week_max` | weekly egg cap (one egg = 55 g) | none |
+| `protein_style` | `classic` (the dish as written) or `high_protein` (the richest-in-protein version) | classic |
+| `liked`, `disliked` | recipe ids to favour / never suggest | none |
+| `max_repeats` | most times one dish may appear in a meal slot per week | 2 per slot |
+| `pins` | weekday pins, e.g. "Tuesday dinner = my tofu dish" (section 3) | none |
+
+## 2. Which version of a dish a user gets
+
+Every recipe has a default version plus variants: diet variants (vegan, vegetarian, pescatarian,
+meat) and add-ons (`spice` = mild version, `alcohol`, `pork`, `other` such as the `summer` swap).
+`pickVersion(recipe, prefs, slot)` decides, always in this order:
+
+1. **Diet version.** Take the default and each diet variant; drop every version that contains
+   something the user can't eat (diet, pork, alcohol, avoided ingredients, gluten after the
+   automatic swap). Among the rest, take the user's own diet first, then the next stricter one: a
+   vegetarian gets a vegetarian version if there is one, else a vegan one; an omnivore gets the
+   default. Inside that group: `classic` takes the default if it is there, else the first variant;
+   `high_protein` takes the version with the most protein.
+2. **Add-ons, on top, in data order:** the `spice` ("mild") variant for a dinner when
+   `mild_dinners` is on and the dish is spicy; the variant named after the season (`summer`) in that
+   season; the alcohol add-on if alcohol is allowed; the pork add-on if pork is allowed and the
+   version is a meat one. An add-on that would break a restriction is skipped.
+3. **Dinner check.** A dish that is still spicy at dinner for a `mild_dinners` user is not offered
+   at dinner (it stays a lunch).
+
+Worked example (Ayoub: vegetarian, high protein, mild dinners, winter):
+
+* *Chorba frik* (default with lamb, spicy) at **dinner** -> `[veg, mild]`: the default is
+  omnivore so it is out; `veg` is the only vegetarian version; then the `mild` add-on because the
+  dish is spicy and it's a dinner. 557 kcal, 43.8 g protein. At **lunch** the same dish is `[veg]`.
+* *Ojja with spinach*: the default (3 eggs, 35.8 g protein) and `veg` (2 eggs + tofu, 47 g) are
+  both vegetarian; high protein picks `veg`.
+* *Express couscous* has no vegetarian variant, so he gets the vegan one, `vg`.
+* *Tofu & egg scramble* in summer -> `[summer]` (peppers and fresh tomato instead of spinach).
+
+## 3. How the week is generated
+
+`generateWeek(snapshot, prefs, season, seed)` returns 7 days, Sunday..Saturday, each with the
+user's meals as `{recipe, variants}`.
+
+**Candidates.** For every meal slot: the recipes of the chosen cuisines that are written for that
+slot (or list it in `also_slots`), are in season (`all` or this season), are not disliked, have a
+version for this user (section 2), and could fit the egg cap on their own.
+
+**Hard rules (never broken).**
+* season, diet, gluten, pork/alcohol, avoided ingredients, mild dinners (through the version);
+* storage: a batch dish eaten more than `keeps_days` after the batch day must freeze (then the
+  portions eaten from Thursday go to the freezer on Sunday), or be re-made on the top-up evening;
+* eggs per week <= `eggs_per_week_max`;
+* every day within `kcal_target` ± 7 % and above the protein floor;
+* a dish at most `max_repeats` times in one slot (default 2). When a slot simply has too few
+  dishes to fill 7 days (two breakfasts, say) the cap rises to what is needed (2 dishes -> 4 each);
+* never the same dish twice on one day;
+* pins.
+
+**Soft score (lower is better).** Among the weeks that pass the rules, the generator prefers the
+one with the lowest score. Points, roughly "minutes of the user's life":
+
+| term | points |
+|---|---|
+| Sunday batch timeline (all dishes scheduled together, section 4) | 1 per minute |
+| shared Sunday work: a cooked base (grain, legume, tofu...) used by several dishes | -6 per extra dish |
+| distinct fresh produce to buy | 3 each |
+| hands-on minutes at meal time | 1 per minute (0.3 on the batch day) |
+| the same dish again in the same slot | 30 per extra lunch/dinner, 2 per extra breakfast/snack |
+| the same dish in both lunch and dinner | 4 per extra serving |
+| the same dish on two consecutive days in a slot | 12 |
+| two servings of a dish less than 3 days apart | 5 per missing day |
+| a batch portion waiting in the fridge | 2 per day (a frozen one counts 1) |
+| a liked dish | -8 per meal |
+| distance of each day from the kcal target | 0.5 per % |
+| uneven mix of the chosen cuisines | 6 x variance |
+| seeded jitter (only breaks ties; same seed = same week) | 0..0.5 per meal |
+
+**Search.** The week is filled day by day, meals in the user's order; each cell takes the candidate
+that gives the lowest score so far. Before accepting a candidate it checks that the rest of that
+day can still reach the kcal/protein window, and that the remaining days of that slot can still all
+be filled with the caps and storage rules (a small matching). If a choice leads to a dead end the
+search backs up and tries the next candidate. Then it improves the finished week by hill climbing:
+replace one meal, or swap two days of one slot, whenever that lowers the score, until nothing
+helps. Everything is deterministic: the same preferences, season and seed always give the same week.
+
+**Pins.** `{"day": "tuesday", "slot": "dinner", "recipe": ["tn_tofu_broccoli", "tn_tofu_courgette"]}`
+fixes a meal. A pin may list alternatives (typically the winter and the summer version of the same
+idea); the first one in season applies, and a pin with nothing in season sleeps until its season.
+
+## 4. The Sunday guide
+
+`weekBatchGuide(plan, prefs)` turns the week into one cooking session.
+
+1. **Collect.** For every batch dish of the week, its batch-phase steps, with the number of
+   servings = times it is eaten that week. Two versions of one dish share every identical step
+   (one pot); steps that differ stay separate. Step ids get the recipe id in front
+   (`tn_chorba_frik:s5`) so dishes don't clash.
+2. **Scale.** Step times are written for `cook_servings` (4 for batch dishes). Up to that, times
+   are unchanged; beyond it, hands-on minutes grow with the square root (8 servings of a 10-minute
+   chopping step = 14.1 min). Waiting times never change.
+3. **Schedule** with the same scheduler as a single recipe:
+   * one cook. **Hands-on** minutes (`active`: chopping, frying, stirring) never overlap.
+     **Background** minutes (`passive`: simmering, roasting, soaking, cooling) run on their own after
+     the hands-on part, while the cook does something else;
+   * **equipment** limits background work: 4 hob burners, 1 microwave, 1 oven at one temperature at
+     a time with at most 2 dishes in it;
+   * **priority**: when several steps are ready, the one with the longest chain still behind it
+     goes first, so long simmers and roasts start early;
+   * a step with 0 hands-on minutes (preheating) can start even while the cook is busy, and it does
+     not make the cook free earlier;
+   * **preheat just in time**: after scheduling, a preheat is moved later so that it ends exactly
+     when the dish goes in;
+   * "**Meanwhile,**" is added once per background job, to the first hands-on step that starts
+     while it runs (computed after the preheat shift).
+4. **Evening before.** Overnight steps (soaking pulses, overnight oat jars) form a separate "the
+   evening before" list and never count in Sunday's time.
+5. **Storage.** For each dish: which portions stay in the fridge and which go to the **freezer**
+   (portions eaten from Thursday on, when the dish freezes). With `midweek_top_up`, dishes whose
+   whole Sunday part is tiny (<= 10 hands-on minutes, no equipment, no waiting: a dip, the dry mix
+   of the oat jars) are re-made that evening for the portions eaten after it, so they don't break
+   their fridge life; those portions are not cooked on Sunday.
+
+It returns the evening-before list, the Sunday timeline (start, end, text, recipe, "Meanwhile"),
+the total minutes, the per-dish fridge/freezer/top-up portions and any storage warning.
+
+**Worked example: Ayoub's winter week.** 10 batch dishes; Sunday takes **158 minutes** (summer:
+147). Excerpt:
+
+```
+[  0- 10] chorba    Dice the onion, celery and part of the carrots ... and crush the garlic.
+[ 10- 15] chorba    Soften the diced vegetables, leek and garlic in the oil ... (hob)
+[ 21- 29] salad     Peel and dice the butternut and toss it with the frozen cauliflower ...
+[ 37- 47] salad     Preheat the oven to 220 °C.              <- shifted to end as the tray goes in
+[ 38- 71] chorba    Rinse the lentils and add them with the bulgur ... simmer (3 min + 30 min)
+[ 41- 45] couscous  Meanwhile, fry the onion in half the oil ...   <- chorba simmers meanwhile
+[ 47- 78] salad     Roast, turning once ... (oven 220 °C)
+[ 69- 79] tajine    Preheat the oven to 180 °C.              <- only once the 220 °C roast is out
+[ 79-105] tajine    Meanwhile, pour into a small oiled dish and bake until set.
+```
+
+Chorba is eaten 3 times (Sunday dinner, Wednesday lunch, Saturday dinner): the Saturday portion
+goes to the freezer. The dip and the oat-jar dry mix are made on Sunday for Monday-Thursday and
+again on Wednesday evening (2 steps, 7 minutes) for Friday and Saturday.
+
+## 5. The test user (test_ayoub)
+
+`tools/recipes/test_users/test_ayoub.json` holds the live hand-made Tunisian plan (winter and
+summer, mapped to the database ids and versions) and the preferences that reproduce it; each field
+is explained in its `_doc` block. The generator reproduces both seasons exactly, every version
+included. The generic rules alone get every version right but pick a slightly different set of
+repeated dishes and arrange many lunches and dinners differently, with the same or a better score: the hand plan follows a weekday rhythm
+(tofu dish on Tuesday, tajine on Wednesday, the two salads on Tuesday and Thursday, chorba / lentil
+stew on Sunday and Saturday...) that no generic rule implies. That rhythm is written as 13 weekday
+pins (11 of them list the winter and the summer dish, so they fix 24 of the 56 meals). Everything
+else (breakfast and snack alternation, the other lunches and dinners, every version) comes from
+the generic rules.
+
+## 6. Limits
+
+* The score weights were set by hand; other sensible weights give other, equally valid weeks.
+* Portions are fixed per recipe (no portion scaling), so `kcal_target` has to suit the chosen
+  meals: roughly 1,500-2,100 kcal for four meals, 1,050-1,350 for lunch + dinner.
+* Identical steps of different dishes (toasting pumpkin seeds for several dishes) are not merged.
+* The search is a heuristic (best-first with backtracking, then hill climbing): it always returns
+  a valid week when it finds one within its budget, but not necessarily the best possible one.

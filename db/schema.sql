@@ -52,6 +52,9 @@ create table if not exists step (
   equip       text,                              -- hob | micro | oven:<C>
   overnight   boolean not null default false,    -- done the evening before; never counted in Sunday/meal time
   after       text[] not null default '{}',      -- real dependencies (step ids)
+  end_text    text,                              -- spoken when the background part ends (voice cooking mode)
+  doneness    boolean not null default false,    -- end judged by a look/feel cue: the app offers +2/+5 min
+  checks      jsonb not null default '[]',       -- reminders during the wait: [{at: 0.5 | every: 7, text}]
   primary key (recipe_id, id)
 );
 
@@ -74,6 +77,7 @@ create table if not exists recipe_macro (
 );
 
 -- translations of every user-facing text: key like r.<recipe>.name / r.<recipe>.desc / r.<recipe>.s.<step>
+-- / r.<recipe>.s.<step>.end / r.<recipe>.s.<step>.check.<n> (same under .v.<variant>.)
 -- / r.<recipe>.v.<variant>.label / r.<recipe>.v.<variant>.s.<step> / i.<ingredient>; lang en|fr|ar
 create table if not exists text_i18n (
   key  text not null,

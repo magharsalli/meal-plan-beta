@@ -42,6 +42,18 @@ def load_all():
     return ING, datas
 
 
+def voice_texts(key, s):
+    """English rows for a step's text, its end-of-wait sentence and its wait reminders."""
+    out = []
+    if s.get("text"):
+        out.append(dict(key=key, lang="en", text=s["text"]))
+    if s.get("end_text"):
+        out.append(dict(key=f"{key}.end", lang="en", text=s["end_text"]))
+    for n, c in enumerate(s.get("checks", [])):
+        out.append(dict(key=f"{key}.check.{n}", lang="en", text=c["text"]))
+    return out
+
+
 def tables():
     ING, datas = load_all()
     T = {k: [] for k in ("cuisine", "ingredient", "recipe", "recipe_ingredient", "step", "variant", "recipe_macro", "text_i18n", "meta")}
@@ -65,8 +77,10 @@ def tables():
             for n, s in enumerate(r["steps"]):
                 T["step"].append(dict(recipe_id=r["id"], id=s["id"], pos=n, phase=s["phase"], text=s["text"],
                                       active_min=s["active"], passive_min=s["passive"], equip=s.get("equip"),
-                                      overnight=bool(s.get("overnight")), after=s.get("after", [])))
-                T["text_i18n"].append(dict(key=f"r.{r['id']}.s.{s['id']}", lang="en", text=s["text"]))
+                                      overnight=bool(s.get("overnight")), after=s.get("after", []),
+                                      end_text=s.get("end_text"), doneness=bool(s.get("doneness")),
+                                      checks=s.get("checks", [])))
+                T["text_i18n"] += voice_texts(f"r.{r['id']}.s.{s['id']}", s)
             for vid in [None] + [v["id"] for v in r.get("variants", [])]:
                 vi, vs = rb.resolve(r, vid)
                 m = rb.macros(vi, ING)
@@ -81,10 +95,9 @@ def tables():
                                              diet=rb.diet_of(vi, ING)[0], spec=spec))
                     T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.label", lang="en", text=v.get("label", "")))
                     for sid, o in v.get("steps", {}).items():
-                        if o.get("text"):
-                            T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.s.{sid}", lang="en", text=o["text"]))
+                        T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.s.{sid}", o)
                     for s in v.get("add_steps", []):
-                        T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.s.{s['id']}", lang="en", text=s["text"]))
+                        T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.s.{s['id']}", s)
     # translations kept next to the sources: tools/recipes/i18n/<lang>.json  {key: text}
     for lang in ("fr", "ar"):
         p = os.path.join(rb.RDIR, "i18n", f"{lang}.json")
