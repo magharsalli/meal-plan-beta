@@ -70,7 +70,9 @@
      "text": "Whisk the chickpea flour with the turmeric, cumin, half the salt and enough water for a pouring batter, then let it rest.",
      "active": 2,
      "passive": 5,
-     "after": []
+     "after": [],
+     "end_text": "The batter has rested: stir in the onion, tomato, ginger and coriander.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -186,7 +188,9 @@
      "text": "Rinse the poha in a sieve under cold water until just soft, then leave it to drain and swell.",
      "active": 1,
      "passive": 5,
-     "after": []
+     "after": [],
+     "end_text": "The poha has drained and swelled: it's ready to fold in.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -216,7 +220,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The peas are cooked: fold in the poha.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -252,7 +258,9 @@
      },
      "steps": {
       "s4": {
-       "text": "Add the edamame, turmeric and salt, cover and cook on low."
+       "text": "Add the edamame, turmeric and salt, cover and cook on low.",
+       "end_text": "The edamame are cooked: fold in the poha.",
+       "doneness": false
       },
       "s5": {
        "text": "Fold in the poha and heat through, then finish with the lemon juice and coriander. Serve with the soy yogurt."
@@ -314,7 +322,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -344,6 +354,14 @@
      "after": [
       "s1",
       "s3"
+     ],
+     "end_text": "Check the chickpeas: they should be crisp and golden.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Shake the chickpea tray."
+      }
      ]
     },
     {
@@ -354,7 +372,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The chickpeas have cooled: divide them between airtight jars.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -539,7 +559,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -547,7 +569,9 @@
      "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
      "active": 2,
      "passive": 10,
-     "after": []
+     "after": [],
+     "end_text": "The soy mince has soaked: squeeze it dry.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -578,6 +602,14 @@
      "after": [
       "s2",
       "s4"
+     ],
+     "end_text": "Check the chana masala: it should be thick. Then stir in the garam masala.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Crush a few chickpeas against the pan."
+      }
      ]
     },
     {
@@ -589,7 +621,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "The curry has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -600,6 +634,14 @@
      "equip": "micro",
      "after": [
       "s6"
+     ],
+     "end_text": "Check the curry: it should be piping hot. Top it with coriander.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the curry."
+      }
      ]
     }
    ],
@@ -705,7 +747,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -713,7 +757,9 @@
      "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
      "active": 2,
      "passive": 10,
-     "after": []
+     "after": [],
+     "end_text": "The soy mince has soaked: squeeze it dry.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -744,6 +790,14 @@
      "after": [
       "s2",
       "s4"
+     ],
+     "end_text": "Check the rajma: it should be creamy. Then stir in the garam masala and fenugreek.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Mash some beans against the pan."
+      }
      ]
     },
     {
@@ -755,7 +809,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "The rajma has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -766,6 +822,14 @@
      "equip": "micro",
      "after": [
       "s6"
+     ],
+     "end_text": "Check the rajma: it should be piping hot. Top it with coriander.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the rajma."
+      }
      ]
     }
    ],
@@ -870,7 +934,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -878,7 +944,9 @@
      "text": "Cut the chicken into chunks and mix with the yogurt, half the garam masala, the paprika and half the salt. Leave to marinate in the fridge.",
      "active": 4,
      "passive": 30,
-     "after": []
+     "after": [],
+     "end_text": "The chicken has marinated: sear it.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -908,7 +976,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the sauce: when it's thick, blend it smooth.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -931,7 +1001,9 @@
      "after": [
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be cooked through.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -942,7 +1014,9 @@
      "after": [
       "s1",
       "s7"
-     ]
+     ],
+     "end_text": "The curry has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -953,6 +1027,14 @@
      "equip": "micro",
      "after": [
       "s8"
+     ],
+     "end_text": "Check the curry: it should be piping hot. Scatter with coriander.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the curry."
+      }
      ]
     }
    ],
@@ -984,14 +1066,18 @@
      "steps": {
       "s2": {
        "text": "Press the tofu dry, cut it into cubes and mix with the soy yogurt, half the garam masala, the paprika and half the salt. Leave to marinate.",
-       "passive": 20
+       "passive": 20,
+       "end_text": "The tofu has marinated: sear it.",
+       "doneness": false
       },
       "s6": {
        "text": "Sear the marinated tofu in the rest of the oil in a very hot pan until golden at the edges."
       },
       "s7": {
        "text": "Add the tofu, peppers and drained chickpeas to the sauce with the fenugreek leaves and the rest of the garam masala, and simmer on low for the flavours to blend.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "The tofu curry has simmered: take it off the heat.",
+       "doneness": false
       }
      }
     },
@@ -1023,14 +1109,18 @@
      "steps": {
       "s2": {
        "text": "Cut the paneer into cubes and mix with a quarter of the yogurt, half the garam masala, the paprika and half the salt. Leave to marinate in the fridge.",
-       "passive": 20
+       "passive": 20,
+       "end_text": "The paneer has marinated: sear it.",
+       "doneness": false
       },
       "s6": {
        "text": "Sear the marinated paneer in the rest of the oil in a very hot pan until golden at the edges."
       },
       "s7": {
        "text": "Add the paneer and peppers to the sauce with the fenugreek leaves and the rest of the garam masala, simmer on low, then take off the heat and stir in the rest of the yogurt.",
-       "passive": 8
+       "passive": 8,
+       "end_text": "The paneer curry has simmered: take it off the heat and stir in the rest of the yogurt.",
+       "doneness": false
       }
      }
     },
@@ -1052,14 +1142,20 @@
      ],
      "steps": {
       "s5": {
-       "text": "Add the tomatoes, half the paprika and the rest of the salt and simmer on low until thick, then blend smooth."
+       "text": "Add the tomatoes, half the paprika and the rest of the salt and simmer on low until thick, then blend smooth.",
+       "end_text": "Check the sauce: when it's thick, blend it smooth.",
+       "doneness": true
       },
       "s7": {
        "text": "Add the peppers to the sauce with the cream, the fenugreek leaves and half the garam masala, and simmer on low until the peppers are soft.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "Check the peppers: they should be soft.",
+       "doneness": true
       },
       "s8": {
-       "text": "Let cool, then divide the sauce and rice between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then divide the sauce and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The sauce has cooled: divide it and the rice between boxes.",
+       "doneness": false
       },
       "s9": {
        "text": "Reheat the sauce in a small pan until bubbling, add the prawns and simmer until pink and just cooked. Warm the rice in the microwave and scatter with coriander.",
@@ -1069,7 +1165,10 @@
        "after": [
         "s8",
         "v1"
-       ]
+       ],
+       "end_text": "Check the prawns: they should be pink and just cooked. Warm the rice now.",
+       "doneness": true,
+       "checks": []
       }
      },
      "add_steps": [
@@ -1177,7 +1276,9 @@
      "text": "Mix the chicken pieces with the yogurt, half the garam masala, the turmeric, grated garlic and ginger and half the salt. Leave to marinate in the fridge.",
      "active": 5,
      "passive": 30,
-     "after": []
+     "after": [],
+     "end_text": "The chicken has marinated: add it to the onions.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1185,7 +1286,9 @@
      "text": "Rinse the rice until the water runs clear, then leave it to soak in cold water.",
      "active": 2,
      "passive": 20,
-     "after": []
+     "after": [],
+     "end_text": "The rice has soaked: drain it.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -1216,7 +1319,9 @@
      "after": [
       "s1",
       "s4"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be just cooked.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1227,7 +1332,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the rice: when it's three-quarters cooked, drain it.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -1239,7 +1346,9 @@
      "after": [
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "The biryani has steamed: mix it gently.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1249,7 +1358,9 @@
      "passive": 20,
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The biryani has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -1260,6 +1371,14 @@
      "equip": "micro",
      "after": [
       "s8"
+     ],
+     "end_text": "Check the biryani: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Fluff the biryani."
+      }
      ]
     }
    ],
@@ -1286,14 +1405,20 @@
       "s1": {
        "text": "Soak the soy chunks in boiling water, squeeze them dry, then mix with the soy yogurt, half the garam masala, the turmeric, grated garlic and ginger and half the salt. Leave to marinate.",
        "active": 6,
-       "passive": 30
+       "passive": 30,
+       "end_text": "The soy chunks have marinated: add them to the onions.",
+       "doneness": false
       },
       "s5": {
        "text": "Add the marinated soy chunks to the onions in the pan and cook on low, covered, with a splash of water.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "The soy chunks have cooked: layer the biryani.",
+       "doneness": false
       },
       "s7": {
-       "text": "Scatter the peas and carrot over the soy chunks, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat."
+       "text": "Scatter the peas and carrot over the soy chunks, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat.",
+       "end_text": "The biryani has steamed: mix it gently.",
+       "doneness": false
       }
      }
     },
@@ -1324,18 +1449,27 @@
        "text": "Boil the eggs for 9 minutes, cool them in cold water, then peel and halve.",
        "active": 3,
        "passive": 15,
-       "equip": "hob"
+       "equip": "hob",
+       "end_text": "The eggs are cooked and cooled: peel and halve them.",
+       "doneness": false
       },
       "s5": {
        "text": "Stir a third of the yogurt, half the garam masala, the turmeric, grated garlic and ginger, the drained chickpeas and half the salt into the onions, cook gently for a few minutes, then nestle in the eggs.",
        "active": 4,
-       "passive": 5
+       "passive": 5,
+       "end_text": "The masala has cooked: nestle in the eggs.",
+       "doneness": false
       },
       "s7": {
-       "text": "Scatter the peas and carrot over the egg masala, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat."
+       "text": "Scatter the peas and carrot over the egg masala, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat.",
+       "end_text": "The biryani has steamed: mix it gently.",
+       "doneness": false
       },
       "s9": {
-       "text": "Sprinkle a box with a spoon of water and reheat in the microwave until piping hot. Serve with the rest of the yogurt."
+       "text": "Sprinkle a box with a spoon of water and reheat in the microwave until piping hot. Serve with the rest of the yogurt.",
+       "end_text": "Check the biryani: it should be piping hot. Serve it with the rest of the yogurt.",
+       "doneness": true,
+       "checks": []
       }
      }
     },
@@ -1368,10 +1502,14 @@
       "s5": {
        "text": "Stir the yogurt, half the garam masala, the turmeric, grated garlic and ginger, the drained chickpeas and half the salt into the onions and cook gently until thick.",
        "active": 4,
-       "passive": 5
+       "passive": 5,
+       "end_text": "Check the masala: it should be thick.",
+       "doneness": true
       },
       "s7": {
-       "text": "Scatter the peas and carrot over the masala, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the reserved onions and all but a pinch of the remaining garam masala. Cover tightly and steam on the lowest heat."
+       "text": "Scatter the peas and carrot over the masala, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the reserved onions and all but a pinch of the remaining garam masala. Cover tightly and steam on the lowest heat.",
+       "end_text": "The biryani has steamed: mix it gently.",
+       "doneness": false
       }
      },
      "add_steps": [
@@ -1481,7 +1619,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:220",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 220 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1501,6 +1641,14 @@
      "after": [
       "s1",
       "s2"
+     ],
+     "end_text": "Check the vegetables and tofu: they should be golden at the edges.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the vegetables and tofu."
+      }
      ]
     },
     {
@@ -1531,7 +1679,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the masala: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -1553,7 +1703,9 @@
      "passive": 20,
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The aloo gobi has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -1564,7 +1716,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the curry: it should be piping hot. Scatter the coriander over.",
+     "doneness": true
     }
    ],
    "variants": [],
@@ -1661,7 +1815,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -1702,7 +1858,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the lamb: it should be tender. Then stir in the peas and garam masala.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1713,7 +1871,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the keema: the peas should be tender and the keema thick.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -1724,7 +1884,9 @@
      "after": [
       "s1",
       "s6"
-     ]
+     ],
+     "end_text": "The keema has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1735,6 +1897,14 @@
      "equip": "micro",
      "after": [
       "s7"
+     ],
+     "end_text": "Check the keema: it should be piping hot. Top it with coriander.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the keema."
+      }
      ]
     }
    ],
@@ -1767,11 +1937,15 @@
       "s4": {
        "text": "Soak the soy mince in boiling water, squeeze it dry, then add it to the onions and fry over high heat until it starts to brown. Stir in the cumin, ground coriander and turmeric.",
        "active": 7,
-       "passive": 10
+       "passive": 10,
+       "end_text": "The soy mince has soaked: squeeze it dry and fry it with the onions.",
+       "doneness": false
       },
       "s5": {
        "text": "Add the tomatoes, soy yogurt, salt and a glass of water, cover and simmer on low for the flavours to blend.",
-       "passive": 12
+       "passive": 12,
+       "end_text": "The keema has simmered: stir in the peas and garam masala.",
+       "doneness": false
       }
      }
     }
@@ -1865,7 +2039,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:240",
-     "after": []
+     "after": [],
+     "end_text": "The grill is at 240 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1876,6 +2052,14 @@
      "equip": "oven:240",
      "after": [
       "s1"
+     ],
+     "end_text": "Check the aubergines: the skin should be black and the flesh collapsed.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the aubergines."
+      }
      ]
     },
     {
@@ -1885,7 +2069,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -1893,7 +2079,9 @@
      "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
      "active": 2,
      "passive": 10,
-     "after": []
+     "after": [],
+     "end_text": "The soy mince has soaked: squeeze it dry.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -1911,7 +2099,9 @@
      "passive": 10,
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The aubergines have cooled: peel them and mash the flesh.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -1935,7 +2125,9 @@
       "s4",
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "Check the bharta: it should be thick and smoky. Then add the garam masala.",
+     "doneness": true
     },
     {
      "id": "s9",
@@ -1946,7 +2138,9 @@
      "after": [
       "s3",
       "s8"
-     ]
+     ],
+     "end_text": "The bharta has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s10",
@@ -1957,6 +2151,14 @@
      "equip": "micro",
      "after": [
       "s9"
+     ],
+     "end_text": "Check the bharta: it should be piping hot. Scatter with coriander.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the bharta."
+      }
      ]
     }
    ],
@@ -2056,7 +2258,9 @@
      "text": "Rinse the chana dal and leave it to soak in plenty of cold water, then drain.",
      "active": 2,
      "passive": 60,
-     "after": []
+     "after": [],
+     "end_text": "The chana dal has soaked: drain it.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2067,7 +2271,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "Check the dal: it should be soft but holding its shape.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -2076,7 +2282,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -2084,7 +2292,9 @@
      "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
      "active": 2,
      "passive": 10,
-     "after": []
+     "after": [],
+     "end_text": "The soy mince has soaked: squeeze it dry.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -2116,7 +2326,9 @@
       "s2",
       "s4",
       "s6"
-     ]
+     ],
+     "end_text": "The dal has simmered: add the garam masala and lemon juice.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -2127,7 +2339,9 @@
      "after": [
       "s3",
       "s7"
-     ]
+     ],
+     "end_text": "The dal has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -2138,6 +2352,14 @@
      "equip": "micro",
      "after": [
       "s8"
+     ],
+     "end_text": "Check the dal: it should be piping hot. Top it with coriander.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the dal."
+      }
      ]
     }
    ],
@@ -2246,6 +2468,14 @@
      "after": [
       "s1",
       "s3"
+     ],
+     "end_text": "Check the dal: it should be creamy.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 5,
+       "text": "Give the dal a stir."
+      }
      ]
     },
     {
@@ -2256,7 +2486,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The dal has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -2267,7 +2499,9 @@
      "equip": "micro",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the dal: it should be bubbling.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -2399,7 +2633,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2429,7 +2665,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the spinach: it should be thawed and soft. Then blend it.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -2450,7 +2688,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "The saag has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -2471,7 +2711,9 @@
      "after": [
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "Check the saag: when it's bubbling, take it off the heat and stir in the yogurt.",
+     "doneness": true
     },
     {
      "id": "s9",
@@ -2483,7 +2725,9 @@
      "after": [
       "s6",
       "s8"
-     ]
+     ],
+     "end_text": "The rice is hot: serve it with the saag.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -2511,7 +2755,9 @@
        "active": 6
       },
       "s8": {
-       "text": "Add a portion of saag to the pan with a splash of water and heat until bubbling. Take off the heat and stir in the soy yogurt."
+       "text": "Add a portion of saag to the pan with a splash of water and heat until bubbling. Take off the heat and stir in the soy yogurt.",
+       "end_text": "Check the saag: when it's bubbling, take it off the heat and stir in the soy yogurt.",
+       "doneness": true
       }
      }
     }
@@ -2593,7 +2839,9 @@
      "text": "Rinse the moong dal and rice together and leave to soak in cold water, then drain.",
      "active": 2,
      "passive": 30,
-     "after": []
+     "after": [],
+     "end_text": "The dal and rice have soaked: drain them.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2624,6 +2872,14 @@
      "after": [
       "s1",
       "s3"
+     ],
+     "end_text": "Check the khichdi: it should be soft and porridge-like. Then stir in the peas and half the salt.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 7,
+       "text": "Give the khichdi a stir."
+      }
      ]
     },
     {
@@ -2634,7 +2890,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The khichdi has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -2645,6 +2903,14 @@
      "equip": "micro",
      "after": [
       "s5"
+     ],
+     "end_text": "Check the khichdi: it should be loose and bubbling.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the khichdi."
+      }
      ]
     },
     {
@@ -2780,7 +3046,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2810,7 +3078,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The gravy has simmered: blend it smooth.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -2821,7 +3091,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the peas: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2832,7 +3104,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "The gravy has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -2853,7 +3127,9 @@
      "after": [
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "Check the curry: when it's bubbling, take it off the heat and stir in the yogurt.",
+     "doneness": true
     },
     {
      "id": "s9",
@@ -2865,7 +3141,9 @@
      "after": [
       "s6",
       "s8"
-     ]
+     ],
+     "end_text": "The rice is hot: serve it with the curry.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -2893,7 +3171,9 @@
        "active": 6
       },
       "s8": {
-       "text": "Add a portion of gravy and heat until bubbling, then take off the heat and stir in the soy yogurt. Scatter with coriander."
+       "text": "Add a portion of gravy and heat until bubbling, then take off the heat and stir in the soy yogurt. Scatter with coriander.",
+       "end_text": "Check the curry: when it's bubbling, take it off the heat and stir in the soy yogurt.",
+       "doneness": true
       }
      }
     }
@@ -2988,7 +3268,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: when they're completely soft, whisk them smooth.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3007,7 +3289,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the vegetables: they should be just tender.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3019,7 +3303,9 @@
      "after": [
       "s1",
       "s3"
-     ]
+     ],
+     "end_text": "The sambar has simmered: take it off the heat.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -3029,7 +3315,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The sambar has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3040,7 +3328,9 @@
      "equip": "micro",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the sambar: it should be bubbling.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -3171,7 +3461,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the carrots: they should be just tender. Then stir in the peas and chickpeas.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3182,7 +3474,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the sabzi: it should be dry.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3192,7 +3486,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The sabzi has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3213,7 +3509,9 @@
      "after": [
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "Check the sabzi: it should be hot.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -3331,7 +3629,9 @@
      "active": 1,
      "passive": 5,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the sprouts: when they're just tender, spread them out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3537,7 +3837,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3556,7 +3858,9 @@
      "after": [
       "s1",
       "s2"
-     ]
+     ],
+     "end_text": "The boxes have cooled: close them and put them away.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -3565,7 +3869,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:240",
-     "after": []
+     "after": [],
+     "end_text": "The grill is at 240 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -3587,6 +3893,14 @@
      "after": [
       "s4",
       "s5"
+     ],
+     "end_text": "Check the chicken: it should be charred at the edges and cooked through.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the skewers."
+      }
      ]
     },
     {
@@ -3608,7 +3922,9 @@
       "s3",
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "The rice is hot: serve it with the skewers and raita.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -3635,14 +3951,24 @@
        "text": "Press the tofu dry and cut it into large cubes. Mix a third of the soy yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the tofu."
       },
       "s3": {
-       "text": "Divide the marinated tofu and the rice between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Divide the marinated tofu and the rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The boxes have cooled: close them and put them away.",
+       "doneness": false
       },
       "s5": {
        "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the tofu. Brush the vegetables with the oil."
       },
       "s6": {
        "text": "Grill the skewers on a lined tray, turning once, until the tofu is charred at the edges.",
-       "passive": 12
+       "passive": 12,
+       "end_text": "Check the tofu: it should be charred at the edges.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.5,
+         "text": "Turn the skewers."
+        }
+       ]
       },
       "s7": {
        "text": "Grate the cucumber into the rest of the soy yogurt with the chopped mint and the rest of the salt."
@@ -3670,14 +3996,24 @@
        "text": "Cut the paneer into large cubes. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the paneer."
       },
       "s3": {
-       "text": "Divide the marinated paneer and the rice between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Divide the marinated paneer and the rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The boxes have cooled: close them and put them away.",
+       "doneness": false
       },
       "s5": {
        "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the paneer. Brush the vegetables with the oil."
       },
       "s6": {
        "text": "Grill the skewers on a lined tray, turning once, until the paneer is charred at the edges.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "Check the paneer: it should be charred at the edges.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.5,
+         "text": "Turn the skewers."
+        }
+       ]
       },
       "s7": {
        "text": "Grate the cucumber into the rest of the yogurt with the chopped mint and the rest of the salt, then stir in the drained chickpeas with a pinch of cumin."
@@ -3701,13 +4037,17 @@
        "phase": "serve",
        "text": "Cut the fish into large chunks. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, coat the fish and leave it to marinate in the fridge.",
        "active": 5,
-       "passive": 15
+       "passive": 15,
+       "end_text": "The fish has marinated: thread the skewers.",
+       "doneness": false
       },
       "s3": {
        "text": "Divide the rice between boxes: fridge for the first 3 days, freezer for the rest.",
        "after": [
         "s1"
-       ]
+       ],
+       "end_text": "The rice boxes have cooled: close them and put them away.",
+       "doneness": false
       },
       "s5": {
        "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the fish. Brush the vegetables with the oil.",
@@ -3717,7 +4057,15 @@
       },
       "s6": {
        "text": "Grill the skewers on a lined tray, turning once, until the fish flakes.",
-       "passive": 9
+       "passive": 9,
+       "end_text": "Check the fish: it should flake.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.5,
+         "text": "Turn the skewers."
+        }
+       ]
       }
      }
     }
@@ -3809,7 +4157,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3839,7 +4189,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the sauce: it should be slightly thickened.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3851,7 +4203,9 @@
       "s1",
       "s2",
       "s4"
-     ]
+     ],
+     "end_text": "The sauce has cooled: divide the sauce, beans and rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3862,7 +4216,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the green beans: they should be nearly tender. Then add the fish.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -3873,7 +4229,9 @@
      "equip": "hob",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the fish: it should just flake.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -3885,7 +4243,9 @@
      "after": [
       "s5",
       "s7"
-     ]
+     ],
+     "end_text": "The rice is hot: serve it with the curry and coriander.",
+     "doneness": false
     }
    ],
    "variants": []
@@ -3984,7 +4344,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -4014,7 +4376,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be tender. Then take the pan off the heat.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -4025,7 +4389,9 @@
      "after": [
       "s1",
       "s4"
-     ]
+     ],
+     "end_text": "The korma has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -4034,7 +4400,9 @@
      "active": 1,
      "passive": 4,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the green beans: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -4045,7 +4413,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the korma: when it's bubbling, take it off the heat and stir in the yogurt.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -4058,7 +4428,9 @@
       "s5",
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "The rice is hot: serve it with the korma and beans.",
+     "doneness": false
     }
    ],
    "variants": []

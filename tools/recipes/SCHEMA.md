@@ -56,6 +56,31 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
   "the rest of the spices" are fine); temperatures in °C, doneness cues ("until golden"). Never write "meanwhile",
   "in the background", "while X": the scheduler orders steps and adds "Meanwhile," itself. Never mention
   foreground/background.
+- Voice cooking mode (the site reads steps aloud; hands-on steps wait for the cook to tap Done, and when only
+  background work is left it pauses with a countdown and speaks again when a background part ends):
+  ```json
+  {"id": "b5", "text": "Bake, turning halfway, until crisp and golden.", "active": 1, "passive": 25, "equip": "oven:200",
+   "end_text": "Check the falafel: they should be crisp and golden.", "doneness": true,
+   "checks": [{"at": 0.5, "text": "Turn the falafel."}]}
+  ```
+  - `end_text` (**required** on every step with `passive > 0` that is not `overnight`; optional on overnight steps,
+    e.g. "Next morning: drain the soaked chickpeas."): one short spoken sentence for the moment the background part
+    ends, naming the food and saying what to do now ("The farro is cooked: drain it.", "The stew has cooled: you can
+    box it."). A follow-up action at the end of the step text ("..., then drain") goes into `end_text`. When the end
+    is judged by a look/feel cue ("until golden / tender / set / piping hot"), phrase it as a check: "Check the
+    falafel: they should be crisp and golden." Preheats: "The oven is at 200 degrees and ready."
+  - `doneness` (boolean): `true` when the end is judged by a cue rather than the clock; the app then offers +2 / +5 min.
+  - `checks` (optional list): reminders spoken during the wait. `{"at": 0.5, "text": "Turn the falafel."}` = once,
+    at that fraction of the wait (strictly between 0 and 1: "halfway", "turning once", "shaking the tray halfway",
+    "stirring halfway", "add the broccoli for the last 4 minutes" of 9 = `at 0.55`). `{"every": 7, "text": "Give the
+    onions a stir."}` = repeated every N minutes (3 <= N < passive) for "stirring now and then / occasionally"; for
+    waits shorter than 6 min use one `{"at": 0.5}` instead. Each entry has exactly one of `at` / `every` plus a
+    non-empty `text`. Leave `checks` out when nothing needs doing during the wait.
+  - Short, natural spoken English; no gram quantities; never "meanwhile".
+  - Variants: a `steps` override that rewrites `text` must also give its own `end_text`/`doneness` (and `checks`, or
+    `"checks": []` to drop the default's reminders); `add_steps` with `passive > 0` carry them like any step. A
+    variant that only changes times inherits the default's fields, so its `every` must stay below the new passive.
+  - The validator checks these fields on every resolved version (default and each variant).
 - Food safety: fish and seafood are cooked at serve time (never batch-cooked) unless canned. Cooked rice is cooled
   fast (spread out) before the fridge. Batch boxes eaten from day 5 go to the freezer on Sunday; say so in the
   portioning step for batch recipes ("fridge for the first 3 days, freezer for the rest").

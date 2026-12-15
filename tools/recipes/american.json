@@ -69,7 +69,9 @@
      "passive": 10,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The batter has rested: you can start cooking the pancakes.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -90,7 +92,9 @@
      "passive": 15,
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The pancakes have cooled: stack them in boxes with baking paper between.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -101,7 +105,9 @@
      "equip": "micro",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The pancakes and berries are warm: top them and serve.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -262,7 +268,9 @@
      "after": [
       "s2",
       "s4"
-     ]
+     ],
+     "end_text": "The filling has cooled a little: fill and roll the tortillas.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -283,6 +291,14 @@
      "equip": "micro",
      "after": [
       "s6"
+     ],
+     "end_text": "Check the burrito: it should be hot in the centre.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the burrito over."
+      }
      ]
     }
    ],
@@ -304,7 +320,9 @@
        "text": "Cook the turkey bacon in a dry pan until browned, then chop it."
       },
       "s5": {
-       "text": "Let the filling cool a little, then fill each tortilla with egg, turkey bacon, beans and cheddar, fold in the sides and roll up tightly."
+       "text": "Let the filling cool a little, then fill each tortilla with egg, turkey bacon, beans and cheddar, fold in the sides and roll up tightly.",
+       "end_text": "The filling has cooled a little: fill and roll the tortillas.",
+       "doneness": false
       }
      }
     },
@@ -326,7 +344,9 @@
      ],
      "steps": {
       "s5": {
-       "text": "Let the filling cool a little, then fill each tortilla with egg, beans and cheddar, fold in the sides and roll up tightly."
+       "text": "Let the filling cool a little, then fill each tortilla with egg, beans and cheddar, fold in the sides and roll up tightly.",
+       "end_text": "The filling has cooled a little: fill and roll the tortillas.",
+       "doneness": false
       }
      }
     },
@@ -365,7 +385,9 @@
        "active": 6
       },
       "s5": {
-       "text": "Let the filling cool a little, then fill each tortilla with tofu scramble and beans, fold in the sides and roll up tightly."
+       "text": "Let the filling cool a little, then fill each tortilla with tofu scramble and beans, fold in the sides and roll up tightly.",
+       "end_text": "The filling has cooled a little: fill and roll the tortillas.",
+       "doneness": false
       }
      }
     }
@@ -450,7 +472,9 @@
      "active": 0.5,
      "passive": 1,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "The berries have thawed: layer up the parfait.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -615,7 +639,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The chili has simmered: add the beans.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -626,7 +652,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the chili: it should be thick. If it is, take it off the heat.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -635,7 +663,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -645,7 +675,9 @@
      "passive": 15,
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The rice has cooled: it's ready to box.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -656,7 +688,9 @@
      "after": [
       "s5",
       "s7"
-     ]
+     ],
+     "end_text": "The chili has cooled: divide the chili and rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -667,6 +701,14 @@
      "equip": "micro",
      "after": [
       "s8"
+     ],
+     "end_text": "Check the chili: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the chili."
+      }
      ]
     },
     {
@@ -721,10 +763,14 @@
       },
       "s4": {
        "text": "Stir in the tomato paste, cumin, paprika, chilli and oregano for a minute, then add the tomatoes, crumbled stock cube, rinsed lentils, TVP and a glass of water per portion, return the tofu, cover and simmer on low until the lentils are tender.",
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the chili: the lentils should be tender. Then add the beans.",
+       "doneness": true
       },
       "s8": {
-       "text": "Let the chili cool, then divide it between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Let the chili cool, then divide it between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The chili has cooled: divide it between boxes.",
+       "doneness": false
       },
       "s10": {
        "text": "Top with the soy yogurt and coriander."
@@ -803,7 +849,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:160",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 160 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -823,7 +871,9 @@
      "after": [
       "s0",
       "s1"
-     ]
+     ],
+     "end_text": "Check the pork: it should fall apart with a fork. Then shred it.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -853,7 +903,9 @@
      "after": [
       "s0",
       "s4"
-     ]
+     ],
+     "end_text": "Check the sweet potatoes: they should be tender and caramelised at the edges.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -873,7 +925,9 @@
       "s3",
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "Everything has cooled: box the pork, sweet potato and beans, with the slaw separate.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -884,7 +938,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "Check the bowl: the pork, sweet potato and beans should be piping hot.",
+     "doneness": true
     },
     {
      "id": "s9",
@@ -917,16 +973,22 @@
       },
       "s2": {
        "text": "Put the chicken in a casserole with half the BBQ sauce and a splash of water, cover and braise in the oven until it falls apart.",
-       "passive": 50
+       "passive": 50,
+       "end_text": "Check the chicken: it should fall apart with a fork. Then shred it.",
+       "doneness": true
       },
       "s3": {
        "text": "Shred the chicken with two forks and toss it with the cooking juices and the rest of the BBQ sauce."
       },
       "s7": {
-       "text": "Let everything cool, then box the chicken, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days)."
+       "text": "Let everything cool, then box the chicken, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days).",
+       "end_text": "Everything has cooled: box the chicken, sweet potato and beans, with the slaw separate.",
+       "doneness": false
       },
       "s8": {
-       "text": "Reheat the chicken, sweet potato and beans in the microwave until piping hot."
+       "text": "Reheat the chicken, sweet potato and beans in the microwave until piping hot.",
+       "end_text": "Check the bowl: the chicken, sweet potato and beans should be piping hot.",
+       "doneness": true
       }
      }
     },
@@ -956,11 +1018,15 @@
       "s1": {
        "text": "Pat the tofu dry and tear it into rough shreds; soak the TVP in boiling water, then squeeze it dry.",
        "active": 5,
-       "passive": 10
+       "passive": 10,
+       "end_text": "The TVP has soaked: squeeze it dry.",
+       "doneness": false
       },
       "s2": {
        "text": "Toss the tofu and TVP with the paprika, half the salt and half the BBQ sauce, spread on a lined tray and bake until chewy at the edges.",
-       "passive": 35
+       "passive": 35,
+       "end_text": "Check the tofu: it should be chewy at the edges.",
+       "doneness": true
       },
       "s3": {
        "text": "Toss the baked tofu with the rest of the BBQ sauce.",
@@ -970,10 +1036,14 @@
        "text": "Shred the cabbage and grate the carrot, then mix with the soy yogurt, mustard, vinegar and the rest of the salt."
       },
       "s7": {
-       "text": "Let everything cool, then box the BBQ tofu, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days)."
+       "text": "Let everything cool, then box the BBQ tofu, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days).",
+       "end_text": "Everything has cooled: box the BBQ tofu, sweet potato and beans, with the slaw separate.",
+       "doneness": false
       },
       "s8": {
-       "text": "Reheat the BBQ tofu, sweet potato and beans in the microwave until piping hot."
+       "text": "Reheat the BBQ tofu, sweet potato and beans in the microwave until piping hot.",
+       "end_text": "Check the bowl: the tofu, sweet potato and beans should be piping hot.",
+       "doneness": true
       }
      }
     }
@@ -1064,7 +1134,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -1074,7 +1146,9 @@
      "passive": 15,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The rice has cooled: it's ready to box.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -1101,7 +1175,9 @@
      "passive": 5,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The chicken has rested: slice it.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1133,7 +1209,9 @@
       "s5",
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "The boxes have cooled: close them and put them away.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -1144,7 +1222,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the rice box: it should be piping hot.",
+     "doneness": true
     },
     {
      "id": "s10",
@@ -1198,7 +1278,9 @@
        "text": "Char the pepper, onion, drained corn and edamame in the oil over high heat, seasoning with the cumin and paprika."
       },
       "s8": {
-       "text": "Divide the rice, drained beans and the corn-pepper-edamame mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
+       "text": "Divide the rice, drained beans and the corn-pepper-edamame mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
+       "end_text": "The boxes have cooled: close them and put them away.",
+       "doneness": false
       },
       "s10": {
        "text": "Top with the lettuce, salsa and soy yogurt."
@@ -1245,10 +1327,14 @@
        "text": "Char the pepper, onion and drained corn in the oil over high heat, seasoning with the cumin and paprika."
       },
       "s8": {
-       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the grated cheddar, salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
+       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the grated cheddar, salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
+       "end_text": "The boxes have cooled: close them and put them away.",
+       "doneness": false
       },
       "s9": {
-       "text": "Scatter the cheddar over the rice box and microwave until piping hot and melted."
+       "text": "Scatter the cheddar over the rice box and microwave until piping hot and melted.",
+       "end_text": "Check the rice box: it should be piping hot and the cheddar melted.",
+       "doneness": true
       },
       "s10": {
        "text": "Top with the lettuce, salsa and fromage blanc."
@@ -1273,13 +1359,17 @@
      ],
      "steps": {
       "s9": {
-       "text": "Reheat the rice box in the microwave until piping hot."
+       "text": "Reheat the rice box in the microwave until piping hot.",
+       "end_text": "Check the rice box: it should be piping hot.",
+       "doneness": true
       },
       "s6": {
        "text": "Char the pepper, onion and drained corn in most of the oil over high heat."
       },
       "s8": {
-       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
+       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
+       "end_text": "The boxes have cooled: close them and put them away.",
+       "doneness": false
       },
       "s10": {
        "text": "Top with the prawns, lettuce, salsa, sliced avocado and fromage blanc.",
@@ -1384,7 +1474,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -1404,7 +1496,9 @@
      "after": [
       "s0",
       "s1"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be cooked through, with no pink inside.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -1415,7 +1509,9 @@
      "equip": "micro",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The butter has melted: toss the hot chicken in the sauce.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -1443,7 +1539,9 @@
       "s3",
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "The chicken has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -1454,7 +1552,9 @@
      "equip": "micro",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The chicken is warm: now warm the tortilla for a few seconds.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1502,19 +1602,33 @@
       },
       "s2": {
        "text": "Bake the tofu on a lined tray until golden and firm, turning once.",
-       "passive": 25
+       "passive": 25,
+       "end_text": "Check the tofu: it should be golden and firm.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.5,
+         "text": "Turn the tofu."
+        }
+       ]
       },
       "s3": {
-       "text": "Warm the hot sauce in the microwave and toss the hot tofu in it."
+       "text": "Warm the hot sauce in the microwave and toss the hot tofu in it.",
+       "end_text": "The sauce is warm: toss the hot tofu in it.",
+       "doneness": false
       },
       "s5": {
        "text": "Stir the mustard into the soy yogurt for the dressing."
       },
       "s6": {
-       "text": "Let the tofu cool, then box it: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge."
+       "text": "Let the tofu cool, then box it: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge.",
+       "end_text": "The tofu has cooled: box it.",
+       "doneness": false
       },
       "s7": {
-       "text": "Warm the tofu in the microwave, then warm the tortilla for a few seconds."
+       "text": "Warm the tofu in the microwave, then warm the tortilla for a few seconds.",
+       "end_text": "The tofu is warm: now warm the tortilla for a few seconds.",
+       "doneness": false
       },
       "s8": {
        "text": "Fill the tortilla with lettuce, corn, tomatoes, tofu and dressing, roll it up and serve the sticks on the side."
@@ -1608,7 +1722,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:190",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 190 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -1658,7 +1774,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the filling: the potato should be tender and the sauce thick. Then stir in the peas.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1680,7 +1798,9 @@
      "after": [
       "s0",
       "s6"
-     ]
+     ],
+     "end_text": "Check the pie: the filo should be golden.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -1690,7 +1810,9 @@
      "passive": 20,
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The pie has cooled: cut it into portions and box them.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -1701,7 +1823,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the pie: it should be piping hot.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -1750,7 +1874,9 @@
        "text": "Rinse the lentils and simmer them in plenty of water until just tender, then drain.",
        "active": 1,
        "passive": 20,
-       "equip": "hob"
+       "equip": "hob",
+       "end_text": "Check the lentils: when they're just tender, drain them.",
+       "doneness": true
       },
       "s3": {
        "text": "Soften the onion, leek, carrot and celery in half the oil in a large pan."
@@ -1766,7 +1892,9 @@
        "after": [
         "s2",
         "s4"
-       ]
+       ],
+       "end_text": "Check the filling: the potato should be tender and the sauce thick. Then stir in the lentils, beans and peas.",
+       "doneness": true
       }
      }
     }
@@ -1896,7 +2024,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the jambalaya: the rice should be tender.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1906,7 +2036,9 @@
      "passive": 15,
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The jambalaya has cooled: box it with the spring onions on top.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -1917,6 +2049,14 @@
      "equip": "micro",
      "after": [
       "s6"
+     ],
+     "end_text": "Check the jambalaya: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the jambalaya."
+      }
      ]
     }
    ],
@@ -1961,13 +2101,18 @@
        ]
       },
       "s6": {
-       "text": "Spread the rice out to cool fast, then box it with the spring onions on top: fridge for the first 3 days, freezer for the rest."
+       "text": "Spread the rice out to cool fast, then box it with the spring onions on top: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The rice has cooled: box it with the spring onions on top.",
+       "doneness": false
       },
       "s7": {
        "text": "Tip a box into a pan with a splash of water, bury the prawns in it, cover and cook on medium until the prawns are pink and the rice is piping hot.",
        "active": 2,
        "passive": 5,
-       "equip": "hob"
+       "equip": "hob",
+       "end_text": "Check the prawns: they should be pink, and the rice piping hot.",
+       "doneness": true,
+       "checks": []
       }
      }
     },
@@ -2004,7 +2149,9 @@
        "active": 6
       },
       "s5": {
-       "text": "Stir in the rinsed rice, Cajun spice, paprika, thyme and bay leaf, then the tomatoes, drained beans, crumbled stock cube and about twice the rice's volume of water; cover and simmer on low until the rice is tender."
+       "text": "Stir in the rinsed rice, Cajun spice, paprika, thyme and bay leaf, then the tomatoes, drained beans, crumbled stock cube and about twice the rice's volume of water; cover and simmer on low until the rice is tender.",
+       "end_text": "Check the jambalaya: the rice should be tender.",
+       "doneness": true
       }
      }
     }
@@ -2142,7 +2289,9 @@
        "active": 1,
        "passive": 15,
        "equip": "hob",
-       "after": []
+       "after": [],
+       "end_text": "The eggs are cooked: cool them in cold water.",
+       "doneness": false
       },
       {
        "id": "v2",
@@ -2306,7 +2455,9 @@
      "active": 2,
      "passive": 15,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the quinoa: when the little tails show, drain it.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2316,7 +2467,9 @@
      "passive": 15,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The quinoa has cooled: it's ready to mix.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -2489,7 +2642,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -2509,7 +2664,9 @@
      "after": [
       "s0",
       "s1"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be cooked through. Then let it cool.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -2518,7 +2675,9 @@
      "active": 1,
      "passive": 15,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The eggs are cooked: cool them in cold water.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -2536,7 +2695,9 @@
      "active": 2,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: when they're tender, drain them and let them cool.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2694,7 +2855,9 @@
        "text": "Cube the tofu, toss it with the drained chickpeas, paprika, a teaspoon of the oil and half the salt."
       },
       "s2": {
-       "text": "Roast the tofu and chickpeas on a tray until golden and crisp at the edges, then let them cool."
+       "text": "Roast the tofu and chickpeas on a tray until golden and crisp at the edges, then let them cool.",
+       "end_text": "Check the tofu and chickpeas: they should be golden and crisp at the edges. Then let them cool.",
+       "doneness": true
       },
       "s6": {
        "text": "Box the tofu, chickpeas and potatoes: fridge, up to 4 days."
@@ -2827,7 +2990,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the sloppy joe filling: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -2837,7 +3002,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The filling has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -2848,6 +3015,14 @@
      "equip": "micro",
      "after": [
       "s5"
+     ],
+     "end_text": "Check the filling: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the filling."
+      }
      ]
     },
     {
@@ -2864,7 +3039,9 @@
      "text": "Toast the split bun.",
      "active": 1,
      "passive": 2,
-     "after": []
+     "after": [],
+     "end_text": "The bun is toasted: pile in the filling.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -2906,7 +3083,9 @@
       "s2": {
        "text": "Rinse the lentils and simmer them in plenty of water until just tender, then drain.",
        "active": 1,
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the lentils: when they're just tender, drain them.",
+       "doneness": true
       },
       "s3": {
        "text": "Soften the vegetables in the oil in a large pan.",
@@ -2920,7 +3099,9 @@
        "after": [
         "s2",
         "s3"
-       ]
+       ],
+       "end_text": "Check the sloppy joe filling: it should be thick.",
+       "doneness": true
       },
       "s7": {
        "text": "Shred the cabbage and toss it with the soy yogurt, vinegar and a pinch of salt."
@@ -2988,7 +3169,9 @@
      "active": 1,
      "passive": 8,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the macaroni.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2999,6 +3182,14 @@
      "equip": "hob",
      "after": [
       "s1"
+     ],
+     "end_text": "The macaroni and broccoli are cooked: drain them.",
+     "doneness": false,
+     "checks": [
+      {
+       "at": 0.55,
+       "text": "Add the broccoli to the pan."
+      }
      ]
     },
     {
@@ -3168,7 +3359,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The chicken has poached: lift it out and shred it.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -3188,7 +3381,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The soup has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3199,7 +3394,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The soup is boiling: add the noodles and peas.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -3210,7 +3407,9 @@
      "equip": "hob",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the noodles: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -3249,7 +3448,9 @@
      "steps": {
       "s3": {
        "text": "Add the thyme, bay leaf, crumbled stock cubes, drained beans and a large bowl of water per portion and simmer on low.",
-       "passive": 15
+       "passive": 15,
+       "end_text": "The soup has simmered: stir in the tofu.",
+       "doneness": false
       },
       "s4": {
        "text": "Cut the tofu into small cubes and stir it into the soup.",
@@ -3353,7 +3554,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the soup: the split peas should have collapsed. Then blend it.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3373,7 +3576,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The soup has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3384,7 +3589,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the soup: it should be bubbling. Add a splash of water if it's thick.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -3538,7 +3745,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -3558,7 +3767,9 @@
      "after": [
       "s0",
       "s1"
-     ]
+     ],
+     "end_text": "Check the sweet potatoes: they should be soft right through.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -3588,7 +3799,9 @@
      "after": [
       "s2",
       "s4"
-     ]
+     ],
+     "end_text": "Everything has cooled: box the potatoes and the bean filling.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3599,7 +3812,9 @@
      "equip": "micro",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the sweet potato: it should be piping hot.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -3719,7 +3934,9 @@
      "active": 1,
      "passive": 8,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3950,7 +4167,9 @@
      "active": 1,
      "passive": 1,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "The tortillas and beans are warm: fill the tacos.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -4086,7 +4305,9 @@
      "active": 1,
      "passive": 8,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -4200,7 +4421,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:180",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 180 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -4230,7 +4453,9 @@
      "after": [
       "s0",
       "s2"
-     ]
+     ],
+     "end_text": "Check the meatloaf: it should be cooked through, 75 degrees in the centre.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -4239,7 +4464,9 @@
      "active": 6,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: when they're tender, drain and mash them.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -4260,7 +4487,9 @@
      "after": [
       "s3",
       "s5"
-     ]
+     ],
+     "end_text": "The meatloaf has cooled: slice it and box it with the mash.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -4271,7 +4500,9 @@
      "equip": "micro",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the meatloaf and mash: they should be piping hot.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -4280,7 +4511,9 @@
      "active": 1,
      "passive": 4,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the green beans: they should be just tender.",
+     "doneness": true
     },
     {
      "id": "s9",

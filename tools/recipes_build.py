@@ -228,6 +228,39 @@ def render(sched):
 
 
 # ------------------------------------------------------------------ validation
+def _num(x):
+    return isinstance(x, (int, float)) and not isinstance(x, bool)
+
+
+def check_voice(rid, s, errs):
+    """Voice cooking-mode fields (see SCHEMA.md, Steps): end_text / doneness / checks."""
+    tag = f"{rid}/{s.get('id')}"
+    p = s.get("passive", 0) or 0
+    et = s.get("end_text")
+    if et is not None and not (isinstance(et, str) and et.strip()):
+        errs.append(f"{tag}: end_text must be a non-empty string")
+    elif p > 0 and not s.get("overnight") and not et:
+        errs.append(f"{tag}: step with {p} min passive needs an end_text (spoken when the background part ends)")
+    if "doneness" in s and not isinstance(s["doneness"], bool):
+        errs.append(f"{tag}: doneness must be true/false")
+    checks = s.get("checks", [])
+    if not isinstance(checks, list):
+        errs.append(f"{tag}: checks must be a list"); return
+    for c in checks:
+        if not isinstance(c, dict):
+            errs.append(f"{tag}: checks entry {c!r} must be an object"); continue
+        if set(c) - {"at", "every", "text"}:
+            errs.append(f"{tag}: checks entry has unknown keys {sorted(set(c) - {'at', 'every', 'text'})}")
+        if ("at" in c) == ("every" in c):
+            errs.append(f"{tag}: checks entry needs exactly one of 'at' or 'every'")
+        elif "at" in c and not (_num(c["at"]) and 0 < c["at"] < 1):
+            errs.append(f"{tag}: checks 'at' {c['at']!r} must be a fraction of the wait, strictly between 0 and 1")
+        elif "every" in c and not (_num(c["every"]) and 3 <= c["every"] < p):
+            errs.append(f"{tag}: checks 'every' {c['every']!r} must be >= 3 and < passive ({p})")
+        if not (isinstance(c.get("text"), str) and c["text"].strip()):
+            errs.append(f"{tag}: checks entry needs a non-empty text")
+
+
 def check_steps(rid, steps, errs):
     ids = [s["id"] for s in steps]
     if len(ids) != len(set(ids)):
@@ -246,6 +279,7 @@ def check_steps(rid, steps, errs):
                 errs.append(f"{rid}/{s['id']}: unknown dependency {d}")
         if any(ch.isdigit() for ch in s.get("text", "")) and " g " in f" {s.get('text', '')} ":
             errs.append(f"{rid}/{s['id']}: gram quantity in step text (quantities belong in the ingredient list)")
+        check_voice(rid, s, errs)
     # phase order: serve steps may depend on batch steps, never the reverse
     ph = {s["id"]: s.get("phase") for s in steps}
     for s in steps:
@@ -284,6 +318,11 @@ def check_file(path, ING, quiet=False):
         for v in r.get("variants", []):
             if v.get("type") not in VTYPES:
                 errs.append(f"{rid}/{v['id']}: bad variant type {v.get('type')}")
+            base = {s["id"]: s for s in r.get("steps", [])}
+            for sid, ov in v.get("steps", {}).items():   # rewritten text needs its own spoken end
+                p = ov.get("passive", base.get(sid, {}).get("passive", 0))
+                if "text" in ov and p > 0 and not base.get(sid, {}).get("overnight") and "end_text" not in ov:
+                    errs.append(f"{rid}/{v['id']}/{sid}: override rewrites the text but has no end_text of its own")
         diets_avail = set()
         for vid in vids:
             tag = f"{rid}/{vid or 'default'}"

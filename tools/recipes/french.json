@@ -72,7 +72,9 @@
      "text": "Toast the bread until crisp.",
      "active": 1,
      "passive": 3,
-     "after": []
+     "after": [],
+     "end_text": "Check the toast: it should be crisp. Then spread it.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -256,7 +258,9 @@
       "s3": {
        "text": "Heat the oil in a non-stick pan over medium heat, spread in the batter, cover and cook until set underneath, then fold and cook a little longer.",
        "active": 3,
-       "passive": 5
+       "passive": 5,
+       "end_text": "Check the omelette: when it's set underneath, fold it and cook it a little longer.",
+       "doneness": true
       },
       "s4": {
        "text": "Halve the cherry tomatoes and dice the apple into the soy yogurt."
@@ -544,7 +548,9 @@
      "active": 2,
      "passive": 22,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: they should be tender but holding their shape. Then drain them.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -561,7 +567,9 @@
      "active": 1,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The sausage has poached: lift it out and slice it.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -602,7 +610,9 @@
      "after": [
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "Everything has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -656,7 +666,9 @@
       "s3": {
        "text": "Boil the eggs for 9 minutes, then cool them in cold water.",
        "active": 1,
-       "passive": 12
+       "passive": 12,
+       "end_text": "The eggs are cooked: cool them in cold water.",
+       "doneness": false
       },
       "s6": {
        "text": "Peel and quarter the eggs."
@@ -778,7 +790,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "Check the potatoes and cauliflower: they should be very tender. Then drain and mash them.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -808,7 +822,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the filling: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -827,7 +843,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -840,7 +858,9 @@
       "s5",
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "Check the hachis parmentier: the top should be golden.",
+     "doneness": true
     },
     {
      "id": "s9",
@@ -850,7 +870,9 @@
      "passive": 20,
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "The hachis parmentier has cooled: cut it into portions and box them.",
+     "doneness": false
     },
     {
      "id": "s10",
@@ -861,7 +883,9 @@
      "equip": "micro",
      "after": [
       "s9"
-     ]
+     ],
+     "end_text": "Check the hachis parmentier: it should be piping hot.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -898,13 +922,17 @@
       "s5": {
        "text": "Add the rinsed lentils, the TVP, tomato paste, crumbled stock cube, thyme and water to cover, simmer until the lentils are tender and the mix is thick, then stir in the peas.",
        "active": 2,
-       "passive": 25
+       "passive": 25,
+       "end_text": "Check the filling: the lentils should be tender and the mix thick. Then stir in the peas.",
+       "doneness": true
       },
       "s6": {
        "text": "Drain the vegetables well and mash with the warm soy milk, nutmeg, salt and pepper."
       },
       "s8": {
-       "text": "Spread the filling in a baking dish, cover with the mash, rough up the top with a fork and bake until golden."
+       "text": "Spread the filling in a baking dish, cover with the mash, rough up the top with a fork and bake until golden.",
+       "end_text": "Check the hachis parmentier: the top should be golden.",
+       "doneness": true
       }
      }
     }
@@ -987,7 +1015,9 @@
      "active": 3,
      "passive": 8,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The veal is boiling: skim off the foam.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1007,7 +1037,9 @@
      "after": [
       "s1",
       "s2"
-     ]
+     ],
+     "end_text": "Check the veal: it should be tender. Then lift out the meat and vegetables.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -1024,7 +1056,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1036,7 +1070,9 @@
      "after": [
       "s3",
       "s4"
-     ]
+     ],
+     "end_text": "Check the mushrooms: they should be just tender.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -1068,7 +1104,9 @@
      "after": [
       "s5",
       "s8"
-     ]
+     ],
+     "end_text": "The blanquette has cooled: box it with the rice.",
+     "doneness": false
     },
     {
      "id": "s10",
@@ -1079,6 +1117,14 @@
      "equip": "micro",
      "after": [
       "s9"
+     ],
+     "end_text": "Check the blanquette: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the blanquette."
+      }
      ]
     }
    ],
@@ -1097,11 +1143,15 @@
      },
      "steps": {
       "s1": {
-       "text": "Cut the chicken thighs into large pieces, cover with cold water, bring to the boil and skim off the foam."
+       "text": "Cut the chicken thighs into large pieces, cover with cold water, bring to the boil and skim off the foam.",
+       "end_text": "The chicken is boiling: skim off the foam.",
+       "doneness": false
       },
       "s3": {
        "text": "Add the carrots, onion, bay leaf, thyme and crumbled stock cube, cover and simmer on low until the chicken is tender.",
-       "passive": 35
+       "passive": 35,
+       "end_text": "Check the chicken: it should be tender. Then lift out the meat and vegetables.",
+       "doneness": true
       }
      }
     },
@@ -1148,10 +1198,20 @@
       },
       "s3": {
        "text": "Put the carrots, onion, bay leaf, thyme and crumbled stock cube in a pot with water to cover and simmer until the carrots are tender, adding the tofu and drained beans for the last 10 minutes.",
-       "passive": 25
+       "passive": 25,
+       "end_text": "Check the carrots: they should be tender. Then lift out the tofu, beans and vegetables.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.6,
+         "text": "Add the tofu and beans to the pot."
+        }
+       ]
       },
       "s6": {
-       "text": "Lift out the tofu, beans and vegetables with a slotted spoon, then simmer the mushrooms in the broth until just tender."
+       "text": "Lift out the tofu, beans and vegetables with a slotted spoon, then simmer the mushrooms in the broth until just tender.",
+       "end_text": "Check the mushrooms: they should be just tender.",
+       "doneness": true
       },
       "s7": {
        "text": "Heat the oil in a saucepan, stir in the flour for a minute, then whisk in enough hot broth for a smooth sauce and simmer, stirring, until it coats a spoon."
@@ -1293,7 +1353,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the beef: it should be very tender. Then add the mushrooms.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1316,7 +1378,9 @@
      "after": [
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "Check the sauce: it should coat a spoon.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -1335,7 +1399,9 @@
      "equip": "hob",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the potatoes: when they're just tender, drain them.",
+     "doneness": true
     },
     {
      "id": "s10",
@@ -1346,7 +1412,9 @@
      "after": [
       "s7",
       "s9"
-     ]
+     ],
+     "end_text": "The stew has cooled: add the parsley and box it with the potatoes.",
+     "doneness": false
     },
     {
      "id": "s11",
@@ -1357,6 +1425,14 @@
      "equip": "micro",
      "after": [
       "s10"
+     ],
+     "end_text": "Check the stew: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the stew."
+      }
      ]
     }
    ],
@@ -1377,7 +1453,9 @@
      "steps": {
       "s5": {
        "text": "Return the beef, pour in the wine and let it bubble for 2 minutes, then add the crumbled stock cube, thyme, bay leaf and hot water to just cover, cover and simmer on low until the beef is very tender.",
-       "active": 3
+       "active": 3,
+       "end_text": "Check the beef: it should be very tender. Then add the mushrooms.",
+       "doneness": true
       }
      }
     },
@@ -1419,7 +1497,9 @@
       },
       "s5": {
        "text": "Return the tempeh, add the crumbled stock cube, the vinegar, thyme, bay leaf and hot water to just cover, then cover and simmer on low for the flavours to blend.",
-       "passive": 25
+       "passive": 25,
+       "end_text": "The tempeh stew has simmered: add the mushrooms.",
+       "doneness": false
       }
      }
     }
@@ -1544,7 +1624,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The cassoulet is simmering: it's ready for the oven.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1553,7 +1635,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:170",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 170 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -1565,6 +1649,14 @@
      "after": [
       "s5",
       "s6"
+     ],
+     "end_text": "Check the cassoulet: a crust should have formed. Then add the breadcrumbs.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Push the cassoulet crust down into the beans."
+      }
      ]
     },
     {
@@ -1585,7 +1677,9 @@
      "after": [
       "s7",
       "s8"
-     ]
+     ],
+     "end_text": "Check the cassoulet: the breadcrumbs should be golden.",
+     "doneness": true
     },
     {
      "id": "s10",
@@ -1595,7 +1689,9 @@
      "passive": 20,
      "after": [
       "s9"
-     ]
+     ],
+     "end_text": "The cassoulet has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s11",
@@ -1606,6 +1702,14 @@
      "equip": "micro",
      "after": [
       "s10"
+     ],
+     "end_text": "Check the cassoulet: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the cassoulet."
+      }
      ]
     }
    ],
@@ -1665,7 +1769,9 @@
        "active": 6
       },
       "s5": {
-       "text": "Add the drained beans, passata, thyme, bay leaf, crumbled stock cube and water to just cover, return the tofu and sausage and bring to a simmer."
+       "text": "Add the drained beans, passata, thyme, bay leaf, crumbled stock cube and water to just cover, return the tofu and sausage and bring to a simmer.",
+       "end_text": "The cassoulet is simmering: it's ready for the oven.",
+       "doneness": false
       },
       "s7": {
        "passive": 40
@@ -1800,7 +1906,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the vegetables: they should be tender. Then stir in the beans.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1811,7 +1919,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the garbure: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -1821,7 +1931,9 @@
      "passive": 20,
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The garbure has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1832,6 +1944,14 @@
      "equip": "micro",
      "after": [
       "s7"
+     ],
+     "end_text": "Check the garbure: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the garbure."
+      }
      ]
     }
    ],
@@ -1859,7 +1979,9 @@
        "text": "Brown the chicken in the oil in a large pot over high heat."
       },
       "s5": {
-       "text": "Add the carrots, turnip, potatoes, cabbage, thyme, bay leaf, crumbled stock cube and water to cover, then cover and simmer on low until the vegetables are tender."
+       "text": "Add the carrots, turnip, potatoes, cabbage, thyme, bay leaf, crumbled stock cube and water to cover, then cover and simmer on low until the vegetables are tender.",
+       "end_text": "Check the vegetables: they should be tender. Then stir in the beans.",
+       "doneness": true
       }
      }
     },
@@ -1890,10 +2012,14 @@
        "text": "Brown the smoked tofu in the oil in a large pot, then set it aside."
       },
       "s5": {
-       "text": "Add the carrots, turnip, potatoes, cabbage, thyme, bay leaf, crumbled stock cube and water to cover, then cover and simmer on low until the vegetables are tender."
+       "text": "Add the carrots, turnip, potatoes, cabbage, thyme, bay leaf, crumbled stock cube and water to cover, then cover and simmer on low until the vegetables are tender.",
+       "end_text": "Check the vegetables: they should be tender. Then stir in the beans and smoked tofu.",
+       "doneness": true
       },
       "s6": {
-       "text": "Stir in the drained beans and the smoked tofu and simmer a little longer until thick."
+       "text": "Stir in the drained beans and the smoked tofu and simmer a little longer until thick.",
+       "end_text": "Check the garbure: it should be thick.",
+       "doneness": true
       }
      }
     }
@@ -1982,7 +2108,9 @@
      "active": 3,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: when they're tender, drain them.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2001,7 +2129,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the green beans: when they're just tender, cool them under cold water.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -2010,7 +2140,9 @@
      "active": 1,
      "passive": 12,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The eggs are cooked: cool them in cold water.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -2041,7 +2173,9 @@
       "s3",
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "The potatoes have cooled: box everything, with the dressing apart.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -2097,7 +2231,9 @@
        "after": []
       },
       "s7": {
-       "text": "Let the potatoes cool, then box the potatoes, beans, tofu, chickpeas and sliced vegetables with the dressing apart: fridge for up to 4 days (this salad does not freeze)."
+       "text": "Let the potatoes cool, then box the potatoes, beans, tofu, chickpeas and sliced vegetables with the dressing apart: fridge for up to 4 days (this salad does not freeze).",
+       "end_text": "The potatoes have cooled: box everything, with the dressing apart.",
+       "doneness": false
       },
       "s8": {
        "text": "Cut the tomato into wedges and arrange everything on the lettuce with the olives and capers; dress and tear over the basil."
@@ -2211,7 +2347,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The ratatouille has simmered: take the lid off.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -2222,7 +2360,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the ratatouille: when it's thick, stir in the beans.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2231,7 +2371,9 @@
      "active": 2,
      "passive": 15,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the quinoa: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -2251,7 +2393,9 @@
       "s5",
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "The ratatouille has cooled: box it with the tofu on top and the quinoa alongside.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -2262,7 +2406,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the ratatouille: it should be piping hot. Tear over the basil.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -2283,12 +2429,16 @@
      ],
      "steps": {
       "s8": {
-       "text": "Let cool, then box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The ratatouille has cooled: box it with the quinoa alongside.",
+       "doneness": false
       },
       "s9": {
        "text": "Tip the ratatouille into a microwave dish, heat until hot, make two hollows and crack in the eggs, then cover and microwave in short bursts until the whites are set; tear over the basil.",
        "active": 2,
-       "passive": 5
+       "passive": 5,
+       "end_text": "Check the eggs: the whites should be set. Tear over the basil.",
+       "doneness": true
       }
      }
     },
@@ -2309,12 +2459,16 @@
      ],
      "steps": {
       "s8": {
-       "text": "Let cool, then box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The ratatouille has cooled: box it with the quinoa alongside.",
+       "doneness": false
       },
       "s9": {
        "text": "Tip the ratatouille into a microwave dish, lay the cod on top, season, cover and microwave until the fish flakes; tear over the basil.",
        "active": 2,
-       "passive": 5
+       "passive": 5,
+       "end_text": "Check the cod: it should flake. Tear over the basil.",
+       "doneness": true
       }
      }
     }
@@ -2396,7 +2550,9 @@
      "active": 1,
      "passive": 12,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The eggs are cooked: cool them in cold water.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2585,7 +2741,9 @@
      "active": 2,
      "passive": 4,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "The spinach has thawed: squeeze it dry.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -2605,7 +2763,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:180",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 180 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -2627,7 +2787,9 @@
       "s3",
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "Check the flan: it should be set and golden.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -2636,7 +2798,9 @@
      "active": 2,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: when they're tender, drain them.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -2647,7 +2811,9 @@
      "after": [
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "The flan has cooled: cut it into portions and box it with the potatoes.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -2658,7 +2824,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the flan: it should be hot.",
+     "doneness": true
     },
     {
      "id": "s10",
@@ -2708,7 +2876,9 @@
       },
       "s6": {
        "text": "Stir in the vegetables, pour into a lightly oiled dish and bake until set and golden.",
-       "passive": 40
+       "passive": 40,
+       "end_text": "Check the flan: it should be set and golden.",
+       "doneness": true
       }
      }
     },
@@ -2746,7 +2916,9 @@
        "active": 10
       },
       "s6": {
-       "text": "Stir in the chicken, vegetables and half the grated emmental, pour into a lightly oiled dish, top with the rest of the cheese and bake until set and golden."
+       "text": "Stir in the chicken, vegetables and half the grated emmental, pour into a lightly oiled dish, top with the rest of the cheese and bake until set and golden.",
+       "end_text": "Check the flan: it should be set and golden.",
+       "doneness": true
       }
      }
     }
@@ -2854,7 +3026,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The soup has simmered: add the green beans and the drained beans.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -2865,7 +3039,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the green beans: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -2884,7 +3060,9 @@
      "after": [
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "The soup has cooled: box it, with the pistou in a small jar.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -2895,7 +3073,9 @@
      "equip": "hob",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the pasta: it should be tender. Then stir in the pistou.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -2931,7 +3111,9 @@
       },
       "s7": {
        "text": "Bring a portion of soup to a simmer in a small pan, add the pasta and the diced tofu and cook until the pasta is tender.",
-       "active": 3
+       "active": 3,
+       "end_text": "Check the pasta: it should be tender. Then stir in the pistou.",
+       "doneness": true
       }
      }
     }
@@ -2998,7 +3180,9 @@
      "active": 2,
      "passive": 12,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the leeks: when they're soft, drain off any liquid.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -3027,7 +3211,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3039,7 +3225,9 @@
      "after": [
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "Check the gratin: it should be bubbling and golden.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -3200,7 +3388,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -3209,7 +3399,9 @@
      "active": 3,
      "passive": 18,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: when they're tender, drain them.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -3229,7 +3421,9 @@
      "after": [
       "s1",
       "s3"
-     ]
+     ],
+     "end_text": "Check the cod: it should flake. Then open the parcel.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3273,7 +3467,9 @@
      },
      "steps": {
       "s4": {
-       "text": "Lay the vegetables on a sheet of baking paper, top with thick slices of tofu, lemon slices, thyme, oil, salt and pepper, fold into a sealed parcel and bake until the vegetables are tender."
+       "text": "Lay the vegetables on a sheet of baking paper, top with thick slices of tofu, lemon slices, thyme, oil, salt and pepper, fold into a sealed parcel and bake until the vegetables are tender.",
+       "end_text": "Check the vegetables in the parcel: they should be tender.",
+       "doneness": true
       },
       "s5": {
        "text": "Stir the snipped chives and a pinch of salt into the soy yogurt."
@@ -3359,7 +3555,9 @@
      "active": 3,
      "passive": 15,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The beef is boiling: skim off the foam.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -3370,7 +3568,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The beef has simmered: add the vegetables and leeks.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -3390,7 +3590,9 @@
      "after": [
       "s2",
       "s3"
-     ]
+     ],
+     "end_text": "Check the vegetables: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3400,7 +3602,9 @@
      "passive": 30,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The pot-au-feu has cooled: skim off the fat and box the meat, vegetables and broth.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3420,6 +3624,14 @@
      "after": [
       "s5",
       "s6"
+     ],
+     "end_text": "Check the potatoes: they should be tender, and the meat hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.8,
+       "text": "Add the meat and vegetables to the broth to heat through."
+      }
      ]
     },
     {
@@ -3460,7 +3672,9 @@
       "s2": {
        "text": "Put the halved onion, bay leaf, thyme, crumbled stock cube and water in a large pot and simmer to make a broth.",
        "passive": 20,
-       "after": []
+       "after": [],
+       "end_text": "The broth is ready: add the vegetables and leeks.",
+       "doneness": false
       },
       "s4": {
        "text": "Add the vegetables and the frozen leeks and simmer until tender, adding the tofu and drained beans for the last 10 minutes.",
@@ -3468,14 +3682,32 @@
         "s1",
         "s2",
         "s3"
+       ],
+       "end_text": "Check the vegetables: they should be tender.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.67,
+         "text": "Add the tofu and beans to the pot."
+        }
        ]
       },
       "s5": {
        "text": "Let cool, then box the tofu, beans, vegetables and broth: fridge for the first 3 days, freezer for the rest.",
-       "passive": 20
+       "passive": 20,
+       "end_text": "The pot-au-feu has cooled: box the tofu, beans, vegetables and broth.",
+       "doneness": false
       },
       "s7": {
-       "text": "Simmer the potatoes in a portion of broth until tender, adding the tofu, beans and vegetables for the last minutes to heat through."
+       "text": "Simmer the potatoes in a portion of broth until tender, adding the tofu, beans and vegetables for the last minutes to heat through.",
+       "end_text": "Check the potatoes: they should be tender, and the tofu hot.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.8,
+         "text": "Add the tofu, beans and vegetables to the broth to heat through."
+        }
+       ]
       },
       "s8": {
        "text": "Serve the broth first, then the tofu, vegetables and potatoes with mustard and cornichons."
@@ -3559,7 +3791,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "Check the endives: when they're tender, drain and squeeze them gently.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -3577,7 +3811,9 @@
      "active": 2,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: when they're tender, drain them.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3589,7 +3825,9 @@
       "s2",
       "s3",
       "s4"
-     ]
+     ],
+     "end_text": "Everything has cooled: box the endives, sauce and potatoes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3598,7 +3836,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -3620,7 +3860,9 @@
      "after": [
       "s6",
       "s7"
-     ]
+     ],
+     "end_text": "Check the endives: they should be bubbling and golden.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -3766,6 +4008,14 @@
      "equip": "hob",
      "after": [
       "s1"
+     ],
+     "end_text": "Check the onion and peppers: they should be very soft. Then add the tomatoes.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 4,
+       "text": "Give the peppers a stir."
+      }
      ]
     },
     {
@@ -3777,7 +4027,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the piperade: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3786,7 +4038,9 @@
      "active": 2,
      "passive": 15,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the quinoa: when it's tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3797,7 +4051,9 @@
      "after": [
       "s3",
       "s4"
-     ]
+     ],
+     "end_text": "The piperade has cooled: box it with the quinoa.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3808,7 +4064,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the piperade: it should be bubbling. Then crack in the eggs.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -3819,7 +4077,9 @@
      "equip": "hob",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the eggs: the whites should be set. Scatter with parsley.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -3830,7 +4090,9 @@
      "equip": "micro",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The quinoa is hot: serve it alongside.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -3846,7 +4108,15 @@
      ],
      "steps": {
       "s7": {
-       "text": "Make hollows, crack in the eggs, cover and cook on low until the whites are set; lay the jambon de Bayonne on top to warm for the last minute and scatter with parsley."
+       "text": "Make hollows, crack in the eggs, cover and cook on low until the whites are set; lay the jambon de Bayonne on top to warm for the last minute and scatter with parsley.",
+       "end_text": "Check the eggs: the whites should be set. Scatter with parsley.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.8,
+         "text": "Lay the jambon de Bayonne on the piperade."
+        }
+       ]
       }
      }
     },
@@ -3866,7 +4136,9 @@
       "s7": {
        "text": "Crumble the tofu into the pan and stir over medium heat until hot; scatter with parsley.",
        "active": 3,
-       "passive": 2
+       "passive": 2,
+       "end_text": "The tofu is hot: scatter with parsley.",
+       "doneness": false
       }
      }
     },
@@ -3902,7 +4174,9 @@
        "after": [
         "s5",
         "s6"
-       ]
+       ],
+       "end_text": "Check the piperade: it should be bubbling. Scatter with parsley.",
+       "doneness": true
       }
      }
     }
@@ -3981,7 +4255,9 @@
      "active": 2,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: when they're just tender, drain them.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -4009,7 +4285,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:190",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 190 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -4032,7 +4310,9 @@
      "after": [
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "Check the tian: the vegetables should be soft and browned at the edges.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -4042,7 +4322,9 @@
      "passive": 20,
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The tian has cooled: cover the dishes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -4053,7 +4335,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "Check the tian: it should be piping hot with the cheese melted.",
+     "doneness": true
     },
     {
      "id": "s9",
@@ -4091,7 +4375,9 @@
        "text": "Mix the lentils and drained beans with the onion and half the herbs and spread in individual ovenproof dishes."
       },
       "s8": {
-       "text": "Microwave a dish until piping hot."
+       "text": "Microwave a dish until piping hot.",
+       "end_text": "Check the tian: it should be piping hot.",
+       "doneness": true
       },
       "s9": {
        "text": "Season the soy yogurt with salt and pepper and serve a spoonful on the side."
@@ -4173,7 +4459,9 @@
      "active": 2,
      "passive": 18,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the potatoes: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -4182,7 +4470,9 @@
      "active": 1,
      "passive": 8,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the green beans: they should be just tender.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -4213,6 +4503,14 @@
      "after": [
       "s1",
       "s5"
+     ],
+     "end_text": "Check the mussels: they should have opened.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Shake the pot of mussels."
+      }
      ]
     },
     {
@@ -4255,7 +4553,15 @@
      "steps": {
       "s6": {
        "text": "Pour in the wine and let it bubble for a minute, tip in the mussels, cover and cook over high heat, shaking the pot, until they open.",
-       "active": 2
+       "active": 2,
+       "end_text": "Check the mussels: they should have opened.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.5,
+         "text": "Shake the pot of mussels."
+        }
+       ]
       }
      }
     }
@@ -4331,7 +4637,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -4360,7 +4668,9 @@
       "s1",
       "s2",
       "s3"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be cooked through and the potatoes golden.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -4379,7 +4689,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the green beans: when they're just tender, toss them with the shallot and parsley.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -4390,7 +4702,9 @@
      "after": [
       "s4",
       "s6"
-     ]
+     ],
+     "end_text": "The chicken has rested: serve it with the potatoes and beans.",
+     "doneness": false
     }
    ],
    "variants": []

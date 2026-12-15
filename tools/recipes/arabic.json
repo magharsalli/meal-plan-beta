@@ -64,7 +64,9 @@
      "active": 2,
      "passive": 600,
      "after": [],
-     "overnight": true
+     "overnight": true,
+     "end_text": "Next morning: drain the soaked fava beans.",
+     "doneness": false
     },
     {
      "id": "b2",
@@ -75,7 +77,9 @@
      "equip": "hob",
      "after": [
       "b1"
-     ]
+     ],
+     "end_text": "Check the beans: they should crush easily between two fingers.",
+     "doneness": true
     },
     {
      "id": "b3",
@@ -85,7 +89,9 @@
      "passive": 20,
      "after": [
       "b2"
-     ]
+     ],
+     "end_text": "The beans have cooled: box them with a little of their liquid.",
+     "doneness": false
     },
     {
      "id": "v1",
@@ -94,7 +100,9 @@
      "active": 1,
      "passive": 10,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the egg: it should be just set. Then cool it in cold water and peel it.",
+     "doneness": true
     },
     {
      "id": "v2",
@@ -105,7 +113,9 @@
      "equip": "micro",
      "after": [
       "b3"
-     ]
+     ],
+     "end_text": "Check the beans: they should be hot. Then mash them.",
+     "doneness": true
     },
     {
      "id": "v3",
@@ -209,7 +219,9 @@
      "active": 1,
      "passive": 10,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the egg: it should be just set. Then cool it in cold water and peel it.",
+     "doneness": true
     },
     {
      "id": "f2",
@@ -421,7 +433,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "b1",
@@ -441,6 +455,14 @@
      "after": [
       "b0",
       "b1"
+     ],
+     "end_text": "Check the chickpeas: they should be crunchy. Then toss them with the za'atar.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Shake the chickpea tray."
+      }
      ]
     },
     {
@@ -451,7 +473,9 @@
      "passive": 30,
      "after": [
       "b2"
-     ]
+     ],
+     "end_text": "The chickpeas have cooled: store them in an airtight jar.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -489,7 +513,9 @@
       "b1": {
        "text": "Roll the labneh into small balls with oiled hands and chill them on a plate until firm.",
        "active": 8,
-       "passive": 60
+       "passive": 60,
+       "end_text": "Check the labneh balls: they should be firm. Then roll them in the za'atar.",
+       "doneness": true
       },
       "b3": {
        "text": "Roll the balls in the za'atar, pack them into a jar with the rest of the oil and keep in the fridge.",
@@ -578,7 +604,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: when they're tender but whole, drain them.",
+     "doneness": true
     },
     {
      "id": "b2",
@@ -587,7 +615,9 @@
      "active": 1,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: it should be tender.",
+     "doneness": true
     },
     {
      "id": "b3",
@@ -596,7 +626,9 @@
      "active": 2,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the macaroni: when it's al dente, drain it.",
+     "doneness": true
     },
     {
      "id": "b4",
@@ -615,6 +647,14 @@
      "equip": "hob",
      "after": [
       "b4"
+     ],
+     "end_text": "Check the onions: they should be deep brown and crisp at the edges.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 5,
+       "text": "Give the onions a stir."
+      }
      ]
     },
     {
@@ -626,7 +666,9 @@
      "equip": "hob",
      "after": [
       "b4"
-     ]
+     ],
+     "end_text": "Check the tomato sauce: it should be thick.",
+     "doneness": true
     },
     {
      "id": "b7",
@@ -640,7 +682,9 @@
       "b3",
       "b5",
       "b6"
-     ]
+     ],
+     "end_text": "The koshari has cooled: box it with the sauce separate and the onions on top.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -651,7 +695,9 @@
      "equip": "micro",
      "after": [
       "b7"
-     ]
+     ],
+     "end_text": "Check the koshari: it should be piping hot. Then pour the sauce over.",
+     "doneness": true
     }
    ],
    "variants": []
@@ -781,7 +827,9 @@
      "equip": "hob",
      "after": [
       "b3"
-     ]
+     ],
+     "end_text": "Check the lamb: it should be tender. Then add the chickpeas and vermicelli.",
+     "doneness": true
     },
     {
      "id": "b5",
@@ -792,7 +840,9 @@
      "equip": "hob",
      "after": [
       "b4"
-     ]
+     ],
+     "end_text": "Check the vermicelli: it should be soft.",
+     "doneness": true
     },
     {
      "id": "b6",
@@ -803,7 +853,9 @@
      "equip": "hob",
      "after": [
       "b5"
-     ]
+     ],
+     "end_text": "Check the harira: it should be silky. Then stir in the rest of the herbs.",
+     "doneness": true
     },
     {
      "id": "b7",
@@ -813,7 +865,9 @@
      "passive": 30,
      "after": [
       "b6"
-     ]
+     ],
+     "end_text": "The harira has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -824,6 +878,14 @@
      "equip": "micro",
      "after": [
       "b7"
+     ],
+     "end_text": "Check the harira: it should be piping hot. Then squeeze the lemon over.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the harira."
+      }
      ]
     }
    ],
@@ -849,7 +911,9 @@
       },
       "b4": {
        "text": "Add the tomato pulp and paste, the rinsed lentils, half the herbs and plenty of water, cover and simmer on low until the lentils are soft.",
-       "passive": 35
+       "passive": 35,
+       "end_text": "Check the lentils: they should be soft. Then add the chickpeas and vermicelli.",
+       "doneness": true
       }
      }
     },
@@ -884,14 +948,18 @@
       },
       "b4": {
        "text": "Add the tomato pulp and paste, the rinsed lentils, half the herbs and plenty of water, cover and simmer on low until the lentils are soft.",
-       "passive": 35
+       "passive": 35,
+       "end_text": "Check the lentils: they should be soft. Then add the chickpeas and vermicelli.",
+       "doneness": true
       },
       "b5": {
        "text": "Add the chickpeas, tofu and vermicelli and simmer until the pasta is soft.",
        "after": [
         "b2",
         "b4"
-       ]
+       ],
+       "end_text": "Check the vermicelli: it should be soft.",
+       "doneness": true
       }
      }
     }
@@ -999,7 +1067,9 @@
      "text": "Rub the chicken with the ginger, turmeric, cumin, salt and half the garlic and leave to marinate.",
      "active": 3,
      "passive": 30,
-     "after": []
+     "after": [],
+     "end_text": "The chicken has marinated: brown it with the onion.",
+     "doneness": false
     },
     {
      "id": "b4",
@@ -1022,7 +1092,9 @@
      "equip": "hob",
      "after": [
       "b4"
-     ]
+     ],
+     "end_text": "The tagine has simmered: add the potatoes, carrots and chickpeas.",
+     "doneness": false
     },
     {
      "id": "b6",
@@ -1034,7 +1106,9 @@
      "after": [
       "b2",
       "b5"
-     ]
+     ],
+     "end_text": "Check the vegetables: they should be tender. Then add the olives, lemon and herbs.",
+     "doneness": true
     },
     {
      "id": "b7",
@@ -1045,7 +1119,9 @@
      "equip": "hob",
      "after": [
       "b6"
-     ]
+     ],
+     "end_text": "Check the tagine: the sauce should have thickened.",
+     "doneness": true
     },
     {
      "id": "b8",
@@ -1055,7 +1131,9 @@
      "passive": 30,
      "after": [
       "b7"
-     ]
+     ],
+     "end_text": "The tagine has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -1066,6 +1144,14 @@
      "equip": "micro",
      "after": [
       "b8"
+     ],
+     "end_text": "Check the tagine: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the tagine."
+      }
      ]
     }
    ],
@@ -1100,17 +1186,23 @@
       "b3": {
        "text": "Cut the tofu into cubes and rub them with the ginger, turmeric, cumin, salt and half the garlic.",
        "active": 4,
-       "passive": 15
+       "passive": 15,
+       "end_text": "The tofu has taken the spices: brown it with the onion.",
+       "doneness": false
       },
       "b4": {
        "text": "Soften the onion in the oil in a wide casserole, add the tofu and colour it lightly."
       },
       "b5": {
        "text": "Add the rest of the garlic, the saffron and water to half cover, then cover and simmer on low.",
-       "passive": 5
+       "passive": 5,
+       "end_text": "The sauce has simmered: add the potatoes, carrots, courgette and chickpeas.",
+       "doneness": false
       },
       "b6": {
-       "text": "Add the potatoes, carrots, courgette and chickpeas and simmer, covered, until the vegetables are tender."
+       "text": "Add the potatoes, carrots, courgette and chickpeas and simmer, covered, until the vegetables are tender.",
+       "end_text": "Check the vegetables: they should be tender. Then add the olives, lemon and herbs.",
+       "doneness": true
       }
      }
     },
@@ -1145,10 +1237,14 @@
       },
       "b5": {
        "text": "Add the saffron and water to half cover, then cover and simmer on low.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "The sauce has simmered: add the potatoes, carrots and chickpeas.",
+       "doneness": false
       },
       "b8": {
-       "text": "Let the sauce and vegetables cool, then divide between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Let the sauce and vegetables cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The sauce and vegetables have cooled: divide them between boxes.",
+       "doneness": false
       },
       "s1": {
        "text": "Bring a box of sauce and vegetables to a simmer in a small pan, lay the fish on top, cover and cook on low until it flakes.",
@@ -1158,7 +1254,10 @@
        "after": [
         "b8",
         "x1"
-       ]
+       ],
+       "end_text": "Check the fish: it should flake easily.",
+       "doneness": true,
+       "checks": []
       }
      },
      "add_steps": [
@@ -1263,7 +1362,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:220",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 220 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "b4",
@@ -1275,7 +1376,9 @@
      "after": [
       "b2",
       "b3"
-     ]
+     ],
+     "end_text": "Check the kofta: they should be browned.",
+     "doneness": true
     },
     {
      "id": "b5",
@@ -1305,7 +1408,9 @@
      "equip": "hob",
      "after": [
       "b6"
-     ]
+     ],
+     "end_text": "Check the tomato sauce: it should be slightly thick.",
+     "doneness": true
     },
     {
      "id": "b8",
@@ -1317,7 +1422,9 @@
      "after": [
       "b4",
       "b7"
-     ]
+     ],
+     "end_text": "The kofta are cooked through in the sauce: take them off the heat.",
+     "doneness": false
     },
     {
      "id": "b9",
@@ -1326,7 +1433,9 @@
      "active": 1,
      "passive": 15,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the bulgur: the water should be absorbed. Then fluff it.",
+     "doneness": true
     },
     {
      "id": "b10",
@@ -1337,7 +1446,9 @@
      "after": [
       "b8",
       "b9"
-     ]
+     ],
+     "end_text": "The kofta and bulgur have cooled: divide them between boxes.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -1348,6 +1459,14 @@
      "equip": "micro",
      "after": [
       "b10"
+     ],
+     "end_text": "Check the kofta: they should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the box."
+      }
      ]
     }
    ],
@@ -1386,7 +1505,9 @@
        "active": 2,
        "passive": 25,
        "equip": "hob",
-       "after": []
+       "after": [],
+       "end_text": "Check the lentils: when they're very soft, drain them well.",
+       "doneness": true
       },
       {
        "id": "x2",
@@ -1394,7 +1515,9 @@
        "text": "Soak the TVP in boiling water, then squeeze it dry.",
        "active": 2,
        "passive": 10,
-       "after": []
+       "after": [],
+       "end_text": "The TVP has soaked: squeeze it dry.",
+       "doneness": false
       }
      ],
      "steps": {
@@ -1408,11 +1531,15 @@
       },
       "b4": {
        "text": "Bake the kofta on a lined tray until firm and browned.",
-       "passive": 18
+       "passive": 18,
+       "end_text": "Check the kofta: they should be firm and browned.",
+       "doneness": true
       },
       "b8": {
        "text": "Slide the kofta into the sauce and simmer gently, without stirring, so they hold together.",
-       "passive": 5
+       "passive": 5,
+       "end_text": "The kofta have simmered in the sauce: take them off the heat.",
+       "doneness": false
       }
      }
     },
@@ -1454,7 +1581,9 @@
        "after": [
         "b7",
         "b9"
-       ]
+       ],
+       "end_text": "The sauce and bulgur have cooled: divide them between boxes.",
+       "doneness": false
       },
       "s1": {
        "text": "Bring a box of sauce to a simmer in a small pan, add the frozen fish kofta, cover and cook on low until cooked through, turning once; reheat the bulgur in the microwave.",
@@ -1464,6 +1593,14 @@
        "after": [
         "b2",
         "b10"
+       ],
+       "end_text": "Check the fish kofta: they should be cooked through. Reheat the bulgur now.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.5,
+         "text": "Turn the fish kofta."
+        }
        ]
       }
      }
@@ -1545,7 +1682,9 @@
      "active": 1,
      "passive": 10,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: blanch the cabbage leaves.",
+     "doneness": false
     },
     {
      "id": "b2",
@@ -1556,7 +1695,9 @@
      "equip": "hob",
      "after": [
       "b1"
-     ]
+     ],
+     "end_text": "The cabbage leaves have cooled: cut out the thick ribs.",
+     "doneness": false
     },
     {
      "id": "b3",
@@ -1596,7 +1737,9 @@
      "equip": "hob",
      "after": [
       "b5"
-     ]
+     ],
+     "end_text": "Check the rolls: the rice inside should be cooked.",
+     "doneness": true
     },
     {
      "id": "b7",
@@ -1606,7 +1749,9 @@
      "passive": 30,
      "after": [
       "b6"
-     ]
+     ],
+     "end_text": "The rolls have cooled in the broth: divide them between boxes.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -1617,7 +1762,9 @@
      "equip": "micro",
      "after": [
       "b7"
-     ]
+     ],
+     "end_text": "Check the rolls: they should be piping hot.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -1646,7 +1793,9 @@
        "text": "Soak the TVP in boiling water, then squeeze it dry.",
        "active": 2,
        "passive": 10,
-       "after": []
+       "after": [],
+       "end_text": "The TVP has soaked: squeeze it dry.",
+       "doneness": false
       }
      ],
      "steps": {
@@ -1730,7 +1879,9 @@
      "active": 3,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the chicken: it should be tender. Then lift it out and pull it into pieces.",
+     "doneness": true
     },
     {
      "id": "b2",
@@ -1739,7 +1890,9 @@
      "active": 2,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The rice is cooked: spread it out to cool fast.",
+     "doneness": false
     },
     {
      "id": "b3",
@@ -1760,7 +1913,9 @@
      "equip": "hob",
      "after": [
       "b3"
-     ]
+     ],
+     "end_text": "The molokhia is cooked: take it off the heat.",
+     "doneness": false
     },
     {
      "id": "b5",
@@ -1791,7 +1946,9 @@
      "after": [
       "b2",
       "b6"
-     ]
+     ],
+     "end_text": "The molokhia has cooled: box it with the chicken, and the rice on the side.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -1802,7 +1959,9 @@
      "equip": "micro",
      "after": [
       "b7"
-     ]
+     ],
+     "end_text": "Check the molokhia: it should be piping hot. Then squeeze the lemon over.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -1828,20 +1987,26 @@
       "b1": {
        "text": "Put the quartered onion, bay leaf, cardamom and stock cube in a pot of water and simmer to make a light broth.",
        "active": 2,
-       "passive": 15
+       "passive": 15,
+       "end_text": "The broth is ready: strain it.",
+       "doneness": false
       },
       "b3": {
        "text": "Strain the broth.",
        "active": 2
       },
       "b7": {
-       "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The molokhia has cooled: box it, with the rice on the side.",
+       "doneness": false
       },
       "s1": {
        "text": "Bring a box of molokhia to a simmer in a small pan, add the prawns and cook until pink; reheat the rice in the microwave and squeeze the lemon over.",
        "active": 3,
        "passive": 5,
-       "equip": "hob"
+       "equip": "hob",
+       "end_text": "Check the prawns: they should be pink. Reheat the rice and squeeze the lemon over.",
+       "doneness": true
       }
      }
     },
@@ -1871,20 +2036,28 @@
       "b1": {
        "text": "Put the quartered onion, bay leaf, cardamom and stock cube in a pot of water and simmer to make a light broth.",
        "active": 2,
-       "passive": 15
+       "passive": 15,
+       "end_text": "The broth is ready: strain it.",
+       "doneness": false
       },
       "b3": {
        "text": "Strain the broth and cut the tofu into cubes.",
        "active": 4
       },
       "b4": {
-       "text": "Bring the broth back to a simmer and stir in the frozen molokhia, the tofu and the chickpeas; cook uncovered without letting it boil hard."
+       "text": "Bring the broth back to a simmer and stir in the frozen molokhia, the tofu and the chickpeas; cook uncovered without letting it boil hard.",
+       "end_text": "The molokhia is cooked: take it off the heat.",
+       "doneness": false
       },
       "b7": {
-       "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The molokhia has cooled: box it, with the rice on the side.",
+       "doneness": false
       },
       "s1": {
-       "text": "Reheat the molokhia and rice in the microwave until piping hot and squeeze the lemon over."
+       "text": "Reheat the molokhia and rice in the microwave until piping hot and squeeze the lemon over.",
+       "end_text": "Check the molokhia: it should be piping hot. Then squeeze the lemon over.",
+       "doneness": true
       }
      }
     }
@@ -1977,7 +2150,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "b1",
@@ -2005,6 +2180,14 @@
      "after": [
       "b0",
       "b1"
+     ],
+     "end_text": "Check the tofu: it should be golden.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the tofu."
+      }
      ]
     },
     {
@@ -2017,7 +2200,9 @@
      "after": [
       "b0",
       "b2"
-     ]
+     ],
+     "end_text": "Check the pita squares: they should be crisp.",
+     "doneness": true
     },
     {
      "id": "b5",
@@ -2046,7 +2231,9 @@
       "b4",
       "b5",
       "b6"
-     ]
+     ],
+     "end_text": "The tofu has cooled: box it with the vegetables, herbs and chickpeas.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -2223,7 +2410,9 @@
      "equip": "hob",
      "after": [
       "b2"
-     ]
+     ],
+     "end_text": "Check the lamb: it should be tender. Then add the okra.",
+     "doneness": true
     },
     {
      "id": "b4",
@@ -2243,7 +2432,9 @@
      "after": [
       "b3",
       "b4"
-     ]
+     ],
+     "end_text": "Check the okra: it should be tender.",
+     "doneness": true
     },
     {
      "id": "b6",
@@ -2252,7 +2443,9 @@
      "active": 2,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The rice is cooked: spread it out to cool fast.",
+     "doneness": false
     },
     {
      "id": "b7",
@@ -2263,7 +2456,9 @@
      "after": [
       "b5",
       "b6"
-     ]
+     ],
+     "end_text": "The stew has cooled: box it, with the rice on the side.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -2274,6 +2469,14 @@
      "equip": "micro",
      "after": [
       "b7"
+     ],
+     "end_text": "Check the stew: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the stew."
+      }
      ]
     }
    ],
@@ -2311,7 +2514,9 @@
       },
       "b3": {
        "text": "Stir in the tomato paste, tomato pulp, chickpeas, ground coriander, salt and a glass of water, cover and simmer on low.",
-       "passive": 15
+       "passive": 15,
+       "end_text": "The chickpea stew has simmered: add the okra.",
+       "doneness": false
       }
      }
     }
@@ -2386,7 +2591,9 @@
      "active": 2,
      "passive": 15,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: they should be just tender.",
+     "doneness": true
     },
     {
      "id": "b2",
@@ -2405,6 +2612,14 @@
      "equip": "hob",
      "after": [
       "b2"
+     ],
+     "end_text": "Check the onions: they should be golden, not burnt.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 4,
+       "text": "Give the onions a stir."
+      }
      ]
     },
     {
@@ -2417,7 +2632,9 @@
      "after": [
       "b1",
       "b3"
-     ]
+     ],
+     "end_text": "Check the bulgur: the water should be absorbed. Then fold in half the onions.",
+     "doneness": true
     },
     {
      "id": "b5",
@@ -2427,7 +2644,9 @@
      "passive": 20,
      "after": [
       "b4"
-     ]
+     ],
+     "end_text": "The mujaddara has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -2438,7 +2657,9 @@
      "equip": "micro",
      "after": [
       "b5"
-     ]
+     ],
+     "end_text": "The tofu and mujaddara are hot: serve.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2563,7 +2784,9 @@
      "active": 2,
      "passive": 600,
      "after": [],
-     "overnight": true
+     "overnight": true,
+     "end_text": "Next morning: drain the soaked chickpeas well.",
+     "doneness": false
     },
     {
      "id": "b2",
@@ -2572,7 +2795,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "b3",
@@ -2604,6 +2829,14 @@
      "after": [
       "b2",
       "b4"
+     ],
+     "end_text": "Check the falafel: they should be crisp and golden.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the falafel."
+      }
      ]
     },
     {
@@ -2613,7 +2846,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: when they're tender, drain them.",
+     "doneness": true
     },
     {
      "id": "b7",
@@ -2633,7 +2868,9 @@
       "b5",
       "b6",
       "b7"
-     ]
+     ],
+     "end_text": "The falafel and lentils have cooled: box them, with the sauce in a small jar.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -2644,7 +2881,9 @@
      "equip": "hob",
      "after": [
       "b8"
-     ]
+     ],
+     "end_text": "Check the falafel: they should be crisp, and the lentils warm.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2745,7 +2984,9 @@
      "active": 1,
      "passive": 5,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The chickpeas are warm: layer the fatteh.",
+     "doneness": false
     },
     {
      "id": "f3",
@@ -2885,7 +3126,9 @@
      "active": 1,
      "passive": 30,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: it should be tender.",
+     "doneness": true
     },
     {
      "id": "b2",
@@ -2895,7 +3138,9 @@
      "passive": 20,
      "after": [
       "b1"
-     ]
+     ],
+     "end_text": "The rice has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s0",
@@ -2904,7 +3149,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:220",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 220 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -2912,7 +3159,9 @@
      "text": "Cube the chicken and mix it with a third of the yogurt, half the lemon juice, the paprika, tomato paste, oil, half the garlic and salt; leave to marinate.",
      "active": 4,
      "passive": 20,
-     "after": []
+     "after": [],
+     "end_text": "The chicken has marinated: thread it onto skewers.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2924,7 +3173,9 @@
      "after": [
       "s0",
       "s1"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be charred at the edges and cooked through.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -2951,7 +3202,9 @@
      "equip": "micro",
      "after": [
       "b2"
-     ]
+     ],
+     "end_text": "The rice is hot: plate up.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -2975,10 +3228,14 @@
      },
      "steps": {
       "s1": {
-       "text": "Cube the tofu and mix it with a third of the soy yogurt, half the lemon juice, the paprika, tomato paste, oil, half the garlic and salt; leave to marinate."
+       "text": "Cube the tofu and mix it with a third of the soy yogurt, half the lemon juice, the paprika, tomato paste, oil, half the garlic and salt; leave to marinate.",
+       "end_text": "The tofu has marinated: thread it onto skewers.",
+       "doneness": false
       },
       "s2": {
-       "text": "Thread the tofu and chunks of pepper onto skewers and bake on a lined tray until golden at the edges."
+       "text": "Thread the tofu and chunks of pepper onto skewers and bake on a lined tray until golden at the edges.",
+       "end_text": "Check the tofu: it should be golden at the edges.",
+       "doneness": true
       },
       "s3": {
        "text": "Mix the rest of the soy yogurt with the rest of the garlic, crushed, and a pinch of salt."
@@ -3000,11 +3257,15 @@
      "steps": {
       "s1": {
        "text": "Cube the firm white fish and mix it gently with a third of the yogurt, half the lemon juice, the paprika, tomato paste, oil, half the garlic and salt; leave to marinate.",
-       "passive": 15
+       "passive": 15,
+       "end_text": "The fish has marinated: thread it onto skewers.",
+       "doneness": false
       },
       "s2": {
        "text": "Thread the fish and chunks of pepper onto skewers and bake on a lined tray until the fish flakes.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "Check the fish: it should flake easily.",
+       "doneness": true
       }
      }
     }
@@ -3071,7 +3332,9 @@
      "active": 2,
      "passive": 600,
      "after": [],
-     "overnight": true
+     "overnight": true,
+     "end_text": "Next morning: drain the soaked fava beans.",
+     "doneness": false
     },
     {
      "id": "b2",
@@ -3091,6 +3354,14 @@
      "after": [
       "b1",
       "b2"
+     ],
+     "end_text": "Check the fava: they should have fallen apart. Then blend the soup.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 10,
+       "text": "Give the fava a stir."
+      }
      ]
     },
     {
@@ -3110,7 +3381,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "b6",
@@ -3121,7 +3394,9 @@
      "equip": "oven:200",
      "after": [
       "b5"
-     ]
+     ],
+     "end_text": "Check the chickpeas: they should be crisp.",
+     "doneness": true
     },
     {
      "id": "b7",
@@ -3132,7 +3407,9 @@
      "after": [
       "b4",
       "b6"
-     ]
+     ],
+     "end_text": "The soup has cooled: box it, and put the chickpeas in a jar.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -3143,7 +3420,9 @@
      "equip": "hob",
      "after": [
       "b7"
-     ]
+     ],
+     "end_text": "Check the soup: it should be smooth and hot.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3240,7 +3519,9 @@
      "equip": "hob",
      "after": [
       "b2"
-     ]
+     ],
+     "end_text": "Check the lentils: they should have fallen apart. Then blend the soup.",
+     "doneness": true
     },
     {
      "id": "b4",
@@ -3260,7 +3541,9 @@
      "passive": 20,
      "after": [
       "b4"
-     ]
+     ],
+     "end_text": "The soup has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -3269,7 +3552,9 @@
      "active": 2,
      "passive": 10,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The eggs are soft-boiled: cool them in cold water and peel them.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -3280,6 +3565,14 @@
      "equip": "micro",
      "after": [
       "b5"
+     ],
+     "end_text": "Check the soup: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the soup."
+      }
      ]
     },
     {
@@ -3384,7 +3677,9 @@
      "text": "Cover the bulgur with boiling water and leave to soften, then drain and squeeze well.",
      "active": 2,
      "passive": 20,
-     "after": []
+     "after": [],
+     "end_text": "The bulgur has softened: drain it and squeeze it well.",
+     "doneness": false
     },
     {
      "id": "b2",
@@ -3520,7 +3815,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:220",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 220 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "b2",
@@ -3531,6 +3828,14 @@
      "equip": "oven:220",
      "after": [
       "b1"
+     ],
+     "end_text": "Check the aubergines: they should be collapsed and charred.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the aubergines."
+      }
      ]
     },
     {
@@ -3540,7 +3845,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: when they're tender, drain them.",
+     "doneness": true
     },
     {
      "id": "b4",
@@ -3550,7 +3857,9 @@
      "passive": 10,
      "after": [
       "b2"
-     ]
+     ],
+     "end_text": "The aubergine has drained: mash it with the tahini, lemon and garlic.",
+     "doneness": false
     },
     {
      "id": "b5",
@@ -3561,7 +3870,9 @@
      "after": [
       "b3",
       "b4"
-     ]
+     ],
+     "end_text": "The baba ghanouj and lentils have cooled: box them.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -3707,6 +4018,14 @@
      "equip": "hob",
      "after": [
       "b1"
+     ],
+     "end_text": "Check the onions: they should be deep brown.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 5,
+       "text": "Give the onions a stir."
+      }
      ]
     },
     {
@@ -3718,7 +4037,9 @@
      "equip": "hob",
      "after": [
       "b2"
-     ]
+     ],
+     "end_text": "Check the rice: it should be tender.",
+     "doneness": true
     },
     {
      "id": "b4",
@@ -3728,7 +4049,9 @@
      "passive": 20,
      "after": [
       "b3"
-     ]
+     ],
+     "end_text": "The rice has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -3748,7 +4071,9 @@
      "equip": "micro",
      "after": [
       "b4"
-     ]
+     ],
+     "end_text": "The rice is hot: plate it up.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -3757,7 +4082,9 @@
      "active": 1,
      "passive": 3,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the almonds: they should be golden.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3864,7 +4191,9 @@
      "text": "Rub the chicken with half the sumac, the baharat, cinnamon, half the salt and a spoon of the oil and leave to marinate.",
      "active": 3,
      "passive": 30,
-     "after": []
+     "after": [],
+     "end_text": "The chicken has marinated: put it in the oven.",
+     "doneness": false
     },
     {
      "id": "b3",
@@ -3873,7 +4202,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "b4",
@@ -3885,7 +4216,9 @@
      "after": [
       "b2",
       "b3"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be golden and cooked through. Then shred it.",
+     "doneness": true
     },
     {
      "id": "b5",
@@ -3896,6 +4229,14 @@
      "equip": "hob",
      "after": [
       "b1"
+     ],
+     "end_text": "Check the onions: they should be soft and jammy.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 5,
+       "text": "Give the onions a stir."
+      }
      ]
     },
     {
@@ -3907,7 +4248,9 @@
      "after": [
       "b4",
       "b5"
-     ]
+     ],
+     "end_text": "The chicken and onions have cooled: box them.",
+     "doneness": false
     },
     {
      "id": "s0",
@@ -3916,7 +4259,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s1",
@@ -3938,7 +4283,9 @@
      "after": [
       "s0",
       "s1"
-     ]
+     ],
+     "end_text": "Check the musakhan: it should be hot, with the bread crisp at the edges.",
+     "doneness": true
     },
     {
      "id": "s3",

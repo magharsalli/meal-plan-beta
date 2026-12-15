@@ -70,6 +70,14 @@
      "equip": "hob",
      "after": [
       "s1"
+     ],
+     "end_text": "Check the congee: the rice should have broken down into a creamy porridge.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 10,
+       "text": "Give the congee a stir."
+      }
      ]
     },
     {
@@ -80,7 +88,9 @@
      "passive": 20,
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The congee has cooled: divide it into boxes.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -91,7 +101,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the congee: it should be bubbling. Then add the greens and eggs.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -111,7 +123,9 @@
      "after": [
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "Check the eggs: the whites should be set.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -140,7 +154,9 @@
      "steps": {
       "s6": {
        "text": "Stir in the bok choy, peas, edamame and the tofu cut into cubes, cover and cook on low until the greens are tender and the tofu is hot.",
-       "passive": 4
+       "passive": 4,
+       "end_text": "Check the congee: the greens should be tender and the tofu hot.",
+       "doneness": true
       }
      }
     },
@@ -163,7 +179,9 @@
       },
       "s6": {
        "text": "Stir in the bok choy, peas and edamame, lay the fish slices on top, cover and cook on low until the fish is opaque.",
-       "passive": 4
+       "passive": 4,
+       "end_text": "Check the fish: it should be opaque.",
+       "doneness": true
       }
      }
     },
@@ -181,10 +199,20 @@
      },
      "steps": {
       "s2": {
-       "text": "Add the chicken, bring to the boil, then simmer on low, partly covered, stirring now and then, until the rice breaks down into a creamy porridge."
+       "text": "Add the chicken, bring to the boil, then simmer on low, partly covered, stirring now and then, until the rice breaks down into a creamy porridge.",
+       "end_text": "Check the congee: the rice should have broken down into a creamy porridge. Then lift out the chicken.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 10,
+         "text": "Give the congee a stir."
+        }
+       ]
       },
       "s6": {
-       "text": "Stir in the bok choy, peas and edamame, cover and cook on low until the greens are tender."
+       "text": "Stir in the bok choy, peas and edamame, cover and cook on low until the greens are tender.",
+       "end_text": "Check the greens: they should be tender.",
+       "doneness": true
       },
       "s3": {
        "after": [
@@ -270,7 +298,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the pancake: it should be golden underneath. Then flip it.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -281,7 +311,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the pancake: it should be set. Cut it into wedges.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -316,11 +348,15 @@
       },
       "s3": {
        "text": "Heat the oil in a non-stick pan, pour in the batter, spread it thin and cook until golden underneath.",
-       "passive": 3
+       "passive": 3,
+       "end_text": "Check the pancake: it should be golden underneath. Then flip it.",
+       "doneness": true
       },
       "s4": {
        "text": "Flip, cook until firm, then cut into wedges and serve with the soy milk.",
-       "passive": 2
+       "passive": 2,
+       "end_text": "Check the pancake: it should be firm. Cut it into wedges.",
+       "doneness": true
       }
      }
     }
@@ -353,7 +389,9 @@
      "active": 1,
      "passive": 4,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "The edamame are hot: drain them and toss with the salt.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -409,7 +447,9 @@
      "active": 0,
      "passive": 8,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: lower in the eggs.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -420,7 +460,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The eggs are hard-boiled: cool them in cold water.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -430,7 +472,9 @@
      "passive": 3,
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The eggs have cooled: crack the shells all over.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -439,7 +483,9 @@
      "active": 1,
      "passive": 6,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The tea broth is boiling: add the cracked eggs.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -451,7 +497,9 @@
      "after": [
       "s3",
       "s4"
-     ]
+     ],
+     "end_text": "The eggs have simmered: take them off the heat.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -461,7 +509,9 @@
      "passive": 30,
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The eggs have cooled: box them in their broth and let them steep in the fridge overnight.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -499,10 +549,14 @@
        "passive": 15,
        "after": [
         "s4"
-       ]
+       ],
+       "end_text": "The tofu has simmered: take it off the heat.",
+       "doneness": false
       },
       "s6": {
-       "text": "Let cool, then box the tofu in its broth in the fridge to steep for at least a night."
+       "text": "Let cool, then box the tofu in its broth in the fridge to steep for at least a night.",
+       "end_text": "The tofu has cooled: box it in its broth and let it steep in the fridge overnight.",
+       "doneness": false
       },
       "s7": {
        "text": "Drain the tofu bites.",
@@ -595,7 +649,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -603,7 +659,9 @@
      "text": "Dice the chicken and toss it with a third of the soy sauce and half the cornflour.",
      "active": 5,
      "passive": 15,
-     "after": []
+     "after": [],
+     "end_text": "The chicken has marinated: heat the wok.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -664,7 +722,9 @@
      "after": [
       "s1",
       "s7"
-     ]
+     ],
+     "end_text": "The kung pao has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -675,6 +735,14 @@
      "equip": "micro",
      "after": [
       "s8"
+     ],
+     "end_text": "Check the kung pao: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the kung pao."
+      }
      ]
     }
    ],
@@ -700,7 +768,9 @@
      "steps": {
       "s2": {
        "text": "Cut the tofu into cubes, pat dry and toss with a third of the soy sauce and half the cornflour.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "The tofu has marinated: heat the wok.",
+       "doneness": false
       },
       "s6": {
        "text": "Heat the oil in the wok, sizzle the chilli and Sichuan pepper for a few seconds, then fry the tofu over high heat until golden on all sides and set aside.",
@@ -710,7 +780,9 @@
        "text": "Stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender, return the tofu, add the sauce and stir until glossy, then add the peanuts."
       },
       "s8": {
-       "text": "Let cool, then divide the kung pao tofu and rice between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then divide the kung pao tofu and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The kung pao tofu has cooled: divide it and the rice between boxes.",
+       "doneness": false
       }
      }
     },
@@ -745,13 +817,18 @@
        "after": [
         "s1",
         "s7"
-       ]
+       ],
+       "end_text": "The vegetables have cooled: divide them and the rice between boxes, and jar the sauce.",
+       "doneness": false
       },
       "s9": {
        "text": "Reheat the box in the microwave until piping hot.",
        "after": [
         "s8"
-       ]
+       ],
+       "end_text": "Check the box: it should be piping hot. Then stir-fry the prawns.",
+       "doneness": true,
+       "checks": []
       }
      },
      "add_steps": [
@@ -761,7 +838,9 @@
        "text": "Thaw the frozen prawns in a bowl of cold water, then drain and pat dry.",
        "active": 1,
        "passive": 10,
-       "after": []
+       "after": [],
+       "end_text": "The prawns have thawed: drain them and pat them dry.",
+       "doneness": false
       },
       {
        "id": "v2",
@@ -863,7 +942,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -871,7 +952,9 @@
      "text": "Soak the wood-ear mushrooms in hot water until soft.",
      "active": 1,
      "passive": 20,
-     "after": []
+     "after": [],
+     "end_text": "Check the wood-ear: it should be soft. Then drain and slice it.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -910,7 +993,9 @@
       "s3",
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "The soup has simmered: add the tofu, vinegar and pepper.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -921,7 +1006,9 @@
      "equip": "hob",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the soup: it should be slightly thickened.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -932,7 +1019,9 @@
      "after": [
       "s1",
       "s7"
-     ]
+     ],
+     "end_text": "The soup has cooled: divide the soup and rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -943,7 +1032,9 @@
      "equip": "hob",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "The soup is boiling: pour in the egg.",
+     "doneness": false
     },
     {
      "id": "s10",
@@ -954,7 +1045,9 @@
      "equip": "micro",
      "after": [
       "s9"
-     ]
+     ],
+     "end_text": "The rice is hot: serve it with the soup.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -988,14 +1081,20 @@
        "after": [
         "s4",
         "s5"
-       ]
+       ],
+       "end_text": "The soup has simmered: add the tofu, edamame, vinegar and pepper.",
+       "doneness": false
       },
       "s7": {
-       "text": "Add the tofu, edamame, soy sauce, vinegar and pepper, then stir in the cornflour mixed with a little cold water and simmer until slightly thickened."
+       "text": "Add the tofu, edamame, soy sauce, vinegar and pepper, then stir in the cornflour mixed with a little cold water and simmer until slightly thickened.",
+       "end_text": "Check the soup: it should be slightly thickened.",
+       "doneness": true
       },
       "s10": {
        "text": "Add the sesame oil and spring onion; reheat the rice in the microwave.",
-       "active": 1
+       "active": 1,
+       "end_text": "The rice is hot: serve it with the soup.",
+       "doneness": false
       }
      }
     },
@@ -1016,7 +1115,9 @@
        "text": "Cut the chicken into thin strips and toss with a little of the soy sauce."
       },
       "s6": {
-       "text": "Bring the stock cube and water to the boil in a large pot, add the chicken, mushrooms, wood-ear, carrot and bamboo shoots and simmer on low."
+       "text": "Bring the stock cube and water to the boil in a large pot, add the chicken, mushrooms, wood-ear, carrot and bamboo shoots and simmer on low.",
+       "end_text": "The soup has simmered: add the tofu, vinegar and pepper.",
+       "doneness": false
       }
      }
     }
@@ -1087,7 +1188,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -1128,7 +1231,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the pork: it should be tender. Then add the mushrooms.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1139,7 +1244,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the sauce: it should have reduced to a glaze.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -1150,7 +1257,9 @@
      "after": [
       "s1",
       "s6"
-     ]
+     ],
+     "end_text": "The pork has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1161,6 +1270,14 @@
      "equip": "micro",
      "after": [
       "s7"
+     ],
+     "end_text": "Check the box: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the box."
+      }
      ]
     },
     {
@@ -1172,7 +1289,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the bok choy: it should be tender.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -1204,14 +1323,20 @@
       },
       "s5": {
        "text": "Add the soy sauce, five-spice, edamame and a little water, cover and simmer on low.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "The tofu has simmered: add the mushrooms.",
+       "doneness": false
       },
       "s6": {
        "text": "Add the mushrooms, then simmer uncovered until the sauce reduces to a glaze.",
-       "passive": 10
+       "passive": 10,
+       "end_text": "Check the sauce: it should have reduced to a glaze.",
+       "doneness": true
       },
       "s7": {
-       "text": "Let cool, then divide the tofu and rice between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then divide the tofu and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The tofu has cooled: divide it and the rice between boxes.",
+       "doneness": false
       }
      }
     },
@@ -1239,10 +1364,14 @@
       },
       "s5": {
        "text": "Add the soy sauce, five-spice and a little water, put the lid on and simmer on low until the chicken is tender.",
-       "passive": 30
+       "passive": 30,
+       "end_text": "Check the chicken: it should be tender. Then add the mushrooms.",
+       "doneness": true
       },
       "s7": {
-       "text": "Let cool, then divide the chicken and rice between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then divide the chicken and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The chicken has cooled: divide it and the rice between boxes.",
+       "doneness": false
       }
      }
     },
@@ -1258,7 +1387,9 @@
      ],
      "steps": {
       "s5": {
-       "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender."
+       "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender.",
+       "end_text": "Check the pork: it should be tender. Then add the mushrooms.",
+       "doneness": true
       }
      }
     }
@@ -1334,7 +1465,9 @@
      "text": "Cover the bulgur with boiling salted water, put a lid on and leave until tender, then fluff and cool.",
      "active": 2,
      "passive": 15,
-     "after": []
+     "after": [],
+     "end_text": "Check the bulgur: it should be tender. Then fluff it and let it cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -1374,7 +1507,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The mapo tofu has simmered: take it off the heat.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1385,7 +1520,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "The mapo tofu has cooled: divide it and the bulgur between boxes.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -1396,7 +1533,9 @@
      "equip": "micro",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the mapo tofu: it should be bubbling.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -1407,7 +1546,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "Check the broccoli: it should be tender.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -1559,7 +1700,9 @@
      "active": 0,
      "passive": 10,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the noodles.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1570,6 +1713,14 @@
      "equip": "hob",
      "after": [
       "s1"
+     ],
+     "end_text": "Check the noodles: when they're just tender, drain them and rinse under cold water.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.8,
+       "text": "Add the bok choy to the noodles."
+      }
      ]
     },
     {
@@ -1619,7 +1770,9 @@
       "s2",
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "The boxes have cooled: close them and put them away.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1630,7 +1783,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The noodles are hot: toss them with the sauce and spring onions.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -1670,7 +1825,9 @@
        "text": "Soak the TVP in hot water, then squeeze it dry.",
        "active": 2,
        "passive": 10,
-       "after": []
+       "after": [],
+       "end_text": "The TVP has soaked: squeeze it dry.",
+       "doneness": false
       }
      ]
     },
@@ -1759,7 +1916,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -1797,7 +1956,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The beef has simmered: add the daikon and carrots.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1809,7 +1970,9 @@
      "after": [
       "s3",
       "s5"
-     ]
+     ],
+     "end_text": "Check the beef and daikon: they should be tender. Then uncover and reduce the sauce.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -1820,7 +1983,9 @@
      "after": [
       "s1",
       "s6"
-     ]
+     ],
+     "end_text": "The beef has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1831,6 +1996,14 @@
      "equip": "micro",
      "after": [
       "s7"
+     ],
+     "end_text": "Check the box: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the box."
+      }
      ]
     }
    ],
@@ -1862,7 +2035,9 @@
        "after": [
         "s3",
         "s4"
-       ]
+       ],
+       "end_text": "The tempeh and daikon have simmered: take the lid off.",
+       "doneness": false
       },
       "s6": {
        "text": "Uncover and simmer until the daikon is tender and the sauce has reduced.",
@@ -1870,10 +2045,14 @@
        "passive": 10,
        "after": [
         "s5"
-       ]
+       ],
+       "end_text": "Check the daikon: it should be tender and the sauce reduced.",
+       "doneness": true
       },
       "s7": {
-       "text": "Let cool, then divide the tempeh and rice between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Let cool, then divide the tempeh and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "end_text": "The tempeh has cooled: divide it and the rice between boxes.",
+       "doneness": false
       }
      }
     },
@@ -1889,7 +2068,9 @@
      ],
      "steps": {
       "s5": {
-       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and water to cover, put the lid on and simmer on low."
+       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and water to cover, put the lid on and simmer on low.",
+       "end_text": "The beef has simmered: add the daikon and carrots.",
+       "doneness": false
       }
      }
     }
@@ -1974,7 +2155,9 @@
      "active": 1,
      "passive": 18,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the chicken: it should be cooked through. Then let it cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -1983,7 +2166,9 @@
      "active": 0,
      "passive": 10,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the noodles.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -1994,6 +2179,14 @@
      "equip": "hob",
      "after": [
       "s2"
+     ],
+     "end_text": "Check the noodles: when they're just tender, rinse them under cold water and drain well.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.4,
+       "text": "Add the edamame to the noodles."
+      }
      ]
     },
     {
@@ -2020,7 +2213,9 @@
      "passive": 15,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The chicken has cooled: shred it with two forks.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -2083,7 +2278,9 @@
       "s6": {
        "text": "Let the tofu cool.",
        "active": 1,
-       "passive": 10
+       "passive": 10,
+       "end_text": "The tofu has cooled: it's ready to box.",
+       "doneness": false
       },
       "s7": {
        "text": "Divide the noodles, edamame, carrot, tofu and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge."
@@ -2168,7 +2365,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2177,7 +2376,9 @@
      "active": 4,
      "passive": 10,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the aubergine: it should be soft.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -2228,7 +2429,9 @@
      "after": [
       "s1",
       "s6"
-     ]
+     ],
+     "end_text": "The aubergine has cooled: divide it and the rice between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -2239,6 +2442,14 @@
      "equip": "micro",
      "after": [
       "s7"
+     ],
+     "end_text": "Check the box: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the box."
+      }
      ]
     }
    ],
@@ -2339,7 +2550,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2451,7 +2664,9 @@
        "text": "Thaw the frozen prawns in a bowl of cold water, then drain and pat dry.",
        "active": 1,
        "passive": 10,
-       "after": []
+       "after": [],
+       "end_text": "The prawns have thawed: drain them and pat them dry.",
+       "doneness": false
       }
      ]
     },
@@ -2544,7 +2759,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2563,7 +2780,9 @@
      "active": 0,
      "passive": 6,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: the steamer is ready.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -2583,7 +2802,9 @@
      "after": [
       "s3",
       "s4"
-     ]
+     ],
+     "end_text": "Check the fish: it should just flake.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2594,7 +2815,9 @@
      "equip": "micro",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The rice is hot: serve.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -2630,7 +2853,9 @@
      "steps": {
       "s5": {
        "text": "Cut the tofu into thick slices, lay them on a plate on half the ginger and steam with the bok choy, mushrooms and edamame alongside until hot through.",
-       "active": 2
+       "active": 2,
+       "end_text": "Check the tofu: it should be hot through.",
+       "doneness": true
       },
       "s7": {
        "text": "Scatter the rest of the ginger and the spring onions over the tofu, heat the oil until smoking and pour it over, then drizzle with the soy sauce."
@@ -2649,7 +2874,9 @@
      ],
      "steps": {
       "s5": {
-       "text": "Lay the fish on a plate on half the ginger, splash over the Shaoxing wine and steam it with the bok choy, mushrooms and edamame alongside until the fish just flakes."
+       "text": "Lay the fish on a plate on half the ginger, splash over the Shaoxing wine and steam it with the bok choy, mushrooms and edamame alongside until the fish just flakes.",
+       "end_text": "Check the fish: it should just flake.",
+       "doneness": true
       }
      }
     }
@@ -2710,7 +2937,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2772,7 +3001,9 @@
      "equip": "micro",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The rice and edamame are hot: serve.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -2866,7 +3097,9 @@
      "active": 1,
      "passive": 6,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The broth is boiling: add the cabbage stalks, carrot and mushrooms.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2874,7 +3107,9 @@
      "text": "Soak the glass noodles in hot water until soft, then drain.",
      "active": 1,
      "passive": 10,
-     "after": []
+     "after": [],
+     "end_text": "Check the glass noodles: when they're soft, drain them.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -2894,7 +3129,9 @@
      "after": [
       "s1",
       "s3"
-     ]
+     ],
+     "end_text": "The vegetables have simmered: add the chicken, cabbage leaves and edamame.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -2906,7 +3143,9 @@
      "after": [
       "s2",
       "s4"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be cooked through. Then add the noodles.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2938,7 +3177,9 @@
       },
       "s5": {
        "text": "Add the tofu, cabbage leaves and edamame and simmer gently until hot, then add the noodles.",
-       "passive": 4
+       "passive": 4,
+       "end_text": "Check the hotpot: it should be hot. Then add the noodles.",
+       "doneness": true
       }
      }
     },
@@ -2963,7 +3204,9 @@
        "text": "Cut the cabbage into wide strips, slice the mushrooms and carrot, and cut the fish into chunks."
       },
       "s5": {
-       "text": "Add the fish balls, fish, cabbage leaves and edamame and simmer gently until the fish flakes, then add the noodles."
+       "text": "Add the fish balls, fish, cabbage leaves and edamame and simmer gently until the fish flakes, then add the noodles.",
+       "end_text": "Check the fish: it should flake. Then add the noodles.",
+       "doneness": true
       }
      }
     }
@@ -3034,7 +3277,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3104,7 +3349,9 @@
      "equip": "micro",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The rice is hot: serve.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -3191,7 +3438,9 @@
        "text": "Thaw the frozen prawns in a bowl of cold water, then drain and pat dry.",
        "active": 1,
        "passive": 10,
-       "after": []
+       "after": [],
+       "end_text": "The prawns have thawed: drain them and pat them dry.",
+       "doneness": false
       }
      ]
     }
@@ -3295,7 +3544,9 @@
      "passive": 60,
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The wontons are frozen: bag them by portion.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -3304,7 +3555,9 @@
      "active": 1,
      "passive": 6,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The broth is boiling: drop in the wontons.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3325,7 +3578,9 @@
       "s4",
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "Check the wontons: they should float and be cooked through.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -3336,7 +3591,9 @@
      "equip": "hob",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The bok choy is done: serve the soup with the spring onion.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -3481,7 +3738,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3518,7 +3777,9 @@
      "equip": "micro",
      "after": [
       "b1"
-     ]
+     ],
+     "end_text": "Check the beans: when they're just tender, pat them dry.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3552,7 +3813,9 @@
      "after": [
       "s2",
       "s4"
-     ]
+     ],
+     "end_text": "The rice is hot: serve.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -3592,7 +3855,9 @@
        "text": "Soak the TVP in hot water.",
        "active": 1,
        "passive": 10,
-       "after": []
+       "after": [],
+       "end_text": "The TVP has soaked: squeeze it dry.",
+       "doneness": false
       }
      ]
     },
@@ -3684,7 +3949,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3693,7 +3960,9 @@
      "active": 2,
      "passive": 5,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The edamame are cooked: drain them and cool them under cold water.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -3787,7 +4056,9 @@
        "active": 0,
        "passive": 5,
        "equip": "hob",
-       "after": []
+       "after": [],
+       "end_text": "The water is boiling: poach the prawns.",
+       "doneness": false
       },
       {
        "id": "v2",
@@ -3798,7 +4069,9 @@
        "equip": "hob",
        "after": [
         "v1"
-       ]
+       ],
+       "end_text": "Check the prawns: when they're pink, cool them under cold water.",
+       "doneness": true
       }
      ]
     }
@@ -3869,7 +4142,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3877,7 +4152,9 @@
      "text": "Soak the wood-ear mushrooms in warm water until soft.",
      "active": 1,
      "passive": 30,
-     "after": []
+     "after": [],
+     "end_text": "Check the wood-ear: it should be soft. Then drain it.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -3949,7 +4226,9 @@
      "equip": "micro",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The rice is hot: serve.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -4036,7 +4315,9 @@
        "text": "Thaw the frozen prawns in a bowl of cold water, then drain and pat dry.",
        "active": 1,
        "passive": 10,
-       "after": []
+       "after": [],
+       "end_text": "The prawns have thawed: drain them and pat them dry.",
+       "doneness": false
       }
      ]
     }
@@ -4100,7 +4381,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -4119,7 +4402,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -4139,7 +4424,9 @@
      "after": [
       "s3",
       "s4"
-     ]
+     ],
+     "end_text": "Check the salmon: it should just flake.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -4170,7 +4457,9 @@
      "after": [
       "s2",
       "s5"
-     ]
+     ],
+     "end_text": "The rice is hot: serve it with the salmon and greens.",
+     "doneness": false
     }
    ],
    "variants": []
@@ -4229,7 +4518,9 @@
      "active": 2,
      "passive": 35,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -4238,7 +4529,9 @@
      "active": 1,
      "passive": 10,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the chicken.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -4249,6 +4542,14 @@
      "equip": "hob",
      "after": [
       "s2"
+     ],
+     "end_text": "Check the chicken: it should be cooked through. Then plunge it into iced water.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.2,
+       "text": "Turn off the heat under the chicken and cover the pot."
+      }
      ]
     },
     {
@@ -4259,7 +4560,9 @@
      "passive": 10,
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The chicken has firmed up: drain it.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -4300,7 +4603,9 @@
      "equip": "micro",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The bok choy and rice are hot: plate up.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -4328,7 +4633,9 @@
      ],
      "steps": {
       "s2": {
-       "text": "Bring a large pot of water to the boil with a few slices of the ginger, the Shaoxing wine and a third of the salt."
+       "text": "Bring a large pot of water to the boil with a few slices of the ginger, the Shaoxing wine and a third of the salt.",
+       "end_text": "The water is boiling: add the chicken.",
+       "doneness": false
       }
      }
     }

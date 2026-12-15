@@ -58,7 +58,9 @@
      "after": [
       "s1"
      ],
-     "overnight": true
+     "overnight": true,
+     "end_text": "Good morning: your oat jar is ready. Give it a stir.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -92,7 +94,9 @@
      ],
      "steps": {
       "s2": {
-       "text": "The evening before, add the soy yogurt, ground flaxseed and frozen fruit to a jar, stir, close and refrigerate overnight."
+       "text": "The evening before, add the soy yogurt, ground flaxseed and frozen fruit to a jar, stir, close and refrigerate overnight.",
+       "end_text": "Good morning: your oat jar is ready. Give it a stir.",
+       "doneness": false
       },
       "s3": {
        "text": "In the morning, stir, sprinkle with the pumpkin seeds and eat."
@@ -686,6 +690,14 @@
      "equip": "hob",
      "after": [
       "s4"
+     ],
+     "end_text": "Check the lamb: it should be tender.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 10,
+       "text": "Give the chorba a stir."
+      }
      ]
     },
     {
@@ -705,7 +717,9 @@
      "passive": 20,
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The chorba has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -716,7 +730,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "Check the chorba: when it's bubbling, stir the harissa into your bowl and add the lemon and parsley.",
+     "doneness": true
     },
     {
      "id": "s9",
@@ -764,7 +780,15 @@
       "s5": {
        "text": "Rinse the lentils and add them with the bulgur, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
        "active": 3,
-       "passive": 30
+       "passive": 30,
+       "end_text": "Check the lentils: they should be soft.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 7,
+         "text": "Give the chorba a stir."
+        }
+       ]
       }
      },
      "remove_steps": [
@@ -806,7 +830,15 @@
       "s5": {
        "text": "Rinse the lentils and add them with the TVP, the bulgur, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
        "active": 3,
-       "passive": 30
+       "passive": 30,
+       "end_text": "Check the lentils: they should be soft.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 7,
+         "text": "Give the chorba a stir."
+        }
+       ]
       },
       "s9": {
        "text": "Grate the carrot into the soy yogurt with the dried mint and a pinch of salt."
@@ -834,7 +866,15 @@
       },
       "s5": {
        "text": "Add the rinsed frik, the crumbled stock cube (half the usual amount) and about 450 ml water per portion, cover and simmer until the chicken and frik are tender, stirring now and then.",
-       "passive": 35
+       "passive": 35,
+       "end_text": "Check the chorba: the chicken and frik should be tender.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 7,
+         "text": "Give the chorba a stir."
+        }
+       ]
       }
      }
     },
@@ -850,7 +890,9 @@
      ],
      "steps": {
       "s8": {
-       "text": "Reheat a portion until it bubbles and add the chopped parsley."
+       "text": "Reheat a portion until it bubbles and add the chopped parsley.",
+       "end_text": "Check the chorba: when it's bubbling, add the parsley.",
+       "doneness": true
       }
      },
      "remove_steps": [
@@ -957,7 +999,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the sauce: the spinach should have thawed and the sauce thickened. Then crack in the eggs.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -968,7 +1012,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the eggs: the whites should be set.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1008,7 +1054,9 @@
      "steps": {
       "s5": {
        "text": "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
-       "active": 2
+       "active": 2,
+       "end_text": "Check the eggs: the whites should be set.",
+       "doneness": true
       }
      }
     },
@@ -1046,7 +1094,9 @@
        "active": 6
       },
       "s5": {
-       "text": "Make 2 hollows, crack in the eggs, cover and cook on low until the whites are set."
+       "text": "Make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
+       "end_text": "Check the eggs: the whites should be set.",
+       "doneness": true
       }
      }
     },
@@ -1068,7 +1118,9 @@
      },
      "steps": {
       "s5": {
-       "text": "Add the prawns, make a hollow, crack in the egg, cover and cook on low until the prawns are pink and the white is set."
+       "text": "Add the prawns, make a hollow, crack in the egg, cover and cook on low until the prawns are pink and the white is set.",
+       "end_text": "Check the ojja: the prawns should be pink and the egg white set.",
+       "doneness": true
       }
      }
     },
@@ -1088,7 +1140,9 @@
       "s5": {
        "text": "Add the tofu cubes, cover and simmer until hot through.",
        "active": 2,
-       "passive": 4
+       "passive": 4,
+       "end_text": "Check the tofu: it should be hot through.",
+       "doneness": true
       }
      }
     }
@@ -1171,7 +1225,9 @@
      "active": 3,
      "passive": 12,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The chickpeas have simmered: let them cool.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1180,7 +1236,9 @@
      "active": 1,
      "passive": 14,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The eggs are cooked: cool them in cold water and keep them in their shells.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -1199,7 +1257,9 @@
      "passive": 20,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The chickpeas have cooled: box them with their broth.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -1210,7 +1270,9 @@
      "equip": "micro",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The chickpeas are boiling: ladle them over the bread.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1394,7 +1456,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the sauce: it should be thick and fairly dry.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -1404,7 +1468,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The sauce has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1413,7 +1479,9 @@
      "active": 0,
      "passive": 8,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the pasta.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -1424,6 +1492,14 @@
      "equip": "hob",
      "after": [
       "s6"
+     ],
+     "end_text": "The pasta and broccoli are cooked: drain them.",
+     "doneness": false,
+     "checks": [
+      {
+       "at": 0.6,
+       "text": "Add the broccoli to the pasta."
+      }
      ]
     },
     {
@@ -1435,7 +1511,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The mince is hot: toss everything together.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -1468,7 +1546,9 @@
       },
       "s4": {
        "text": "Add the diced tomatoes and the crumbled stock cube with a splash of water and simmer until the chicken is tender and the sauce thick.",
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the chicken: it should be tender, and the sauce thick.",
+       "doneness": true
       }
      }
     },
@@ -1492,7 +1572,9 @@
        ]
       },
       "s8": {
-       "text": "Reheat a portion of the sauce with the harissa, the flaked tuna and a splash of water."
+       "text": "Reheat a portion of the sauce with the harissa, the flaked tuna and a splash of water.",
+       "end_text": "The tuna sauce is hot: toss everything together.",
+       "doneness": false
       }
      },
      "remove_steps": [
@@ -1522,7 +1604,9 @@
        "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The TVP has soaked: it's ready for the pan.",
+       "doneness": false
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
@@ -1536,7 +1620,9 @@
        "after": [
         "s3",
         "s2"
-       ]
+       ],
+       "end_text": "Check the sauce: it should be thick and fairly dry.",
+       "doneness": true
       }
      }
     },
@@ -1566,7 +1652,9 @@
        "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The TVP has soaked: it's ready for the pan.",
+       "doneness": false
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
@@ -1580,7 +1668,9 @@
        "after": [
         "s3",
         "s2"
-       ]
+       ],
+       "end_text": "Check the sauce: it should be thick and fairly dry.",
+       "doneness": true
       },
       "s9": {
        "text": "Toss everything together."
@@ -1668,7 +1758,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1677,7 +1769,9 @@
      "active": 1,
      "passive": 5,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the potato: when it's tender, mash it with a fork.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -1709,7 +1803,9 @@
      "after": [
       "s4",
       "s1"
-     ]
+     ],
+     "end_text": "Check the brik: it should be golden, with the yolk still soft.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1814,7 +1910,9 @@
        "text": "Spread the filling on the brick sheets, fold them into triangles and brush with the olive oil."
       },
       "s5": {
-       "text": "Bake until crisp and golden."
+       "text": "Bake until crisp and golden.",
+       "end_text": "Check the brik: it should be crisp and golden.",
+       "doneness": true
       },
       "s7": {
        "text": "Dessert: soy yogurt with cinnamon."
@@ -1934,7 +2032,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The broth has simmered: add the vegetables, butternut and chickpeas.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -1945,7 +2045,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the vegetables: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1964,7 +2066,9 @@
      "passive": 20,
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The broth has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1972,7 +2076,9 @@
      "text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous, cover for 5 minutes and fluff with a fork.",
      "active": 1,
      "passive": 8,
-     "after": []
+     "after": [],
+     "end_text": "The couscous has swelled: fluff it with a fork.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -1983,7 +2089,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "Check the broth: when it's bubbling, stir in the rest of the harissa.",
+     "doneness": true
     },
     {
      "id": "s10",
@@ -2020,13 +2128,17 @@
       },
       "s4": {
        "text": "Add about 300 ml water per portion and the crumbled stock cube (half the usual amount) and bring to the boil.",
-       "passive": 8
+       "passive": 8,
+       "end_text": "The broth is boiling: add the vegetables, butternut and chickpeas.",
+       "doneness": false
       },
       "s9": {
        "text": "Reheat a portion of the broth in a small pan until bubbling, add the fish in large pieces and the rest of the harissa and simmer gently until the fish flakes.",
        "active": 2,
        "passive": 7,
-       "equip": "hob"
+       "equip": "hob",
+       "end_text": "Check the fish: it should flake.",
+       "doneness": true
       }
      },
      "remove_steps": [
@@ -2060,7 +2172,9 @@
       },
       "s4": {
        "text": "Add about 300 ml water per portion and the crumbled stock cube (half the usual amount) and bring to the boil.",
-       "passive": 8
+       "passive": 8,
+       "end_text": "The broth is boiling: add the vegetables, butternut and chickpeas.",
+       "doneness": false
       },
       "s9": {
        "text": "Brown the tofu cubes in the rest of the oil with the rest of the harissa.",
@@ -2079,7 +2193,9 @@
         "s9",
         "s6",
         "s7"
-       ]
+       ],
+       "end_text": "Check the broth: when it's bubbling, ladle it over the couscous and add the toppings.",
+       "doneness": true
       }
      },
      "remove_steps": [
@@ -2186,7 +2302,9 @@
      "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
      "active": 2,
      "passive": 15,
-     "after": []
+     "after": [],
+     "end_text": "The bulgur has swelled: fluff it with a fork and spread it out to cool.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2226,7 +2344,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the sauce: it should be thick and fairly dry.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2244,7 +2364,9 @@
      "active": 5,
      "passive": 15,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the carrots: when they're very soft, drain and mash them.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -2266,7 +2388,9 @@
       "s1",
       "s5",
       "s8"
-     ]
+     ],
+     "end_text": "Everything has cooled: box the bulgur, mince and omek houria.",
+     "doneness": false
     },
     {
      "id": "s21",
@@ -2277,7 +2401,9 @@
      "equip": "micro",
      "after": [
       "s20"
-     ]
+     ],
+     "end_text": "The bulgur and mince are hot: stir the harissa into the mince.",
+     "doneness": false
     },
     {
      "id": "s22",
@@ -2324,7 +2450,9 @@
        "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The TVP has soaked: it's ready for the pan.",
+       "doneness": false
       },
       "s4": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
@@ -2338,7 +2466,9 @@
        "after": [
         "s4",
         "s3"
-       ]
+       ],
+       "end_text": "Check the sauce: it should be thick and fairly dry.",
+       "doneness": true
       }
      }
     },
@@ -2371,7 +2501,9 @@
        "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The TVP has soaked: it's ready for the pan.",
+       "doneness": false
       },
       "s4": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
@@ -2385,7 +2517,9 @@
        "after": [
         "s4",
         "s3"
-       ]
+       ],
+       "end_text": "Check the sauce: it should be thick and fairly dry.",
+       "doneness": true
       },
       "s22": {
        "text": "Mix the soy yogurt with the crushed garlic, lemon juice and salt."
@@ -2428,7 +2562,9 @@
        "text": "Add the cold omek houria and top with the sauce."
       },
       "s21": {
-       "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave."
+       "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave.",
+       "end_text": "The bulgur and mince are hot: add the omek houria.",
+       "doneness": false
       },
       "s22": {
        "text": "Mix the fromage blanc with the dried mint, a pinch of cumin and salt."
@@ -2551,7 +2687,9 @@
      "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
      "active": 2,
      "passive": 15,
-     "after": []
+     "after": [],
+     "end_text": "The bulgur has swelled: fluff it with a fork and spread it out to cool.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2591,7 +2729,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the sauce: it should be thick and fairly dry.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2609,7 +2749,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:250",
-     "after": []
+     "after": [],
+     "end_text": "The grill is at 250 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -2620,6 +2762,14 @@
      "equip": "oven:250",
      "after": [
       "s7"
+     ],
+     "end_text": "Check the peppers and tomatoes: they should be blackened in places.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the peppers and tomatoes."
+      }
      ]
     },
     {
@@ -2630,7 +2780,9 @@
      "passive": 10,
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "The peppers have steamed: peel them and the tomatoes.",
+     "doneness": false
     },
     {
      "id": "s10",
@@ -2652,7 +2804,9 @@
       "s1",
       "s5",
       "s10"
-     ]
+     ],
+     "end_text": "Everything has cooled: box the bulgur, mince and mechouia.",
+     "doneness": false
     },
     {
      "id": "s21",
@@ -2663,7 +2817,9 @@
      "equip": "micro",
      "after": [
       "s20"
-     ]
+     ],
+     "end_text": "The bulgur and mince are hot: stir the harissa into the mince.",
+     "doneness": false
     },
     {
      "id": "s22",
@@ -2710,7 +2866,9 @@
        "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The TVP has soaked: it's ready for the pan.",
+       "doneness": false
       },
       "s4": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
@@ -2724,7 +2882,9 @@
        "after": [
         "s4",
         "s3"
-       ]
+       ],
+       "end_text": "Check the sauce: it should be thick and fairly dry.",
+       "doneness": true
       }
      }
     },
@@ -2757,7 +2917,9 @@
        "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The TVP has soaked: it's ready for the pan.",
+       "doneness": false
       },
       "s4": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
@@ -2771,7 +2933,9 @@
        "after": [
         "s4",
         "s3"
-       ]
+       ],
+       "end_text": "Check the sauce: it should be thick and fairly dry.",
+       "doneness": true
       },
       "s22": {
        "text": "Mix the soy yogurt with the crushed garlic, lemon juice and salt."
@@ -2815,7 +2979,9 @@
        "active": 2
       },
       "s21": {
-       "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave."
+       "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave.",
+       "end_text": "The bulgur and mince are hot: add the mechouia.",
+       "doneness": false
       },
       "s22": {
        "text": "Mix the fromage blanc with the dried mint, a pinch of cumin and salt."
@@ -2908,7 +3074,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:220",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 220 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2928,6 +3096,14 @@
      "after": [
       "s1",
       "s2"
+     ],
+     "end_text": "Check the vegetables: they should be tender and browned at the edges.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the vegetables."
+      }
      ]
     },
     {
@@ -2945,7 +3121,9 @@
      "active": 1,
      "passive": 14,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The eggs are cooked: cool them in cold water and keep them in their shells.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -2965,7 +3143,9 @@
      "after": [
       "s3",
       "s4"
-     ]
+     ],
+     "end_text": "The vegetables have cooled: box them with the tofu feta.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -3093,7 +3273,9 @@
      "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
      "active": 2,
      "passive": 15,
-     "after": []
+     "after": [],
+     "end_text": "The bulgur has swelled: fluff it with a fork and spread it out to cool.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -3103,7 +3285,9 @@
      "passive": 10,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The bulgur has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -3112,7 +3296,9 @@
      "active": 1,
      "passive": 5,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the broccoli: it should be tender.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3143,7 +3329,9 @@
       "s3",
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "The bulgur is hot: serve it with the tofu, broccoli and herb fromage blanc.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -3164,7 +3352,9 @@
        "text": "Mix the soy yogurt with the chopped parsley and dried mint."
       },
       "s6": {
-       "text": "Reheat the bulgur and serve it with the tofu, the broccoli and the herb yogurt."
+       "text": "Reheat the bulgur and serve it with the tofu, the broccoli and the herb yogurt.",
+       "end_text": "The bulgur is hot: serve it with the tofu, broccoli and herb yogurt.",
+       "doneness": false
       }
      }
     },
@@ -3261,7 +3451,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:180",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 180 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -3270,7 +3462,9 @@
      "active": 1,
      "passive": 4,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "The spinach has thawed: squeeze out the water.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -3312,7 +3506,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "Check the tajine: it should be set.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -3322,7 +3518,9 @@
      "passive": 20,
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The tajine has cooled: cut it into portions and box them.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -3333,7 +3531,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The tajine slice is hot: serve.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -3515,7 +3715,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the lamb: it should be tender. Then add the spinach, tomatoes and chickpeas.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3526,7 +3728,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the markat: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -3536,7 +3740,9 @@
      "passive": 20,
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The markat has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -3547,7 +3753,9 @@
      "equip": "micro",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the markat: it should be bubbling.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -3577,7 +3785,9 @@
       },
       "s4": {
        "text": "Add a glass of water, cover and simmer gently until the beef is tender.",
-       "passive": 60
+       "passive": 60,
+       "end_text": "Check the beef: it should be tender. Then add the spinach, tomatoes and chickpeas.",
+       "doneness": true
       }
      }
     },
@@ -3601,7 +3811,9 @@
       "s2": {
        "text": "Simmer the lentils in plenty of water until just tender, then drain.",
        "active": 1,
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the lentils: when they're just tender, drain them.",
+       "doneness": true
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then add the crumbled tofu, tomato paste, paprika, coriander and half the cumin and cook for 2 minutes.",
@@ -3616,7 +3828,9 @@
        "after": [
         "s3",
         "s2"
-       ]
+       ],
+       "end_text": "Check the markat: it should be thick.",
+       "doneness": true
       }
      },
      "remove_steps": [
@@ -3649,7 +3863,9 @@
       "s2": {
        "text": "Simmer the lentils in plenty of water until just tender, then drain.",
        "active": 1,
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the lentils: when they're just tender, drain them.",
+       "doneness": true
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then add the crumbled tofu, tomato paste, paprika, coriander and half the cumin and cook for 2 minutes.",
@@ -3664,7 +3880,9 @@
        "after": [
         "s3",
         "s2"
-       ]
+       ],
+       "end_text": "Check the markat: it should be thick.",
+       "doneness": true
       },
       "s8": {
        "text": "Serve with the soy yogurt sprinkled with the rest of the cumin."
@@ -3746,7 +3964,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The leeks and carrot have softened: add the chickpeas and tofu.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -3757,7 +3977,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The stew has simmered: serve it with the parsley.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -3807,11 +4029,15 @@
       },
       "s2": {
        "text": "Brown the chicken in the oil for 3 minutes, then add the vegetables with the cumin and coriander, cover and soften for 5 minutes.",
-       "active": 4
+       "active": 4,
+       "end_text": "The vegetables have softened: add the chickpeas.",
+       "doneness": false
       },
       "s3": {
        "text": "Add the chickpeas, the crumbled stock cube (half the usual amount) and a small glass of water and simmer until the chicken is cooked through.",
-       "passive": 12
+       "passive": 12,
+       "end_text": "Check the chicken: it should be cooked through.",
+       "doneness": true
       }
      }
     },
@@ -3833,7 +4059,15 @@
       },
       "s3": {
        "text": "Add the chickpeas, the crumbled stock cube (half the usual amount) and a small glass of water and simmer for 4 minutes, then lay the cod on top, cover and cook until it flakes.",
-       "passive": 9
+       "passive": 9,
+       "end_text": "Check the cod: it should flake.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.45,
+         "text": "Lay the cod on the chickpeas and cover."
+        }
+       ]
       }
      }
     }
@@ -3937,7 +4171,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the chakchouka: it should be soft and jammy.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3956,7 +4192,9 @@
      "passive": 20,
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The chakchouka has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3967,7 +4205,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The sauce is hot: make hollows for the eggs.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -3978,7 +4218,9 @@
      "equip": "hob",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the eggs: the whites should be set.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -4021,7 +4263,9 @@
      "steps": {
       "s7": {
        "text": "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
-       "active": 2
+       "active": 2,
+       "end_text": "Check the eggs: the whites should be set.",
+       "doneness": true
       },
       "s8": {
        "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the bread."
@@ -4062,10 +4306,14 @@
        "after": [
         "s5",
         "v1"
-       ]
+       ],
+       "end_text": "The sauce and merguez are hot: make hollows for the eggs.",
+       "doneness": false
       },
       "s7": {
-       "text": "Make 2 hollows, crack in the eggs, cover and cook on low until the whites are set."
+       "text": "Make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
+       "end_text": "Check the eggs: the whites should be set.",
+       "doneness": true
       }
      },
      "add_steps": [
@@ -4099,7 +4347,9 @@
       "s7": {
        "text": "Add the tofu cubes, cover and simmer until hot through.",
        "active": 2,
-       "passive": 4
+       "passive": 4,
+       "end_text": "Check the tofu: it should be hot through.",
+       "doneness": true
       },
       "s8": {
        "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the bread."
@@ -4220,7 +4470,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the sauce: it should be thick and fairly dry.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -4230,7 +4482,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The sauce has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -4239,7 +4493,9 @@
      "active": 0,
      "passive": 8,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the pasta.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -4250,6 +4506,14 @@
      "equip": "hob",
      "after": [
       "s6"
+     ],
+     "end_text": "The pasta and courgette are cooked: drain them.",
+     "doneness": false,
+     "checks": [
+      {
+       "at": 0.7,
+       "text": "Add the courgette to the pasta."
+      }
      ]
     },
     {
@@ -4261,7 +4525,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The mince is hot: toss everything together.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -4294,7 +4560,9 @@
       },
       "s4": {
        "text": "Add the diced tomatoes and the crumbled stock cube with a splash of water and simmer until the chicken is tender and the sauce thick.",
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the chicken: it should be tender, and the sauce thick.",
+       "doneness": true
       }
      }
     },
@@ -4318,7 +4586,9 @@
        ]
       },
       "s8": {
-       "text": "Reheat a portion of the sauce with the harissa, the flaked tuna and a splash of water."
+       "text": "Reheat a portion of the sauce with the harissa, the flaked tuna and a splash of water.",
+       "end_text": "The tuna sauce is hot: toss everything together.",
+       "doneness": false
       }
      },
      "remove_steps": [
@@ -4351,7 +4621,9 @@
       "s2": {
        "text": "Simmer the lentils in plenty of water until just tender, then drain.",
        "active": 1,
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the lentils: when they're just tender, drain them.",
+       "doneness": true
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, add the crumbled tofu and brown it for 5 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
@@ -4366,7 +4638,9 @@
        "after": [
         "s3",
         "s2"
-       ]
+       ],
+       "end_text": "Check the lentil sauce: it should be thick.",
+       "doneness": true
       }
      }
     },
@@ -4396,7 +4670,9 @@
        "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The TVP has soaked: it's ready for the pan.",
+       "doneness": false
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
@@ -4410,7 +4686,9 @@
        "after": [
         "s3",
         "s2"
-       ]
+       ],
+       "end_text": "Check the sauce: it should be thick and fairly dry.",
+       "doneness": true
       },
       "s9": {
        "text": "Toss everything together."
@@ -4498,7 +4776,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -4507,7 +4787,9 @@
      "active": 1,
      "passive": 5,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "Check the potato: when it's tender, mash it with a fork.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -4539,7 +4821,9 @@
      "after": [
       "s4",
       "s1"
-     ]
+     ],
+     "end_text": "Check the brik: it should be golden, with the yolk still soft.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -4653,7 +4937,9 @@
        "text": "Spread the filling on the brick sheets, fold them into triangles and brush with the olive oil."
       },
       "s5": {
-       "text": "Bake until crisp and golden."
+       "text": "Bake until crisp and golden.",
+       "end_text": "Check the brik: it should be crisp and golden.",
+       "doneness": true
       },
       "s7": {
        "text": "Dessert: soy yogurt with cinnamon."
@@ -4740,7 +5026,9 @@
      "text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous, cover for 5 minutes, fluff with a fork and let cool.",
      "active": 2,
      "passive": 10,
-     "after": []
+     "after": [],
+     "end_text": "The couscous has swelled: fluff it with a fork and let it cool.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -4911,7 +5199,15 @@
      "active": 2,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: they should be just tender. Then drain them.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.6,
+       "text": "Add the bulgur to the lentils."
+      }
+     ]
     },
     {
      "id": "s2",
@@ -4921,7 +5217,9 @@
      "passive": 20,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The lentils have cooled: box them.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -5108,7 +5406,9 @@
      "active": 1,
      "passive": 14,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The eggs are cooked: cool them in cold water and keep them in their shells.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -5296,7 +5596,15 @@
      "active": 2,
      "passive": 20,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the lentils: they should be just tender. Then drain them.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.6,
+       "text": "Add the bulgur to the lentils."
+      }
+     ]
     },
     {
      "id": "s2",
@@ -5306,7 +5614,9 @@
      "passive": 20,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The lentils have cooled: box them.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -5315,7 +5625,9 @@
      "active": 4,
      "passive": 6,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the courgette: it should be soft. Then add the lentils and tofu.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -5327,7 +5639,9 @@
      "after": [
       "s3",
       "s2"
-     ]
+     ],
+     "end_text": "The lentils and tofu are warm: finish with parsley and mint.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -5435,7 +5749,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:190",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 190 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -5443,7 +5759,9 @@
      "text": "Rinse the rice, cover it with boiling water for 10 minutes, then drain.",
      "active": 2,
      "passive": 10,
-     "after": []
+     "after": [],
+     "end_text": "The rice has soaked: drain it.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -5484,7 +5802,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "Check the peppers: the filling should be cooked through.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -5494,7 +5814,9 @@
      "passive": 20,
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The peppers have cooled: divide them between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -5505,7 +5827,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The peppers are hot: serve.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -5543,7 +5867,9 @@
       "s2": {
        "text": "Simmer the lentils in plenty of water until just tender and drain; soak the bulgur in boiling water for 10 minutes.",
        "passive": 20,
-       "equip": "hob"
+       "equip": "hob",
+       "end_text": "The lentils and bulgur are ready: drain them.",
+       "doneness": false
       },
       "s4": {
        "text": "Mix the lentils and bulgur with the crumbled tofu, onion, parsley, egg, paprika, cumin and salt."
@@ -5585,7 +5911,9 @@
      },
      "steps": {
       "s2": {
-       "text": "Soak the TVP and the bulgur together in boiling water for 10 minutes, then drain."
+       "text": "Soak the TVP and the bulgur together in boiling water for 10 minutes, then drain.",
+       "end_text": "The TVP and bulgur have soaked: drain them.",
+       "doneness": false
       },
       "s4": {
        "text": "Mix them with the onion, parsley, chickpea flour, paprika, cumin and salt."
@@ -5661,7 +5989,9 @@
      "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
      "active": 2,
      "passive": 15,
-     "after": []
+     "after": [],
+     "end_text": "The bulgur has swelled: fluff it with a fork and spread it out to cool.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -5671,7 +6001,9 @@
      "passive": 10,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The bulgur has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -5711,7 +6043,9 @@
       "s3",
       "s4",
       "s5"
-     ]
+     ],
+     "end_text": "The bulgur is hot: serve it with the tofu, courgette and herb fromage blanc.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -5738,7 +6072,9 @@
        "text": "Mix the soy yogurt with the chopped parsley and mint."
       },
       "s6": {
-       "text": "Reheat the bulgur and serve it with the tofu, the courgette and the herb yogurt."
+       "text": "Reheat the bulgur and serve it with the tofu, the courgette and the herb yogurt.",
+       "end_text": "The bulgur is hot: serve it with the tofu, courgette and herb yogurt.",
+       "doneness": false
       }
      }
     },
@@ -5864,7 +6200,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:180",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 180 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -5872,7 +6210,9 @@
      "text": "Grate the courgette, salt it and leave it to drain.",
      "active": 3,
      "passive": 5,
-     "after": []
+     "after": [],
+     "end_text": "The courgette has drained: squeeze out the water.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -5914,7 +6254,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "Check the tajine: it should be set.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -5924,7 +6266,9 @@
      "passive": 20,
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The tajine has cooled: cut it into portions and box them.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -5935,7 +6279,9 @@
      "equip": "micro",
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The tajine slice is hot: serve.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -6096,6 +6442,14 @@
      "equip": "hob",
      "after": [
       "s1"
+     ],
+     "end_text": "Check the vegetables: they should be soft. Then crack in the eggs.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 3,
+       "text": "Give the vegetables a stir."
+      }
      ]
     },
     {
@@ -6147,7 +6501,15 @@
       },
       "s2": {
        "text": "Cook the vegetables in the oil, covered, stirring now and then, until soft.",
-       "passive": 7
+       "passive": 7,
+       "end_text": "Check the vegetables: they should be soft. Then add the tofu.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 3,
+         "text": "Give the vegetables a stir."
+        }
+       ]
       },
       "s3": {
        "text": "Add the caraway, cumin and crumbled tofu for 2 minutes, then crack in the egg and scramble for 1 minute.",
@@ -6183,7 +6545,15 @@
       },
       "s2": {
        "text": "Cook the vegetables in the oil, covered, stirring now and then, until soft.",
-       "passive": 7
+       "passive": 7,
+       "end_text": "Check the vegetables: they should be soft. Then add the tofu.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 3,
+         "text": "Give the vegetables a stir."
+        }
+       ]
       },
       "s3": {
        "text": "Add the caraway, cumin and crumbled tofu and cook for 3 minutes.",
@@ -6219,7 +6589,15 @@
      "steps": {
       "s2": {
        "text": "Brown the sliced merguez in the oil, then add the potato and vegetables, cover and cook, stirring now and then, until soft.",
-       "active": 4
+       "active": 4,
+       "end_text": "Check the vegetables: they should be soft. Then crack in the eggs.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 3,
+         "text": "Give the vegetables a stir."
+        }
+       ]
       }
      }
     }
@@ -6299,7 +6677,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The vegetables have softened: add the chickpeas and tofu.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -6310,7 +6690,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The stew has simmered: serve it with the mint.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -6360,11 +6742,15 @@
       },
       "s2": {
        "text": "Brown the chicken in the oil for 3 minutes, then add the vegetables with the cumin and coriander, cover and soften for 5 minutes.",
-       "active": 4
+       "active": 4,
+       "end_text": "The vegetables have softened: add the chickpeas.",
+       "doneness": false
       },
       "s3": {
        "text": "Add the chickpeas, the crumbled stock cube and a small glass of water and simmer until the chicken is cooked through.",
-       "passive": 12
+       "passive": 12,
+       "end_text": "Check the chicken: it should be cooked through.",
+       "doneness": true
       }
      }
     },
@@ -6392,7 +6778,15 @@
       },
       "s3": {
        "text": "Add the chickpeas, the crumbled stock cube and a small glass of water and simmer for 4 minutes, then lay the cod on top, cover and cook until it flakes.",
-       "passive": 9
+       "passive": 9,
+       "end_text": "Check the cod: it should flake.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.45,
+         "text": "Lay the cod on the chickpeas and cover."
+        }
+       ]
       }
      }
     }
@@ -6464,7 +6858,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:180",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 180 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -6473,7 +6869,9 @@
      "active": 1,
      "passive": 4,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "The spinach has thawed: squeeze out all the water.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -6524,7 +6922,9 @@
       "s1",
       "s5",
       "s6"
-     ]
+     ],
+     "end_text": "Check the malsouqa: it should be set and golden.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -6534,7 +6934,9 @@
      "passive": 30,
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The malsouqa has cooled: cut it into portions and box them.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -6545,7 +6947,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "The malsouqa slice is hot: serve.",
+     "doneness": false
     },
     {
      "id": "s10",
@@ -6636,7 +7040,9 @@
        "text": "Blend the tofu with the chickpea flour, a splash of water, salt, pepper and a pinch of nutmeg until smooth, then stir in the spinach and onion."
       },
       "s7": {
-       "text": "Pour into the dish, fold the overhanging brick over the top and bake until set and golden."
+       "text": "Pour into the dish, fold the overhanging brick over the top and bake until set and golden.",
+       "end_text": "Check the malsouqa: it should be set and golden.",
+       "doneness": true
       },
       "s11": {
        "text": "Dessert: soy yogurt with cinnamon."
@@ -6716,7 +7122,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:250",
-     "after": []
+     "after": [],
+     "end_text": "The grill is at 250 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -6727,6 +7135,14 @@
      "equip": "oven:250",
      "after": [
       "s1"
+     ],
+     "end_text": "Check the peppers and tomatoes: they should be blackened in places.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the peppers and tomatoes."
+      }
      ]
     },
     {
@@ -6737,7 +7153,9 @@
      "passive": 10,
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The peppers have steamed: peel and seed them, and peel the tomatoes and garlic.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -6765,7 +7183,9 @@
      "text": "Pour boiling water over the bulgur with a pinch of salt, cover and leave for 15 minutes, then fluff with a fork.",
      "active": 2,
      "passive": 15,
-     "after": []
+     "after": [],
+     "end_text": "The bulgur has swelled: fluff it with a fork.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -6905,7 +7325,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the beef: it should be very tender. Then add the chickpeas.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -6916,7 +7338,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the kamounia: the sauce should be thick.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -6926,7 +7350,9 @@
      "passive": 20,
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The kamounia has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -6937,7 +7363,9 @@
      "equip": "micro",
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "Check the kamounia: it should be bubbling.",
+     "doneness": true
     },
     {
      "id": "s8",

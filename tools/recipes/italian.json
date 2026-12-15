@@ -54,7 +54,9 @@
      "text": "Toast the bread.",
      "active": 1,
      "passive": 3,
-     "after": []
+     "after": [],
+     "end_text": "The toast is ready: spread the tofu ricotta on it.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -111,7 +113,9 @@
        "text": "Soft-boil the eggs for 6 minutes, cool them in cold water and peel.",
        "active": 2,
        "passive": 8,
-       "equip": "hob"
+       "equip": "hob",
+       "end_text": "The eggs are soft-boiled: cool them in cold water and peel them.",
+       "doneness": false
       },
       "s4": {
        "text": "Spread the ricotta on the toast, top with the tomatoes, sliced eggs, basil, salt and pepper."
@@ -168,7 +172,9 @@
      "text": "Brew the coffee and let it cool.",
      "active": 1,
      "passive": 15,
-     "after": []
+     "after": [],
+     "end_text": "The coffee has cooled: mix it into the oats.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -276,7 +282,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -306,6 +314,14 @@
      "after": [
       "s1",
       "s3"
+     ],
+     "end_text": "Check the chickpeas: they should be crisp.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Shake the chickpea tray."
+      }
      ]
     },
     {
@@ -316,7 +332,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The chickpeas have cooled: store them in an open jar.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -367,7 +385,9 @@
      "active": 0,
      "passive": 1,
      "equip": "micro",
-     "after": []
+     "after": [],
+     "end_text": "The berries have thawed: spoon them over the ricotta.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -513,6 +533,14 @@
      "equip": "hob",
      "after": [
       "s3"
+     ],
+     "end_text": "The ragù has simmered: it's ready for the pasta.",
+     "doneness": false,
+     "checks": [
+      {
+       "every": 10,
+       "text": "Give the ragù a stir."
+      }
      ]
     },
     {
@@ -522,7 +550,9 @@
      "active": 0,
      "passive": 12,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the tagliatelle.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -534,7 +564,9 @@
      "after": [
       "s5",
       "s4"
-     ]
+     ],
+     "end_text": "Check the tagliatelle: when they're just al dente, drain them and toss with a spoon of sauce.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -544,7 +576,9 @@
      "passive": 20,
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The pasta and ragù have cooled: divide them between boxes.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -555,6 +589,14 @@
      "equip": "micro",
      "after": [
       "s7"
+     ],
+     "end_text": "Check the pasta: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the pasta."
+      }
      ]
     }
    ],
@@ -592,11 +634,21 @@
        "text": "Cover the soy mince with boiling water and leave to soak, then squeeze dry.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The soy mince has soaked: squeeze it dry.",
+       "doneness": false
       },
       "s4": {
        "text": "Add the rinsed lentils, soy mince, passata, soy milk, bay leaf, nutmeg, salt and a glass of water, half-cover and simmer on low until the lentils are tender, stirring now and then.",
-       "passive": 35
+       "passive": 35,
+       "end_text": "Check the ragù: the lentils should be tender.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 8,
+         "text": "Give the ragù a stir."
+        }
+       ]
       }
      }
     },
@@ -631,14 +683,32 @@
        "text": "Cover the soy mince with boiling water and leave to soak, then squeeze dry.",
        "active": 2,
        "passive": 10,
-       "equip": null
+       "equip": null,
+       "end_text": "The soy mince has soaked: squeeze it dry.",
+       "doneness": false
       },
       "s4": {
        "text": "Add the rinsed lentils, soy mince, passata, milk, bay leaf, nutmeg, salt and a glass of water, half-cover and simmer on low until the lentils are tender, stirring now and then.",
-       "passive": 35
+       "passive": 35,
+       "end_text": "Check the ragù: the lentils should be tender.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 8,
+         "text": "Give the ragù a stir."
+        }
+       ]
       },
       "s8": {
-       "text": "Reheat a box in the microwave until piping hot, stirring halfway, then grate the parmesan over."
+       "text": "Reheat a box in the microwave until piping hot, stirring halfway, then grate the parmesan over.",
+       "end_text": "Check the pasta: it should be piping hot. Grate the parmesan over.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.5,
+         "text": "Stir the pasta."
+        }
+       ]
       }
      }
     },
@@ -789,7 +859,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the ragù: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -807,7 +879,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:180",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 180 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -830,6 +904,14 @@
      "after": [
       "s6",
       "s7"
+     ],
+     "end_text": "Check the lasagne: the top should be golden.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.75,
+       "text": "Take the foil off the lasagne."
+      }
      ]
     },
     {
@@ -840,7 +922,9 @@
      "passive": 30,
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "The lasagne has cooled: cut it into portions and box them.",
+     "doneness": false
     },
     {
      "id": "s10",
@@ -851,7 +935,9 @@
      "equip": "micro",
      "after": [
       "s9"
-     ]
+     ],
+     "end_text": "Check the lasagne: it should be piping hot in the middle.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -898,7 +984,9 @@
       },
       "s4": {
        "text": "Add the passata and half the salt and simmer on low into a thick sauce.",
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the tomato sauce: it should be thick.",
+       "doneness": true
       },
       "s5": {
        "text": "Whisk the flour into the cold soy milk, then stir over medium heat until it thickens into a béchamel; season with nutmeg and the rest of the salt."
@@ -948,7 +1036,9 @@
       },
       "s4": {
        "text": "Add the passata and half the salt and simmer on low into a thick sauce.",
-       "passive": 20
+       "passive": 20,
+       "end_text": "Check the tomato sauce: it should be thick.",
+       "doneness": true
       },
       "s7": {
        "text": "In a baking dish, layer tomato sauce, lasagne sheets, ricotta-spinach filling and béchamel three times, finishing with béchamel and the parmesan.",
@@ -1029,7 +1119,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the farro: when it's tender but still chewy, drain it.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -1069,7 +1161,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the chicken: it should be tender.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -1080,7 +1174,9 @@
      "after": [
       "s1",
       "s5"
-     ]
+     ],
+     "end_text": "The cacciatore has cooled: divide the stew and farro between boxes.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -1091,6 +1187,14 @@
      "equip": "micro",
      "after": [
       "s6"
+     ],
+     "end_text": "Check the cacciatore: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the cacciatore."
+      }
      ]
     }
    ],
@@ -1117,7 +1221,9 @@
       },
       "s5": {
        "text": "Add the tomatoes, beans, olives, rosemary and salt, put the tofu back and simmer on low for the flavours to blend.",
-       "passive": 15
+       "passive": 15,
+       "end_text": "The tofu stew has simmered: take it off the heat.",
+       "doneness": false
       }
      }
     },
@@ -1246,7 +1352,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The ribollita has simmered: crush some of the beans to thicken it.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -1266,7 +1374,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The ribollita has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1277,7 +1387,9 @@
      "equip": "micro",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the soup: it should be bubbling.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -1285,7 +1397,9 @@
      "text": "Toast the bread.",
      "active": 1,
      "passive": 2,
-     "after": []
+     "after": [],
+     "end_text": "The toast is ready: tear it into a bowl.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1447,7 +1561,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the cavolo nero: it should be tender.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -1457,7 +1573,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The stew has cooled: add a squeeze of lemon and divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1468,6 +1586,14 @@
      "equip": "micro",
      "after": [
       "s5"
+     ],
+     "end_text": "Check the stew: it should be piping hot.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Stir the stew."
+      }
      ]
     }
    ],
@@ -1514,7 +1640,9 @@
       },
       "s4": {
        "text": "Stir in the tomato paste, add the drained beans, cavolo nero, stock cube and a glass of water, cover and simmer on low until the greens are tender, then fold the tofu back in.",
-       "passive": 15
+       "passive": 15,
+       "end_text": "Check the cavolo nero: it should be tender. Then fold the tofu back in.",
+       "doneness": true
       }
      }
     }
@@ -1622,7 +1750,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the ragù: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -1631,7 +1761,9 @@
      "active": 0,
      "passive": 8,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The milk is boiling: whisk in the polenta.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -1652,7 +1784,9 @@
      "passive": 20,
      "after": [
       "s6"
-     ]
+     ],
+     "end_text": "The polenta has set: cut it into squares.",
+     "doneness": false
     },
     {
      "id": "s8",
@@ -1663,7 +1797,9 @@
      "after": [
       "s4",
       "s7"
-     ]
+     ],
+     "end_text": "The ragù has cooled: box it with squares of polenta.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -1674,7 +1810,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the box: it should be piping hot.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -1728,10 +1866,14 @@
        "text": "Cook the onion, garlic, mushrooms and rosemary in the oil in a large pan over high heat until the mushrooms release their water and colour."
       },
       "s5": {
-       "text": "Bring the soy milk, an equal volume of water and the rest of the salt to the boil."
+       "text": "Bring the soy milk, an equal volume of water and the rest of the salt to the boil.",
+       "end_text": "The soy milk is boiling: whisk in the polenta.",
+       "doneness": false
       },
       "s7": {
-       "text": "Stir the yeast flakes into the polenta and spread it into a lined tray to set."
+       "text": "Stir the yeast flakes into the polenta and spread it into a lined tray to set.",
+       "end_text": "The polenta has set: cut it into squares.",
+       "doneness": false
       }
      }
     }
@@ -1794,7 +1936,9 @@
      "active": 0,
      "passive": 12,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the pasta.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1805,7 +1949,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "Check the pasta: when it's al dente, drain it and rinse it under cold water.",
+     "doneness": true
     },
     {
      "id": "s3",
@@ -1956,7 +2102,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -1976,7 +2124,9 @@
      "after": [
       "s1",
       "s2"
-     ]
+     ],
+     "end_text": "Check the bread: it should be crisp. Then let it cool.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -2005,7 +2155,9 @@
      "after": [
       "s3",
       "s5"
-     ]
+     ],
+     "end_text": "The panzanella has soaked: it's ready to eat.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -2110,7 +2262,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the rice: when it's just tender, drain it and spread it out to cool.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2119,7 +2273,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:190",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 190 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -2149,7 +2305,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the filling: it should be thick.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2172,6 +2330,14 @@
      "after": [
       "s2",
       "s6"
+     ],
+     "end_text": "Check the peppers: they should be soft.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.75,
+       "text": "Take the foil off the peppers."
+      }
      ]
     },
     {
@@ -2182,7 +2348,9 @@
      "passive": 25,
      "after": [
       "s7"
-     ]
+     ],
+     "end_text": "The peppers have cooled: box them.",
+     "doneness": false
     },
     {
      "id": "s9",
@@ -2193,7 +2361,9 @@
      "equip": "micro",
      "after": [
       "s8"
-     ]
+     ],
+     "end_text": "Check the peppers: they should be piping hot.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -2234,7 +2404,9 @@
        "text": "Fry the soaked soy mince with the onion, garlic and courgette in the oil over high heat until it browns."
       },
       "s5": {
-       "text": "Stir in half the passata, the drained beans, the oregano and salt and simmer on low until thick."
+       "text": "Stir in half the passata, the drained beans, the oregano and salt and simmer on low until thick.",
+       "end_text": "Check the filling: it should be thick.",
+       "doneness": true
       },
       "s6": {
        "text": "Mix the filling with the rice and basil, pack it into the peppers in a baking dish, pour the rest of the passata around and sprinkle with the yeast flakes."
@@ -2333,7 +2505,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The soup has simmered: blend a third of it.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -2353,7 +2527,9 @@
      "passive": 20,
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The soup has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -2364,7 +2540,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "The soup is simmering: add the pasta.",
+     "doneness": false
     },
     {
      "id": "s7",
@@ -2375,6 +2553,14 @@
      "equip": "hob",
      "after": [
       "s6"
+     ],
+     "end_text": "Check the pasta: it should be al dente. Then stir in the spinach.",
+     "doneness": true,
+     "checks": [
+      {
+       "every": 3,
+       "text": "Give the pasta a stir."
+      }
      ]
     },
     {
@@ -2503,7 +2689,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "Check the vegetables: they should be tender.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -2513,7 +2701,9 @@
      "passive": 20,
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The minestrone has cooled: divide it between boxes.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -2524,7 +2714,9 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "The soup is simmering: add the pasta.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -2535,7 +2727,9 @@
      "equip": "hob",
      "after": [
       "s5"
-     ]
+     ],
+     "end_text": "Check the pasta: it should be al dente.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -2641,7 +2835,9 @@
      "active": 0,
      "passive": 10,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The water is boiling: add the spaghetti.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -2660,7 +2856,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The sauce has simmered: flake in the tuna.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -2671,7 +2869,9 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "Check the spaghetti: when it's al dente, drain it.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -2707,7 +2907,9 @@
      },
      "steps": {
       "s3": {
-       "text": "Warm the oil with the garlic until fragrant, then add the passata, olives, capers and beans and simmer on low."
+       "text": "Warm the oil with the garlic until fragrant, then add the passata, olives, capers and beans and simmer on low.",
+       "end_text": "The sauce has simmered: it's ready for the spaghetti.",
+       "doneness": false
       },
       "s5": {
        "text": "Drain the spaghetti and toss it in the pan with a splash of cooking water, the yeast flakes and the parsley."
@@ -2777,7 +2979,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the farro: when it's tender but still chewy, drain it.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -2787,7 +2991,9 @@
      "passive": 15,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The farro has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -2818,7 +3024,9 @@
      "after": [
       "s4",
       "s2"
-     ]
+     ],
+     "end_text": "Check the farrotto: it should be creamy.",
+     "doneness": true
     },
     {
      "id": "s6",
@@ -2827,7 +3035,9 @@
      "active": 2,
      "passive": 3,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the eggs: they should be cooked how you like them.",
+     "doneness": true
     },
     {
      "id": "s7",
@@ -2864,7 +3074,15 @@
       "s6": {
        "text": "Cube the tofu and brown it in a small non-stick pan over high heat, turning once.",
        "active": 3,
-       "passive": 4
+       "passive": 4,
+       "end_text": "Check the tofu: it should be browned.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.5,
+         "text": "Turn the tofu."
+        }
+       ]
       },
       "s7": {
        "text": "Stir the yeast flakes and parsley into the farro and serve with the tofu on top."
@@ -2893,7 +3111,9 @@
       "s6": {
        "text": "Sear the prawns in a hot pan with the extra oil until pink.",
        "active": 3,
-       "passive": 1
+       "passive": 1,
+       "end_text": "Check the prawns: they should be pink.",
+       "doneness": true
       },
       "s7": {
        "text": "Stir the parmesan and parsley into the farro and serve with the prawns on top."
@@ -2922,7 +3142,9 @@
       "s6": {
        "text": "Slice the chicken thinly and sear it in a hot pan with the extra oil until cooked through.",
        "active": 3,
-       "passive": 3
+       "passive": 3,
+       "end_text": "Check the chicken: it should be cooked through.",
+       "doneness": true
       },
       "s7": {
        "text": "Stir the parmesan and parsley into the farro and serve with the chicken on top."
@@ -2942,7 +3164,9 @@
      "steps": {
       "s5": {
        "text": "Add the farro, pour in the wine and let it bubble away, then add the stock dissolved in a little hot water and cook until creamy.",
-       "passive": 4
+       "passive": 4,
+       "end_text": "Check the farrotto: it should be creamy.",
+       "doneness": true
       }
      }
     }
@@ -3013,7 +3237,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:200",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 200 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -3033,7 +3259,9 @@
      "after": [
       "s1",
       "s2"
-     ]
+     ],
+     "end_text": "Check the squash: it should be soft and caramelised at the edges.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3043,7 +3271,9 @@
      "passive": 15,
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The squash has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -3073,7 +3303,9 @@
       "s5",
       "s6",
       "s4"
-     ]
+     ],
+     "end_text": "Check the greens: they should be wilted and everything hot.",
+     "doneness": true
     },
     {
      "id": "s8",
@@ -3177,7 +3409,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:210",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 210 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s2",
@@ -3197,7 +3431,9 @@
      "after": [
       "s1",
       "s2"
-     ]
+     ],
+     "end_text": "Check the vegetables: they should be starting to soften.",
+     "doneness": true
     },
     {
      "id": "s4",
@@ -3218,7 +3454,9 @@
      "equip": "oven:210",
      "after": [
       "s4"
-     ]
+     ],
+     "end_text": "Check the cod: it should flake easily.",
+     "doneness": true
     }
    ],
    "variants": [
@@ -3249,7 +3487,9 @@
       },
       "s5": {
        "text": "Bake until the tofu is golden at the edges.",
-       "passive": 15
+       "passive": 15,
+       "end_text": "Check the tofu: it should be golden at the edges.",
+       "doneness": true
       }
      }
     }
@@ -3312,7 +3552,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the farro: when it's tender but still chewy, drain it.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3322,7 +3564,9 @@
      "passive": 15,
      "after": [
       "s1"
-     ]
+     ],
+     "end_text": "The farro has cooled: box it.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -3363,7 +3607,9 @@
      "after": [
       "s5",
       "s2"
-     ]
+     ],
+     "end_text": "The farro is hot: top it with the prawns.",
+     "doneness": false
     }
    ],
    "variants": [
@@ -3395,7 +3641,9 @@
        "active": 5
       },
       "s6": {
-       "text": "Add the farro, lemon zest and juice, salt, yeast flakes and torn mint, toss until hot and top with the chickpeas."
+       "text": "Add the farro, lemon zest and juice, salt, yeast flakes and torn mint, toss until hot and top with the chickpeas.",
+       "end_text": "The farro is hot: top it with the chickpeas.",
+       "doneness": false
       }
      }
     }
@@ -3470,7 +3718,9 @@
      "active": 2,
      "passive": 25,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "Check the farro: when it's tender but still chewy, drain it.",
+     "doneness": true
     },
     {
      "id": "s2",
@@ -3479,7 +3729,9 @@
      "active": 0,
      "passive": 10,
      "equip": "oven:220",
-     "after": []
+     "after": [],
+     "end_text": "The oven is at 220 degrees and ready.",
+     "doneness": false
     },
     {
      "id": "s3",
@@ -3499,6 +3751,14 @@
      "after": [
       "s2",
       "s3"
+     ],
+     "end_text": "Check the vegetables: they should be charred at the edges.",
+     "doneness": true,
+     "checks": [
+      {
+       "at": 0.5,
+       "text": "Turn the vegetables."
+      }
      ]
     },
     {
@@ -3510,7 +3770,9 @@
      "after": [
       "s1",
       "s4"
-     ]
+     ],
+     "end_text": "The farro and vegetables have cooled: dress them and box them together.",
+     "doneness": false
     },
     {
      "id": "s6",
@@ -3646,7 +3908,15 @@
      "active": 3,
      "passive": 18,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The potatoes and beans are cooked: drain them.",
+     "doneness": false,
+     "checks": [
+      {
+       "at": 0.67,
+       "text": "Add the green beans to the potatoes."
+      }
+     ]
     },
     {
      "id": "s2",
@@ -3665,7 +3935,9 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "end_text": "The broth is simmering: lay in the fish.",
+     "doneness": false
     },
     {
      "id": "s4",
@@ -3676,7 +3948,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "Check the fish: it should be just cooked.",
+     "doneness": true
     },
     {
      "id": "s5",
@@ -3759,7 +4033,15 @@
      "active": 3,
      "passive": 18,
      "equip": "hob",
-     "after": []
+     "after": [],
+     "end_text": "The potatoes and beans are cooked: drain them.",
+     "doneness": false,
+     "checks": [
+      {
+       "at": 0.67,
+       "text": "Add the green beans to the potatoes."
+      }
+     ]
     },
     {
      "id": "s2",
@@ -3789,7 +4071,9 @@
      "equip": "hob",
      "after": [
       "s3"
-     ]
+     ],
+     "end_text": "The sauce has bubbled: swirl in the butter and parsley and return the chicken.",
+     "doneness": false
     },
     {
      "id": "s5",
@@ -3817,7 +4101,9 @@
      "steps": {
       "s4": {
        "text": "Pour the wine into the pan and let it reduce by half, then add the stock dissolved in a little hot water, the lemon juice and capers, bubble for a minute, swirl in the butter and parsley and return the chicken.",
-       "active": 3
+       "active": 3,
+       "end_text": "The sauce has bubbled: swirl in the butter and parsley and return the chicken.",
+       "doneness": false
       }
      }
     }
