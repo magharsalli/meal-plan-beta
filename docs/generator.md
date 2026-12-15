@@ -149,6 +149,11 @@ idea); the first one in season applies, and a pin with nothing in season sleeps 
      not make the cook free earlier;
    * **preheat just in time**: after scheduling, a preheat is moved later so that it ends exactly
      when the dish goes in;
+   * **one oven temperature at a time**: if that shift lands a preheat on a dish still in the oven at
+     another temperature (Sunday guide: the tajine's 180 °C preheat while the salad roasts at 220 °C),
+     the preheat gets a "not before" time (when that dish comes out) and the schedule is recomputed,
+     until no two oven steps at different temperatures overlap. Same-temperature dishes still share
+     the oven (2 at most), as before;
    * "**Meanwhile,**" is added once per background job, to the first hands-on step that starts
      while it runs (computed after the preheat shift).
 4. **Evening before.** Overnight steps (soaking pulses, overnight oat jars) form a separate "the
@@ -163,7 +168,8 @@ It returns the evening-before list, the Sunday timeline (start, end, text, recip
 the total minutes, the per-dish fridge/freezer/top-up portions and any storage warning.
 
 **Worked example: Ayoub's generated winter week.** 10 batch dishes; Sunday takes **158 minutes**
-(summer: 145). Excerpt:
+(summer: 156; it was 145 before the one-oven-temperature rule: the courgette tajine at 180 °C now
+waits for the stuffed peppers at 190 °C to come out). Excerpt:
 
 ```
 [  0- 10] chorba    Dice the onion, celery and part of the carrots ... and crush the garlic.

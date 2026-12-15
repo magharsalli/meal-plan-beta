@@ -48,7 +48,7 @@ function run(def, opt = {}) {
     if (S.finishedAt) break;
     if (opt.stopAt && opt.stopAt(p, clk)) return { p, spoken, chimes, clk, pauses, deps, settings, stopped: true };
     const ev = p.nextEventAt();
-    const handsEnd = S.cur && !settings.autoAdvance ? S.st[S.cur].start + ms(by[S.cur].active) : null;
+    const handsEnd = S.cur && !settings.autoAdvance ? S.st[S.cur].start + ms(by[S.cur].active * (opt.slow || 1)) : null;
     const cand = [ev, handsEnd].filter((x) => x != null);
     if (!cand.length) throw new Error(`stuck at ${(clk.now() - T0) / MS} min: nothing running, nothing to do`);
     const next = Math.min(...cand);
@@ -90,9 +90,8 @@ function expectedReminders(def, s, b, e) {
     if (c.at != null) out.push({ kind: "check", at: ms(b) + Math.round(c.at * (ms(e) - ms(b))) });
     else for (let k = c.every; k < P - 1e-9; k += c.every) out.push({ kind: "check", at: ms(b) + ms(k) });
   });
-  if (!(s.checks || []).length && !cooling) {
-    if (P >= 28) for (let k = 7; k <= P - 3 + 1e-9; k += 7) out.push({ kind: "reminder", at: ms(b) + ms(k) });
-    else if (P >= 14) out.push({ kind: "reminder", at: ms(b) + Math.round((ms(e) - ms(b)) / 2) });
+  if (!(s.checks || []).length && !cooling && !def.multi && P >= 14) {
+    out.push({ kind: "reminder", at: ms(b) + Math.round((ms(e) - ms(b)) / 2) });   // one, at halfway
   }
   return out.filter((r) => r.at < ms(e)).map((r) => ({ ...r, stepId: s.id }));
 }
@@ -152,6 +151,15 @@ for (const m of snap.recipe_macro) {
 }
 
 // ------------------------------------------------------------------ (b) merged Sunday guide
+/** Oven steps really overlapping at two temperatures in a finished session (start..end in the state). */
+function ovenClashes(def, S) {
+  const ov = def.steps.filter((s) => (s.equip || "").startsWith("oven")), bad = [];
+  for (let i = 0; i < ov.length; i++) for (let j = i + 1; j < ov.length; j++) {
+    const a = ov[i], b = ov[j], x = S.st[a.id], y = S.st[b.id];
+    if (a.equip !== b.equip && x.start < y.end && y.start < x.end) bad.push(`${a.id}/${b.id}`);
+  }
+  return bad;
+}
 const user = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/recipes/test_users/test_ayoub.json"), "utf8"));
 const UP = user.preferences;
 const weekDefs = {};
@@ -175,6 +183,12 @@ for (const season of ["winter", "summer"]) {
     const n = checkAgainstEngine(def, r, `week ${season}`);
     const bad = E.handsOnOverlaps(def.planned.map((pl) => ({ ...pl, active: def.steps.find((s) => s.id === pl.id).active })));
     assert(!bad.length, "hands-on overlap");
+    // one oven, one temperature: on time, and with a cook 1.5x / 2x slower on every hands-on step
+    assert(!ovenClashes(def, r.p.state).length, `oven clash on time: ${ovenClashes(def, r.p.state)}`);
+    for (const slow of [1.5, 2]) {
+      const z = run(def, { slow });
+      assert(!ovenClashes(def, z.p.state).length, `oven clash with a ${slow}x slower cook: ${ovenClashes(def, z.p.state)}`);
+    }
     // recipe name in front of every spoken step of the merged guide
     for (const u of r.spoken.filter((u) => u.kind === "step")) {
       const s = def.steps.find((x) => x.id === u.stepId);
@@ -183,11 +197,17 @@ for (const season of ["winter", "summer"]) {
     if (season === "winter") {
       const off = run(def, { settings: { reminders: false } });
       assert(!off.spoken.some((u) => u.kind === "check" || u.kind === "reminder"), "reminder while disabled");
-      console.log(`Sunday guide test_ayoub winter: ${def.steps.length} steps from ${new Set(def.steps.map((s) => s.recipe)).size} dishes, ` +
-        `${r.elapsed / MS} min (engine ${g.total}), ${r.pauses.length} pauses, ${r.spoken.filter((u) => u.kind === "end").length} end texts, ` +
-        `${n} reminders, ${r.spoken.length} utterances, evening items ${def.evening.length}`);
-      if (VERBOSE) for (const u of r.spoken) console.log(`  [${(u.at / MS).toFixed(1).padStart(6)}] ${u.kind.padEnd(8)} ${u.text}`);
     }
+    // merged guide: no "Back to" and no generic reminders; end_texts and recipe-authored checks stay
+    assert(!r.spoken.some((u) => u.kind === "resume" || u.kind === "reminder"), "Back to / generic reminder in the Sunday guide");
+    const nEnd = r.spoken.filter((u) => u.kind === "end").length, nCheck = r.spoken.filter((u) => u.kind === "check").length;
+    assert(nEnd === def.steps.filter((s) => s.passive > 0).length, "every end_text spoken");
+    // spoken interruptions = everything said outside the reading of a new hands-on step
+    const interruptions = r.spoken.filter((u) => ["end", "start", "check", "reminder", "resume"].includes(u.kind)).length;
+    console.log(`Sunday guide test_ayoub ${season}: ${def.steps.length} steps from ${new Set(def.steps.map((s) => s.recipe)).size} dishes, ` +
+      `${r.elapsed / MS} min (engine ${g.total}), ${r.pauses.length} pauses, ${nEnd} end texts, ${nCheck} checks, ` +
+      `${interruptions} spoken interruptions, ${r.spoken.length} utterances, evening items ${def.evening.length}`);
+    if (VERBOSE && season === "winter") for (const u of r.spoken) console.log(`  [${(u.at / MS).toFixed(1).padStart(6)}] ${u.kind.padEnd(8)} ${u.text}`);
   });
 }
 
@@ -202,6 +222,24 @@ function firstWith(pred) {
   }
   return null;
 }
+
+test("single-recipe sessions keep \"Back to\"; generic reminder only once, at halfway", () => {
+  let resumes = 0, generic = 0, long = 0;
+  for (const m of snap.recipe_macro.slice(0, 120)) {
+    const def = C.recipeSession(m.recipe_id, m.variant_id === "default" ? [] : [m.variant_id], "batch", { db });
+    if (!def.steps.length) continue;
+    const r = run(def);
+    resumes += r.spoken.filter((u) => u.kind === "resume").length;
+    const by = {};
+    for (const u of r.spoken.filter((u) => u.kind === "reminder")) by[u.stepId] = (by[u.stepId] || 0) + 1;
+    for (const [id, n] of Object.entries(by)) {
+      assert(n === 1, `${def.id} ${id}: ${n} generic reminders`);
+      generic++;
+      if (def.steps.find((s) => s.id === id).passive >= 28) long++;
+    }
+  }
+  assert(resumes > 0 && generic > 0 && long > 0, `resumes ${resumes}, generic ${generic}, long waits ${long}`);
+});
 
 test("reload mid-session resumes identically (recipe + merged guide)", () => {
   const defs = [firstWith((d) => d.steps.filter((s) => s.passive > 0).length >= 3 && d.plannedTotal > 40), weekDefs.winter];

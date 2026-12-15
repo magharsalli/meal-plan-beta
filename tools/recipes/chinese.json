@@ -720,14 +720,25 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender, return the chicken, add the sauce and stir until glossy, then add the peanuts.",
-     "active": 6,
+     "text": "Stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender.",
+     "active": 4,
      "passive": 0,
      "equip": "hob",
      "after": [
       "s3",
       "s4",
       "s6"
+     ]
+    },
+    {
+     "id": "s7b",
+     "phase": "batch",
+     "text": "Return the chicken, add the sauce and stir until glossy, then add the peanuts.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s7"
      ]
     },
     {
@@ -738,7 +749,7 @@
      "passive": 20,
      "after": [
       "s1",
-      "s7"
+      "s7b"
      ],
      "end_text": "The kung pao has cooled: divide it and the rice between boxes.",
      "doneness": false
@@ -803,9 +814,6 @@
        "text": "Heat the oil in the wok, sizzle the chilli and Sichuan pepper for a few seconds, then fry the tofu over high heat until golden on all sides and set aside.",
        "active": 8
       },
-      "s7": {
-       "text": "Stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender, return the tofu, add the sauce and stir until glossy, then add the peanuts."
-      },
       "s8": {
        "text": "Let the kung pao tofu cool.",
        "end_text": "The kung pao tofu has cooled: divide it and the rice between boxes.",
@@ -813,6 +821,9 @@
       },
       "s8_box": {
        "text": "Divide the kung pao tofu and rice between boxes: fridge for the first 3 days, freezer for the rest."
+      },
+      "s7b": {
+       "text": "Return the tofu, add the sauce and stir until glossy, then add the peanuts."
       }
      }
     },
@@ -833,20 +844,11 @@
       "s6"
      ],
      "steps": {
-      "s7": {
-       "text": "Heat half the oil in the wok, sizzle the chilli and Sichuan pepper for a few seconds, then stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender; add half the sauce, stir until glossy and add the peanuts.",
-       "active": 7,
-       "after": [
-        "s3",
-        "s4",
-        "s5"
-       ]
-      },
       "s8": {
        "text": "Let the vegetables cool.",
        "after": [
         "s1",
-        "s7"
+        "s7b"
        ],
        "end_text": "The vegetables have cooled: divide them and the rice between boxes, and jar the sauce.",
        "doneness": false
@@ -862,6 +864,18 @@
        "end_text": "Check the box: it should be piping hot. Then stir-fry the prawns.",
        "doneness": true,
        "checks": []
+      },
+      "s7": {
+       "text": "Heat half the oil in the wok and sizzle the chilli and Sichuan pepper for a few seconds, then stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender.",
+       "active": 5,
+       "after": [
+        "s3",
+        "s4",
+        "s5"
+       ]
+      },
+      "s7b": {
+       "text": "Add half the sauce, stir until glossy and add the peanuts."
       }
      },
      "add_steps": [
@@ -1082,14 +1096,25 @@
     {
      "id": "s10",
      "phase": "serve",
-     "text": "Pour in the beaten egg in a thin stream, stirring gently to form ribbons, then add the sesame oil and spring onion; reheat the rice in the microwave.",
-     "active": 2,
+     "text": "Pour in the beaten egg in a thin stream, stirring gently to form ribbons, then add the sesame oil and spring onion.",
+     "active": 1,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s9"
+     ]
+    },
+    {
+     "id": "s10b",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave.",
+     "active": 1,
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s9"
+      "s10"
      ],
-     "end_text": "The rice is hot: serve it with the soup.",
+     "end_text": "The rice is hot.",
      "doneness": false
     }
    ],
@@ -1134,10 +1159,11 @@
        "doneness": true
       },
       "s10": {
-       "text": "Add the sesame oil and spring onion; reheat the rice in the microwave.",
-       "active": 1,
-       "end_text": "The rice is hot: serve it with the soup.",
-       "doneness": false
+       "text": "Add the sesame oil and spring onion.",
+       "active": 1
+      },
+      "s10b": {
+       "active": 0
       }
      }
     },
@@ -2078,12 +2104,23 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, then add the soy sauce, five-spice and water to cover, put the lid on and simmer on low.",
-     "active": 2,
-     "passive": 60,
+     "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute.",
+     "active": 1,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "s4"
+     ]
+    },
+    {
+     "id": "s5b",
+     "phase": "batch",
+     "text": "Add the soy sauce, five-spice and water to cover, put the lid on and simmer on low.",
+     "active": 1,
+     "passive": 60,
+     "equip": "hob",
+     "after": [
+      "s5"
      ],
      "end_text": "The beef has simmered: add the daikon and carrots.",
      "doneness": false
@@ -2097,7 +2134,7 @@
      "equip": "hob",
      "after": [
       "s3",
-      "s5"
+      "s5b"
      ],
      "end_text": "Check the beef and daikon: they should be tender. Then uncover and reduce the sauce.",
      "doneness": true
@@ -2167,22 +2204,12 @@
        "text": "Fry the tempeh in the oil in a heavy pot until golden on both sides.",
        "active": 6
       },
-      "s5": {
-       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, then add the soy sauce, five-spice, daikon, carrots and water to cover, put the lid on and simmer on low.",
-       "passive": 20,
-       "after": [
-        "s3",
-        "s4"
-       ],
-       "end_text": "The tempeh and daikon have simmered: take the lid off.",
-       "doneness": false
-      },
       "s6": {
        "text": "Uncover and simmer until the daikon is tender and the sauce has reduced.",
        "active": 1,
        "passive": 10,
        "after": [
-        "s5"
+        "s5b"
        ],
        "end_text": "Check the daikon: it should be tender and the sauce reduced.",
        "doneness": true
@@ -2194,6 +2221,16 @@
       },
       "s7_box": {
        "text": "Divide the tempeh and rice between boxes: fridge for the first 3 days, freezer for the rest."
+      },
+      "s5b": {
+       "text": "Add the soy sauce, five-spice, daikon, carrots and water to cover, put the lid on and simmer on low.",
+       "passive": 20,
+       "after": [
+        "s5",
+        "s3"
+       ],
+       "end_text": "The tempeh and daikon have simmered: take the lid off.",
+       "doneness": false
       }
      }
     },
@@ -2209,18 +2246,7 @@
      ],
      "steps": {
       "s5": {
-       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and water to cover, put the lid on and simmer on low.",
-       "end_text": "The beef has simmered: add the daikon and carrots.",
-       "doneness": false
-      }
-     },
-     "steps_for": {
-      "vg": {
-       "s5": {
-        "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice, daikon, carrots and water to cover, put the lid on and simmer on low.",
-        "end_text": "The tempeh and daikon have simmered: take the lid off.",
-        "doneness": false
-       }
+       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, then pour in the Shaoxing wine and let it bubble."
       }
      }
     }

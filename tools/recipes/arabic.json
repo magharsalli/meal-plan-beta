@@ -1795,12 +1795,23 @@
     {
      "id": "b6",
      "phase": "batch",
-     "text": "Pour over the rest of the tomato pulp, the tomato paste diluted in water, the garlic, lemon juice, oil and the rest of the salt; weigh down with a plate, cover and simmer on low until the rice is cooked.",
-     "active": 3,
-     "passive": 50,
+     "text": "Pour over the rest of the tomato pulp and the tomato paste diluted in water, then add the garlic, lemon juice, oil and the rest of the salt.",
+     "active": 2,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "b5"
+     ]
+    },
+    {
+     "id": "b6b",
+     "phase": "batch",
+     "text": "Weigh the rolls down with a plate, cover and simmer on low until the rice is cooked.",
+     "active": 1,
+     "passive": 50,
+     "equip": "hob",
+     "after": [
+      "b6"
      ],
      "end_text": "Check the rolls: the rice inside should be cooked.",
      "doneness": true
@@ -1812,7 +1823,7 @@
      "active": 0,
      "passive": 30,
      "after": [
-      "b6"
+      "b6b"
      ],
      "end_text": "The rolls have cooled in the broth: divide them between boxes.",
      "doneness": false

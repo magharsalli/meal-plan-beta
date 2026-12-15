@@ -77,11 +77,31 @@ for f in rb.cuisine_files():
                                     "items": [[o["id"], o["start"], o["end"], o["meanwhile"]] for o in sc]})
 print(json.dumps(out))
 `;
+const OVEN_CASE = [
+  { id: "a_pre", text: "Preheat to 220.", active: 0, passive: 10, equip: "oven:220", after: [] },
+  { id: "a_roast", text: "Roast.", active: 1, passive: 30, equip: "oven:220", after: ["a_pre"] },
+  { id: "b_prep", text: "Prep.", active: 40, passive: 0, after: [] },
+  { id: "b_pre", text: "Preheat to 180.", active: 0, passive: 10, equip: "oven:180", after: [] },
+  { id: "b_bake", text: "Bake.", active: 1, passive: 25, equip: "oven:180", after: ["b_prep", "b_pre"] },
+];
+const PY_OVEN = `
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import recipes_build as rb
+print(json.dumps([[o["id"], o["start"], o["end"], o["meanwhile"]] for o in rb.schedule(json.loads(sys.argv[2]))[0]]))
+`;
+let pyOven = null;
 let py = null;
 for (const exe of ["python", "python3"]) {
   const r = spawnSync(exe, ["-", path.join(ROOT, "tools")], { input: PY, encoding: "utf8", maxBuffer: 64 << 20,
     env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
-  if (r.status === 0) { py = JSON.parse(r.stdout); break; }
+  if (r.status === 0) {
+    py = JSON.parse(r.stdout);
+    const o = spawnSync(exe, ["-", path.join(ROOT, "tools"), JSON.stringify(OVEN_CASE)], { input: PY_OVEN, encoding: "utf8",
+      env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+    if (o.status === 0) pyOven = JSON.parse(o.stdout);
+    break;
+  }
 }
 if (py) {
   for (const x of py.filter((x) => x.texts)) {
@@ -108,6 +128,49 @@ if (py) {
   console.log("note: python not found, full-schedule parity skipped (recipe_macro parity still ran)");
 }
 
+// one oven, one temperature at a time: no two overlapping oven intervals at different temperatures
+function ovenClashes(items) {
+  const ov = items.filter((o) => (o.equip || "").startsWith("oven")), bad = [];
+  for (let i = 0; i < ov.length; i++) for (let j = i + 1; j < ov.length; j++) {
+    const a = ov[i], b = ov[j];
+    if (a.equip !== b.equip && a.start < b.end - 1e-9 && b.start < a.end - 1e-9)
+      bad.push(`${a.id || a.recipe + ":" + a.step} ${a.equip} [${a.start}-${a.end}] x ${b.id || b.recipe + ":" + b.step} ${b.equip} [${b.start}-${b.end}]`);
+  }
+  return bad;
+}
+test("oven: no overlapping intervals at different temperatures (every version and combination)", () => {
+  const bad = [];
+  let n = 0;
+  for (const r of db.list) {
+    const dv = r.variants.filter((v) => !E.ADDON_TYPES.has(v.type));
+    const combos = [[], ...r.variants.map((v) => [v.id]),
+      ...r.variants.filter((a) => E.ADDON_TYPES.has(a.type)).flatMap((a) => dv.map((d) => [d.id, a.id]))];
+    for (const c of combos) {
+      let steps;
+      try { steps = E.resolve(r.id, c).steps; } catch { continue; }
+      for (const ph of ["batch", "serve"]) {
+        const sp = E.splitPhase(steps, ph);
+        for (const part of [sp.main, sp.evening]) if (part.length) {
+          n++;
+          for (const b of ovenClashes(E.schedule(part).items)) bad.push(`${r.id}/${c.join("+") || "default"}/${ph}: ${b}`);
+        }
+      }
+    }
+  }
+  assert(n > 700, `only ${n} schedules`);
+  assert(!bad.length, bad.slice(0, 5).join("; "));
+});
+// the old bug: a just-in-time preheat shifted onto a dish still roasting at another temperature
+test("oven: a just-in-time preheat waits for a dish at another temperature (Python parity)", () => {
+  const got = E.schedule(OVEN_CASE).items.map((o) => [o.id, o.start, o.end, o.meanwhile]);
+  const pre = got.find((o) => o[0] === "b_pre"), roast = got.find((o) => o[0] === "a_roast");
+  assert(pre[1] >= roast[2], `preheat 180 at ${pre[1]} while the 220 roast runs until ${roast[2]}`);
+  assert(!ovenClashes(E.schedule(OVEN_CASE).items).length, "clash");
+  if (py) {
+    assert(pyOven, "python oven case did not run");
+    assert(JSON.stringify(got) === JSON.stringify(pyOven), `python ${JSON.stringify(pyOven)} vs js ${JSON.stringify(got)}`);
+  }
+});
 // gluten-free: every gluten ingredient is replaced by its gf_alt
 test("gluten-free resolve", () => {
   let n = 0;
@@ -198,6 +261,10 @@ for (const s of SEASONS) {
   test(`test_ayoub ${s} Sunday guide`, () => {
     const g = E.weekBatchGuide(wk, UP);
     assert(!E.handsOnOverlaps(g.timeline).length, "hands-on overlap in the Sunday timeline");
+    const oc = ovenClashes(g.timeline);
+    assert(!oc.length, `oven at two temperatures: ${oc.join("; ")}`);
+    const ge = E.weekBatchGuide(mine, UP);
+    assert(!ovenClashes(ge.timeline).length, `edited week: oven at two temperatures: ${ovenClashes(ge.timeline).join("; ")}`);
     assert(!g.warnings.length, g.warnings.join("; "));
     assert(g.total > 0 && g.timeline.every((o) => o.recipe && o.end <= g.total + 1e-9), "timeline");
   });
@@ -364,6 +431,7 @@ for (let k = 0; k < 12; k++) {
     assert(!errs.length, errs.join("; "));
     const g = E.weekBatchGuide(a, prefs);
     assert(!E.handsOnOverlaps(g.timeline).length && !E.handsOnOverlaps(g.evening).length, "hands-on overlap");
+    assert(!ovenClashes(g.timeline).length, `oven at two temperatures: ${ovenClashes(g.timeline).join("; ")}`);
     assert(!g.warnings.length, g.warnings.join("; "));
     for (const day of a) for (const s of prefs.meals) {
       const r = db.recipes[day[s].recipe];

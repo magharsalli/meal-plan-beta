@@ -3328,12 +3328,22 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Mix the leeks and drained beans with half the sauce, spread in individual ovenproof dishes, cover with the rest of the sauce and the grated emmental, then cover: fridge for the first 3 days, freezer for the rest.",
-     "active": 6,
+     "text": "Mix the leeks and drained beans with half the sauce and spread in individual ovenproof dishes.",
+     "active": 3,
      "passive": 0,
      "after": [
       "s2",
       "s3"
+     ]
+    },
+    {
+     "id": "s4b",
+     "phase": "batch",
+     "text": "Cover with the rest of the sauce and the grated emmental, then cover: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s4"
      ]
     },
     {
@@ -3355,7 +3365,7 @@
      "passive": 25,
      "equip": "oven:200",
      "after": [
-      "s4",
+      "s4b",
       "s5"
      ],
      "end_text": "Check the gratin: it should be bubbling and golden.",
@@ -3401,8 +3411,8 @@
        "text": "Blend the silken tofu with the soy milk, flour, nutmeg and salt, then heat with the oil in a pan, whisking, until thick.",
        "active": 7
       },
-      "s4": {
-       "text": "Mix the leeks and drained beans with half the sauce, spread in individual ovenproof dishes, cover with the rest of the sauce, then cover: fridge for the first 3 days, freezer for the rest."
+      "s4b": {
+       "text": "Cover with the rest of the sauce, then cover: fridge for the first 3 days, freezer for the rest."
       }
      }
     },
@@ -3432,14 +3442,14 @@
        "active": 2,
        "passive": 0,
        "after": [
-        "s4"
+        "s4b"
        ]
       }
      ],
      "steps": {
       "s6": {
        "after": [
-        "s4",
+        "s4b",
         "s5",
         "v1"
        ]

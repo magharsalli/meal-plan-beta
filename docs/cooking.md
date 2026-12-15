@@ -29,14 +29,16 @@ fetches `data/recipes.json`.
 * **Pause.** When nothing hands-on can start (only background work left), the screen shows
   "Nothing to do right now" with the countdowns and the player stays silent.
 * **A wait ends:** chime + its `end_text` immediately ("The lentils are tender: drain them."), even
-  in the middle of a hands-on step; then "Back to: <first words of the current step>". If the step
+  in the middle of a hands-on step; then, in a single-recipe session, "Back to: <first words of the
+  current step>" (not in the merged Sunday guide). If the step
   has `doneness`, the card offers **+2 / +5 min** (also by voice: "two more minutes", "five more
   minutes") for 5 minutes or until the next step that depends on it is done. +2 re-opens the wait;
   a step that had already started because of it (the cook hasn't finished it) is put back.
-* **Wait reminders** (setting, on by default): each `checks` text at its `at` fraction or every
-  `every` minutes; for waits without checks a generic "The lentils: about 9 minutes left." at
-  halfway for waits of 14-27 min, and every 7 min (not in the last 3 min) for waits of 28 min or
-  more. Cooling waits (a step followed by `<id>_box`) get no generic reminder. The subject comes from
+* **Wait reminders** (setting, on by default): each recipe-authored `checks` text at its `at`
+  fraction or every `every` minutes (stirring, turning...), in every session. For waits without
+  checks, a single-recipe session adds ONE generic "The lentils: about 9 minutes left." at halfway,
+  for waits of 14 min or more (the end itself is announced by `end_text`); the merged Sunday guide
+  adds no generic reminder. Cooling waits (a step followed by `<id>_box`) get no generic reminder. The subject comes from
   the English `end_text` ("The farro is cooked..." -> "The farro"); otherwise the dish name.
 * **Overnight steps** never block: they are listed as "Tonight ... / next morning: <end_text>".
 * **Timers survive tab sleep.** Every deadline is a `Date.now()` timestamp; each tick replays what
@@ -59,7 +61,10 @@ steps moved to "the evening before". The player then runs those steps with the s
 equipment limits and preheat timing, and reads the dish name in front of each step
 ("Chorba frik: Dice the onion..."). If Done is tapped right on time it reproduces the printed guide
 to the minute: test_ayoub's generated winter week = 57 steps from 10 dishes, 158 min, the same as
-the guide (summer 145 min).
+the guide (summer 156 min). The merged guide is kept quieter than a single recipe: no "Back to"
+lines and no generic "about N minutes left" reminders; only the `end_text`s, the 0-minute starts
+(preheats, cooling) and the recipe-authored `checks` interrupt (winter week: 41 spoken interruptions
+= 26 ends + 10 starts + 5 checks, down from 66).
 
 ## 3. How it stays equal to the engine
 
@@ -68,7 +73,13 @@ the steps whose predecessors are really finished. Two details make it exact:
 * the cook is "busy" until Done is tapped (instead of start + hands-on minutes);
 * a preheat that the engine shifts "just in time" is held, for the scheduler's bookkeeping, from the
   moment the greedy rule picks it, and really announced at (first use - preheat minutes); that first
-  use is found by simulating the rest of the session with every step on time.
+  use is found by simulating the rest of the session with every step on time. A preheat the engine
+  had to delay for another oven temperature carries the engine's `not_before` minute
+  (`step.notBefore`) and is not picked earlier;
+* the oven holds one temperature at a time also when the cook is late: a preheat whose announce time
+  comes while a dish at another temperature is still in the oven waits until that dish comes out, and
+  no oven step starts while a running preheat holds the oven at another temperature (on time, neither
+  rule ever fires, since the engine schedule has no such overlap).
 
 The tests check, for each of the 426 versions (default + every variant) and both parts (batch /
 meal time, 762 sessions) and the merged weeks: the session finishes; total = engine total; each step

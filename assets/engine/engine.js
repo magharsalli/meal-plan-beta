@@ -178,8 +178,40 @@ function equipFree(e, running) {
 }
 
 /** List-schedule steps for one cook (see recipes_build.schedule). Returns {items, total}; items are
- *  copies of the steps with start/end/meanwhile, in start order. */
+ *  copies of the steps with start/end/meanwhile, in start order.
+ *  One oven, one temperature at a time: a just-in-time preheat that would overlap a dish at another
+ *  temperature gets a release time (no start before that dish leaves the oven) and the greedy pass is
+ *  re-run until no two oven intervals at different temperatures overlap. Released preheats carry
+ *  `not_before` (minutes; cooking.js uses it to replay the same schedule). */
 export function schedule(steps) {
+  const release = {};
+  for (let k = 0; k < 500; k++) {
+    const res = schedulePass(steps, release);
+    const hit = ovenConflict(res.items);
+    if (!hit) {
+      for (const o of res.items) if (o.id in release) o.not_before = release[o.id];
+      return res;
+    }
+    release[hit[0]] = Math.max(release[hit[0]] || 0, hit[1]);
+  }
+  throw new Error("scheduler: oven conflicts do not settle");
+}
+
+/** First preheat (in start order) overlapping an oven step at another temperature:
+ *  [preheat id, minute the oven is free of that temperature], or null (python oven_conflict). */
+export function ovenConflict(items) {
+  const succ = {};
+  for (const o of items) for (const d of o.after || []) (succ[d] ||= []).push(o.id);
+  const ov = items.filter((o) => (o.equip || "").startsWith("oven"));
+  for (const o of ov) {
+    if (!((o.active || 0) === 0 && (succ[o.id] || []).length)) continue;
+    const other = ov.filter((x) => x.equip !== o.equip && x.start < o.end && o.start < x.end);
+    if (other.length) return [o.id, Math.max(...other.map((x) => x.end))];
+  }
+  return null;
+}
+
+function schedulePass(steps, release) {
   const by = {}, succ = {}, order = {};
   steps.forEach((s, n) => { by[s.id] = s; order[s.id] = n; });
   for (const s of steps) for (const d of s.after || []) (succ[d] ||= []).push(s.id);
@@ -198,7 +230,7 @@ export function schedule(steps) {
   while (started.size < steps.length) {
     if (++guard > 10000) throw new Error("scheduler loop");
     running = running.filter((x) => x.end > t);
-    let ready = steps.filter((s) => !started.has(s.id)
+    let ready = steps.filter((s) => !started.has(s.id) && (release[s.id] || 0) <= t
       && (s.after || []).every((d) => d in doneAt && doneAt[d] <= t)
       && equipFree(s.equip, running));
     ready = ready.filter((s) => t >= cookFree || act(s) === 0);
@@ -222,6 +254,7 @@ export function schedule(steps) {
       if (started.has(s.id)) continue;
       for (const d of s.after || []) if (d in doneAt && doneAt[d] > t) nxt.push(doneAt[d]);
     }
+    for (const s of steps) if (!started.has(s.id) && (release[s.id] || 0) > t) nxt.push(release[s.id]);
     if (!nxt.length) {
       throw new Error("deadlock: " + steps.filter((s) => !started.has(s.id)).map((s) => s.id).join(", "));
     }

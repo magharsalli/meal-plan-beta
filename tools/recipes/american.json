@@ -662,12 +662,23 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Stir in the tomato paste, cumin, paprika, chilli and oregano for a minute, then add the tomatoes, crumbled stock cube and a splash of water, return the beef, cover and simmer on low.",
-     "active": 2,
-     "passive": 30,
+     "text": "Stir in the tomato paste, cumin, paprika, chilli and oregano for a minute.",
+     "active": 1,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "s3"
+     ]
+    },
+    {
+     "id": "s4b",
+     "phase": "batch",
+     "text": "Add the tomatoes, crumbled stock cube and a splash of water, return the beef, cover and simmer on low.",
+     "active": 1,
+     "passive": 30,
+     "equip": "hob",
+     "after": [
+      "s4"
      ],
      "end_text": "The chili has simmered: add the beans.",
      "doneness": false
@@ -680,7 +691,7 @@
      "passive": 10,
      "equip": "hob",
      "after": [
-      "s4"
+      "s4b"
      ],
      "end_text": "Check the chili: it should be thick. If it is, take it off the heat.",
      "doneness": true
@@ -800,12 +811,6 @@
        "text": "Crumble the tofu and fry it in half the oil in a large pot over high heat until golden, then set aside.",
        "active": 7
       },
-      "s4": {
-       "text": "Stir in the tomato paste, cumin, paprika, chilli and oregano for a minute, then add the tomatoes, crumbled stock cube, rinsed lentils, TVP and a glass of water per portion, return the tofu, cover and simmer on low until the lentils are tender.",
-       "passive": 20,
-       "end_text": "Check the chili: the lentils should be tender. Then add the beans.",
-       "doneness": true
-      },
       "s8": {
        "text": "Let the chili cool.",
        "end_text": "The chili has cooled: divide it between boxes.",
@@ -816,6 +821,12 @@
       },
       "s10": {
        "text": "Top with the soy yogurt and coriander."
+      },
+      "s4b": {
+       "text": "Add the tomatoes, crumbled stock cube, rinsed lentils, TVP and a glass of water per portion, return the tofu, cover and simmer on low until the lentils are tender.",
+       "passive": 20,
+       "end_text": "Check the chili: the lentils should be tender. Then add the beans.",
+       "doneness": true
       }
      }
     }
@@ -1858,12 +1869,23 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Stir in the milk gradually, then the stock cube, a splash of water and the thyme, and simmer on low until the potato is tender and the sauce thick; stir in the peas.",
-     "active": 3,
-     "passive": 15,
+     "text": "Stir in the milk gradually, then the stock cube, a splash of water and the thyme.",
+     "active": 2,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "s4"
+     ]
+    },
+    {
+     "id": "s5b",
+     "phase": "batch",
+     "text": "Simmer on low until the potato is tender and the sauce thick; stir in the peas.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s5"
      ],
      "end_text": "Check the filling: the potato should be tender and the sauce thick. Then stir in the peas.",
      "doneness": true
@@ -1875,7 +1897,7 @@
      "active": 5,
      "passive": 0,
      "after": [
-      "s5"
+      "s5b"
      ]
     },
     {
@@ -1988,11 +2010,14 @@
        ]
       },
       "s5": {
-       "text": "Stir in the soy milk gradually, then the stock cube, nutritional yeast, a splash of water and the thyme, and simmer on low until the potato is tender and the sauce thick; stir in the lentils, drained beans and peas.",
+       "text": "Stir in the soy milk gradually, then the stock cube, nutritional yeast, a splash of water and the thyme.",
        "after": [
         "s2",
         "s4"
-       ],
+       ]
+      },
+      "s5b": {
+       "text": "Simmer on low until the potato is tender and the sauce thick; stir in the lentils, drained beans and peas.",
        "end_text": "Check the filling: the potato should be tender and the sauce thick. Then stir in the lentils, beans and peas.",
        "doneness": true
       }
@@ -2118,12 +2143,23 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Stir in the rinsed rice, Cajun spice, paprika, thyme and bay leaf, then the tomatoes, crumbled stock cube and about twice the rice's volume of water; cover and simmer on low until the rice is tender.",
-     "active": 2,
-     "passive": 40,
+     "text": "Stir in the rinsed rice, Cajun spice, paprika, thyme and bay leaf.",
+     "active": 1,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "s4"
+     ]
+    },
+    {
+     "id": "s5b",
+     "phase": "batch",
+     "text": "Add the tomatoes, crumbled stock cube and about twice the rice's volume of water; cover and simmer on low until the rice is tender.",
+     "active": 1,
+     "passive": 40,
+     "equip": "hob",
+     "after": [
+      "s5"
      ],
      "end_text": "Check the jambalaya: the rice should be tender.",
      "doneness": true
@@ -2135,7 +2171,7 @@
      "active": 1,
      "passive": 15,
      "after": [
-      "s5"
+      "s5b"
      ],
      "end_text": "The jambalaya has cooled: box it with the spring onions on top.",
      "doneness": false
@@ -2261,8 +2297,8 @@
        "text": "Brown the smoked tofu in the oil in a large pot over high heat.",
        "active": 6
       },
-      "s5": {
-       "text": "Stir in the rinsed rice, Cajun spice, paprika, thyme and bay leaf, then the tomatoes, drained beans, crumbled stock cube and about twice the rice's volume of water; cover and simmer on low until the rice is tender.",
+      "s5b": {
+       "text": "Add the tomatoes, drained beans, crumbled stock cube and about twice the rice's volume of water; cover and simmer on low until the rice is tender.",
        "end_text": "Check the jambalaya: the rice should be tender.",
        "doneness": true
       }

@@ -52,7 +52,8 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
 - `after`: ONLY real dependencies (what must be finished before this step can start). Independent prep must NOT
   depend on each other, so the scheduler can run it during background steps. Preheating the oven is its own step
   (`active 0, passive 10, equip oven:<°C>`) that the oven step depends on.
-- `text`: short, natural, imperative; no quantities in grams (they come from the ingredient list; "half the oil",
+- `text`: short, natural, imperative (at most 200 characters: it is read aloud; split a longer step into
+  `<id>`, `<id>b`, `<id>c` chained by `after`, the waiting time on the part that waits); no quantities in grams (they come from the ingredient list; "half the oil",
   "the rest of the spices" are fine); temperatures in °C, doneness cues ("until golden"). Never write "meanwhile",
   "in the background", "while X": the scheduler orders steps and adds "Meanwhile," itself. Never mention
   foreground/background.

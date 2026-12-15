@@ -85,13 +85,23 @@
     {
      "id": "s3",
      "phase": "serve",
-     "text": "Stir the onion, tomato, ginger and coriander into the batter. Cook two thin pancakes in the oil in a non-stick pan, 2 minutes a side, scattering the paneer over before folding. Serve with the mint yogurt.",
-     "active": 5,
+     "text": "Stir the onion, tomato, ginger and coriander into the batter.",
+     "active": 1,
      "passive": 0,
-     "equip": "hob",
      "after": [
       "s1",
       "s2"
+     ]
+    },
+    {
+     "id": "s3b",
+     "phase": "serve",
+     "text": "Cook two thin pancakes in the oil in a non-stick pan, 2 minutes a side, scattering the paneer over before folding. Serve with the mint yogurt.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
      ]
     }
    ],
@@ -118,8 +128,8 @@
       "s2": {
        "text": "Finely chop the onion, tomato and coriander, grate the ginger and crumble the tofu. Stir the chopped mint and the rest of the salt into the soy yogurt."
       },
-      "s3": {
-       "text": "Stir the onion, tomato, ginger and coriander into the batter. Cook two thin pancakes in the oil in a non-stick pan, 2 minutes a side, scattering the tofu over before folding. Serve with the mint soy yogurt."
+      "s3b": {
+       "text": "Cook two thin pancakes in the oil in a non-stick pan, 2 minutes a side, scattering the tofu over before folding. Serve with the mint soy yogurt."
       }
      }
     }
@@ -1382,13 +1392,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Scatter the peas and carrot over the chicken, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat.",
-     "active": 4,
-     "passive": 20,
+     "text": "Scatter the peas and carrot over the chicken and layer the rice on top.",
+     "active": 2,
+     "passive": 0,
      "equip": "hob",
      "after": [
       "s5",
       "s6"
+     ]
+    },
+    {
+     "id": "s7b",
+     "phase": "batch",
+     "text": "Spoon over the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s7"
      ],
      "end_text": "The biryani has steamed: mix it gently.",
      "doneness": false
@@ -1400,7 +1421,7 @@
      "active": 1,
      "passive": 20,
      "after": [
-      "s7"
+      "s7b"
      ],
      "end_text": "The biryani has cooled: divide it between boxes.",
      "doneness": false
@@ -1469,9 +1490,7 @@
        "doneness": false
       },
       "s7": {
-       "text": "Scatter the peas and carrot over the soy chunks, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat.",
-       "end_text": "The biryani has steamed: mix it gently.",
-       "doneness": false
+       "text": "Scatter the peas and carrot over the soy chunks and layer the rice on top."
       }
      }
     },
@@ -1507,15 +1526,10 @@
        "doneness": false
       },
       "s5": {
-       "text": "Stir a third of the yogurt, half the garam masala, the turmeric, grated garlic and ginger, the drained chickpeas and half the salt into the onions, cook gently for a few minutes, then nestle in the eggs.",
-       "active": 4,
+       "text": "Stir a third of the yogurt, half the garam masala, the turmeric, grated garlic and ginger, the drained chickpeas and half the salt into the onions and cook gently.",
+       "active": 3,
        "passive": 5,
        "end_text": "The masala has cooked: nestle in the eggs.",
-       "doneness": false
-      },
-      "s7": {
-       "text": "Scatter the peas and carrot over the egg masala, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat.",
-       "end_text": "The biryani has steamed: mix it gently.",
        "doneness": false
       },
       "s9": {
@@ -1523,8 +1537,28 @@
        "end_text": "Check the biryani: it should be piping hot. Serve it with the rest of the yogurt.",
        "doneness": true,
        "checks": []
+      },
+      "s7": {
+       "text": "Scatter the peas and carrot over the egg masala and layer the rice on top.",
+       "after": [
+        "s5b",
+        "s6"
+       ]
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s5b",
+       "phase": "batch",
+       "text": "Nestle the eggs into the masala.",
+       "active": 1,
+       "passive": 0,
+       "equip": "hob",
+       "after": [
+        "s5"
+       ]
+      }
+     ]
     },
     {
      "id": "p",
@@ -1560,7 +1594,10 @@
        "doneness": true
       },
       "s7": {
-       "text": "Scatter the peas and carrot over the masala, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the reserved onions and all but a pinch of the remaining garam masala. Cover tightly and steam on the lowest heat.",
+       "text": "Scatter the peas and carrot over the masala and layer the rice on top."
+      },
+      "s7b": {
+       "text": "Spoon over the saffron soaked in a splash of hot water, the mint, coriander, the reserved onions and all but a pinch of the remaining garam masala. Cover tightly and steam on the lowest heat.",
        "end_text": "The biryani has steamed: mix it gently.",
        "doneness": false
       }
@@ -3989,10 +4026,20 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Cut the chicken into large chunks. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the chicken.",
-     "active": 6,
+     "text": "Cut the chicken into large chunks.",
+     "active": 2,
      "passive": 0,
      "after": []
+    },
+    {
+     "id": "s2b",
+     "phase": "batch",
+     "text": "Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the chicken.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -4002,7 +4049,7 @@
      "passive": 15,
      "after": [
       "s1",
-      "s2"
+      "s2b"
      ],
      "end_text": "The rice has cooled: divide it and the marinated chicken between boxes.",
      "doneness": false
@@ -4102,9 +4149,6 @@
       ]
      },
      "steps": {
-      "s2": {
-       "text": "Press the tofu dry and cut it into large cubes. Mix a third of the soy yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the tofu."
-      },
       "s3": {
        "text": "Let the rice cool completely.",
        "end_text": "The rice has cooled: divide it and the marinated tofu between boxes.",
@@ -4130,6 +4174,12 @@
       },
       "s7": {
        "text": "Grate the cucumber into the rest of the soy yogurt with the chopped mint and the rest of the salt."
+      },
+      "s2": {
+       "text": "Press the tofu dry and cut it into large cubes."
+      },
+      "s2b": {
+       "text": "Mix a third of the soy yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the tofu."
       }
      }
     },
@@ -4150,9 +4200,6 @@
       ]
      },
      "steps": {
-      "s2": {
-       "text": "Cut the paneer into large cubes. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the paneer."
-      },
       "s3": {
        "text": "Let the rice cool completely.",
        "end_text": "The rice has cooled: divide it and the marinated paneer between boxes.",
@@ -4178,6 +4225,12 @@
       },
       "s7": {
        "text": "Grate the cucumber into the rest of the yogurt with the chopped mint and the rest of the salt, then stir in the drained chickpeas with a pinch of cumin."
+      },
+      "s2": {
+       "text": "Cut the paneer into large cubes."
+      },
+      "s2b": {
+       "text": "Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the paneer."
       }
      }
     },
@@ -4194,14 +4247,6 @@
       ]
      },
      "steps": {
-      "s2": {
-       "phase": "serve",
-       "text": "Cut the fish into large chunks. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, coat the fish and leave it to marinate in the fridge.",
-       "active": 5,
-       "passive": 15,
-       "end_text": "The fish has marinated: thread the skewers.",
-       "doneness": false
-      },
       "s3": {
        "text": "Let the rice cool completely.",
        "after": [
@@ -4216,7 +4261,7 @@
       "s5": {
        "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the fish. Brush the vegetables with the oil.",
        "after": [
-        "s2"
+        "s2b"
        ]
       },
       "s6": {
@@ -4230,6 +4275,19 @@
          "text": "Turn the skewers."
         }
        ]
+      },
+      "s2": {
+       "phase": "serve",
+       "text": "Cut the fish into large chunks.",
+       "active": 2
+      },
+      "s2b": {
+       "phase": "serve",
+       "text": "Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, coat the fish and leave it to marinate in the fridge.",
+       "active": 3,
+       "passive": 15,
+       "end_text": "The fish has marinated: thread the skewers.",
+       "doneness": false
       }
      }
     }

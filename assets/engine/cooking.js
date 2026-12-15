@@ -16,10 +16,8 @@ import * as E from "./engine.js";
 
 export const MS = 60000;
 export const REMINDER = {
-  halfwayMin: 14,      // waits >= 14 min without checks: "about N minutes left" at halfway
-  longMin: 28,         // waits >= 28 min without checks: that reminder every EVERY minutes instead
-  everyMin: 7,
-  quietEndMin: 3,      // no generic reminder in the last 3 minutes of a wait
+  halfwayMin: 14,      // waits >= 14 min without checks: one "about N minutes left" at halfway (single-recipe
+                       // sessions only; the end itself is announced by end_text)
   staleMin: 2,         // after a tab sleep, reminders more than 2 min late are dropped (ends never are)
 };
 export const OFFER_MIN = 5;   // the +2 / +5 buttons stay offered 5 min after a doneness step ends
@@ -90,8 +88,10 @@ const pick = (s) => ({ id: s.id, text: s.text, active: s.active || 0, passive: s
 
 function finishDef(def, main, evening, db) {
   const sched = main.length ? E.schedule(main) : { items: [], total: 0 };
+  const nb = {};
+  for (const o of sched.items) if (o.not_before != null) nb[o.id] = o.not_before;
   def.steps = main.map((s, n) => ({ ...pick(s), order: n, recipe: s.recipe || def.recipe,
-    recipeName: (db.recipes[s.recipe || def.recipe] || {}).name || "" }));
+    recipeName: (db.recipes[s.recipe || def.recipe] || {}).name || "", ...(s.id in nb ? { notBefore: nb[s.id] } : {}) }));
   def.evening = evening.map((s) => ({ ...pick(s), recipe: s.recipe || def.recipe,
     recipeName: (db.recipes[s.recipe || def.recipe] || {}).name || "" }));
   def.plannedTotal = sched.total;
@@ -220,14 +220,9 @@ export function createPlayer(def, deps = {}) {
       if (c.at != null) list.push({ t: b + Math.round(c.at * (e - b)), kind: "check", n });
       else if (c.every) for (let k = c.every; k < P_ - 1e-9; k += c.every) list.push({ t: b + mins(k), kind: "check", n });
     });
-    if (!(s.checks || []).length && !P.cooling.has(s.id)) {
-      if (P_ >= REMINDER.longMin) {
-        for (let k = REMINDER.everyMin; k <= P_ - REMINDER.quietEndMin + 1e-9; k += REMINDER.everyMin) {
-          list.push({ t: b + mins(k), kind: "reminder", left: Math.round(P_ - k) });
-        }
-      } else if (P_ >= REMINDER.halfwayMin) {
-        list.push({ t: b + Math.round((e - b) / 2), kind: "reminder", left: Math.round(P_ / 2) });
-      }
+    // generic reminder: one at halfway, never in the merged Sunday guide (it already speaks a lot)
+    if (!(s.checks || []).length && !P.cooling.has(s.id) && !def.multi && P_ >= REMINDER.halfwayMin) {
+      list.push({ t: b + Math.round((e - b) / 2), kind: "reminder", left: Math.round(P_ / 2) });
     }
     list.sort((x, y) => x.t - y.t);
     S.rem[s.id] = list;
@@ -260,7 +255,15 @@ export function createPlayer(def, deps = {}) {
     const occ = occupying();
     return def.steps.filter((s) => S.st[s.id].s === "pending"
       && s.after.every((d) => !S.st[d] || S.st[d].s === "done")
-      && equipFree(s.equip, occ) && (S.cur === null || s.active === 0));
+      && (s.notBefore == null || t >= S.t0 + mins(s.notBefore))
+      && equipFree(s.equip, occ) && !ovenOther(s).length && (S.cur === null || s.active === 0));
+  }
+  /** Steps really in the oven (hands-on or waiting, incl. a just-in-time preheat that is running) at
+   *  another temperature than s: the oven holds one temperature at a time. */
+  function ovenOther(s) {
+    if (!(s.equip || "").startsWith("oven")) return [];
+    return def.steps.filter((y) => y.id !== s.id && (y.equip || "").startsWith("oven") && y.equip !== s.equip
+      && (S.st[y.id].s === "hands" || S.st[y.id].s === "bg"));
   }
   function startBg(s, t, kindSpoken) {
     const x = S.st[s.id];
@@ -355,6 +358,7 @@ export function createPlayer(def, deps = {}) {
       if (x.s === "bg") m(x.end);
       else if (x.s === "sched") { m(x.at); if (x.vEnd > S.t) m(x.vEnd); }
       else if (x.s === "hands" && s.active > 0 && (sim || settings().autoAdvance)) m(x.start + mins(s.active));
+      else if (x.s === "pending" && s.notBefore != null && S.t0 + mins(s.notBefore) > S.t) m(S.t0 + mins(s.notBefore));
     }
     if (!sim) {
       for (const [id, list] of Object.entries(S.rem)) {
@@ -384,7 +388,16 @@ export function createPlayer(def, deps = {}) {
     }
     for (const s of def.steps) {
       const x = S.st[s.id];
-      if (x.s === "sched" && x.at <= t) { x.start = x.at; x.deferred = true; startBg(s, x.at, "start"); }
+      if (x.s === "sched" && x.at <= t) {
+        // a late cook: another temperature is still in the oven, so the preheat waits until it leaves
+        const other = ovenOther(s);
+        if (other.length) {
+          x.at = Math.max(t + 1000, ...other.map((y) => (S.st[y.id].s === "bg" ? S.st[y.id].end
+            : S.st[y.id].start + mins(y.active))));
+          continue;
+        }
+        x.start = x.at; x.deferred = true; startBg(s, x.at, "start");
+      }
     }
     if (S.cur && P.by[S.cur].active > 0 && (sim || settings().autoAdvance)
       && S.st[S.cur].start + mins(P.by[S.cur].active) <= t) { finishHands(t); noChoose = false; }
@@ -397,8 +410,9 @@ export function createPlayer(def, deps = {}) {
     }
     const before = S.cur;
     if (!noChoose) choose(t);
-    // a background end interrupted the current reading: say where we were (not when Done follows now)
-    if (ended && !noChoose && S.cur && S.cur === before && !sim) {
+    // a background end interrupted the current reading: say where we were (not when Done follows now;
+    // not in the merged Sunday guide, where the dish name in front of each line is enough)
+    if (ended && !noChoose && S.cur && S.cur === before && !sim && !def.multi) {
       const s = P.by[S.cur];
       const u = tr(s.text);
       say("resume", s, { text: phrase(u.lang, "back_to", { x: shortText(u.text) }), lang: u.lang }, t);

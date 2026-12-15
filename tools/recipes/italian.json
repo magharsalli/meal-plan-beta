@@ -4191,8 +4191,8 @@
     {
      "id": "s4",
      "phase": "serve",
-     "text": "Add the stock dissolved in a little hot water, the lemon juice and capers to the pan, bubble for a minute, then swirl in the butter and parsley and return the chicken.",
-     "active": 2,
+     "text": "Add the stock dissolved in a little hot water, the lemon juice and capers to the pan and bubble for a minute.",
+     "active": 1,
      "passive": 1,
      "equip": "hob",
      "after": [
@@ -4202,6 +4202,17 @@
      "doneness": false
     },
     {
+     "id": "s4b",
+     "phase": "serve",
+     "text": "Swirl in the butter and parsley and return the chicken.",
+     "active": 1,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
      "id": "s5",
      "phase": "serve",
      "text": "Serve the chicken and sauce with the potatoes and green beans.",
@@ -4209,7 +4220,7 @@
      "passive": 0,
      "after": [
       "s1",
-      "s4"
+      "s4b"
      ]
     }
    ],
@@ -4226,8 +4237,8 @@
      ],
      "steps": {
       "s4": {
-       "text": "Pour the wine into the pan and let it reduce by half, then add the stock dissolved in a little hot water, the lemon juice and capers, bubble for a minute, swirl in the butter and parsley and return the chicken.",
-       "active": 3,
+       "text": "Pour the wine into the pan and let it reduce by half, then add the stock dissolved in a little hot water, the lemon juice and capers and bubble for a minute.",
+       "active": 2,
        "end_text": "The sauce has bubbled: swirl in the butter and parsley and return the chicken.",
        "doneness": false
       }

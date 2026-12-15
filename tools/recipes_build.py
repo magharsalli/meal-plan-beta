@@ -129,7 +129,48 @@ def schedule(steps):
     Foreground parts never overlap; background parts overlap with anything, limited by equipment.
     Priority = longest remaining chain, so long background jobs (soaking, oven) start first.
     Returns list of dicts with start/end/meanwhile, in start order, and the total minutes.
+
+    The single oven holds one temperature at a time. Preheats are shifted just in time after the greedy pass,
+    which can land them on a dish still roasting at another temperature; such a preheat gets a release time
+    (it may not start before that dish leaves the oven) and the greedy pass is re-run, until no two oven
+    intervals at different temperatures overlap. A released preheat's item carries `not_before` (minutes).
     """
+    release = {}
+    for _ in range(500):
+        out, total = _schedule_pass(steps, release)
+        hit = oven_conflict(out)
+        if not hit:
+            for o in out:
+                if o["id"] in release:
+                    o["not_before"] = release[o["id"]]
+            return out, total
+        pid, t = hit
+        release[pid] = max(release.get(pid, 0), t)
+    raise RuntimeError("scheduler: oven conflicts do not settle")
+
+
+def is_preheat(s, succ):
+    return s.get("active", 0) == 0 and (s.get("equip") or "").startswith("oven") and bool(succ.get(s["id"]))
+
+
+def oven_conflict(out):
+    """First preheat (in start order) whose interval overlaps an oven step at another temperature:
+    (preheat id, minute the oven is free of the other temperature), or None."""
+    succ = defaultdict(list)
+    for o in out:
+        for d in o.get("after", []):
+            succ[d].append(o["id"])
+    ov = [o for o in out if (o.get("equip") or "").startswith("oven")]
+    for o in ov:
+        if not is_preheat(o, succ):
+            continue
+        other = [x for x in ov if x["equip"] != o["equip"] and x["start"] < o["end"] and o["start"] < x["end"]]
+        if other:
+            return o["id"], max(x["end"] for x in other)
+    return None
+
+
+def _schedule_pass(steps, release):
     by = {s["id"]: s for s in steps}
     succ = defaultdict(list)
     for s in steps:
@@ -153,7 +194,7 @@ def schedule(steps):
         if guard > 10000:
             raise RuntimeError("scheduler loop")
         running = [x for x in running if x[0] > t]
-        ready = [s for s in steps if s["id"] not in started
+        ready = [s for s in steps if s["id"] not in started and release.get(s["id"], 0) <= t
                  and all(d in done_at and done_at[d] <= t for d in s.get("after", []))
                  and equip_free(s.get("equip"), running)]
         ready = [s for s in ready if t >= cook_free or s.get("active", 0) == 0]
@@ -174,6 +215,7 @@ def schedule(steps):
         nxt = [x[0] for x in running if x[0] > t] + ([cook_free] if cook_free > t else [])
         nxt += [done_at[d] for s in steps if s["id"] not in started for d in s.get("after", [])
                 if d in done_at and done_at[d] > t]
+        nxt += [release[s["id"]] for s in steps if s["id"] not in started and release.get(s["id"], 0) > t]
         if not nxt:
             raise RuntimeError("deadlock: " + ", ".join(s["id"] for s in steps if s["id"] not in started))
         t = min(nxt)
@@ -359,6 +401,9 @@ def check_file(path, ING, quiet=False):
             if unknown:
                 errs.append(f"{tag}: unknown ingredients {unknown}"); continue
             check_steps(tag, steps, errs)
+            for s in steps:
+                if len(s.get("text", "")) > 200:
+                    warns.append(f"{tag}/{s['id']}: step text is {len(s['text'])} characters (> 200): split it for voice mode")
             m = macros(ings, ING)
             d, fl = diet_of(ings, ING)
             v = next((v for v in r.get("variants", []) if v["id"] == vid), {})
