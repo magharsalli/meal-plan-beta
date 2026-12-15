@@ -1,0 +1,6956 @@
+{
+ "cuisine": "tunisian",
+ "name": "Tunisian",
+ "new_ingredients": {
+  "bsissa_flour": {
+   "name": "Bsissa (roasted barley & chickpea flour)",
+   "aisle": "grains",
+   "kcal": 380,
+   "p": 14,
+   "c": 62,
+   "f": 4,
+   "fib": 10,
+   "flags": [
+    "gluten"
+   ],
+   "gf_alt": "chickpea_flour"
+  }
+ },
+ "recipes": [
+  {
+   "id": "tn_oat_jar",
+   "name": "Overnight fromage blanc & oat jar",
+   "desc": "High-protein breakfast jar of oats, walnuts, cinnamon, red fruit and fromage blanc, prepared the night before in a minute.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "fromage_blanc",
+     350
+    ],
+    [
+     "flax",
+     10
+    ],
+    [
+     "oats",
+     24
+    ],
+    [
+     "walnut",
+     8
+    ],
+    [
+     "strawberry_frozen",
+     100
+    ],
+    [
+     "cinnamon",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Put the oats, chopped walnuts and cinnamon into jars and close them; the dry mix keeps for weeks in the cupboard.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "The evening before, add the fromage blanc, ground flaxseed and frozen fruit to a jar, stir, close and refrigerate overnight.",
+     "active": 1,
+     "passive": 480,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "In the morning, stir and eat.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        350
+       ]
+      ]
+     },
+     "add": [
+      [
+       "pepitas",
+       10
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "The evening before, add the soy yogurt, ground flaxseed and frozen fruit to a jar, stir, close and refrigerate overnight."
+      },
+      "s3": {
+       "text": "In the morning, stir, sprinkle with the pumpkin seeds and eat."
+      }
+     }
+    }
+   ],
+   "note": "Port of bf_jar (default = current)."
+  },
+  {
+   "id": "tn_bsissa",
+   "name": "Bsissa with fromage blanc & dates",
+   "desc": "Tunisian roasted barley and chickpea flour stirred into fromage blanc with a little olive oil, cinnamon and chopped dates.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "bsissa_flour",
+     45
+    ],
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "dates",
+     20
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "flax",
+     10
+    ],
+    [
+     "cinnamon",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Stir the bsissa, olive oil and cinnamon into the fromage blanc until smooth.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Stir in the ground flaxseed and top with the chopped dates.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        300
+       ]
+      ]
+     },
+     "remove": [
+      "oil"
+     ],
+     "add": [
+      [
+       "pepitas",
+       10
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Stir the bsissa and cinnamon into the soy yogurt until smooth."
+      },
+      "s2": {
+       "text": "Stir in the ground flaxseed and top with the chopped dates and pumpkin seeds."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "tn_tofu_scramble",
+   "name": "Spinach & tomato tofu scramble",
+   "desc": "Ojja-style breakfast scramble: tofu and an egg in a spicy tomato-spinach sauce, with a little bread.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "egg",
+     55
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "bread",
+     15
+    ],
+    [
+     "spinach_frozen",
+     100
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "flax",
+     10
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Heat the oil in a frying pan, add the spinach, diced tomatoes, harissa and cumin and cook until the spinach has thawed and the sauce thickens.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Crumble in the tofu, crack in the egg and stir until just set.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Off the heat, stir in the ground flaxseed and eat with the bread.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "summer",
+     "type": "other",
+     "label": "Summer: pepper & fresh tomato",
+     "replace": {
+      "spinach_frozen": [
+       [
+        "pepper",
+        80
+       ]
+      ],
+      "tomato_pulp": [
+       [
+        "tomato",
+        80
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Dice the pepper and tomato and cook them in the oil with the harissa and cumin until soft."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu only",
+     "remove": [
+      "egg"
+     ],
+     "add": [
+      [
+       "tofu",
+       50
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Crumble in the tofu and stir until hot."
+      }
+     }
+    },
+    {
+     "id": "eggs",
+     "type": "vegetarian",
+     "label": "Eggs instead of tofu",
+     "remove": [
+      "tofu"
+     ],
+     "add": [
+      [
+       "egg",
+       110
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Crack in the eggs and stir until just set."
+      }
+     }
+    }
+   ],
+   "note": "Port of bf_scramble_w (default) and bf_scramble_s (variant summer)."
+  },
+  {
+   "id": "tn_fruit_fb",
+   "name": "Fromage blanc & seasonal fruit",
+   "desc": "Fromage blanc with cinnamon and clementines in winter, a nectarine in summer.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "clementine",
+     120
+    ],
+    [
+     "cinnamon",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Sprinkle the cinnamon over the fromage blanc and eat with the peeled clementines.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "summer",
+     "type": "other",
+     "label": "Summer: nectarine",
+     "replace": {
+      "clementine": [
+       [
+        "nectarine",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Slice the nectarine over the fromage blanc and sprinkle with the cinnamon."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        250
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Sprinkle the cinnamon over the soy yogurt and eat with the peeled clementines."
+      }
+     }
+    }
+   ],
+   "note": "Port of sn_fruit_w (default) and sn_fruit_s (variant summer)."
+  },
+  {
+   "id": "tn_dip_crudites",
+   "name": "Spicy fromage blanc dip & crudités",
+   "desc": "Garlic, cumin and harissa fromage blanc dip with carrot, fennel and radish sticks (cucumber, pepper and cherry tomatoes in summer).",
+   "slot": "snack",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "harissa",
+     3
+    ],
+    [
+     "salt",
+     0.4
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "fennel",
+     75
+    ],
+    [
+     "radish",
+     60
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Mix the fromage blanc with the crushed garlic, cumin, harissa and salt, then divide between small closed boxes for the fridge.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Cut the carrot and fennel into sticks, halve the radishes and dip.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "summer",
+     "type": "other",
+     "label": "Summer crudités",
+     "replace": {
+      "carrot": [
+       [
+        "cucumber",
+        70
+       ]
+      ],
+      "fennel": [
+       [
+        "pepper",
+        50
+       ]
+      ],
+      "radish": [
+       [
+        "cherry_tomato",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the cucumber and pepper into sticks and dip them with the cherry tomatoes."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "White-bean dip",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "white_bean",
+        150
+       ],
+       [
+        "lemon",
+        5
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Blend the white beans with the crushed garlic, cumin, harissa, lemon juice, salt and a splash of water until smooth, then divide between small closed boxes for the fridge.",
+       "active": 5
+      }
+     }
+    }
+   ],
+   "note": "Port of sn_dip_w (default) and sn_dip_s (variant summer)."
+  },
+  {
+   "id": "tn_chorba_frik",
+   "name": "Chorba frik + carrot-mint fromage blanc",
+   "desc": "Tunisia's winter soup of lamb and cracked green wheat (frik) in a cumin-tomato broth, harissa stirred in at the table, with a cool minty carrot fromage blanc.",
+   "slot": "lunch",
+   "also_slots": [
+    "dinner"
+   ],
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "lamb_lean",
+     100
+    ],
+    [
+     "freekeh",
+     35
+    ],
+    [
+     "oil",
+     2
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "carrot",
+     160
+    ],
+    [
+     "celery",
+     30
+    ],
+    [
+     "leek",
+     20
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "stock",
+     1.5
+    ],
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "mint_dried",
+     0.5
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "salt",
+     0.2
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the onion, celery and part of the carrots (the rest is for the side) and crush the garlic.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the lamb into small cubes and brown them in the oil in a large pot over high heat.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the diced vegetables, leek and garlic and soften them for 5 minutes, stirring.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Stir in the tomato paste, paprika, cumin and coriander and cook for 1 minute (no harissa in the pot: it goes into each bowl).",
+     "active": 1,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the rinsed frik, the crumbled stock cube (half the usual amount) and about 450 ml water per portion, cover and simmer until the lamb is tender, stirring now and then.",
+     "active": 2,
+     "passive": 60,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a portion until it bubbles, then stir the harissa into your bowl and add the lemon juice and chopped parsley.",
+     "active": 2,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Grate the carrot into the fromage blanc with the dried mint and a pinch of salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Before eating, drizzle the rapeseed oil over the soup (raw, not cooked) and sprinkle with the toasted pumpkin seeds.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s8",
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Lentils (current)",
+     "replace": {
+      "lamb_lean": [
+       [
+        "lentil",
+        85
+       ]
+      ],
+      "freekeh": [
+       [
+        "bulgur",
+        6
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Soften the diced vegetables, leek and garlic in the oil in a large pot for 5 minutes, stirring."
+      },
+      "s5": {
+       "text": "Rinse the lentils and add them with the bulgur, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
+       "active": 3,
+       "passive": 30
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Lentils & TVP",
+     "replace": {
+      "lamb_lean": [
+       [
+        "lentil",
+        70
+       ],
+       [
+        "tvp",
+        15
+       ]
+      ],
+      "freekeh": [
+       [
+        "bulgur",
+        6
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        250
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Soften the diced vegetables, leek and garlic in the oil in a large pot for 5 minutes, stirring."
+      },
+      "s5": {
+       "text": "Rinse the lentils and add them with the TVP, the bulgur, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
+       "active": 3,
+       "passive": 30
+      },
+      "s9": {
+       "text": "Grate the carrot into the soy yogurt with the dried mint and a pinch of salt."
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    },
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "lamb_lean": [
+       [
+        "chicken_thigh",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the chicken thighs into small pieces and brown them in the oil in a large pot over high heat."
+      },
+      "s5": {
+       "text": "Add the rinsed frik, the crumbled stock cube (half the usual amount) and about 450 ml water per portion, cover and simmer until the chicken and frik are tender, stirring now and then.",
+       "passive": 35
+      }
+     }
+    },
+    {
+     "id": "mild",
+     "type": "spice",
+     "label": "Mild, for dinner (no harissa or lemon)",
+     "remove": [
+      "harissa",
+      "lemon",
+      "rapeseed_oil",
+      "pepitas"
+     ],
+     "steps": {
+      "s8": {
+       "text": "Reheat a portion until it bubbles and add the chopped parsley."
+      }
+     },
+     "remove_steps": [
+      "s6",
+      "s10"
+     ]
+    }
+   ],
+   "note": "Port of lu_chorba (variant veg) + di_chorba_mild (variants veg + mild together)."
+  },
+  {
+   "id": "tn_ojja_spinach",
+   "name": "Spinach ojja",
+   "desc": "Eggs poached in a spicy tomato, spinach, harissa and caraway sauce, eaten with bread.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "tomato_pulp",
+     400
+    ],
+    [
+     "spinach_frozen",
+     150
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "harissa",
+     10
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "egg",
+     165
+    ],
+    [
+     "bread",
+     30
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Chop the onion and garlic.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Fry the onion and garlic in the olive oil for 3 minutes, then stir in the harissa and caraway.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Add the diced tomatoes and spinach and simmer until the spinach has thawed and the sauce thickens.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Make 3 hollows, crack in the eggs, cover and cook on low until the whites are set.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Drizzle the rapeseed oil over it (raw), sprinkle with the pumpkin seeds and eat with the bread.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5",
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Eggs & tofu (current)",
+     "replace": {
+      "egg": [
+       [
+        "egg",
+        110
+       ],
+       [
+        "tofu",
+        150
+       ]
+      ],
+      "bread": [
+       [
+        "bread",
+        15
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
+       "active": 2
+      }
+     }
+    },
+    {
+     "id": "merguez",
+     "type": "meat",
+     "label": "Merguez",
+     "replace": {
+      "egg": [
+       [
+        "merguez",
+        60
+       ],
+       [
+        "egg",
+        110
+       ]
+      ],
+      "bread": [
+       [
+        "bread",
+        15
+       ]
+      ],
+      "oil": [
+       [
+        "oil",
+        2
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Brown the sliced merguez in the olive oil, then add the onion and garlic for 3 minutes and stir in the harissa and caraway.",
+       "active": 6
+      },
+      "s5": {
+       "text": "Make 2 hollows, crack in the eggs, cover and cook on low until the whites are set."
+      }
+     }
+    },
+    {
+     "id": "prawns",
+     "type": "pescatarian",
+     "label": "Prawns (ojja crevettes)",
+     "replace": {
+      "egg": [
+       [
+        "prawns",
+        150
+       ],
+       [
+        "egg",
+        55
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Add the prawns, make a hollow, crack in the egg, cover and cook on low until the prawns are pink and the white is set."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        200
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Add the tofu cubes, cover and simmer until hot through.",
+       "active": 2,
+       "passive": 4
+      }
+     }
+    }
+   ],
+   "note": "Port of di_ojja (variant veg)."
+  },
+  {
+   "id": "tn_lablabi",
+   "name": "Light lablabi with egg & tuna",
+   "desc": "Tunisia's street-food chickpea soup with cumin and garlic over torn bread, topped with egg, tuna, harissa, capers and lemon.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chickpea",
+     220
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "cumin",
+     2.5
+    ],
+    [
+     "stock",
+     1.5
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "tuna",
+     50
+    ],
+    [
+     "bread",
+     15
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Put the chickpeas in a pot with the crushed garlic, most of the cumin, the crumbled stock cube (half the usual amount) and about 400 ml water per portion, and simmer.",
+     "active": 3,
+     "passive": 12,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Lower the eggs into boiling water, cook for 10 minutes, then cool them in cold water and keep them in their shells.",
+     "active": 1,
+     "passive": 14,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Let the chickpeas cool, then box them with their broth: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Reheat a box of chickpeas and broth until boiling.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Tear the bread into a bowl and ladle the chickpeas and broth over it.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Top with the halved egg, flaked tuna, harissa, capers, the rest of the cumin, the lemon juice and the raw rapeseed oil, then sprinkle with the pumpkin seeds; fromage blanc on the side.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s6",
+      "s2",
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Egg only (current)",
+     "remove": [
+      "tuna"
+     ],
+     "steps": {
+      "s7": {
+       "text": "Top with the halved egg, harissa, capers, the rest of the cumin, the lemon juice and the raw rapeseed oil, then sprinkle with the pumpkin seeds; fromage blanc on the side."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpeas only",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "remove": [
+      "tuna",
+      "egg"
+     ],
+     "add": [
+      [
+       "chickpea",
+       100
+      ]
+     ],
+     "steps": {
+      "s7": {
+       "text": "Top with the harissa, capers, the rest of the cumin, the lemon juice and the raw rapeseed oil, then sprinkle with the pumpkin seeds; soy yogurt on the side."
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    }
+   ],
+   "note": "Port of di_lablabi + lablabi_broth + boiled_egg (variant veg)."
+  },
+  {
+   "id": "tn_makarouna_broccoli",
+   "name": "Spicy makarouna with broccoli",
+   "desc": "Wholewheat pasta in a kefta-style cumin-tomato beef mince with harissa, broccoli and a little grated cheese.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "beef_mince",
+     110
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "paprika",
+     2
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "pasta",
+     50
+    ],
+    [
+     "broccoli_frozen",
+     250
+    ],
+    [
+     "grana",
+     10
+    ],
+    [
+     "harissa",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Chop the onion and garlic.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the beef mince in the oil in a large frying pan over high heat, breaking it up.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the onion and garlic and cook for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the diced tomatoes and the crumbled stock cube with a splash of water and simmer until thick and fairly dry.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Bring a pan of salted water to the boil.",
+     "active": 0,
+     "passive": 8,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cook the pasta, adding the broccoli for the last 4 minutes, then drain.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a portion of the mince with the harissa and a splash of water.",
+     "active": 2,
+     "passive": 2,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Toss everything together and top with the cheese.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "beef_mince": [
+       [
+        "chicken_thigh",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the chicken into small pieces and brown them in the oil in a large frying pan over high heat."
+      },
+      "s4": {
+       "text": "Add the diced tomatoes and the crumbled stock cube with a splash of water and simmer until the chicken is tender and the sauce thick.",
+       "passive": 20
+      }
+     }
+    },
+    {
+     "id": "tuna",
+     "type": "pescatarian",
+     "label": "Tuna",
+     "replace": {
+      "beef_mince": [
+       [
+        "tuna",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
+       "after": [
+        "s1"
+       ]
+      },
+      "s8": {
+       "text": "Reheat a portion of the sauce with the harissa, the flaked tuna and a splash of water."
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    },
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "TVP (current)",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        60
+       ]
+      ],
+      "pasta": [
+       [
+        "pasta",
+        50
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s3": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Add the soaked TVP and the diced tomatoes and cook until thick and fairly dry.",
+       "passive": 10,
+       "after": [
+        "s3",
+        "s2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP, no cheese",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        60
+       ]
+      ],
+      "pasta": [
+       [
+        "pasta",
+        50
+       ]
+      ]
+     },
+     "remove": [
+      "grana"
+     ],
+     "steps": {
+      "s2": {
+       "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s3": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Add the soaked TVP and the diced tomatoes and cook until thick and fairly dry.",
+       "passive": 10,
+       "after": [
+        "s3",
+        "s2"
+       ]
+      },
+      "s9": {
+       "text": "Toss everything together."
+      }
+     }
+    }
+   ],
+   "note": "Port of di_makarouna_w + tvp_mince (variant veg, TVP mode: the lentil+tofu mode is 708 kcal)."
+  },
+  {
+   "id": "tn_brik_carrot",
+   "name": "Oven briks + carrot-orange salad",
+   "desc": "Two crisp baked briks filled with tuna, potato, capers and a runny egg, with a carrot-orange salad.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "brick",
+     30
+    ],
+    [
+     "egg",
+     110
+    ],
+    [
+     "tuna",
+     80
+    ],
+    [
+     "potato",
+     60
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "carrot",
+     150
+    ],
+    [
+     "orange",
+     60
+    ],
+    [
+     "carvi",
+     0.5
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "cinnamon",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Preheat the oven (or air fryer) to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Microwave the diced potato, covered, until tender, then mash it roughly with a fork.",
+     "active": 1,
+     "passive": 5,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Flake the tuna and mix it with the potato, chopped parsley, capers and harissa.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Spread the filling on each brick sheet, make a hollow and crack in an egg, fold into a triangle and brush with the olive oil.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Bake until golden, with the yolk still soft.",
+     "active": 1,
+     "passive": 9,
+     "equip": "oven:200",
+     "after": [
+      "s4",
+      "s1"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Grate the carrot and mix it with the orange pieces, caraway and lemon juice.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Dessert: fromage blanc with cinnamon.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg_tofu",
+     "type": "vegetarian",
+     "label": "Egg & tofu (current)",
+     "replace": {
+      "tuna": [
+       [
+        "tofu",
+        100
+       ]
+      ]
+     },
+     "remove": [
+      "potato"
+     ],
+     "steps": {
+      "s3": {
+       "text": "Crumble the tofu and mix it with the chopped parsley, capers and harissa.",
+       "after": []
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    },
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Egg & potato",
+     "replace": {
+      "tuna": [],
+      "potato": [
+       [
+        "potato",
+        160
+       ]
+      ]
+     },
+     "add": [
+      [
+       "emmental",
+       10
+      ]
+     ],
+     "steps": {
+      "s3": {
+       "text": "Mix the potato with the chopped parsley, capers, harissa and grated cheese."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu & potato",
+     "replace": {
+      "tuna": [],
+      "potato": [
+       [
+        "potato",
+        160
+       ]
+      ],
+      "egg": [
+       [
+        "tofu",
+        170
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Mix the potato with the crumbled tofu, chopped parsley, capers and harissa."
+      },
+      "s4": {
+       "text": "Spread the filling on the brick sheets, fold them into triangles and brush with the olive oil."
+      },
+      "s5": {
+       "text": "Bake until crisp and golden."
+      },
+      "s7": {
+       "text": "Dessert: soy yogurt with cinnamon."
+      }
+     }
+    }
+   ],
+   "note": "Port of di_brik_w (variant veg_tofu)."
+  },
+  {
+   "id": "tn_couscous_express",
+   "name": "Express lamb couscous",
+   "desc": "Couscous with a spicy lamb, vegetable and chickpea broth (marqa) cooked on Sunday; the couscous is steamed in 5 minutes.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "lamb_lean",
+     100
+    ],
+    [
+     "couscous",
+     25
+    ],
+    [
+     "couscous_veg_frozen",
+     220
+    ],
+    [
+     "butternut",
+     100
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "harissa",
+     10
+    ],
+    [
+     "ras",
+     2
+    ],
+    [
+     "chickpea",
+     80
+    ],
+    [
+     "oil",
+     2
+    ],
+    [
+     "stock",
+     1.5
+    ],
+    [
+     "salt",
+     0.3
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Peel the butternut and cut it into large chunks; chop the onion.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the lamb pieces in the oil in a large pot over high heat.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the onion for 3 minutes, then stir in the tomato paste, half the harissa and the ras el hanout.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add about 300 ml water per portion and the crumbled stock cube (half the usual amount), cover and simmer.",
+     "active": 1,
+     "passive": 40,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the frozen couscous vegetables, the butternut and the chickpeas and simmer until the vegetables are tender.",
+     "active": 1,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous, cover for 5 minutes and fluff with a fork.",
+     "active": 1,
+     "passive": 8,
+     "after": []
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a portion of the broth until bubbling and stir in the rest of the harissa.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Ladle the broth over the couscous, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s8",
+      "s9",
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "fish",
+     "type": "pescatarian",
+     "label": "Fish couscous (Sfax style)",
+     "replace": {
+      "lamb_lean": [
+       [
+        "white_fish",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Fry the onion in the oil for 3 minutes, then stir in the tomato paste, half the harissa and the ras el hanout.",
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Add about 300 ml water per portion and the crumbled stock cube (half the usual amount) and bring to the boil.",
+       "passive": 8
+      },
+      "s9": {
+       "text": "Reheat a portion of the broth in a small pan until bubbling, add the fish in large pieces and the rest of the harissa and simmer gently until the fish flakes.",
+       "active": 2,
+       "passive": 7,
+       "equip": "hob"
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpeas & harissa tofu (current)",
+     "replace": {
+      "lamb_lean": [
+       [
+        "tofu",
+        160
+       ]
+      ]
+     },
+     "add": [
+      [
+       "oil",
+       2
+      ]
+     ],
+     "steps": {
+      "s3": {
+       "text": "Fry the onion in half the oil for 3 minutes, then stir in the tomato paste, half the harissa and the ras el hanout.",
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Add about 300 ml water per portion and the crumbled stock cube (half the usual amount) and bring to the boil.",
+       "passive": 8
+      },
+      "s9": {
+       "text": "Brown the tofu cubes in the rest of the oil with the rest of the harissa.",
+       "active": 5,
+       "passive": 0,
+       "equip": "hob",
+       "after": []
+      },
+      "s10": {
+       "text": "Reheat a portion of the broth until bubbling, ladle it over the couscous, top with the tofu, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
+       "active": 2,
+       "passive": 3,
+       "equip": "micro",
+       "after": [
+        "s8",
+        "s9",
+        "s6",
+        "s7"
+       ]
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    }
+   ],
+   "note": "Port of di_couscous_w + couscous_broth (variant vg; tofu trimmed 200 -> 160 g so it fits 680 kcal)."
+  },
+  {
+   "id": "tn_bulgur_bowl_w",
+   "name": "Bulgur, spicy kefta mince & omek houria bowl",
+   "desc": "Bulgur with a kefta-style cumin-tomato beef mince, Tunisian mashed carrot salad with caraway, and a garlic fromage blanc sauce.",
+   "slot": "lunch",
+   "also_slots": [
+    "dinner"
+   ],
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "beef_mince",
+     120
+    ],
+    [
+     "bulgur",
+     40
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     5.5
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "carvi",
+     2
+    ],
+    [
+     "paprika",
+     2
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "carrot",
+     170
+    ],
+    [
+     "harissa",
+     8
+    ],
+    [
+     "salt",
+     0.9
+    ],
+    [
+     "fromage_blanc",
+     100
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
+     "active": 2,
+     "passive": 15,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Chop the onion and garlic for the mince.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the beef mince in the oil in a large frying pan over high heat, breaking it up.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the onion and garlic for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the diced tomatoes and the crumbled stock cube with a splash of water and simmer until thick and fairly dry.",
+     "active": 1,
+     "passive": 12,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Peel and slice the carrots and steam or boil them until very soft.",
+     "active": 5,
+     "passive": 15,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Drain the carrots and mash them roughly with a fork, then mix in a little crushed garlic, the caraway, a little cumin, a little harissa, the rest of the olive oil and a pinch of salt (omek houria).",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s20",
+     "phase": "batch",
+     "text": "Let everything cool, then box the bulgur, mince and omek houria: fridge for the first 3 days, freezer for the rest.",
+     "active": 6,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5",
+      "s8"
+     ]
+    },
+    {
+     "id": "s21",
+     "phase": "serve",
+     "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave and stir the harissa into the mince.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "phase": "serve",
+     "text": "Mix the fromage blanc with the crushed garlic, lemon juice and salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s23",
+     "phase": "serve",
+     "text": "Add the cold omek houria, top with the sauce, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s21",
+      "s22",
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "TVP (current)",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        60
+       ]
+      ],
+      "bulgur": [
+       [
+        "bulgur",
+        35
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s4": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
+       "after": [
+        "s2"
+       ]
+      },
+      "s5": {
+       "text": "Add the soaked TVP and the diced tomatoes and cook until thick and fairly dry.",
+       "passive": 10,
+       "after": [
+        "s4",
+        "s3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP & soy yogurt",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        60
+       ]
+      ],
+      "bulgur": [
+       [
+        "bulgur",
+        35
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s4": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
+       "after": [
+        "s2"
+       ]
+      },
+      "s5": {
+       "text": "Add the soaked TVP and the diced tomatoes and cook until thick and fairly dry.",
+       "passive": 10,
+       "after": [
+        "s4",
+        "s3"
+       ]
+      },
+      "s22": {
+       "text": "Mix the soy yogurt with the crushed garlic, lemon juice and salt."
+      }
+     }
+    },
+    {
+     "id": "mild",
+     "type": "spice",
+     "label": "Mild, for dinner (no harissa, garlic sauce or lemon)",
+     "replace": {
+      "garlic": [
+       [
+        "garlic",
+        4.5
+       ]
+      ]
+     },
+     "remove": [
+      "harissa",
+      "lemon",
+      "rapeseed_oil",
+      "pepitas"
+     ],
+     "add": [
+      [
+       "mint_dried",
+       0.5
+      ],
+      [
+       "cumin",
+       0.5
+      ]
+     ],
+     "steps": {
+      "s8": {
+       "text": "Drain the carrots and mash them roughly with a fork, then mix in a little crushed garlic, the caraway, a little cumin, the rest of the olive oil and a pinch of salt (omek houria, no harissa)."
+      },
+      "s23": {
+       "text": "Add the cold omek houria and top with the sauce."
+      },
+      "s21": {
+       "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave."
+      },
+      "s22": {
+       "text": "Mix the fromage blanc with the dried mint, a pinch of cumin and salt."
+      }
+     },
+     "remove_steps": [
+      "s6"
+     ]
+    }
+   ],
+   "note": "Port of lu_bowl_w (variant veg) + di_bowl_w (variants veg + mild; mild also drops the omek's pinch of harissa). TVP mode: lentil+tofu is 757 kcal."
+  },
+  {
+   "id": "tn_bulgur_bowl_s",
+   "name": "Bulgur, spicy kefta mince & mechouia bowl",
+   "desc": "Bulgur with a kefta-style cumin-tomato beef mince, smoky grilled pepper salad (mechouia) and a garlic fromage blanc sauce.",
+   "slot": "lunch",
+   "also_slots": [
+    "dinner"
+   ],
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "beef_mince",
+     120
+    ],
+    [
+     "bulgur",
+     40
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "onion",
+     70
+    ],
+    [
+     "garlic",
+     7
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "carvi",
+     2
+    ],
+    [
+     "paprika",
+     2
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "pepper",
+     100
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "harissa",
+     8
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "salt",
+     0.6
+    ],
+    [
+     "fromage_blanc",
+     100
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
+     "active": 2,
+     "passive": 15,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Chop the onion and garlic for the mince.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the beef mince in the oil in a large frying pan over high heat, breaking it up.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the onion and garlic for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the diced tomatoes and the crumbled stock cube with a splash of water and simmer until thick and fairly dry.",
+     "active": 1,
+     "passive": 12,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Preheat the oven grill to 250 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:250",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Lay the peppers, tomatoes, a piece of onion and the unpeeled garlic for the mechouia on a tray and grill them, turning once, until blackened in places.",
+     "active": 3,
+     "passive": 25,
+     "equip": "oven:250",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "batch",
+     "text": "Close the grilled peppers and tomatoes in a box to steam.",
+     "active": 1,
+     "passive": 10,
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "batch",
+     "text": "Peel the peppers and tomatoes roughly, chop everything finely and mix with the olive oil, caraway, coriander, half the lemon juice and a little harissa (mechouia).",
+     "active": 8,
+     "passive": 0,
+     "after": [
+      "s9"
+     ]
+    },
+    {
+     "id": "s20",
+     "phase": "batch",
+     "text": "Let everything cool, then box the bulgur, mince and mechouia: fridge for the first 3 days, freezer for the rest.",
+     "active": 6,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5",
+      "s10"
+     ]
+    },
+    {
+     "id": "s21",
+     "phase": "serve",
+     "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave and stir the harissa into the mince.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s20"
+     ]
+    },
+    {
+     "id": "s22",
+     "phase": "serve",
+     "text": "Mix the fromage blanc with the crushed garlic, lemon juice and salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s23",
+     "phase": "serve",
+     "text": "Add the cold mechouia, grate the carrot on the side, top with the sauce, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s21",
+      "s22",
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "TVP (current)",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        60
+       ]
+      ],
+      "bulgur": [
+       [
+        "bulgur",
+        35
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s4": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
+       "after": [
+        "s2"
+       ]
+      },
+      "s5": {
+       "text": "Add the soaked TVP and the diced tomatoes and cook until thick and fairly dry.",
+       "passive": 10,
+       "after": [
+        "s4",
+        "s3"
+       ]
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP & soy yogurt",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        60
+       ]
+      ],
+      "bulgur": [
+       [
+        "bulgur",
+        35
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s4": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute.",
+       "after": [
+        "s2"
+       ]
+      },
+      "s5": {
+       "text": "Add the soaked TVP and the diced tomatoes and cook until thick and fairly dry.",
+       "passive": 10,
+       "after": [
+        "s4",
+        "s3"
+       ]
+      },
+      "s22": {
+       "text": "Mix the soy yogurt with the crushed garlic, lemon juice and salt."
+      }
+     }
+    },
+    {
+     "id": "mild",
+     "type": "spice",
+     "label": "Mild, for dinner (no harissa, garlic sauce or lemon)",
+     "replace": {
+      "garlic": [
+       [
+        "garlic",
+        6
+       ]
+      ]
+     },
+     "remove": [
+      "harissa",
+      "lemon",
+      "rapeseed_oil",
+      "pepitas"
+     ],
+     "add": [
+      [
+       "mint_dried",
+       0.5
+      ],
+      [
+       "cumin",
+       0.5
+      ]
+     ],
+     "steps": {
+      "s10": {
+       "text": "Peel the peppers and tomatoes roughly, chop everything finely and mix with the olive oil, caraway and coriander (mechouia, no harissa or lemon)."
+      },
+      "s23": {
+       "text": "Add the cold mechouia, grate the carrot on the side and top with the sauce.",
+       "active": 2
+      },
+      "s21": {
+       "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave."
+      },
+      "s22": {
+       "text": "Mix the fromage blanc with the dried mint, a pinch of cumin and salt."
+      }
+     },
+     "remove_steps": [
+      "s6"
+     ]
+    }
+   ],
+   "note": "Port of lu_bowl_s + mechouia (variant veg). TVP mode: lentil+tofu is 756 kcal."
+  },
+  {
+   "id": "tn_winter_salad",
+   "name": "Warm winter salad with egg & tofu feta",
+   "desc": "Chickpeas, harissa-roasted cauliflower and butternut, lemony tofu 'feta' and a hard-boiled egg with a harissa-lemon dressing.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chickpea",
+     160
+    ],
+    [
+     "cauliflower_frozen",
+     150
+    ],
+    [
+     "butternut",
+     100
+    ],
+    [
+     "harissa",
+     10
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "tofu",
+     100
+    ],
+    [
+     "lemon",
+     25
+    ],
+    [
+     "mint_dried",
+     0.5
+    ],
+    [
+     "oregano",
+     0.3
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "parsley",
+     7
+    ],
+    [
+     "salt",
+     1.1
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 220 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:220",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Peel and dice the butternut and toss it with the frozen cauliflower florets, half the harissa, the cumin and a pinch of salt on a lined tray.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Roast, turning once, until tender and browned at the edges.",
+     "active": 1,
+     "passive": 30,
+     "equip": "oven:220",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Pat the tofu dry, cut it into small cubes and toss with part of the lemon juice, the dried mint, oregano and a pinch of salt (tofu feta).",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Lower the eggs into boiling water, cook for 10 minutes, then cool them in cold water; keep them in their shells.",
+     "active": 1,
+     "passive": 14,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let the vegetables cool, then box them with the tofu feta for the fridge (this salad doesn't freeze: up to 4 days).",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Rinse the chickpeas and combine them with the roasted vegetables (warmed for 1 minute if you like), the tofu feta and the sliced egg.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s7",
+      "s5"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Dress with the rest of the lemon juice, the raw rapeseed oil, the rest of the harissa, chopped parsley and salt, then sprinkle with the pumpkin seeds.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s8",
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu, no egg",
+     "remove": [
+      "egg"
+     ],
+     "add": [
+      [
+       "tofu",
+       50
+      ]
+     ],
+     "steps": {
+      "s8": {
+       "text": "Rinse the chickpeas and combine them with the roasted vegetables (warmed for 1 minute if you like) and the tofu feta."
+      }
+     },
+     "remove_steps": [
+      "s5"
+     ]
+    },
+    {
+     "id": "tuna",
+     "type": "pescatarian",
+     "label": "Tuna instead of egg",
+     "replace": {
+      "egg": [
+       [
+        "tuna",
+        80
+       ]
+      ]
+     },
+     "steps": {
+      "s8": {
+       "text": "Rinse the chickpeas and combine them with the roasted vegetables (warmed for 1 minute if you like), the tofu feta and the flaked tuna."
+      }
+     },
+     "remove_steps": [
+      "s5"
+     ]
+    }
+   ],
+   "note": "Port of lu_winter_salad + roast_veg + tofu_feta + boiled_egg (default = current)."
+  },
+  {
+   "id": "tn_tofu_broccoli",
+   "name": "Cumin tofu, broccoli & bulgur + herb fromage blanc",
+   "desc": "A quick, mild plate: browned cumin tofu, steamed broccoli and bulgur with a parsley-mint fromage blanc.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "tofu",
+     200
+    ],
+    [
+     "broccoli_frozen",
+     250
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "mint_dried",
+     0.5
+    ],
+    [
+     "salt",
+     0.7
+    ],
+    [
+     "bulgur",
+     35
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
+     "active": 2,
+     "passive": 15,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 10,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Steam or microwave the broccoli until tender.",
+     "active": 1,
+     "passive": 5,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Cut the tofu into cubes and brown them in the oil with the cumin and a pinch of salt over medium heat.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Mix the fromage blanc with the chopped parsley and dried mint.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat the bulgur and serve it with the tofu, the broccoli and the herb fromage blanc.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt sauce",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Mix the soy yogurt with the chopped parsley and dried mint."
+      },
+      "s6": {
+       "text": "Reheat the bulgur and serve it with the tofu, the broccoli and the herb yogurt."
+      }
+     }
+    },
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "tofu": [
+       [
+        "chicken_thigh",
+        170
+       ]
+      ]
+     },
+     "add": [
+      [
+       "bulgur",
+       10
+      ]
+     ],
+     "steps": {
+      "s4": {
+       "text": "Cut the chicken into strips and brown them in the oil with the cumin and a pinch of salt until cooked through.",
+       "active": 8
+      }
+     }
+    }
+   ],
+   "note": "Port of di_tofu_broccoli + bulgur (default = current)."
+  },
+  {
+   "id": "tn_tajine_spinach",
+   "name": "Spinach tajine tunisien + carrot salad",
+   "desc": "A thick slice of baked Tunisian egg and cheese 'tajine' with spinach, lightened with cottage cheese, and a grated carrot salad.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "egg",
+     165
+    ],
+    [
+     "cottage",
+     180
+    ],
+    [
+     "spinach_frozen",
+     200
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "emmental",
+     10
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "salt",
+     0.4
+    ],
+    [
+     "carrot",
+     100
+    ],
+    [
+     "lemon",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 180 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:180",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Thaw the spinach in the microwave.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Squeeze the water out of the spinach.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Chop the onion and soften it in the oil for 4 minutes.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Beat the eggs with the cottage cheese, emmental, chopped parsley, caraway, salt and pepper, then stir in the onion and spinach.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Pour into a small oiled dish and bake until set.",
+     "active": 1,
+     "passive": 25,
+     "equip": "oven:180",
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, cut into portions and box: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a slice for 2 minutes in the microwave.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Grate the carrot and dress it with the lemon juice, a pinch of salt and a pinch of caraway.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken (tajine djej)",
+     "replace": {
+      "egg": [
+       [
+        "chicken_breast",
+        100
+       ],
+       [
+        "egg",
+        110
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Beat the eggs with the cottage cheese, emmental, chopped parsley, caraway, salt and pepper, then stir in the onion, spinach and chicken.",
+       "after": [
+        "s3",
+        "s4",
+        "v1"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "batch",
+       "text": "Cut the chicken into small cubes and brown them in a little of the oil until cooked through.",
+       "active": 7,
+       "passive": 0,
+       "equip": "hob",
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu & chickpea flour",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        250
+       ],
+       [
+        "chickpea_flour",
+        40
+       ]
+      ]
+     },
+     "remove": [
+      "cottage",
+      "emmental"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Blend the tofu with the chickpea flour, a splash of water, the chopped parsley, caraway, salt and pepper until smooth, then stir in the onion and spinach."
+      },
+      "s6": {
+       "passive": 30
+      }
+     }
+    }
+   ],
+   "note": "Port of di_tajine_w + tajine_spinach (default = current)."
+  },
+  {
+   "id": "tn_markat",
+   "name": "Marqet sebnakh (lamb, spinach & chickpea stew)",
+   "desc": "Tunisian spinach stew with lamb and chickpeas, kept lean and mild, with a cumin fromage blanc on the side.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "lamb_lean",
+     100
+    ],
+    [
+     "spinach_frozen",
+     300
+    ],
+    [
+     "chickpea",
+     130
+    ],
+    [
+     "tomato_pulp",
+     60
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "fromage_blanc",
+     150
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Chop the onion and crush the garlic.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the lamb cubes in the oil in a large pot over high heat.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the onion and garlic for 4 minutes, then stir in the tomato paste, paprika, coriander and half the cumin.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add a glass of water, cover and simmer gently until the lamb is tender.",
+     "active": 1,
+     "passive": 50,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the frozen spinach, diced tomatoes and chickpeas and simmer uncovered until thick.",
+     "active": 1,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat a portion until bubbling.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Serve with the fromage blanc sprinkled with the rest of the cumin.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "beef",
+     "type": "meat",
+     "label": "Beef",
+     "replace": {
+      "lamb_lean": [
+       [
+        "beef_stew",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Brown the beef cubes in the oil in a large pot over high heat."
+      },
+      "s4": {
+       "text": "Add a glass of water, cover and simmer gently until the beef is tender.",
+       "passive": 60
+      }
+     }
+    },
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Lentils & tofu (current)",
+     "replace": {
+      "lamb_lean": [
+       [
+        "lentil",
+        25.5
+       ],
+       [
+        "tofu",
+        51
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Simmer the lentils in plenty of water until just tender, then drain.",
+       "active": 1,
+       "passive": 20
+      },
+      "s3": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then add the crumbled tofu, tomato paste, paprika, coriander and half the cumin and cook for 2 minutes.",
+       "active": 7,
+       "after": [
+        "s1"
+       ]
+      },
+      "s5": {
+       "text": "Add the frozen spinach, diced tomatoes, chickpeas and lentils and simmer uncovered until thick.",
+       "passive": 15,
+       "after": [
+        "s3",
+        "s2"
+       ]
+      }
+     },
+     "remove_steps": [
+      "s4"
+     ]
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Lentils & tofu, soy yogurt",
+     "replace": {
+      "lamb_lean": [
+       [
+        "lentil",
+        25.5
+       ],
+       [
+        "tofu",
+        51
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Simmer the lentils in plenty of water until just tender, then drain.",
+       "active": 1,
+       "passive": 20
+      },
+      "s3": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then add the crumbled tofu, tomato paste, paprika, coriander and half the cumin and cook for 2 minutes.",
+       "active": 7,
+       "after": [
+        "s1"
+       ]
+      },
+      "s5": {
+       "text": "Add the frozen spinach, diced tomatoes, chickpeas and lentils and simmer uncovered until thick.",
+       "passive": 15,
+       "after": [
+        "s3",
+        "s2"
+       ]
+      },
+      "s8": {
+       "text": "Serve with the soy yogurt sprinkled with the rest of the cumin."
+      }
+     },
+     "remove_steps": [
+      "s4"
+     ]
+    }
+   ],
+   "note": "Port of di_markat + markat (variant veg, Super U lentil+tofu mode)."
+  },
+  {
+   "id": "tn_leek_chickpea",
+   "name": "Leek, carrot & chickpea stew with tofu",
+   "desc": "A gentle one-pan stew of leeks, carrot, chickpeas and tofu with cumin and coriander, no chilli or tomato.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "leek",
+     200
+    ],
+    [
+     "carrot",
+     100
+    ],
+    [
+     "chickpea",
+     150
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     0.5
+    ],
+    [
+     "stock",
+     1.5
+    ],
+    [
+     "fromage_blanc",
+     120
+    ],
+    [
+     "parsley",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Peel and slice the carrot; cut the tofu into cubes.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Soften the leeks (straight from frozen) and the carrot in the oil with the cumin and coriander, covered.",
+     "active": 2,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Add the chickpeas, the tofu cubes, the crumbled stock cube (half the usual amount) and a small glass of water and simmer.",
+     "active": 1,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Serve with the chopped parsley, and the fromage blanc on the side.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Serve with the chopped parsley, and the soy yogurt on the side."
+      }
+     }
+    },
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "tofu": [
+       [
+        "chicken_thigh",
+        160
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Peel and slice the carrot; cut the chicken into cubes."
+      },
+      "s2": {
+       "text": "Brown the chicken in the oil for 3 minutes, then add the vegetables with the cumin and coriander, cover and soften for 5 minutes.",
+       "active": 4
+      },
+      "s3": {
+       "text": "Add the chickpeas, the crumbled stock cube (half the usual amount) and a small glass of water and simmer until the chicken is cooked through.",
+       "passive": 12
+      }
+     }
+    },
+    {
+     "id": "cod",
+     "type": "pescatarian",
+     "label": "Cod",
+     "replace": {
+      "tofu": [
+       [
+        "cod",
+        180
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Peel and slice the carrot; cut the cod into large chunks."
+      },
+      "s3": {
+       "text": "Add the chickpeas, the crumbled stock cube (half the usual amount) and a small glass of water and simmer for 4 minutes, then lay the cod on top, cover and cook until it flakes.",
+       "passive": 9
+      }
+     }
+    }
+   ],
+   "note": "Port of di_leek_chickpea (default = current)."
+  },
+  {
+   "id": "tn_chakchouka",
+   "name": "Chakchouka with eggs",
+   "desc": "Summer stew of peppers, tomato, onion, harissa and caraway cooked on Sunday; the eggs are poached in it at lunch.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "pepper",
+     150
+    ],
+    [
+     "tomato",
+     200
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "oil",
+     2
+    ],
+    [
+     "harissa",
+     8
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "egg",
+     165
+    ],
+    [
+     "bread",
+     30
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Slice the peppers and onion, dice the tomatoes and crush the garlic.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Fry the onion and garlic in the olive oil for 3 minutes, add the peppers for 5 minutes, then the tomatoes, harissa and caraway.",
+     "active": 9,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Simmer until soft and jammy.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Heat a portion of the sauce in a small frying pan.",
+     "active": 1,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Make 3 hollows, crack in the eggs, cover and cook on low until the whites are set.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the bread and the fromage blanc.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s7",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Eggs & tofu (current)",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        150
+       ],
+       [
+        "egg",
+        110
+       ]
+      ],
+      "bread": [
+       [
+        "bread",
+        20
+       ]
+      ]
+     },
+     "remove": [
+      "fromage_blanc"
+     ],
+     "steps": {
+      "s7": {
+       "text": "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
+       "active": 2
+      },
+      "s8": {
+       "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the bread."
+      }
+     }
+    },
+    {
+     "id": "merguez",
+     "type": "meat",
+     "label": "Merguez",
+     "replace": {
+      "egg": [
+       [
+        "merguez",
+        60
+       ],
+       [
+        "egg",
+        110
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "fromage_blanc",
+        100
+       ]
+      ],
+      "bread": [
+       [
+        "bread",
+        20
+       ]
+      ]
+     },
+     "steps": {
+      "s6": {
+       "text": "Add a portion of the sauce to the merguez and heat it through.",
+       "after": [
+        "s5",
+        "v1"
+       ]
+      },
+      "s7": {
+       "text": "Make 2 hollows, crack in the eggs, cover and cook on low until the whites are set."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Brown the sliced merguez in a dry frying pan.",
+       "active": 4,
+       "passive": 0,
+       "equip": "hob",
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        200
+       ]
+      ]
+     },
+     "remove": [
+      "fromage_blanc"
+     ],
+     "steps": {
+      "s7": {
+       "text": "Add the tofu cubes, cover and simmer until hot through.",
+       "active": 2,
+       "passive": 4
+      },
+      "s8": {
+       "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the bread."
+      }
+     }
+    }
+   ],
+   "note": "Port of di_chakchouka + chakchouka_base (variant veg)."
+  },
+  {
+   "id": "tn_makarouna_courgette",
+   "name": "Spicy makarouna with courgette",
+   "desc": "Wholewheat pasta in a kefta-style cumin-tomato beef mince with harissa, courgette and a little grated cheese.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "beef_mince",
+     120
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "paprika",
+     2
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "pasta",
+     60
+    ],
+    [
+     "courgette",
+     250
+    ],
+    [
+     "grana",
+     10
+    ],
+    [
+     "harissa",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Chop the onion and garlic.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the beef mince in the oil in a large frying pan over high heat, breaking it up.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the onion and garlic and cook for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the diced tomatoes and the crumbled stock cube with a splash of water and simmer until thick and fairly dry.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Bring a pan of salted water to the boil.",
+     "active": 0,
+     "passive": 8,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cook the pasta, adding the sliced courgette for the last 3 minutes, then drain.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a portion of the mince with the harissa and a splash of water.",
+     "active": 2,
+     "passive": 2,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Toss everything together and top with the cheese.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "beef_mince": [
+       [
+        "chicken_thigh",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the chicken into small pieces and brown them in the oil in a large frying pan over high heat."
+      },
+      "s4": {
+       "text": "Add the diced tomatoes and the crumbled stock cube with a splash of water and simmer until the chicken is tender and the sauce thick.",
+       "passive": 20
+      }
+     }
+    },
+    {
+     "id": "tuna",
+     "type": "pescatarian",
+     "label": "Tuna",
+     "replace": {
+      "beef_mince": [
+       [
+        "tuna",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
+       "after": [
+        "s1"
+       ]
+      },
+      "s8": {
+       "text": "Reheat a portion of the sauce with the harissa, the flaked tuna and a splash of water."
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    },
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Lentils & tofu (current)",
+     "replace": {
+      "beef_mince": [
+       [
+        "lentil",
+        51
+       ],
+       [
+        "tofu",
+        102
+       ]
+      ],
+      "pasta": [
+       [
+        "pasta",
+        50
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Simmer the lentils in plenty of water until just tender, then drain.",
+       "active": 1,
+       "passive": 20
+      },
+      "s3": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, add the crumbled tofu and brown it for 5 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
+       "active": 10,
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Add the lentils, the diced tomatoes and the crumbled stock cube with a splash of water and cook until thick.",
+       "passive": 10,
+       "after": [
+        "s3",
+        "s2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP, no cheese",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        60
+       ]
+      ],
+      "pasta": [
+       [
+        "pasta",
+        50
+       ]
+      ]
+     },
+     "remove": [
+      "grana"
+     ],
+     "steps": {
+      "s2": {
+       "text": "Dissolve the stock cube in boiling water, pour it over the TVP and leave it to soak.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s3": {
+       "text": "Fry the onion and garlic in the oil for 4 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Add the soaked TVP and the diced tomatoes and cook until thick and fairly dry.",
+       "passive": 10,
+       "after": [
+        "s3",
+        "s2"
+       ]
+      },
+      "s9": {
+       "text": "Toss everything together."
+      }
+     }
+    }
+   ],
+   "note": "Port of di_makarouna_s + tvp_mince (variant veg, Super U lentil+tofu mode)."
+  },
+  {
+   "id": "tn_brik_salad",
+   "name": "Oven briks + salade tunisienne",
+   "desc": "Two crisp baked briks filled with tuna, potato, capers and a runny egg, with a salade tunisienne.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "brick",
+     30
+    ],
+    [
+     "egg",
+     110
+    ],
+    [
+     "tuna",
+     80
+    ],
+    [
+     "potato",
+     60
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "fromage_blanc",
+     200
+    ],
+    [
+     "cinnamon",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Preheat the oven (or air fryer) to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Microwave the diced potato, covered, until tender, then mash it roughly with a fork.",
+     "active": 1,
+     "passive": 5,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Flake the tuna and mix it with the potato, chopped parsley, capers and harissa.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Spread the filling on each brick sheet, make a hollow and crack in an egg, fold into a triangle and brush with the olive oil.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Bake until golden, with the yolk still soft.",
+     "active": 1,
+     "passive": 9,
+     "equip": "oven:200",
+     "after": [
+      "s4",
+      "s1"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Dice the tomato, cucumber and onion very small and dress with the lemon juice and a pinch of salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Dessert: fromage blanc with cinnamon.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg_tofu",
+     "type": "vegetarian",
+     "label": "Egg & tofu (current)",
+     "replace": {
+      "tuna": [
+       [
+        "tofu",
+        100
+       ]
+      ]
+     },
+     "remove": [
+      "potato"
+     ],
+     "steps": {
+      "s3": {
+       "text": "Crumble the tofu and mix it with the chopped parsley, capers and harissa.",
+       "after": []
+      }
+     },
+     "remove_steps": [
+      "s2"
+     ]
+    },
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Egg & potato",
+     "replace": {
+      "tuna": [],
+      "potato": [
+       [
+        "potato",
+        160
+       ]
+      ]
+     },
+     "add": [
+      [
+       "emmental",
+       10
+      ]
+     ],
+     "steps": {
+      "s3": {
+       "text": "Mix the potato with the chopped parsley, capers, harissa and grated cheese."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu & potato",
+     "replace": {
+      "tuna": [],
+      "potato": [
+       [
+        "potato",
+        160
+       ]
+      ],
+      "egg": [
+       [
+        "tofu",
+        170
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        200
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Mix the potato with the crumbled tofu, chopped parsley, capers and harissa."
+      },
+      "s4": {
+       "text": "Spread the filling on the brick sheets, fold them into triangles and brush with the olive oil."
+      },
+      "s5": {
+       "text": "Bake until crisp and golden."
+      },
+      "s7": {
+       "text": "Dessert: soy yogurt with cinnamon."
+      }
+     }
+    }
+   ],
+   "note": "Port of di_brik_s (variant veg_tofu)."
+  },
+  {
+   "id": "tn_couscous_salad",
+   "name": "Cold couscous salad with tuna",
+   "desc": "A Tunisian-style tabbouleh of couscous, chickpeas, tomato, cucumber, mint and parsley with tuna and a harissa-lemon dressing.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "couscous",
+     35
+    ],
+    [
+     "chickpea",
+     120
+    ],
+    [
+     "tuna",
+     120
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "oil",
+     2
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "salt",
+     0.4
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous, cover for 5 minutes, fluff with a fork and let cool.",
+     "active": 2,
+     "passive": 10,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Drain the tuna and mix it with the harissa.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Dice the tomato and cucumber, grate the carrot and chop the herbs.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Mix everything with the chickpeas, olive oil, lemon juice and salt, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Grilled harissa tofu (current)",
+     "replace": {
+      "tuna": [
+       [
+        "tofu",
+        170
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the tofu into cubes and brown them with the harissa in the olive oil.",
+       "active": 6,
+       "equip": "hob"
+      },
+      "s5": {
+       "text": "Mix everything with the chickpeas, lemon juice and salt, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds."
+      }
+     }
+    },
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Grilled harissa chicken",
+     "replace": {
+      "tuna": [
+       [
+        "chicken_breast",
+        140
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the chicken into strips and brown them with the harissa in the olive oil until cooked through.",
+       "active": 8,
+       "equip": "hob"
+      },
+      "s5": {
+       "text": "Mix everything with the chickpeas, lemon juice and salt, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds."
+      }
+     }
+    }
+   ],
+   "note": "Port of di_couscous_s (variant vg; tofu trimmed 200 -> 170 g so it fits 680 kcal)."
+  },
+  {
+   "id": "tn_lentil_salad",
+   "name": "Cold Tunisian lentil salad + cucumber fromage blanc",
+   "desc": "Lentils and bulgur with tomato, cucumber, onion, parsley, mint and a harissa-lemon dressing, with a cucumber-mint fromage blanc.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "lentil",
+     85
+    ],
+    [
+     "bulgur",
+     12
+    ],
+    [
+     "salt",
+     0.7
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "fromage_blanc",
+     250
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the lentils and simmer them in salted water until just tender, adding the bulgur for the last 8 minutes.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Drain, spread out to cool quickly, then box: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Dice the tomato, half the cucumber and the onion, chop the parsley and mint and grate the carrot.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Mix with a portion of lentils, the raw rapeseed oil, lemon juice, harissa and salt and sprinkle with the pumpkin seeds.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s4",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Grate the rest of the cucumber into the fromage blanc with a little mint and salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        250
+       ]
+      ]
+     },
+     "steps": {
+      "s6": {
+       "text": "Grate the rest of the cucumber into the soy yogurt with a little mint and salt."
+      }
+     }
+    },
+    {
+     "id": "tuna",
+     "type": "pescatarian",
+     "label": "Tuna instead of the fromage blanc",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "tuna",
+        80
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Dice the tomato, cucumber and onion, chop the parsley and mint and grate the carrot."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Flake the tuna over the salad.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s5"
+       ]
+      }
+     ],
+     "remove_steps": [
+      "s6"
+     ]
+    }
+   ],
+   "note": "Port of lu_lentil_salad + lentil_salad_base (default = current)."
+  },
+  {
+   "id": "tn_salade_tunisienne",
+   "name": "Salade tunisienne with tuna & egg",
+   "desc": "Finely diced tomato, cucumber, pepper and onion with chickpeas, tuna, hard-boiled egg, capers and a harissa-lemon dressing.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chickpea",
+     160
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "pepper",
+     50
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "tuna",
+     80
+    ],
+    [
+     "lemon",
+     25
+    ],
+    [
+     "mint_dried",
+     0.5
+    ],
+    [
+     "oregano",
+     0.3
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "harissa",
+     5
+    ],
+    [
+     "salt",
+     0.8
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "pepitas",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Lower the eggs into boiling water, cook for 10 minutes, then cool them in cold water; keep them in their shells in the fridge.",
+     "active": 1,
+     "passive": 14,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Toast the pumpkin seeds in a dry pan until they start to pop, then cool them and keep them in a jar.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Dice the tomato, cucumber, pepper and onion very small, Tunisian style.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Add the chickpeas, flaked tuna, capers, chopped parsley, dried mint, oregano and the egg in quarters.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s3",
+      "s1"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Dress with the lemon juice, raw rapeseed oil, harissa and salt, grate the carrot over and sprinkle with the pumpkin seeds.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s4",
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Tofu feta & egg (current)",
+     "replace": {
+      "tuna": [
+       [
+        "tofu",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Add the chickpeas, tofu feta, capers, chopped parsley and the egg in quarters.",
+       "after": [
+        "s3",
+        "s1",
+        "v1"
+       ]
+      },
+      "s5": {
+       "text": "Dress with the rest of the lemon juice, raw rapeseed oil, harissa and salt, grate the carrot over and sprinkle with the pumpkin seeds."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "batch",
+       "text": "Pat the tofu dry, cut it into small cubes and toss with part of the lemon juice, the dried mint, oregano and a pinch of salt (tofu feta); box it for the fridge.",
+       "active": 4,
+       "passive": 0,
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpeas & tofu feta",
+     "replace": {
+      "tuna": [
+       [
+        "tofu",
+        150
+       ]
+      ]
+     },
+     "remove": [
+      "egg"
+     ],
+     "steps": {
+      "s4": {
+       "text": "Add the chickpeas, tofu feta, capers and chopped parsley.",
+       "after": [
+        "s3",
+        "v1"
+       ]
+      },
+      "s5": {
+       "text": "Dress with the rest of the lemon juice, raw rapeseed oil, harissa and salt, grate the carrot over and sprinkle with the pumpkin seeds."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "batch",
+       "text": "Pat the tofu dry, cut it into small cubes and toss with part of the lemon juice, the dried mint, oregano and a pinch of salt (tofu feta); box it for the fridge.",
+       "active": 4,
+       "passive": 0,
+       "after": []
+      }
+     ],
+     "remove_steps": [
+      "s1"
+     ]
+    }
+   ],
+   "note": "Port of lu_salade_tunisienne + tofu_feta + boiled_egg (variant veg)."
+  },
+  {
+   "id": "tn_lentil_courgette",
+   "name": "Warm cumin lentils & courgette + herb fromage blanc",
+   "desc": "The Sunday lentils served warm with courgette, onion, tofu and cumin, no tomato, lemon or harissa, with a mint fromage blanc.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "lentil",
+     85
+    ],
+    [
+     "bulgur",
+     12
+    ],
+    [
+     "salt",
+     0.3
+    ],
+    [
+     "courgette",
+     200
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "tofu",
+     80
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "mint_fresh",
+     2
+    ],
+    [
+     "fromage_blanc",
+     200
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the lentils and simmer them in salted water until just tender, adding the bulgur for the last 8 minutes.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Drain, spread out to cool quickly, then box: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Slice the courgette and onion and cook them in the oil with the cumin, covered.",
+     "active": 4,
+     "passive": 6,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Add a portion of lentils and the tofu cubes with a splash of water and warm through.",
+     "active": 2,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s2"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Finish with chopped parsley and mint; serve the fromage blanc with a little mint on the side.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        200
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Finish with chopped parsley and mint; serve the soy yogurt with a little mint on the side."
+      }
+     }
+    }
+   ],
+   "note": "Port of di_lentil_courgette + lentil_salad_base (default = current)."
+  },
+  {
+   "id": "tn_felfel_mahchi",
+   "name": "Felfel mahchi (beef & rice stuffed peppers)",
+   "desc": "Tunisian peppers stuffed with spiced beef and rice, baked in a light tomato sauce; mild, with a cool mint fromage blanc.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "pepper",
+     300
+    ],
+    [
+     "beef_mince",
+     110
+    ],
+    [
+     "rice",
+     30
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "tomato_pulp",
+     60
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     0.3
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "mint_fresh",
+     2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 190 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:190",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Rinse the rice, cover it with boiling water for 10 minutes, then drain.",
+     "active": 2,
+     "passive": 10,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Chop the onion and parsley.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Mix the beef mince with the rice, onion, parsley, egg, paprika, cumin and salt.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Cut the tops off the peppers, remove the seeds and fill them.",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Stand them in a dish with the diced tomatoes and oil, cover with foil and bake until the filling is cooked through.",
+     "active": 1,
+     "passive": 45,
+     "equip": "oven:190",
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat the peppers, covered, in the microwave.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Serve with the fromage blanc and chopped mint.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Lentils, tofu & bulgur (current)",
+     "replace": {
+      "beef_mince": [
+       [
+        "lentil",
+        34
+       ],
+       [
+        "tofu",
+        68
+       ]
+      ],
+      "rice": [
+       [
+        "bulgur",
+        20
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Simmer the lentils in plenty of water until just tender and drain; soak the bulgur in boiling water for 10 minutes.",
+       "passive": 20,
+       "equip": "hob"
+      },
+      "s4": {
+       "text": "Mix the lentils and bulgur with the crumbled tofu, onion, parsley, egg, paprika, cumin and salt."
+      },
+      "s6": {
+       "passive": 35
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP & bulgur",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        55
+       ]
+      ],
+      "rice": [
+       [
+        "bulgur",
+        25
+       ]
+      ],
+      "egg": [
+       [
+        "chickpea_flour",
+        10
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Soak the TVP and the bulgur together in boiling water for 10 minutes, then drain."
+      },
+      "s4": {
+       "text": "Mix them with the onion, parsley, chickpea flour, paprika, cumin and salt."
+      },
+      "s6": {
+       "passive": 35
+      },
+      "s9": {
+       "text": "Serve with the soy yogurt and chopped mint."
+      }
+     }
+    }
+   ],
+   "note": "Port of di_felfel + felfel_mahchi (variant veg, Super U lentil+tofu mode)."
+  },
+  {
+   "id": "tn_tofu_courgette",
+   "name": "Cumin tofu, courgette & bulgur + herb fromage blanc",
+   "desc": "A quick, mild plate: browned cumin tofu, sautéed oregano courgette and bulgur with a parsley-mint fromage blanc.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "tofu",
+     200
+    ],
+    [
+     "courgette",
+     250
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "oregano",
+     0.3
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "mint_fresh",
+     2
+    ],
+    [
+     "salt",
+     0.7
+    ],
+    [
+     "bulgur",
+     35
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
+     "active": 2,
+     "passive": 15,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 10,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Slice the courgette and cook it in half the oil with the oregano.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Cut the tofu into cubes and brown them in the rest of the oil with the cumin and a pinch of salt over medium heat.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Mix the fromage blanc with the chopped parsley and mint.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat the bulgur and serve it with the tofu, the courgette and the herb fromage blanc.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt sauce",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "add": [
+      [
+       "bulgur",
+       5
+      ]
+     ],
+     "steps": {
+      "s5": {
+       "text": "Mix the soy yogurt with the chopped parsley and mint."
+      },
+      "s6": {
+       "text": "Reheat the bulgur and serve it with the tofu, the courgette and the herb yogurt."
+      }
+     }
+    },
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "tofu": [
+       [
+        "chicken_thigh",
+        180
+       ]
+      ]
+     },
+     "add": [
+      [
+       "bulgur",
+       15
+      ]
+     ],
+     "steps": {
+      "s4": {
+       "text": "Cut the chicken into strips and brown them in the rest of the oil with the cumin and a pinch of salt until cooked through.",
+       "active": 7
+      }
+     }
+    },
+    {
+     "id": "prawns",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "tofu": [
+       [
+        "prawns",
+        200
+       ]
+      ]
+     },
+     "add": [
+      [
+       "bulgur",
+       25
+      ],
+      [
+       "oil",
+       3
+      ]
+     ],
+     "steps": {
+      "s4": {
+       "text": "Sear the prawns in the rest of the oil with the cumin and a pinch of salt until pink, 2-3 minutes.",
+       "active": 4
+      }
+     }
+    }
+   ],
+   "note": "Port of di_tofu_courgette + bulgur (default = current)."
+  },
+  {
+   "id": "tn_tajine_courgette",
+   "name": "Courgette tajine tunisien + cucumber salad",
+   "desc": "A thick slice of baked Tunisian egg and cheese 'tajine' with courgette, lightened with cottage cheese, and a cucumber-mint salad.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "egg",
+     165
+    ],
+    [
+     "cottage",
+     180
+    ],
+    [
+     "courgette",
+     250
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "emmental",
+     10
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "cucumber",
+     150
+    ],
+    [
+     "mint_fresh",
+     2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 180 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:180",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Grate the courgette, salt it and leave it to drain.",
+     "active": 3,
+     "passive": 5,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Squeeze the water out of the courgette.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Chop the onion and soften it in the oil for 4 minutes.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Beat the eggs with the cottage cheese, emmental, chopped parsley, caraway, salt and pepper, then stir in the onion and courgette.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Pour into a small oiled dish and bake until set.",
+     "active": 1,
+     "passive": 25,
+     "equip": "oven:180",
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, cut into portions and box: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a slice for 2 minutes in the microwave.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Slice the cucumber and season with salt, chopped mint and a pinch of caraway.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken (tajine djej)",
+     "replace": {
+      "egg": [
+       [
+        "chicken_breast",
+        100
+       ],
+       [
+        "egg",
+        110
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Beat the eggs with the cottage cheese, emmental, chopped parsley, caraway, salt and pepper, then stir in the onion, courgette and chicken.",
+       "after": [
+        "s3",
+        "s4",
+        "v1"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "batch",
+       "text": "Cut the chicken into small cubes and brown them in a little of the oil until cooked through.",
+       "active": 7,
+       "passive": 0,
+       "equip": "hob",
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu & chickpea flour",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        250
+       ],
+       [
+        "chickpea_flour",
+        40
+       ]
+      ]
+     },
+     "remove": [
+      "cottage",
+      "emmental"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Blend the tofu with the chickpea flour, a splash of water, the chopped parsley, caraway, salt and pepper until smooth, then stir in the onion and courgette."
+      },
+      "s6": {
+       "passive": 30
+      }
+     }
+    }
+   ],
+   "note": "Port of di_tajine_s + tajine_courgette (default = current)."
+  },
+  {
+   "id": "tn_kafteji",
+   "name": "Mild kafteji with eggs",
+   "desc": "Tunisia's chopped vegetable-and-egg dish with potato, pepper and courgette, pan-cooked instead of fried and without harissa, so it suits dinner.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "pepper",
+     120
+    ],
+    [
+     "courgette",
+     120
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "potato",
+     120
+    ],
+    [
+     "egg",
+     165
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "bread",
+     25
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "mint_fresh",
+     2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Dice the pepper, courgette, onion and potato.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Cook the potato and vegetables in the oil, covered, stirring now and then, until soft.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Add the caraway and cumin, crack in the eggs and scramble for 1 minute.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Chop everything together on the board, the kafteji way, and eat with the bread; fromage blanc with chopped mint on the side.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "veg",
+     "type": "vegetarian",
+     "label": "Egg & tofu, no potato (current)",
+     "replace": {
+      "egg": [
+       [
+        "egg",
+        55
+       ],
+       [
+        "tofu",
+        200
+       ]
+      ]
+     },
+     "remove": [
+      "potato"
+     ],
+     "steps": {
+      "s1": {
+       "text": "Dice the pepper, courgette and onion.",
+       "active": 5
+      },
+      "s2": {
+       "text": "Cook the vegetables in the oil, covered, stirring now and then, until soft.",
+       "passive": 7
+      },
+      "s3": {
+       "text": "Add the caraway, cumin and crumbled tofu for 2 minutes, then crack in the egg and scramble for 1 minute.",
+       "active": 3
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        250
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "remove": [
+      "potato"
+     ],
+     "steps": {
+      "s1": {
+       "text": "Dice the pepper, courgette and onion.",
+       "active": 5
+      },
+      "s2": {
+       "text": "Cook the vegetables in the oil, covered, stirring now and then, until soft.",
+       "passive": 7
+      },
+      "s3": {
+       "text": "Add the caraway, cumin and crumbled tofu and cook for 3 minutes.",
+       "active": 3
+      },
+      "s4": {
+       "text": "Chop everything together on the board, the kafteji way, and eat with the bread; soy yogurt with chopped mint on the side."
+      }
+     }
+    },
+    {
+     "id": "merguez",
+     "type": "meat",
+     "label": "Merguez",
+     "replace": {
+      "egg": [
+       [
+        "merguez",
+        60
+       ],
+       [
+        "egg",
+        110
+       ]
+      ],
+      "oil": [
+       [
+        "oil",
+        1
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Brown the sliced merguez in the oil, then add the potato and vegetables, cover and cook, stirring now and then, until soft.",
+       "active": 4
+      }
+     }
+    }
+   ],
+   "note": "Port of di_kafteji (variant veg)."
+  },
+  {
+   "id": "tn_chickpea_courgette",
+   "name": "Courgette, pepper & chickpea stew with tofu",
+   "desc": "A gentle one-pan summer stew of courgette, pepper, chickpeas and tofu with cumin and mint, no chilli or tomato.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "courgette",
+     200
+    ],
+    [
+     "pepper",
+     80
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "chickpea",
+     150
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     0.5
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "fromage_blanc",
+     120
+    ],
+    [
+     "mint_fresh",
+     2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Dice the courgette, pepper and onion; cut the tofu into cubes.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Soften the courgette, pepper and onion in the oil with the cumin and coriander, covered.",
+     "active": 2,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Add the chickpeas, the tofu cubes, the crumbled stock cube and a small glass of water and simmer.",
+     "active": 1,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Serve with the chopped mint, and the fromage blanc on the side.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Serve with the chopped mint, and the soy yogurt on the side."
+      }
+     }
+    },
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "tofu": [
+       [
+        "chicken_thigh",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Dice the courgette, pepper and onion; cut the chicken into cubes."
+      },
+      "s2": {
+       "text": "Brown the chicken in the oil for 3 minutes, then add the vegetables with the cumin and coriander, cover and soften for 5 minutes.",
+       "active": 4
+      },
+      "s3": {
+       "text": "Add the chickpeas, the crumbled stock cube and a small glass of water and simmer until the chicken is cooked through.",
+       "passive": 12
+      }
+     }
+    },
+    {
+     "id": "cod",
+     "type": "pescatarian",
+     "label": "Cod",
+     "replace": {
+      "tofu": [
+       [
+        "cod",
+        200
+       ]
+      ],
+      "chickpea": [
+       [
+        "chickpea",
+        180
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Dice the courgette, pepper and onion; cut the cod into large chunks."
+      },
+      "s3": {
+       "text": "Add the chickpeas, the crumbled stock cube and a small glass of water and simmer for 4 minutes, then lay the cod on top, cover and cook until it flakes.",
+       "passive": 9
+      }
+     }
+    }
+   ],
+   "note": "Port of di_chickpea_courgette (default = current)."
+  },
+  {
+   "id": "tn_malsouqa",
+   "name": "Tajine malsouqa with spinach & a green salad",
+   "desc": "Tunisian tajine malsouqa: a spinach, egg and cottage cheese filling baked in crisp brick sheets, with baby spinach and fromage blanc.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "brick",
+     25
+    ],
+    [
+     "egg",
+     82.5
+    ],
+    [
+     "cottage",
+     120
+    ],
+    [
+     "spinach_frozen",
+     150
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "emmental",
+     15
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "baby_spinach",
+     60
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "cinnamon",
+     0.3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 180 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:180",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Thaw the spinach in the microwave.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Squeeze all the water out of the spinach.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Soften the chopped onion and garlic in a little of the oil for 4 minutes.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Line an oiled dish with overlapping brick sheets, letting them hang over the edges, and brush them with a little more of the oil.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Beat the eggs with the cottage cheese, salt, pepper and a pinch of nutmeg, then stir in the spinach, onion and half the cheese.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Pour into the dish, sprinkle with the rest of the cheese, fold the overhanging brick over the top and bake until set and golden.",
+     "active": 2,
+     "passive": 35,
+     "equip": "oven:180",
+     "after": [
+      "s1",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, cut into portions and box: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 30,
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a slice for 2 minutes in the microwave, or 8 minutes in the oven for a crisper top.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Dress the baby spinach with the rest of the olive oil and a pinch of salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s11",
+     "phase": "serve",
+     "text": "Dessert: fromage blanc with cinnamon.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "chicken",
+     "type": "meat",
+     "label": "Chicken",
+     "add": [
+      [
+       "chicken_breast",
+       80
+      ]
+     ],
+     "steps": {
+      "s6": {
+       "text": "Beat the eggs with the cottage cheese, salt, pepper and a pinch of nutmeg, then stir in the spinach, onion, chicken and half the cheese.",
+       "after": [
+        "s3",
+        "s4",
+        "v1"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "batch",
+       "text": "Cut the chicken into small cubes and brown them in a little of the oil until cooked through.",
+       "active": 7,
+       "passive": 0,
+       "equip": "hob",
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        200
+       ],
+       [
+        "chickpea_flour",
+        20
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "remove": [
+      "cottage",
+      "emmental"
+     ],
+     "steps": {
+      "s6": {
+       "text": "Blend the tofu with the chickpea flour, a splash of water, salt, pepper and a pinch of nutmeg until smooth, then stir in the spinach and onion."
+      },
+      "s7": {
+       "text": "Pour into the dish, fold the overhanging brick over the top and bake until set and golden."
+      },
+      "s11": {
+       "text": "Dessert: soy yogurt with cinnamon."
+      }
+     }
+    }
+   ],
+   "note": "Port of w_quiche + wb_quiche (default = current)."
+  },
+  {
+   "id": "tn_sea_bream_mechouia",
+   "name": "Grilled sea bream + mild mechouia",
+   "desc": "Pan-grilled sea bream fillet with a mild smoky grilled pepper and tomato salad (no harissa) and bulgur.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "pescatarian",
+   "ingredients": [
+    [
+     "sea_bream",
+     180
+    ],
+    [
+     "pepper",
+     200
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "carvi",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "salt",
+     0.8
+    ],
+    [
+     "bulgur",
+     50
+    ],
+    [
+     "parsley",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven grill to 250 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:250",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Lay the peppers, tomatoes, onion and unpeeled garlic on a tray and grill them, turning once, until blackened in places.",
+     "active": 3,
+     "passive": 25,
+     "equip": "oven:250",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Close the peppers and tomatoes in a box to steam.",
+     "active": 1,
+     "passive": 10,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Peel and seed the peppers, peel the tomatoes and garlic, chop everything finely and mix with half the oil, the caraway, coriander, lemon juice and part of the salt (no harissa, to keep it mild).",
+     "active": 10,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Box the mechouia: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Pour boiling water over the bulgur with a pinch of salt, cover and leave for 15 minutes, then fluff with a fork.",
+     "active": 2,
+     "passive": 15,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Take the mechouia out of the fridge. Pat the fish dry, season with salt and brush with the rest of the oil.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Cook the fish skin side down in a hot frying pan for 4 minutes, then turn it and cook for 1-2 minutes more until it flakes.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Serve the fish with the mechouia, the bulgur and chopped parsley.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [],
+   "note": "New dish. Fish cooked at serve time; mechouia kept mild for dinner."
+  },
+  {
+   "id": "tn_kamounia",
+   "name": "Kamounia (mild cumin beef stew)",
+   "desc": "Tunisian beef stew slow-cooked with plenty of cumin, garlic and a little tomato, finished with chickpeas; mild (no harissa), with bread and a carrot salad.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "omnivore",
+   "ingredients": [
+    [
+     "beef_stew",
+     140
+    ],
+    [
+     "chickpea",
+     100
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "cumin",
+     4
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "bread",
+     40
+    ],
+    [
+     "carrot",
+     100
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Cut the beef into small cubes and chop the onion and garlic.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the beef in the oil in a heavy pot over high heat.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the onion and garlic for 3 minutes, then stir in most of the cumin, the coriander and the tomato paste for 1 minute.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add water to just cover, put the lid on and simmer gently until the beef is very tender.",
+     "active": 1,
+     "passive": 75,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the chickpeas and most of the salt and simmer uncovered until the sauce is thick.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat a portion until bubbling.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Grate the carrot and season it with the rest of the cumin and salt.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Sprinkle the stew with chopped parsley and eat with the bread and the carrot salad.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [],
+   "note": "New dish (meat only). Mild: no harissa."
+  }
+ ]
+}

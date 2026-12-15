@@ -1,0 +1,4350 @@
+{
+ "cuisine": "chinese",
+ "name": "Chinese",
+ "new_ingredients": {
+  "black_tea": {
+   "name": "Black tea leaves",
+   "aisle": "pantry",
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "fib": 0,
+   "flags": [],
+   "gf_alt": null
+  },
+  "bamboo_shoot": {
+   "name": "Bamboo shoots, canned, drained",
+   "aisle": "pantry",
+   "kcal": 19,
+   "p": 1.7,
+   "c": 3.2,
+   "f": 0.4,
+   "fib": 1.4,
+   "flags": [],
+   "gf_alt": null
+  },
+  "wonton_wrapper": {
+   "name": "Wonton wrappers",
+   "aisle": "grains",
+   "kcal": 291,
+   "p": 9.8,
+   "c": 57.9,
+   "f": 1.5,
+   "fib": 1.8,
+   "flags": [
+    "gluten"
+   ],
+   "gf_alt": "rice_paper"
+  }
+ },
+ "recipes": [
+  {
+   "id": "cn_congee",
+   "name": "Ginger congee with greens and a soft egg",
+   "desc": "Silky rice porridge cooked with ginger, finished with bok choy, peas, edamame and a soft-set egg.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "rice",
+     40
+    ],
+    [
+     "egg",
+     110
+    ],
+    [
+     "bok_choy",
+     100
+    ],
+    [
+     "peas",
+     40
+    ],
+    [
+     "edamame",
+     40
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "spring_onion",
+     10
+    ],
+    [
+     "sesame_oil",
+     2
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice, cut the ginger into thin matchsticks and put both in a large pot with plenty of water and the salt.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Bring to the boil, then simmer on low, partly covered, stirring now and then, until the rice breaks down into a creamy porridge.",
+     "active": 2,
+     "passive": 60,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Let cool, then divide into boxes: fridge for the first 4 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Reheat a portion of congee in a small pan with a splash of water until bubbling.",
+     "active": 1,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Wash and chop the bok choy and slice the spring onion.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Stir in the bok choy, peas and edamame, crack in the eggs, cover and cook on low until the whites are set.",
+     "active": 1,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Top with the spring onion and sesame oil.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Silken-firm tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s6": {
+       "text": "Stir in the bok choy, peas, edamame and the tofu cut into cubes, cover and cook on low until the greens are tender and the tofu is hot.",
+       "passive": 4
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Poached fish slices",
+     "replace": {
+      "egg": [
+       [
+        "white_fish",
+        130
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Wash and chop the bok choy, slice the spring onion and cut the fish into thin slices.",
+       "active": 3
+      },
+      "s6": {
+       "text": "Stir in the bok choy, peas and edamame, lay the fish slices on top, cover and cook on low until the fish is opaque.",
+       "passive": 4
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Shredded chicken",
+     "replace": {
+      "egg": [
+       [
+        "chicken_breast",
+        110
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Add the chicken, bring to the boil, then simmer on low, partly covered, stirring now and then, until the rice breaks down into a creamy porridge."
+      },
+      "s6": {
+       "text": "Stir in the bok choy, peas and edamame, cover and cook on low until the greens are tender."
+      },
+      "s3": {
+       "after": [
+        "v1"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "batch",
+       "text": "Lift out the chicken, shred it with two forks and stir it back into the congee.",
+       "active": 3,
+       "passive": 0,
+       "after": [
+        "s2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_scallion_pancake",
+   "name": "Scallion egg pancake with soy milk",
+   "desc": "A thin, crisp-edged egg and rice-flour pancake packed with spring onions, with a glass of soy milk.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "egg",
+     110
+    ],
+    [
+     "rice_flour",
+     20
+    ],
+    [
+     "spring_onion",
+     30
+    ],
+    [
+     "rapeseed_oil",
+     4
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "soy_milk",
+     300
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Slice the spring onions.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Whisk the eggs with the rice flour, salt and a splash of water, then stir in the spring onions.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Heat the oil in a non-stick pan, pour in the batter, spread it thin and cook until golden underneath.",
+     "active": 2,
+     "passive": 2,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Flip, cook until set, then cut into wedges and serve with the soy milk.",
+     "active": 2,
+     "passive": 1,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpea batter",
+     "replace": {
+      "egg": [
+       [
+        "chickpea_flour",
+        45
+       ]
+      ]
+     },
+     "remove": [
+      "rice_flour"
+     ],
+     "add": [
+      [
+       "soy_milk",
+       100
+      ],
+      [
+       "tofu",
+       40
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Whisk the chickpea flour with the salt and enough water for a pouring batter, crumble in the tofu and stir in the spring onions."
+      },
+      "s3": {
+       "text": "Heat the oil in a non-stick pan, pour in the batter, spread it thin and cook until golden underneath.",
+       "passive": 3
+      },
+      "s4": {
+       "text": "Flip, cook until firm, then cut into wedges and serve with the soy milk.",
+       "passive": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_edamame",
+   "name": "Edamame with sea salt",
+   "desc": "Warm edamame beans tossed with flaky sea salt.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "edamame",
+     150
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Microwave the frozen edamame in a covered bowl with a splash of water until hot.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Drain and toss with the sea salt.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "cn_tea_eggs",
+   "name": "Tea eggs",
+   "desc": "Hard-boiled eggs steeped in a spiced tea and soy broth until marbled.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "egg",
+     110
+    ],
+    [
+     "black_tea",
+     2
+    ],
+    [
+     "soy_sauce",
+     8
+    ],
+    [
+     "five_spice",
+     0.5
+    ],
+    [
+     "sugar",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Bring a pan of water to the boil.",
+     "active": 0,
+     "passive": 8,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Lower in the eggs and simmer until hard-boiled.",
+     "active": 1,
+     "passive": 9,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Cool the eggs in cold water, then tap them all over with a spoon to crack the shells without peeling.",
+     "active": 3,
+     "passive": 3,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Put the tea, soy sauce, five-spice and sugar in a pan with enough water to cover the eggs and bring to the boil.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the cracked eggs and simmer on low.",
+     "active": 1,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then box the eggs in their broth in the fridge to steep for at least a night.",
+     "active": 2,
+     "passive": 30,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Peel the eggs.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Five-spice tofu bites",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        140
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Cut the tofu into bite-sized cubes, add them to the broth and simmer on low.",
+       "active": 3,
+       "passive": 15,
+       "after": [
+        "s4"
+       ]
+      },
+      "s6": {
+       "text": "Let cool, then box the tofu in its broth in the fridge to steep for at least a night."
+      },
+      "s7": {
+       "text": "Drain the tofu bites.",
+       "active": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_kung_pao",
+   "name": "Kung pao chicken with brown rice",
+   "desc": "Diced chicken stir-fried with peppers, courgette, peanuts, dried chilli and Sichuan pepper in a sweet-sour soy glaze.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "chicken_breast",
+     150
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "pepper",
+     100
+    ],
+    [
+     "courgette",
+     100
+    ],
+    [
+     "spring_onion",
+     20
+    ],
+    [
+     "peanuts",
+     12
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "chilli_flakes",
+     1
+    ],
+    [
+     "sichuan_pepper",
+     0.5
+    ],
+    [
+     "soy_sauce",
+     15
+    ],
+    [
+     "rice_vinegar",
+     10
+    ],
+    [
+     "sugar",
+     3
+    ],
+    [
+     "cornflour",
+     5
+    ],
+    [
+     "rapeseed_oil",
+     7
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Dice the chicken and toss it with a third of the soy sauce and half the cornflour.",
+     "active": 5,
+     "passive": 15,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Dice the peppers and courgette, slice the spring onions, and chop the garlic and ginger.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Mix the rest of the soy sauce and cornflour with the vinegar, sugar and a splash of water.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Toast the peanuts in a dry wok until golden, then set aside.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Heat the oil in the wok, sizzle the chilli and Sichuan pepper for a few seconds, then stir-fry the chicken over high heat until just cooked and set aside.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender, return the chicken, add the sauce and stir until glossy, then add the peanuts.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s4",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, then divide the kung pao and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        170
+       ]
+      ],
+      "rapeseed_oil": [
+       [
+        "rapeseed_oil",
+        4
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the tofu into cubes, pat dry and toss with a third of the soy sauce and half the cornflour.",
+       "passive": 10
+      },
+      "s6": {
+       "text": "Heat the oil in the wok, sizzle the chilli and Sichuan pepper for a few seconds, then fry the tofu over high heat until golden on all sides and set aside.",
+       "active": 8
+      },
+      "s7": {
+       "text": "Stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender, return the tofu, add the sauce and stir until glossy, then add the peanuts."
+      },
+      "s8": {
+       "text": "Let cool, then divide the kung pao tofu and rice between boxes: fridge for the first 3 days, freezer for the rest."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "chicken_breast": [
+       [
+        "prawns",
+        170
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s2",
+      "s6"
+     ],
+     "steps": {
+      "s7": {
+       "text": "Heat half the oil in the wok, sizzle the chilli and Sichuan pepper for a few seconds, then stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender; add half the sauce, stir until glossy and add the peanuts.",
+       "active": 7,
+       "after": [
+        "s3",
+        "s4",
+        "s5"
+       ]
+      },
+      "s8": {
+       "text": "Let cool, then divide the vegetables and rice between boxes and keep the rest of the sauce in a jar: fridge for the first 3 days, freezer for the rest.",
+       "after": [
+        "s1",
+        "s7"
+       ]
+      },
+      "s9": {
+       "text": "Reheat the box in the microwave until piping hot.",
+       "after": [
+        "s8"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Thaw the frozen prawns in a bowl of cold water, then drain and pat dry.",
+       "active": 1,
+       "passive": 10,
+       "after": []
+      },
+      {
+       "id": "v2",
+       "phase": "serve",
+       "text": "Stir-fry the prawns in the rest of the oil over high heat until pink, add the rest of the sauce, bubble for a few seconds and tip over the box.",
+       "active": 4,
+       "passive": 0,
+       "equip": "hob",
+       "after": [
+        "v1",
+        "s9"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_hot_sour_soup",
+   "name": "Hot and sour soup with pork, tofu and egg, with brown rice",
+   "desc": "Peppery, vinegary broth with pork strips, tofu, shiitake, wood-ear, bamboo shoots and egg ribbons, with brown rice.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "pork_shoulder",
+     80
+    ],
+    [
+     "tofu",
+     120
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "mushroom",
+     80
+    ],
+    [
+     "wood_ear",
+     4
+    ],
+    [
+     "bamboo_shoot",
+     60
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "brown_rice",
+     50
+    ],
+    [
+     "soy_sauce",
+     15
+    ],
+    [
+     "rice_vinegar",
+     25
+    ],
+    [
+     "black_pepper",
+     1
+    ],
+    [
+     "stock",
+     4
+    ],
+    [
+     "cornflour",
+     10
+    ],
+    [
+     "sesame_oil",
+     3
+    ],
+    [
+     "spring_onion",
+     15
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soak the wood-ear mushrooms in hot water until soft.",
+     "active": 1,
+     "passive": 20,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Cut the pork into thin strips and toss with a little of the soy sauce.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Slice the mushrooms, cut the carrot and bamboo shoots into matchsticks, cube the tofu and slice the spring onions.",
+     "active": 12,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Drain the wood-ear and slice it into strips.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Bring the stock cube and water to the boil in a large pot, add the pork, mushrooms, wood-ear, carrot and bamboo shoots and simmer on low.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Add the tofu, the rest of the soy sauce, the vinegar and pepper, then stir in the cornflour mixed with a little cold water and simmer until slightly thickened.",
+     "active": 3,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, then divide the soup and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat the soup in a pan until boiling.",
+     "active": 1,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Pour in the beaten egg in a thin stream, stirring gently to form ribbons, then add the sesame oil and spring onion; reheat the rice in the microwave.",
+     "active": 2,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s9"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu only",
+     "replace": {
+      "pork_shoulder": [
+       [
+        "tofu",
+        90
+       ]
+      ]
+     },
+     "remove": [
+      "egg"
+     ],
+     "add": [
+      [
+       "edamame",
+       50
+      ]
+     ],
+     "remove_steps": [
+      "s3"
+     ],
+     "steps": {
+      "s6": {
+       "text": "Bring the stock cube and water to the boil in a large pot, add the mushrooms, wood-ear, carrot and bamboo shoots and simmer on low.",
+       "after": [
+        "s4",
+        "s5"
+       ]
+      },
+      "s7": {
+       "text": "Add the tofu, edamame, soy sauce, vinegar and pepper, then stir in the cornflour mixed with a little cold water and simmer until slightly thickened."
+      },
+      "s10": {
+       "text": "Add the sesame oil and spring onion; reheat the rice in the microwave.",
+       "active": 1
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "pork_shoulder": [
+       [
+        "chicken_breast",
+        90
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Cut the chicken into thin strips and toss with a little of the soy sauce."
+      },
+      "s6": {
+       "text": "Bring the stock cube and water to the boil in a large pot, add the chicken, mushrooms, wood-ear, carrot and bamboo shoots and simmer on low."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_hong_shao_pork",
+   "name": "Red-braised pork and mushrooms (hong shao rou) with brown rice",
+   "desc": "Lean pork shoulder slowly braised with shiitake in caramelised soy, ginger and star anise spice, with bok choy and brown rice.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "pork_shoulder",
+     160
+    ],
+    [
+     "mushroom",
+     120
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "bok_choy",
+     150
+    ],
+    [
+     "soy_sauce",
+     20
+    ],
+    [
+     "sugar",
+     5
+    ],
+    [
+     "ginger_fresh",
+     8
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "five_spice",
+     0.5
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Trim the pork of visible fat and cut it into large cubes; halve the mushrooms, slice the ginger and garlic and cut the spring onions into lengths.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the pork in the oil in a heavy pot over high heat, then push it aside.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the sugar and stir until it turns amber, then add the ginger, garlic and spring onions and toss the pork to coat.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the soy sauce, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender.",
+     "active": 2,
+     "passive": 70,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Add the mushrooms, then simmer uncovered until the sauce reduces to a glaze.",
+     "active": 2,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide the pork and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Halve the bok choy, microwave it covered with a splash of water until tender, and serve alongside.",
+     "active": 2,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "pork_shoulder": [
+       [
+        "tofu",
+        200
+       ],
+       [
+        "edamame",
+        50
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the tofu into large cubes and pat dry; halve the mushrooms, slice the ginger and garlic and cut the spring onions into lengths."
+      },
+      "s3": {
+       "text": "Fry the tofu in the oil in a heavy pot over high heat until golden on all sides, then push it aside."
+      },
+      "s4": {
+       "text": "Add the sugar and stir until it turns amber, then add the ginger, garlic and spring onions and toss the tofu to coat."
+      },
+      "s5": {
+       "text": "Add the soy sauce, five-spice, edamame and a little water, cover and simmer on low.",
+       "passive": 10
+      },
+      "s6": {
+       "text": "Add the mushrooms, then simmer uncovered until the sauce reduces to a glaze.",
+       "passive": 10
+      },
+      "s7": {
+       "text": "Let cool, then divide the tofu and rice between boxes: fridge for the first 3 days, freezer for the rest."
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "pork_shoulder": [
+       [
+        "chicken_thigh",
+        170
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the skinless chicken thighs into large pieces; halve the mushrooms, slice the ginger and garlic and cut the spring onions into lengths."
+      },
+      "s3": {
+       "text": "Brown the chicken in the oil in a heavy pot over high heat, then push it aside."
+      },
+      "s4": {
+       "text": "Add the sugar and stir until it turns amber, then add the ginger, garlic and spring onions and toss the chicken to coat."
+      },
+      "s5": {
+       "text": "Add the soy sauce, five-spice and a little water, put the lid on and simmer on low until the chicken is tender.",
+       "passive": 30
+      },
+      "s7": {
+       "text": "Let cool, then divide the chicken and rice between boxes: fridge for the first 3 days, freezer for the rest."
+      }
+     }
+    },
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With Shaoxing wine",
+     "add": [
+      [
+       "shaoxing",
+       15
+      ]
+     ],
+     "steps": {
+      "s5": {
+       "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_mapo_tofu",
+   "name": "Mapo tofu with pork, broccoli and bulgur",
+   "desc": "Sichuan-style soft tofu and a little pork mince in a spicy, garlicky soy sauce (harissa and paprika stand in for chilli bean paste), with broccoli and bulgur.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "tofu",
+     160
+    ],
+    [
+     "pork_mince",
+     60
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "ginger",
+     0.5
+    ],
+    [
+     "rapeseed_oil",
+     4
+    ],
+    [
+     "soy_sauce",
+     12
+    ],
+    [
+     "harissa",
+     8
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "broccoli_frozen",
+     200
+    ],
+    [
+     "bulgur",
+     50
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Cover the bulgur with boiling salted water, put a lid on and leave until tender, then fluff and cool.",
+     "active": 2,
+     "passive": 15,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Chop the onion and garlic and cut the tofu into big cubes.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Fry the pork mince in the oil over high heat until browned and crumbly.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the onion, garlic and ginger and fry for 2 minutes, then stir in the harissa, paprika and soy sauce.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the stock cube and water, then the tofu, and simmer gently without stirring much so the tofu stays in pieces.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide the mapo tofu and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat the mapo tofu and bulgur in the microwave until bubbling.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Microwave the frozen broccoli covered with a splash of water until tender and serve alongside.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "No meat (house mapo tofu)",
+     "remove": [
+      "pork_mince"
+     ],
+     "add": [
+      [
+       "tofu",
+       40
+      ],
+      [
+       "rapeseed_oil",
+       1
+      ],
+      [
+       "bulgur",
+       10
+      ]
+     ],
+     "remove_steps": [
+      "s3"
+     ],
+     "steps": {
+      "s4": {
+       "text": "Fry the onion, garlic and ginger in the oil for 2 minutes, then stir in the harissa, paprika and soy sauce.",
+       "after": [
+        "s2"
+       ]
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Beef mince",
+     "replace": {
+      "pork_mince": [
+       [
+        "beef_mince",
+        70
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Fry the beef mince in the oil over high heat until browned and crumbly."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_dan_dan",
+   "name": "Dan dan noodles with pork and bok choy",
+   "desc": "Wheat noodles in a sesame, chilli-oil and Sichuan pepper sauce, topped with crispy soy-glazed pork mince and bok choy.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "wheat_noodles",
+     70
+    ],
+    [
+     "pork_mince",
+     120
+    ],
+    [
+     "bok_choy",
+     220
+    ],
+    [
+     "tahini",
+     10
+    ],
+    [
+     "soy_sauce",
+     15
+    ],
+    [
+     "rice_vinegar",
+     8
+    ],
+    [
+     "sugar",
+     2
+    ],
+    [
+     "chilli_flakes",
+     1.5
+    ],
+    [
+     "sichuan_pepper",
+     0.5
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "spring_onion",
+     15
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Bring a large pot of water to the boil.",
+     "active": 0,
+     "passive": 10,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cook the noodles until just tender, adding the halved bok choy for the last minute, then drain, rinse under cold water and drain well.",
+     "active": 2,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Chop the garlic and slice the spring onions.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Heat the oil until shimmering and pour it over the chilli flakes and Sichuan pepper in a heatproof bowl.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Whisk the tahini with two thirds of the soy sauce, the vinegar, sugar, garlic, the chilli oil and a splash of hot water.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Fry the pork mince in a dry wok over high heat until browned and crispy, then add the rest of the soy sauce.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Divide the noodles, bok choy and pork between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 10,
+     "after": [
+      "s2",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Microwave the noodles, bok choy and pork with a splash of water until hot, then toss with the sauce and spring onions.",
+     "active": 2,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP",
+     "replace": {
+      "pork_mince": [
+       [
+        "tvp",
+        45
+       ]
+      ]
+     },
+     "add": [
+      [
+       "rapeseed_oil",
+       3
+      ]
+     ],
+     "steps": {
+      "s6": {
+       "text": "Fry the soaked TVP in the rest of the oil over high heat until browned and crispy, then add the rest of the soy sauce.",
+       "after": [
+        "v1"
+       ]
+      },
+      "s4": {
+       "text": "Heat most of the oil until shimmering and pour it over the chilli flakes and Sichuan pepper in a heatproof bowl."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "batch",
+       "text": "Soak the TVP in hot water, then squeeze it dry.",
+       "active": 2,
+       "passive": 10,
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Beef mince",
+     "replace": {
+      "pork_mince": [
+       [
+        "beef_mince",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s6": {
+       "text": "Fry the beef mince in a dry wok over high heat until browned and crispy, then add the rest of the soy sauce."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_beef_daikon",
+   "name": "Red-braised beef and daikon with brown rice",
+   "desc": "Beef shin slowly braised in soy, ginger and five-spice with daikon and carrot until meltingly tender, with brown rice.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "beef_stew",
+     150
+    ],
+    [
+     "daikon",
+     200
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "soy_sauce",
+     20
+    ],
+    [
+     "sugar",
+     4
+    ],
+    [
+     "ginger_fresh",
+     8
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "five_spice",
+     1
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Trim the beef and cut it into large chunks; slice the ginger, crush the garlic and cut the spring onions into lengths.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Peel the daikon and carrots and cut them into thick chunks.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Brown the beef in the oil in a heavy pot over high heat.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, then add the soy sauce, five-spice and water to cover, put the lid on and simmer on low.",
+     "active": 2,
+     "passive": 60,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Add the daikon and carrots and simmer covered until the beef and daikon are tender, then uncover to reduce the sauce.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide the beef and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tempeh",
+     "replace": {
+      "beef_stew": [
+       [
+        "tempeh",
+        140
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the tempeh into thick slices; slice the ginger, crush the garlic and cut the spring onions into lengths.",
+       "active": 5
+      },
+      "s4": {
+       "text": "Fry the tempeh in the oil in a heavy pot until golden on both sides.",
+       "active": 6
+      },
+      "s5": {
+       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, then add the soy sauce, five-spice, daikon, carrots and water to cover, put the lid on and simmer on low.",
+       "passive": 20,
+       "after": [
+        "s3",
+        "s4"
+       ]
+      },
+      "s6": {
+       "text": "Uncover and simmer until the daikon is tender and the sauce has reduced.",
+       "active": 1,
+       "passive": 10,
+       "after": [
+        "s5"
+       ]
+      },
+      "s7": {
+       "text": "Let cool, then divide the tempeh and rice between boxes: fridge for the first 3 days, freezer for the rest."
+      }
+     }
+    },
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With Shaoxing wine",
+     "add": [
+      [
+       "shaoxing",
+       15
+      ]
+     ],
+     "steps": {
+      "s5": {
+       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and water to cover, put the lid on and simmer on low."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_sesame_noodles",
+   "name": "Cold sesame noodles with shredded chicken and smacked cucumber",
+   "desc": "Chilled wheat noodles in a garlicky sesame-soy dressing with poached shredded chicken, carrot, edamame and smacked cucumber.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chicken_breast",
+     130
+    ],
+    [
+     "wheat_noodles",
+     60
+    ],
+    [
+     "cucumber",
+     150
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "edamame",
+     40
+    ],
+    [
+     "tahini",
+     12
+    ],
+    [
+     "soy_sauce",
+     15
+    ],
+    [
+     "rice_vinegar",
+     15
+    ],
+    [
+     "sugar",
+     2
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "chilli_flakes",
+     0.5
+    ],
+    [
+     "sesame_oil",
+     3
+    ],
+    [
+     "spring_onion",
+     10
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Put the chicken in a pan of cold water, bring to a gentle simmer and poach on low until cooked through.",
+     "active": 1,
+     "passive": 18,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Bring a large pot of water to the boil.",
+     "active": 0,
+     "passive": 10,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Cook the noodles until just tender, adding the edamame for the last 3 minutes, then rinse under cold water and drain well.",
+     "active": 2,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Cut the carrot into matchsticks and slice the spring onions.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Whisk the tahini with the soy sauce, vinegar, sugar, crushed garlic, chilli flakes, sesame oil and a splash of water.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let the chicken cool, then shred it with two forks.",
+     "active": 4,
+     "passive": 15,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Divide the noodles, edamame, carrot, chicken and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s3",
+      "s4",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Smack the cucumber with the flat of a knife, cut it into chunks and toss with the salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Add the cucumber to the box, pour over the dressing and toss.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        160
+       ]
+      ]
+     },
+     "add": [
+      [
+       "edamame",
+       30
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Cut the tofu into thin strips and fry them in a non-stick pan with a splash of the soy sauce until golden.",
+       "active": 8,
+       "passive": 0
+      },
+      "s6": {
+       "text": "Let the tofu cool.",
+       "active": 1,
+       "passive": 10
+      },
+      "s7": {
+       "text": "Divide the noodles, edamame, carrot, tofu and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_yuxiang_aubergine",
+   "name": "Yuxiang aubergine with pork and brown rice",
+   "desc": "Steamed-then-stir-fried aubergine with pork mince in a garlicky, sweet-sour chilli bean sauce, with edamame and brown rice.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "aubergine",
+     250
+    ],
+    [
+     "pork_mince",
+     110
+    ],
+    [
+     "edamame",
+     50
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "doubanjiang",
+     12
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "ginger_fresh",
+     6
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "soy_sauce",
+     8
+    ],
+    [
+     "rice_vinegar",
+     12
+    ],
+    [
+     "sugar",
+     4
+    ],
+    [
+     "cornflour",
+     4
+    ],
+    [
+     "rapeseed_oil",
+     6
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the aubergines into fingers, put them in a covered dish with a splash of water and microwave until soft.",
+     "active": 4,
+     "passive": 10,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Chop the garlic and ginger and slice the spring onions.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Mix the soy sauce, vinegar, sugar and cornflour with a splash of water.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Fry the pork mince in the oil over high heat until browned, then add the chilli bean paste, garlic, ginger and most of the spring onion and fry for a minute.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Add the aubergine, edamame and sauce and stir until thick and glossy.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide the aubergine and rice between boxes with the rest of the spring onion: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "pork_mince": [
+       [
+        "tofu",
+        160
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Crumble the tofu and fry it in the oil over high heat until golden, then add the chilli bean paste, garlic, ginger and most of the spring onion and fry for a minute.",
+       "active": 8
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Beef mince",
+     "replace": {
+      "pork_mince": [
+       [
+        "beef_mince",
+        110
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Fry the beef mince in the oil over high heat until browned, then add the chilli bean paste, garlic, ginger and most of the spring onion and fry for a minute."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_egg_fried_rice",
+   "name": "Egg fried rice with peas and edamame",
+   "desc": "Day-old brown rice wok-fried with eggs, peas, edamame, carrot and spring onion.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "egg",
+     150
+    ],
+    [
+     "peas",
+     80
+    ],
+    [
+     "edamame",
+     60
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "spring_onion",
+     20
+    ],
+    [
+     "ginger_fresh",
+     3
+    ],
+    [
+     "soy_sauce",
+     10
+    ],
+    [
+     "rapeseed_oil",
+     6
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Box the cold rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Dice the carrot, slice the spring onion and grate the ginger.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Beat the eggs, then scramble them softly in half the oil in a hot wok and set aside.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Stir-fry the carrot, ginger and white of the spring onion in the rest of the oil, add the peas and edamame, then the rice, and toss over high heat until hot and slightly crisp.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Return the egg, add the soy sauce and the green of the spring onion, and toss.",
+     "active": 1,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        170
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Crumble the tofu and fry it in half the oil in a hot wok until golden, then set aside.",
+       "active": 4
+      },
+      "s6": {
+       "text": "Return the tofu, add the soy sauce and the green of the spring onion, and toss."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "egg": [
+       [
+        "egg",
+        55
+       ],
+       [
+        "prawns",
+        130
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Stir-fry the prawns in half the oil in a hot wok until pink, push them aside, scramble the beaten egg next to them and set everything aside.",
+       "active": 4,
+       "after": [
+        "v1"
+       ]
+      },
+      "s6": {
+       "text": "Return the prawns and egg, add the soy sauce and the green of the spring onion, and toss."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Thaw the frozen prawns in a bowl of cold water, then drain and pat dry.",
+       "active": 1,
+       "passive": 10,
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "egg": [
+       [
+        "egg",
+        55
+       ],
+       [
+        "chicken_breast",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Dice the chicken and carrot, slice the spring onion and grate the ginger.",
+       "active": 5
+      },
+      "s4": {
+       "text": "Stir-fry the chicken in half the oil in a hot wok until cooked through, push it aside, scramble the beaten egg next to it and set everything aside.",
+       "active": 4
+      },
+      "s6": {
+       "text": "Return the chicken and egg, add the soy sauce and the green of the spring onion, and toss."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_steamed_fish",
+   "name": "Steamed fish with ginger-scallion oil, bok choy and brown rice",
+   "desc": "Delicate white fish steamed on ginger, finished with sizzling ginger-scallion oil and soy, with bok choy, shiitake and brown rice.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "white_fish",
+     200
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "bok_choy",
+     200
+    ],
+    [
+     "mushroom",
+     80
+    ],
+    [
+     "edamame",
+     30
+    ],
+    [
+     "ginger_fresh",
+     10
+    ],
+    [
+     "spring_onion",
+     25
+    ],
+    [
+     "soy_sauce",
+     12
+    ],
+    [
+     "rapeseed_oil",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Box the cold rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Bring water to the boil in a pan fitted with a steamer basket.",
+     "active": 0,
+     "passive": 6,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Cut the ginger and spring onions into fine shreds, halve the bok choy and slice the mushrooms.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Lay the fish on a plate on half the ginger, steam it with the bok choy, mushrooms and edamame alongside until the fish just flakes.",
+     "active": 1,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Scatter the rest of the ginger and the spring onions over the fish, heat the oil until smoking and pour it over, then drizzle with the soy sauce.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Steamed tofu",
+     "replace": {
+      "white_fish": [
+       [
+        "tofu",
+        220
+       ]
+      ],
+      "rapeseed_oil": [
+       [
+        "rapeseed_oil",
+        6
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Cut the tofu into thick slices, lay them on a plate on half the ginger and steam with the bok choy, mushrooms and edamame alongside until hot through.",
+       "active": 2
+      },
+      "s7": {
+       "text": "Scatter the rest of the ginger and the spring onions over the tofu, heat the oil until smoking and pour it over, then drizzle with the soy sauce."
+      }
+     }
+    },
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With Shaoxing wine",
+     "add": [
+      [
+       "shaoxing",
+       10
+      ]
+     ],
+     "steps": {
+      "s5": {
+       "text": "Lay the fish on a plate on half the ginger, splash over the Shaoxing wine and steam it with the bok choy, mushrooms and edamame alongside until the fish just flakes."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_tomato_egg",
+   "name": "Tomato and egg stir-fry with brown rice and edamame",
+   "desc": "Soft-scrambled eggs folded into sweet, juicy stir-fried tomatoes, with brown rice and salted edamame.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "egg",
+     165
+    ],
+    [
+     "tomato",
+     300
+    ],
+    [
+     "edamame",
+     70
+    ],
+    [
+     "brown_rice",
+     50
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ],
+    [
+     "sugar",
+     3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Box the cold rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Cut the tomatoes into wedges, slice the spring onion and beat the eggs with half the salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Scramble the eggs softly in half the oil in a hot wok until just set, then set aside.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Stir-fry the tomatoes in the rest of the oil until they collapse into a sauce, then add the sugar, the rest of the salt and a splash of water.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Fold the eggs back in and scatter with spring onion.",
+     "active": 1,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Microwave the rice and the frozen edamame, covered, until hot.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        190
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Cut the tomatoes into wedges, slice the spring onion and crumble the tofu into large pieces."
+      },
+      "s4": {
+       "text": "Fry the tofu in half the oil in a hot wok with half the salt until lightly golden, then set aside.",
+       "active": 4
+      },
+      "s6": {
+       "text": "Fold the tofu back in and scatter with spring onion."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_napa_hotpot",
+   "name": "Napa cabbage and chicken hotpot with glass noodles",
+   "desc": "A gentle one-pot of napa cabbage, chicken, shiitake and glass noodles in ginger broth, with a sesame-soy dip.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_breast",
+     150
+    ],
+    [
+     "napa_cabbage",
+     250
+    ],
+    [
+     "mushroom",
+     100
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "glass_noodles",
+     50
+    ],
+    [
+     "edamame",
+     50
+    ],
+    [
+     "ginger_fresh",
+     6
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "stock",
+     4
+    ],
+    [
+     "soy_sauce",
+     10
+    ],
+    [
+     "tahini",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Bring the stock cube and water to the boil in a casserole with the sliced ginger.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Soak the glass noodles in hot water until soft, then drain.",
+     "active": 1,
+     "passive": 10,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Cut the cabbage into wide strips, slice the mushrooms and carrot, and cut the chicken into thin slices.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Add the cabbage stalks, carrot and mushrooms and simmer.",
+     "active": 1,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Add the chicken, cabbage leaves and edamame and simmer gently until the chicken is cooked through, then add the noodles.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Mix the tahini with the soy sauce and a splash of broth for a dip and scatter the spring onion over the pot.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        200
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Cut the cabbage into wide strips, slice the mushrooms and carrot, and cut the tofu into cubes."
+      },
+      "s5": {
+       "text": "Add the tofu, cabbage leaves and edamame and simmer gently until hot, then add the noodles.",
+       "passive": 4
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Fish balls",
+     "replace": {
+      "chicken_breast": [
+       [
+        "fish_balls",
+        150
+       ],
+       [
+        "white_fish",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Cut the cabbage into wide strips, slice the mushrooms and carrot, and cut the fish into chunks."
+      },
+      "s5": {
+       "text": "Add the fish balls, fish, cabbage leaves and edamame and simmer gently until the fish flakes, then add the noodles."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_beef_broccoli",
+   "name": "Beef and broccoli in black-bean sauce with brown rice",
+   "desc": "Tender marinated beef strips wok-tossed with broccoli, onion and pepper in a savoury black-bean sauce, with brown rice.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "beef_steak",
+     150
+    ],
+    [
+     "broccoli_frozen",
+     250
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "pepper",
+     80
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "black_bean_sauce",
+     20
+    ],
+    [
+     "soy_sauce",
+     8
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "cornflour",
+     5
+    ],
+    [
+     "rapeseed_oil",
+     7
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Slice the beef thinly across the grain and toss it with the soy sauce and half the cornflour.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Mix the black-bean sauce with the rest of the cornflour, chopped garlic and ginger and a splash of water.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Box the rice, the marinated beef and the sauce for each portion: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Slice the onion and pepper.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Stir-fry the beef in half the oil in a very hot wok until browned, then set aside.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Stir-fry the onion, pepper and frozen broccoli in the rest of the oil with a splash of water until tender-crisp, return the beef, add the sauce and toss until glossy.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "beef_steak": [
+       [
+        "tofu",
+        180
+       ]
+      ],
+      "rapeseed_oil": [
+       [
+        "rapeseed_oil",
+        5
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the tofu into cubes, pat dry and toss with the soy sauce and half the cornflour."
+      },
+      "s4": {
+       "text": "Box the rice, the tofu and the sauce for each portion: fridge for the first 3 days, freezer for the rest."
+      },
+      "s6": {
+       "text": "Fry the tofu in half the oil in a very hot wok until golden, then set aside.",
+       "active": 4
+      },
+      "s7": {
+       "text": "Stir-fry the onion, pepper and frozen broccoli in the rest of the oil with a splash of water until tender-crisp, return the tofu, add the sauce and toss until glossy."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "beef_steak": [
+       [
+        "prawns",
+        180
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Box the rice in portions.",
+       "active": 1,
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Box the sauce for each portion with the rice: fridge for the first 3 days, freezer for the rest.",
+       "active": 2,
+       "after": [
+        "s2",
+        "s3"
+       ]
+      },
+      "s6": {
+       "text": "Toss the thawed prawns with the soy sauce and stir-fry them in half the oil in a very hot wok until pink, then set aside.",
+       "after": [
+        "s4",
+        "v1"
+       ]
+      },
+      "s7": {
+       "text": "Stir-fry the onion, pepper and frozen broccoli in the rest of the oil with a splash of water until tender-crisp, return the prawns, add the sauce and toss until glossy."
+      },
+      "s3": {
+       "text": "Mix the black-bean sauce with the cornflour, chopped garlic and ginger and a splash of water."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Thaw the frozen prawns in a bowl of cold water, then drain and pat dry.",
+       "active": 1,
+       "passive": 10,
+       "after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_wonton_soup",
+   "name": "Pork and prawn wonton soup with bok choy",
+   "desc": "Silky pork and prawn wontons, made in a batch and frozen, cooked from frozen in a light ginger broth with noodles, bok choy and shiitake.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 1,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "pork_mince",
+     80
+    ],
+    [
+     "prawns",
+     80
+    ],
+    [
+     "wonton_wrapper",
+     65
+    ],
+    [
+     "wheat_noodles",
+     25
+    ],
+    [
+     "bok_choy",
+     200
+    ],
+    [
+     "mushroom",
+     60
+    ],
+    [
+     "edamame",
+     40
+    ],
+    [
+     "ginger_fresh",
+     6
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "soy_sauce",
+     12
+    ],
+    [
+     "sesame_oil",
+     3
+    ],
+    [
+     "stock",
+     4
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Finely chop the thawed prawns, the ginger and half the spring onion.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Mix the pork mince with the prawns, ginger, spring onion, half the soy sauce and the sesame oil until sticky.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Put a teaspoon of filling in the centre of each wrapper, wet the edges, fold into a triangle and pinch the corners together.",
+     "active": 30,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Freeze the wontons spread out on a floured tray, then bag them by portion and keep them all in the freezer.",
+     "active": 3,
+     "passive": 60,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Bring the stock cube and water to the boil with the rest of the soy sauce.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Halve the bok choy, slice the mushrooms and the rest of the spring onion.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Drop the frozen wontons, noodles, mushrooms and edamame into the boiling broth and simmer until the wontons float and the filling is cooked through.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": [
+      "s4",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Add the bok choy for the last 2 minutes, then serve with the spring onion.",
+     "active": 1,
+     "passive": 2,
+     "equip": "hob",
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu and mushroom",
+     "replace": {
+      "pork_mince": [
+       [
+        "tofu",
+        140
+       ]
+      ]
+     },
+     "remove": [
+      "prawns"
+     ],
+     "add": [
+      [
+       "mushroom",
+       50
+      ],
+      [
+       "edamame",
+       20
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Finely chop half the mushrooms, the ginger and half the spring onion, and mash the tofu with a fork."
+      },
+      "s2": {
+       "text": "Fry the chopped mushrooms in a dry pan until their liquid evaporates, then mix with the tofu, ginger, spring onion, half the soy sauce and the sesame oil.",
+       "active": 6
+      },
+      "s6": {
+       "text": "Halve the bok choy, slice the rest of the mushrooms and the rest of the spring onion."
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken and prawn",
+     "replace": {
+      "pork_mince": [
+       [
+        "chicken_breast",
+        85
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Finely chop the chicken, the thawed prawns, the ginger and half the spring onion.",
+       "active": 10
+      },
+      "s2": {
+       "text": "Mix the chicken with the prawns, ginger, spring onion, half the soy sauce and the sesame oil until sticky."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawn only",
+     "remove": [
+      "pork_mince"
+     ],
+     "add": [
+      [
+       "prawns",
+       85
+      ],
+      [
+       "edamame",
+       10
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Finely chop half the thawed prawns and roughly chop the rest; chop the ginger and half the spring onion."
+      },
+      "s2": {
+       "text": "Mix the prawns with the ginger, spring onion, half the soy sauce and the sesame oil until sticky."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_dry_fried_beans",
+   "name": "Dry-fried green beans with pork mince and brown rice",
+   "desc": "Green beans blistered in a hot wok and tossed with savoury pork mince, garlic and ginger (mild, no chilli), with brown rice.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "green_beans",
+     250
+    ],
+    [
+     "pork_mince",
+     130
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "soy_sauce",
+     12
+    ],
+    [
+     "rapeseed_oil",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Box the cold rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Trim the green beans and box them in the fridge.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Chop the garlic and ginger and slice the spring onion.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Microwave the beans covered with a splash of water until just tender, then pat dry.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Fry the pork mince in a hot wok without oil until browned and crispy, then set aside.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Blister the beans in the oil over high heat until wrinkled in places, add the garlic, ginger and pork, then the soy sauce and spring onion, and toss.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s2",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP",
+     "replace": {
+      "pork_mince": [
+       [
+        "tvp",
+        50
+       ]
+      ]
+     },
+     "add": [
+      [
+       "rapeseed_oil",
+       2
+      ]
+     ],
+     "steps": {
+      "s5": {
+       "text": "Squeeze the soaked TVP dry and fry it in a little of the oil in a hot wok until browned and crispy, then set aside.",
+       "after": [
+        "v1"
+       ]
+      },
+      "s6": {
+       "text": "Blister the beans in the rest of the oil over high heat until wrinkled in places, add the garlic, ginger and TVP, then the soy sauce and spring onion, and toss."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Soak the TVP in hot water.",
+       "active": 1,
+       "passive": 10,
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Beef mince",
+     "replace": {
+      "pork_mince": [
+       [
+        "beef_mince",
+        130
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Fry the beef mince in a hot wok without oil until browned and crispy, then set aside."
+      },
+      "s6": {
+       "text": "Blister the beans in the oil over high heat until wrinkled in places, add the garlic, ginger and beef, then the soy sauce and spring onion, and toss."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "cn_cold_tofu_bowl",
+   "name": "Cold tofu and edamame rice bowl",
+   "desc": "Chilled tofu over brown rice with edamame, cucumber and carrot, dressed with ginger, soy and toasted sesame.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "tofu",
+     180
+    ],
+    [
+     "edamame",
+     80
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "cucumber",
+     120
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "soy_sauce",
+     12
+    ],
+    [
+     "rice_vinegar",
+     8
+    ],
+    [
+     "sesame_oil",
+     3
+    ],
+    [
+     "sesame",
+     4
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cook the edamame in boiling water, then drain and cool under cold water.",
+     "active": 2,
+     "passive": 5,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Toast the sesame seeds in a dry pan until golden.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Box the rice, edamame and sesame and keep them in the fridge.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Slice the cucumber, cut the carrot into matchsticks and slice the spring onion.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Mix the soy sauce, vinegar, sesame oil and grated ginger.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cut the tofu into thick slices and arrange it on the rice with the edamame, cucumber and carrot; spoon over the dressing and scatter with sesame and spring onion.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s4",
+      "s5",
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "tofu": [
+       [
+        "prawns",
+        150
+       ]
+      ]
+     },
+     "add": [
+      [
+       "edamame",
+       20
+      ],
+      [
+       "sesame",
+       2
+      ]
+     ],
+     "steps": {
+      "s7": {
+       "text": "Arrange the prawns on the rice with the edamame, cucumber and carrot; spoon over the dressing and scatter with sesame and spring onion.",
+       "after": [
+        "s4",
+        "s5",
+        "s6",
+        "v2"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Bring a small pan of water to the boil.",
+       "active": 0,
+       "passive": 5,
+       "equip": "hob",
+       "after": []
+      },
+      {
+       "id": "v2",
+       "phase": "serve",
+       "text": "Poach the thawed prawns until pink, then cool them under cold water.",
+       "active": 1,
+       "passive": 3,
+       "equip": "hob",
+       "after": [
+        "v1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_chicken_cucumber",
+   "name": "Stir-fried chicken, cucumber and wood-ear with brown rice",
+   "desc": "Velvety chicken slices wok-tossed with crunchy cucumber, wood-ear mushrooms and carrot in a light ginger-garlic sauce, with brown rice.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_breast",
+     150
+    ],
+    [
+     "cucumber",
+     150
+    ],
+    [
+     "wood_ear",
+     6
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "soy_sauce",
+     12
+    ],
+    [
+     "cornflour",
+     5
+    ],
+    [
+     "rapeseed_oil",
+     7
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soak the wood-ear mushrooms in warm water until soft.",
+     "active": 1,
+     "passive": 30,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Slice the chicken thinly and toss it with half the soy sauce and half the cornflour.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Drain the wood-ear, tear it into pieces and mix the rest of the soy sauce and cornflour with a splash of water.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Box the rice, chicken, wood-ear and sauce for each portion: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Halve the cucumber lengthways and slice it on the diagonal, slice the carrot, chop the garlic and ginger and cut the spring onion.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Stir-fry the chicken in half the oil in a hot wok until just cooked, then set aside.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Stir-fry the carrot, wood-ear, garlic, ginger and spring onion in the rest of the oil, add the cucumber and chicken, pour in the sauce and toss until glossy.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        190
+       ]
+      ]
+     },
+     "add": [
+      [
+       "edamame",
+       40
+      ]
+     ],
+     "steps": {
+      "s3": {
+       "text": "Cut the tofu into slices, pat dry and toss with half the soy sauce and half the cornflour."
+      },
+      "s5": {
+       "text": "Box the rice, tofu, wood-ear and sauce for each portion: fridge for the first 3 days, freezer for the rest."
+      },
+      "s7": {
+       "text": "Fry the tofu in half the oil in a hot wok until golden, then set aside."
+      },
+      "s8": {
+       "text": "Stir-fry the carrot, edamame, wood-ear, garlic, ginger and spring onion in the rest of the oil, add the cucumber and tofu, pour in the sauce and toss until glossy."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "chicken_breast": [
+       [
+        "prawns",
+        190
+       ]
+      ],
+      "brown_rice": [
+       [
+        "brown_rice",
+        65
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s3"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Box the rice, wood-ear and sauce for each portion: fridge for the first 3 days, freezer for the rest.",
+       "after": [
+        "s1",
+        "s4"
+       ]
+      },
+      "s4": {
+       "text": "Drain the wood-ear, tear it into pieces and mix the soy sauce and cornflour with a splash of water."
+      },
+      "s7": {
+       "text": "Stir-fry the thawed prawns in half the oil in a hot wok until pink, then set aside.",
+       "after": [
+        "s5",
+        "v1"
+       ]
+      },
+      "s8": {
+       "text": "Stir-fry the carrot, wood-ear, garlic, ginger and spring onion in the rest of the oil, add the cucumber and prawns, pour in the sauce and toss until glossy."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Thaw the frozen prawns in a bowl of cold water, then drain and pat dry.",
+       "active": 1,
+       "passive": 10,
+       "after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cn_salmon_black_bean",
+   "name": "Salmon in black-bean sauce with bok choy and brown rice",
+   "desc": "Oven-roasted salmon glazed with black-bean, ginger and garlic sauce, with stir-fried bok choy and brown rice.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "pescatarian",
+   "ingredients": [
+    [
+     "salmon",
+     140
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "bok_choy",
+     250
+    ],
+    [
+     "mushroom",
+     60
+    ],
+    [
+     "black_bean_sauce",
+     15
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "spring_onion",
+     10
+    ],
+    [
+     "rapeseed_oil",
+     3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Box the cold rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Grate the ginger and garlic, mix them with the black-bean sauce and spread it over the salmon on a lined tray.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Roast the salmon until it just flakes.",
+     "active": 1,
+     "passive": 12,
+     "equip": "oven:200",
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Halve the bok choy, slice the mushrooms and spring onion.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Stir-fry the bok choy and mushrooms in the oil with a splash of water until tender-crisp.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave and serve with the salmon and greens, topped with spring onion.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s2",
+      "s5"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "cn_white_cut_chicken",
+   "name": "White-cut chicken with ginger-scallion oil and brown rice",
+   "desc": "Gently poached, juicy chicken served at room temperature with a fragrant ginger-scallion oil, greens, cucumber and brown rice.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "omnivore",
+   "ingredients": [
+    [
+     "chicken_thigh",
+     170
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "bok_choy",
+     250
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "ginger_fresh",
+     15
+    ],
+    [
+     "spring_onion",
+     30
+    ],
+    [
+     "rapeseed_oil",
+     8
+    ],
+    [
+     "salt",
+     1.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Bring a large pot of water to the boil with a few slices of the ginger and a third of the salt.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the skinless chicken thighs, simmer for 5 minutes, then turn off the heat, cover and leave to poach until cooked through.",
+     "active": 1,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Plunge the chicken into iced water to firm up, then drain.",
+     "active": 2,
+     "passive": 10,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Box the chicken and the rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Finely chop the rest of the ginger and the spring onions and put them in a heatproof bowl with the rest of the salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Heat the oil until smoking and pour it over the ginger and spring onions.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Microwave the bok choy covered with a splash of water until tender, then reheat the rice.",
+     "active": 2,
+     "passive": 5,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Slice the chicken and the cucumber and serve with the rice and greens, spooning the ginger-scallion oil over the chicken.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5",
+      "s7",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With Shaoxing wine",
+     "add": [
+      [
+       "shaoxing",
+       15
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Bring a large pot of water to the boil with a few slices of the ginger, the Shaoxing wine and a third of the salt."
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

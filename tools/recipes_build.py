@@ -44,12 +44,27 @@ def cuisine_files():
 
 
 # ------------------------------------------------------------------ variants
+ADDON = ("spice", "alcohol", "pork", "other")
+
+
 def resolve(r, vid=None):
-    """Return (ingredients [[id, g]], steps [dict]) for the default or one variant."""
+    """Return (ingredients [[id, g]], steps [dict]) for the default, one variant id, or a list of
+    variant ids applied in order (a diet variant first, then add-ons such as spice/alcohol/other)."""
+    if isinstance(vid, (list, tuple)):
+        ings, steps = [list(x) for x in r["ingredients"]], [dict(s) for s in r["steps"]]
+        for v in vid:
+            ings, steps = _apply(r, v, ings, steps)
+        return ings, steps
     ings = [list(x) for x in r["ingredients"]]
     steps = [dict(s) for s in r["steps"]]
     if not vid:
         return ings, steps
+    return _apply(r, vid, ings, steps)
+
+
+def _apply(r, vid, ings, steps):
+    ings = [list(x) for x in ings]
+    steps = [dict(s) for s in steps]
     v = next((v for v in r.get("variants", []) if v["id"] == vid), None)
     if v is None:
         raise KeyError(f"{r['id']}: no variant {vid}")
@@ -115,7 +130,7 @@ def schedule(steps):
             memo[i] = s.get("active", 0) + s.get("passive", 0) + max([tail(j) for j in succ[i]], default=0)
         return memo[i]
 
-    done_at, started, out = {}, set(), []
+    done_at, started, out, announced = {}, set(), [], set()
     running = []          # (end, equip, id)
     t, cook_free = 0.0, 0.0
     order = {s["id"]: n for n, s in enumerate(steps)}
@@ -132,7 +147,11 @@ def schedule(steps):
         if ready:
             s = max(ready, key=lambda s: (tail(s["id"]), -order[s["id"]]))
             a, p = s.get("active", 0), s.get("passive", 0)
-            meanwhile = any(x[0] > t and x[3] < t for x in running)
+            bg = [x[2] for x in running if x[0] > t and x[3] < t and by[x[2]].get("passive", 0) > 0
+                  and x[2] not in announced]
+            meanwhile = bool(bg) and s.get("active", 0) > 0
+            if meanwhile:
+                announced.update(bg)
             started.add(s["id"])
             done_at[s["id"]] = t + a + p
             running.append((t + a + p, s.get("equip"), s["id"], t))
@@ -145,6 +164,15 @@ def schedule(steps):
         if not nxt:
             raise RuntimeError("deadlock: " + ", ".join(s["id"] for s in steps if s["id"] not in started))
         t = min(nxt)
+    # preheats (active 0, oven, nothing else) run just in time: shift them to end when their first user starts
+    starts = {o["id"]: o["start"] for o in out}
+    for o in out:
+        if o.get("active", 0) == 0 and (o.get("equip") or "").startswith("oven") and succ[o["id"]]:
+            need = min(starts[j] for j in succ[o["id"]])
+            late = need - o.get("passive", 0)
+            if late > o["start"]:
+                o["start"], o["end"] = late, need
+    out.sort(key=lambda o: (o["start"], order[o["id"]]))
     total = max((o["end"] for o in out), default=0)
     return out, total
 
@@ -279,6 +307,25 @@ def check_file(path, ING, quiet=False):
                 errs.append(f"{tag}: {e}"); tb = tv = 0
             if vid is None:
                 rows.append((rid, r["slot"][0].upper(), r["season"][:3], d, m["kcal"], m["p"], m["f"], m["fib"], round(tb), round(tv)))
+        # combinations: every add-on (spice/alcohol/other; pork only on meat versions) on top of every diet variant
+        vs = r.get("variants", [])
+        diet_v = [v for v in vs if v["type"] not in ADDON]
+        for a in [v for v in vs if v["type"] in ADDON]:
+            for dv in diet_v:
+                if a["type"] == "pork" and dv["type"] in ("vegan", "vegetarian", "pescatarian"):
+                    continue
+                tag = f"{rid}/{dv['id']}+{a['id']}"
+                try:
+                    ci, cs = resolve(r, [dv["id"], a["id"]])
+                except KeyError:
+                    continue   # add-on targets an ingredient the diet variant removed: not offered together
+                cm = macros(ci, ING)
+                (lo, hi), pmin = TARGET[r["slot"]]
+                if not (lo - 20 <= cm["kcal"] <= hi + 20) or cm["p"] < pmin - 2:
+                    errs.append(f"{tag}: combination {cm['kcal']} kcal / {cm['p']} g protein out of range")
+                dt = dv["type"]
+                if dt in FORBID and FORBID[dt] & diet_of(ci, ING)[1]:
+                    errs.append(f"{tag}: combination breaks {dt}")
         if "vegan" not in diets_avail and not r.get("diet_specific"):
             errs.append(f"{rid}: no vegan version (add a vegan variant or set diet_specific)")
     # coverage: per season, vegan-capable lunches/dinners >= 6 each, breakfasts>=2, snacks>=2

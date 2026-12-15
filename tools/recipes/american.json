@@ -1,0 +1,4334 @@
+{
+ "cuisine": "american",
+ "name": "American",
+ "new_ingredients": {
+  "ketchup": {
+   "name": "Ketchup",
+   "aisle": "pantry",
+   "kcal": 100,
+   "p": 1.2,
+   "c": 24,
+   "f": 0.2,
+   "fib": 0.3,
+   "flags": [],
+   "gf_alt": null
+  },
+  "baking_powder": {
+   "name": "Baking powder (gluten-free)",
+   "aisle": "pantry",
+   "kcal": 50,
+   "p": 0,
+   "c": 25,
+   "f": 0,
+   "fib": 0.2,
+   "flags": [],
+   "gf_alt": null
+  },
+  "nutritional_yeast": {
+   "name": "Nutritional yeast flakes",
+   "aisle": "pantry",
+   "kcal": 380,
+   "p": 50,
+   "c": 36,
+   "f": 5,
+   "fib": 20,
+   "flags": [],
+   "gf_alt": null
+  }
+ },
+ "recipes": [
+  {
+   "id": "us_protein_pancakes",
+   "name": "Protein pancakes with berries",
+   "desc": "Fluffy oat pancakes made with eggs and fromage blanc, topped with more fromage blanc and berries.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "oats",
+     45
+    ],
+    [
+     "egg",
+     75
+    ],
+    [
+     "fromage_blanc",
+     160
+    ],
+    [
+     "milk",
+     40
+    ],
+    [
+     "baking_powder",
+     2
+    ],
+    [
+     "cinnamon",
+     0.5
+    ],
+    [
+     "oil",
+     2
+    ],
+    [
+     "berries_frozen",
+     80
+    ],
+    [
+     "salt",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Blend the oats, eggs, milk, a third of the fromage blanc, baking powder, cinnamon and salt into a smooth batter.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Let the batter rest so the oats swell.",
+     "active": 0,
+     "passive": 10,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Cook small pancakes in a lightly oiled non-stick pan over medium heat, about 2 minutes a side until golden, in batches.",
+     "active": 15,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Let the pancakes cool on a rack, then stack them in boxes with baking paper between: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 15,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Warm a stack of pancakes and the berries in the microwave.",
+     "active": 1,
+     "passive": 1,
+     "equip": "micro",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Top with the rest of the fromage blanc and the warm berries.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpea-flour & soy pancakes",
+     "replace": {
+      "oats": [
+       [
+        "oats",
+        35
+       ]
+      ],
+      "egg": [
+       [
+        "chickpea_flour",
+        35
+       ],
+       [
+        "silken_tofu",
+        80
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        160
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Blend the oats, chickpea flour, silken tofu, soy milk, a third of the soy yogurt, baking powder, cinnamon and salt into a smooth batter."
+      },
+      "s3": {
+       "text": "Cook small pancakes in a lightly oiled non-stick pan over medium-low heat, about 3 minutes a side until set and golden, in batches.",
+       "active": 18
+      },
+      "s6": {
+       "text": "Top with the rest of the soy yogurt and the warm berries."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_breakfast_burrito",
+   "name": "Breakfast burrito (egg & bacon)",
+   "desc": "Wholewheat tortilla rolled around scrambled eggs, crisp bacon, black beans, peppers and a little cheddar; freezer-friendly.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "tortilla",
+     60
+    ],
+    [
+     "egg",
+     100
+    ],
+    [
+     "bacon",
+     20
+    ],
+    [
+     "black_bean",
+     50
+    ],
+    [
+     "cheddar_light",
+     10
+    ],
+    [
+     "pepper",
+     40
+    ],
+    [
+     "spring_onion",
+     10
+    ],
+    [
+     "oil",
+     1
+    ],
+    [
+     "salt",
+     0.3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the pepper and slice the spring onions; rinse and drain the beans.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cook the bacon in a dry pan until crisp, then chop it.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the pepper in the oil in a non-stick pan.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Beat the eggs with the salt, pour them over the pepper and scramble gently until just set, then stir in the spring onions.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let the filling cool a little, then fill each tortilla with egg, bacon, beans and cheddar, fold in the sides and roll up tightly.",
+     "active": 8,
+     "passive": 10,
+     "after": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Wrap each burrito in baking paper: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Unwrap, cover with a damp paper towel and microwave until hot in the centre (a minute longer from frozen), turning once.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Turkey bacon",
+     "replace": {
+      "bacon": [
+       [
+        "turkey_bacon",
+        25
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cook the turkey bacon in a dry pan until browned, then chop it."
+      },
+      "s5": {
+       "text": "Let the filling cool a little, then fill each tortilla with egg, turkey bacon, beans and cheddar, fold in the sides and roll up tightly."
+      }
+     }
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Egg only",
+     "remove": [
+      "bacon"
+     ],
+     "add": [
+      [
+       "egg",
+       25
+      ]
+     ],
+     "remove_steps": [
+      "s2"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Let the filling cool a little, then fill each tortilla with egg, beans and cheddar, fold in the sides and roll up tightly."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu scramble",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        150
+       ],
+       [
+        "turmeric",
+        0.5
+       ]
+      ]
+     },
+     "remove": [
+      "bacon",
+      "cheddar_light"
+     ],
+     "add": [
+      [
+       "nutritional_yeast",
+       5
+      ]
+     ],
+     "remove_steps": [
+      "s2"
+     ],
+     "steps": {
+      "s4": {
+       "text": "Crumble the tofu over the pepper with the turmeric, nutritional yeast and salt and fry until hot and lightly golden, then stir in the spring onions.",
+       "active": 6
+      },
+      "s5": {
+       "text": "Let the filling cool a little, then fill each tortilla with tofu scramble and beans, fold in the sides and roll up tightly."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_apple_pb",
+   "name": "Apple with peanut-butter yogurt dip",
+   "desc": "Crisp apple slices dipped in peanut butter whipped into soy yogurt with cinnamon.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "apple",
+     150
+    ],
+    [
+     "peanut_butter",
+     15
+    ],
+    [
+     "soy_yogurt",
+     110
+    ],
+    [
+     "cinnamon",
+     0.3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Stir the peanut butter and cinnamon into the soy yogurt until smooth.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Core the apple and cut it into wedges for dipping.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [],
+   "note": "Soy yogurt added to the dip to reach the 8 g snack protein minimum (apple + PB alone is ~4 g)."
+  },
+  {
+   "id": "us_yogurt_parfait",
+   "name": "Greek-yogurt parfait",
+   "desc": "Thick Greek yogurt layered with warm berries and a crunch of granola.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "greek_yogurt",
+     170
+    ],
+    [
+     "berries_frozen",
+     60
+    ],
+    [
+     "granola",
+     15
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Thaw the berries in the microwave.",
+     "active": 0.5,
+     "passive": 1,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Layer the yogurt, berries and granola in a glass.",
+     "active": 1.5,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        200
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Layer the soy yogurt, berries and granola in a glass."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_chili",
+   "name": "Chili con carne, three beans",
+   "desc": "Lean beef chili with kidney, black and borlotti beans, carrot and pepper, over brown rice with a spoon of fromage blanc.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "beef_mince",
+     100
+    ],
+    [
+     "kidney_bean",
+     60
+    ],
+    [
+     "black_bean",
+     50
+    ],
+    [
+     "borlotti",
+     50
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "pepper",
+     60
+    ],
+    [
+     "tomato_pulp",
+     150
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "paprika",
+     2
+    ],
+    [
+     "chilli_flakes",
+     0.5
+    ],
+    [
+     "oregano",
+     0.5
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "brown_rice",
+     35
+    ],
+    [
+     "fromage_blanc",
+     100
+    ],
+    [
+     "coriander_fresh",
+     3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Chop the onion, garlic, carrot and pepper.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the beef in half the oil in a large pot over high heat, breaking it up, then set aside.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "In the same pot, soften the onion, garlic, carrot and pepper in the rest of the oil.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Stir in the tomato paste, cumin, paprika, chilli and oregano for a minute, then add the tomatoes, crumbled stock cube and a splash of water, return the beef, cover and simmer on low.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the drained beans and simmer uncovered until thick.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Spread the rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 15,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let the chili cool, then divide chili and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s5",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Top with the fromage blanc and coriander.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s9"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chili sin carne (tofu, lentils & TVP)",
+     "replace": {
+      "beef_mince": [
+       [
+        "tofu",
+        80
+       ],
+       [
+        "lentil",
+        25
+       ],
+       [
+        "tvp",
+        15
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        120
+       ]
+      ]
+     },
+     "remove": [
+      "brown_rice"
+     ],
+     "remove_steps": [
+      "s6",
+      "s7"
+     ],
+     "steps": {
+      "s2": {
+       "text": "Crumble the tofu and fry it in half the oil in a large pot over high heat until golden, then set aside.",
+       "active": 7
+      },
+      "s4": {
+       "text": "Stir in the tomato paste, cumin, paprika, chilli and oregano for a minute, then add the tomatoes, crumbled stock cube, rinsed lentils, TVP and a glass of water per portion, return the tofu, cover and simmer on low until the lentils are tender.",
+       "passive": 20
+      },
+      "s8": {
+       "text": "Let the chili cool, then divide it between boxes: fridge for the first 3 days, freezer for the rest."
+      },
+      "s10": {
+       "text": "Top with the soy yogurt and coriander."
+      }
+     }
+    }
+   ],
+   "note": "Vegan variant follows the site's Chili sin carne favourite (kidney beans, lentils, crumbled tofu, carrot, cumin/paprika) plus a little TVP as the approved list asks."
+  },
+  {
+   "id": "us_bbq_bowl",
+   "name": "BBQ pulled-pork bowl, slaw & sweet potato",
+   "desc": "Slow-braised BBQ pulled pork with roast sweet potato, black beans and a crunchy yogurt-mustard slaw.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "pork_shoulder",
+     130
+    ],
+    [
+     "bbq_sauce",
+     25
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "salt",
+     0.8
+    ],
+    [
+     "sweet_potato",
+     200
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "black_bean",
+     60
+    ],
+    [
+     "cabbage",
+     80
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "greek_yogurt",
+     50
+    ],
+    [
+     "mustard",
+     5
+    ],
+    [
+     "vinegar",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s0",
+     "phase": "batch",
+     "text": "Preheat the oven to 160 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:160",
+     "after": []
+    },
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Trim the pork of visible fat, cut it into large chunks and rub with the paprika and half the salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Put the pork in a casserole with half the BBQ sauce and a glass of water, cover and braise in the oven until it falls apart.",
+     "active": 2,
+     "passive": 150,
+     "equip": "oven:160",
+     "after": [
+      "s0",
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Shred the pork with two forks and toss it with the cooking juices and the rest of the BBQ sauce.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Peel and cube the sweet potatoes and toss them with the oil.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Roast the sweet potatoes on a tray until tender and caramelised at the edges.",
+     "active": 1,
+     "passive": 45,
+     "equip": "oven:160",
+     "after": [
+      "s0",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Shred the cabbage and grate the carrot, then mix with the yogurt, mustard, vinegar and the rest of the salt.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let everything cool, then box the pork, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days).",
+     "active": 6,
+     "passive": 20,
+     "after": [
+      "s3",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat the pork, sweet potato and beans in the microwave until piping hot.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Pile the cold slaw on top.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Pulled chicken",
+     "replace": {
+      "pork_shoulder": [
+       [
+        "chicken_thigh",
+        140
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Trim the chicken thighs and rub them with the paprika and half the salt.",
+       "active": 3
+      },
+      "s2": {
+       "text": "Put the chicken in a casserole with half the BBQ sauce and a splash of water, cover and braise in the oven until it falls apart.",
+       "passive": 50
+      },
+      "s3": {
+       "text": "Shred the chicken with two forks and toss it with the cooking juices and the rest of the BBQ sauce."
+      },
+      "s7": {
+       "text": "Let everything cool, then box the chicken, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days)."
+      },
+      "s8": {
+       "text": "Reheat the chicken, sweet potato and beans in the microwave until piping hot."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "BBQ pulled tofu",
+     "replace": {
+      "pork_shoulder": [
+       [
+        "tofu",
+        150
+       ],
+       [
+        "tvp",
+        15
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Pat the tofu dry and tear it into rough shreds; soak the TVP in boiling water, then squeeze it dry.",
+       "active": 5,
+       "passive": 10
+      },
+      "s2": {
+       "text": "Toss the tofu and TVP with the paprika, half the salt and half the BBQ sauce, spread on a lined tray and bake until chewy at the edges.",
+       "passive": 35
+      },
+      "s3": {
+       "text": "Toss the baked tofu with the rest of the BBQ sauce.",
+       "active": 2
+      },
+      "s6": {
+       "text": "Shred the cabbage and grate the carrot, then mix with the soy yogurt, mustard, vinegar and the rest of the salt."
+      },
+      "s7": {
+       "text": "Let everything cool, then box the BBQ tofu, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days)."
+      },
+      "s8": {
+       "text": "Reheat the BBQ tofu, sweet potato and beans in the microwave until piping hot."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_burrito_bowl",
+   "name": "Chicken burrito bowl (black beans, rice, corn)",
+   "desc": "Cumin-paprika chicken over brown rice with black beans, charred corn and peppers, tomato salsa, avocado and fromage blanc.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_breast",
+     120
+    ],
+    [
+     "brown_rice",
+     50
+    ],
+    [
+     "black_bean",
+     80
+    ],
+    [
+     "corn",
+     50
+    ],
+    [
+     "pepper",
+     60
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "lime",
+     10
+    ],
+    [
+     "coriander_fresh",
+     3
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "salt",
+     0.8
+    ],
+    [
+     "lettuce",
+     40
+    ],
+    [
+     "avocado",
+     30
+    ],
+    [
+     "fromage_blanc",
+     60
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Spread the rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 15,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Slice the pepper and onion.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Rub the chicken with the cumin, paprika and half the salt and sear it in half the oil, 5 to 6 minutes a side until cooked through.",
+     "active": 12,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Rest the chicken, then slice it.",
+     "active": 2,
+     "passive": 5,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Char the pepper, onion and drained corn in the rest of the oil over high heat.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Dice the tomato and mix with the lime juice, chopped coriander and the rest of the salt for a salsa.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Divide the rice, drained beans, corn-pepper mix and chicken between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
+     "active": 6,
+     "passive": 10,
+     "after": [
+      "s2",
+      "s5",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat the rice box in the microwave until piping hot.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Top with the lettuce, salsa, sliced avocado and fromage blanc.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s9"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Beans only (black beans & edamame)",
+     "replace": {
+      "chicken_breast": [
+       [
+        "black_bean",
+        70
+       ],
+       [
+        "edamame",
+        110
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        100
+       ]
+      ],
+      "brown_rice": [
+       [
+        "brown_rice",
+        40
+       ]
+      ]
+     },
+     "remove": [
+      "avocado"
+     ],
+     "remove_steps": [
+      "s4",
+      "s5"
+     ],
+     "steps": {
+      "s6": {
+       "text": "Char the pepper, onion, drained corn and edamame in the oil over high heat, seasoning with the cumin and paprika."
+      },
+      "s8": {
+       "text": "Divide the rice, drained beans and the corn-pepper-edamame mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
+      },
+      "s10": {
+       "text": "Top with the lettuce, salsa and soy yogurt."
+      }
+     }
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Beans & cheese",
+     "replace": {
+      "chicken_breast": [
+       [
+        "black_bean",
+        60
+       ],
+       [
+        "cheddar_light",
+        30
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "fromage_blanc",
+        140
+       ]
+      ],
+      "brown_rice": [
+       [
+        "brown_rice",
+        40
+       ]
+      ]
+     },
+     "remove": [
+      "avocado"
+     ],
+     "remove_steps": [
+      "s4",
+      "s5"
+     ],
+     "steps": {
+      "s6": {
+       "text": "Char the pepper, onion and drained corn in the oil over high heat, seasoning with the cumin and paprika."
+      },
+      "s8": {
+       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the grated cheddar, salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
+      },
+      "s9": {
+       "text": "Scatter the cheddar over the rice box and microwave until piping hot and melted."
+      },
+      "s10": {
+       "text": "Top with the lettuce, salsa and fromage blanc."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "chicken_breast": [
+       [
+        "prawns",
+        150
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s4",
+      "s5"
+     ],
+     "steps": {
+      "s9": {
+       "text": "Reheat the rice box in the microwave until piping hot."
+      },
+      "s6": {
+       "text": "Char the pepper, onion and drained corn in most of the oil over high heat."
+      },
+      "s8": {
+       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
+      },
+      "s10": {
+       "text": "Top with the prawns, lettuce, salsa, sliced avocado and fromage blanc.",
+       "active": 2,
+       "after": [
+        "s9",
+        "v1"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Season the prawns with the cumin, paprika and a pinch of salt and sear them in a teaspoon of the oil until pink.",
+       "active": 3,
+       "passive": 0,
+       "equip": "hob",
+       "after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us_buffalo_wraps",
+   "name": "Buffalo chicken wraps",
+   "desc": "Oven-baked chicken tossed in buffalo hot sauce, wrapped with lettuce, corn and tomato and a blue-cheese yogurt dressing, celery and carrot sticks on the side.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chicken_breast",
+     150
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "hot_sauce",
+     15
+    ],
+    [
+     "butter",
+     3
+    ],
+    [
+     "tortilla",
+     70
+    ],
+    [
+     "lettuce",
+     30
+    ],
+    [
+     "corn",
+     50
+    ],
+    [
+     "cherry_tomato",
+     80
+    ],
+    [
+     "celery",
+     40
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "greek_yogurt",
+     50
+    ],
+    [
+     "blue_cheese",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s0",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Cut the chicken into strips and toss with the oil, paprika and salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Bake the chicken on a lined tray until cooked through.",
+     "active": 1,
+     "passive": 15,
+     "equip": "oven:200",
+     "after": [
+      "s0",
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Melt the butter into the hot sauce in the microwave and toss the hot chicken in it.",
+     "active": 2,
+     "passive": 1,
+     "equip": "micro",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Cut the celery and carrot into sticks, shred the lettuce and halve the cherry tomatoes.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Mash the blue cheese into the yogurt for the dressing.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let the chicken cool, then box it: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge.",
+     "active": 4,
+     "passive": 15,
+     "after": [
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Warm the chicken in the microwave, then warm the tortilla for a few seconds.",
+     "active": 1,
+     "passive": 1,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Fill the tortilla with lettuce, corn, tomatoes, chicken and dressing, roll it up and serve the sticks on the side.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Buffalo tofu",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        180
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        60
+       ]
+      ]
+     },
+     "remove": [
+      "butter",
+      "blue_cheese"
+     ],
+     "add": [
+      [
+       "mustard",
+       3
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Pat the tofu dry, cut it into fingers and toss with the oil, paprika and salt."
+      },
+      "s2": {
+       "text": "Bake the tofu on a lined tray until golden and firm, turning once.",
+       "passive": 25
+      },
+      "s3": {
+       "text": "Warm the hot sauce in the microwave and toss the hot tofu in it."
+      },
+      "s5": {
+       "text": "Stir the mustard into the soy yogurt for the dressing."
+      },
+      "s6": {
+       "text": "Let the tofu cool, then box it: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge."
+      },
+      "s7": {
+       "text": "Warm the tofu in the microwave, then warm the tortilla for a few seconds."
+      },
+      "s8": {
+       "text": "Fill the tortilla with lettuce, corn, tomatoes, tofu and dressing, roll it up and serve the sticks on the side."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_pot_pie",
+   "name": "Chicken pot pie (filo top)",
+   "desc": "Creamy chicken, potato, leek, carrot, mushroom and pea filling under a crisp filo lid.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_breast",
+     130
+    ],
+    [
+     "potato",
+     100
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "celery",
+     40
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "leek",
+     40
+    ],
+    [
+     "mushroom",
+     60
+    ],
+    [
+     "peas",
+     50
+    ],
+    [
+     "butter",
+     5
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "flour",
+     12
+    ],
+    [
+     "milk",
+     150
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "thyme",
+     0.5
+    ],
+    [
+     "filo",
+     25
+    ],
+    [
+     "salt",
+     0.3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s0",
+     "phase": "batch",
+     "text": "Preheat the oven to 190 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:190",
+     "after": []
+    },
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Chop the onion, leek, carrot and celery, slice the mushrooms and dice the potato small.",
+     "active": 14,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the chicken into bite-size pieces.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the onion, leek, carrot and celery in the butter and half the oil in a large pan.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the chicken, potato and mushrooms and cook for 3 minutes, then stir in the flour.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Stir in the milk gradually, then the stock cube, a splash of water and the thyme, and simmer on low until the potato is tender and the sauce thick; stir in the peas.",
+     "active": 3,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Pour the filling into a baking dish, cover with scrunched filo sheets and brush them with the rest of the oil.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Bake until the filo is golden.",
+     "active": 1,
+     "passive": 25,
+     "equip": "oven:190",
+     "after": [
+      "s0",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let it cool, then cut into portions and box: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a portion in the microwave until piping hot (or a few minutes in a hot oven to re-crisp the top).",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Lentil & vegetable pot pie",
+     "replace": {
+      "chicken_breast": [
+       [
+        "lentil",
+        55
+       ],
+       [
+        "white_bean",
+        80
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        150
+       ]
+      ],
+      "butter": [
+       [
+        "oil",
+        4
+       ]
+      ],
+      "potato": [
+       [
+        "potato",
+        50
+       ]
+      ]
+     },
+     "add": [
+      [
+       "nutritional_yeast",
+       5
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Rinse the lentils and simmer them in plenty of water until just tender, then drain.",
+       "active": 1,
+       "passive": 20,
+       "equip": "hob"
+      },
+      "s3": {
+       "text": "Soften the onion, leek, carrot and celery in half the oil in a large pan."
+      },
+      "s4": {
+       "text": "Add the potato and mushrooms and cook for 3 minutes, then stir in the flour.",
+       "after": [
+        "s3"
+       ]
+      },
+      "s5": {
+       "text": "Stir in the soy milk gradually, then the stock cube, nutritional yeast, a splash of water and the thyme, and simmer on low until the potato is tender and the sauce thick; stir in the lentils, drained beans and peas.",
+       "after": [
+        "s2",
+        "s4"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_jambalaya",
+   "name": "Jambalaya",
+   "desc": "Louisiana one-pot brown rice with chicken, andouille, the holy trinity of onion, pepper and celery, tomato and Cajun spice.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "chicken_thigh",
+     120
+    ],
+    [
+     "andouille",
+     30
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "pepper",
+     80
+    ],
+    [
+     "celery",
+     50
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "cajun",
+     2
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "spring_onion",
+     10
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Chop the onion, pepper, celery and garlic and slice the spring onions.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cube the chicken and slice the andouille.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the chicken and andouille in the oil in a large pot over high heat.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the onion, pepper, celery and garlic and soften them.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Stir in the rinsed rice, Cajun spice, paprika, thyme and bay leaf, then the tomatoes, crumbled stock cube and about twice the rice's volume of water; cover and simmer on low until the rice is tender.",
+     "active": 2,
+     "passive": 40,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Spread the jambalaya out to cool fast, then box it with the spring onions on top: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 15,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawn & okra jambalaya",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "prawns",
+        170
+       ]
+      ],
+      "andouille": [
+       [
+        "okra",
+        80
+       ]
+      ],
+      "brown_rice": [
+       [
+        "brown_rice",
+        70
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s3"
+     ],
+     "steps": {
+      "s2": {
+       "text": "Trim and slice the okra."
+      },
+      "s4": {
+       "text": "Soften the onion, pepper, celery, garlic and okra in the oil in a large pot.",
+       "active": 7,
+       "after": [
+        "s1",
+        "s2"
+       ]
+      },
+      "s6": {
+       "text": "Spread the rice out to cool fast, then box it with the spring onions on top: fridge for the first 3 days, freezer for the rest."
+      },
+      "s7": {
+       "text": "Tip a box into a pan with a splash of water, bury the prawns in it, cover and cook on medium until the prawns are pink and the rice is piping hot.",
+       "active": 2,
+       "passive": 5,
+       "equip": "hob"
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Beans & smoked tofu",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "kidney_bean",
+        130
+       ]
+      ],
+      "andouille": [
+       [
+        "smoked_tofu",
+        110
+       ]
+      ],
+      "brown_rice": [
+       [
+        "brown_rice",
+        50
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cube the smoked tofu."
+      },
+      "s3": {
+       "text": "Brown the smoked tofu in the oil in a large pot over high heat.",
+       "active": 6
+      },
+      "s5": {
+       "text": "Stir in the rinsed rice, Cajun spice, paprika, thyme and bay leaf, then the tomatoes, drained beans, crumbled stock cube and about twice the rice's volume of water; cover and simmer on low until the rice is tender."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_tuna_sandwich",
+   "name": "Tuna salad sandwiches",
+   "desc": "Wholegrain sandwiches of tuna and white beans bound with light mayo and yogurt, with celery, pickles, lettuce and tomato.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "tuna",
+     120
+    ],
+    [
+     "white_bean",
+     50
+    ],
+    [
+     "mayo_light",
+     15
+    ],
+    [
+     "greek_yogurt",
+     40
+    ],
+    [
+     "mustard",
+     5
+    ],
+    [
+     "celery",
+     30
+    ],
+    [
+     "cornichons",
+     20
+    ],
+    [
+     "onion",
+     10
+    ],
+    [
+     "salt",
+     0.2
+    ],
+    [
+     "bread",
+     100
+    ],
+    [
+     "lettuce",
+     20
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "cucumber",
+     80
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Finely dice the celery, pickles and onion.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Drain the tuna and beans, lightly crush the beans and mix with the tuna, mayo, yogurt, mustard, salt and the diced vegetables.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Box the tuna salad: fridge, up to 3 days.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Slice the tomato and cucumber and spread the tuna salad on the bread with lettuce and tomato; cucumber on the side.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Egg salad",
+     "replace": {
+      "tuna": [
+       [
+        "egg",
+        150
+       ]
+      ]
+     },
+     "add": [
+      [
+       "greek_yogurt",
+       30
+      ]
+     ],
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "batch",
+       "text": "Boil the eggs for 10 minutes, then cool them in cold water.",
+       "active": 1,
+       "passive": 15,
+       "equip": "hob",
+       "after": []
+      },
+      {
+       "id": "v2",
+       "phase": "batch",
+       "text": "Peel and chop the eggs.",
+       "active": 5,
+       "passive": 0,
+       "after": [
+        "v1"
+       ]
+      }
+     ],
+     "steps": {
+      "s2": {
+       "text": "Drain the beans, lightly crush them and mix with the chopped eggs, mayo, yogurt, mustard, salt and the diced vegetables.",
+       "after": [
+        "s1",
+        "v2"
+       ]
+      },
+      "s3": {
+       "text": "Box the egg salad: fridge, up to 3 days."
+      },
+      "s4": {
+       "text": "Slice the tomato and cucumber and spread the egg salad on the bread with lettuce and tomato; cucumber on the side."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpea 'tuna'",
+     "replace": {
+      "tuna": [
+       [
+        "chickpea",
+        100
+       ],
+       [
+        "tofu",
+        110
+       ]
+      ],
+      "mayo_light": [
+       [
+        "soy_yogurt",
+        30
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        40
+       ]
+      ],
+      "white_bean": [],
+      "bread": [
+       [
+        "bread",
+        90
+       ]
+      ]
+     },
+     "add": [
+      [
+       "nutritional_yeast",
+       4
+      ],
+      [
+       "lemon",
+       5
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Mash the drained chickpeas and crumbled tofu with a fork, then mix with the soy yogurt, mustard, nutritional yeast, lemon juice, salt and the diced vegetables.",
+       "active": 5
+      },
+      "s3": {
+       "text": "Box the chickpea 'tuna': fridge, up to 3 days."
+      },
+      "s4": {
+       "text": "Slice the tomato and cucumber and spread the chickpea 'tuna' on the bread with lettuce and tomato; cucumber on the side."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_southwest_quinoa",
+   "name": "Southwest quinoa salad, black beans",
+   "desc": "Quinoa with black beans, edamame, cumin-seared tofu, corn, pepper and tomato in a lime-coriander dressing.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "quinoa",
+     45
+    ],
+    [
+     "black_bean",
+     120
+    ],
+    [
+     "edamame",
+     80
+    ],
+    [
+     "tofu",
+     80
+    ],
+    [
+     "corn",
+     50
+    ],
+    [
+     "pepper",
+     80
+    ],
+    [
+     "cherry_tomato",
+     80
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "coriander_fresh",
+     5
+    ],
+    [
+     "lime",
+     15
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "salt",
+     0.8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the quinoa and simmer it in salted water until the tails show, then drain.",
+     "active": 2,
+     "passive": 15,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Spread the quinoa on a tray to cool fast.",
+     "active": 1,
+     "passive": 15,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Cube the tofu and sear it in a teaspoon of the oil with half the cumin until golden.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Dice the pepper and onion, halve the cherry tomatoes and chop the coriander.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Whisk the lime juice, the rest of the oil and cumin and the salt into a dressing.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Toss the quinoa, drained beans, edamame, corn, tofu and vegetables with the dressing and box: fridge, up to 4 days.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Give the salad a stir and eat it cool.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "tofu": [
+       [
+        "prawns",
+        120
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s3"
+     ],
+     "steps": {
+      "s6": {
+       "text": "Toss the quinoa, drained beans, edamame, corn and vegetables with most of the dressing and box: fridge, up to 4 days."
+      },
+      "s7": {
+       "text": "Top the salad with the warm prawns and the last of the dressing.",
+       "after": [
+        "s6",
+        "v1"
+       ]
+      },
+      "s5": {
+       "text": "Whisk the lime juice, the rest of the oil, a pinch of cumin and the salt into a dressing."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Sear the prawns in a teaspoon of the oil with half the cumin until pink.",
+       "active": 3,
+       "passive": 0,
+       "equip": "hob",
+       "after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "us_cobb",
+   "name": "Cobb salad",
+   "desc": "Romaine with sliced chicken, egg, crisp bacon, a little blue cheese, avocado, tomatoes and baby potatoes in a mustard-yogurt dressing.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_breast",
+     110
+    ],
+    [
+     "egg",
+     50
+    ],
+    [
+     "bacon",
+     10
+    ],
+    [
+     "potato",
+     150
+    ],
+    [
+     "lettuce",
+     100
+    ],
+    [
+     "cherry_tomato",
+     100
+    ],
+    [
+     "avocado",
+     40
+    ],
+    [
+     "blue_cheese",
+     10
+    ],
+    [
+     "corn",
+     40
+    ],
+    [
+     "greek_yogurt",
+     40
+    ],
+    [
+     "mustard",
+     5
+    ],
+    [
+     "vinegar",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "salt",
+     0.6
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s0",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rub the chicken with a teaspoon of the oil and half the salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Roast the chicken until cooked through, then let it cool.",
+     "active": 1,
+     "passive": 25,
+     "equip": "oven:200",
+     "after": [
+      "s0",
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Boil the eggs for 10 minutes, then cool them in cold water.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Cook the bacon in a dry pan until crisp, then crumble it.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Boil the halved baby potatoes in salted water until tender, then drain and cool.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Box the chicken, eggs in their shells, bacon and potatoes: fridge, up to 4 days.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Whisk the yogurt, mustard, vinegar, the rest of the oil and salt into a dressing.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Chop the lettuce, halve the tomatoes and dice the avocado.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Slice the chicken and potatoes, peel and quarter the egg.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Arrange everything in rows over the lettuce with the drained corn and crumbled blue cheese, and spoon over the dressing.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s7",
+      "s8",
+      "s9"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Egg & blue cheese",
+     "replace": {
+      "chicken_breast": [
+       [
+        "egg",
+        50
+       ],
+       [
+        "white_bean",
+        100
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "greek_yogurt",
+        80
+       ]
+      ]
+     },
+     "remove": [
+      "bacon"
+     ],
+     "add": [
+      [
+       "blue_cheese",
+       5
+      ]
+     ],
+     "remove_steps": [
+      "s0",
+      "s1",
+      "s2",
+      "s4"
+     ],
+     "steps": {
+      "s6": {
+       "text": "Box the eggs in their shells and the potatoes: fridge, up to 4 days."
+      },
+      "s9": {
+       "text": "Slice the potatoes, peel and quarter the eggs and rinse the beans."
+      },
+      "s10": {
+       "text": "Arrange everything in rows over the lettuce with the drained corn, beans and crumbled blue cheese, and spoon over the dressing."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu & chickpeas",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        150
+       ],
+       [
+        "chickpea",
+        120
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        60
+       ]
+      ],
+      "avocado": [
+       [
+        "avocado",
+        30
+       ]
+      ],
+      "potato": [
+       [
+        "potato",
+        120
+       ]
+      ]
+     },
+     "remove": [
+      "egg",
+      "bacon",
+      "blue_cheese"
+     ],
+     "add": [
+      [
+       "paprika",
+       1
+      ]
+     ],
+     "remove_steps": [
+      "s3",
+      "s4"
+     ],
+     "steps": {
+      "s1": {
+       "text": "Cube the tofu, toss it with the drained chickpeas, paprika, a teaspoon of the oil and half the salt."
+      },
+      "s2": {
+       "text": "Roast the tofu and chickpeas on a tray until golden and crisp at the edges, then let them cool."
+      },
+      "s6": {
+       "text": "Box the tofu, chickpeas and potatoes: fridge, up to 4 days."
+      },
+      "s7": {
+       "text": "Whisk the soy yogurt, mustard, vinegar, the rest of the oil and salt into a dressing."
+      },
+      "s9": {
+       "text": "Slice the potatoes.",
+       "active": 1
+      },
+      "s10": {
+       "text": "Arrange the tofu, chickpeas, potatoes and vegetables in rows over the lettuce with the drained corn, and spoon over the dressing."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_sloppy_joes",
+   "name": "Sloppy joes with quick slaw",
+   "desc": "Lean beef in a mild tomato sauce loaded with carrot and pepper, in a toasted wholegrain bun with a crunchy yogurt slaw.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "beef_mince",
+     120
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "pepper",
+     60
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "passata",
+     100
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "ketchup",
+     15
+    ],
+    [
+     "mustard",
+     5
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "bread",
+     80
+    ],
+    [
+     "cabbage",
+     80
+    ],
+    [
+     "greek_yogurt",
+     30
+    ],
+    [
+     "vinegar",
+     3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Finely chop the onion and pepper and grate the carrot.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the beef in the oil in a large pan over high heat, breaking it up.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the vegetables and cook until soft.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Stir in the passata, tomato paste, ketchup, mustard, paprika, salt and a splash of water and simmer on low until thick.",
+     "active": 2,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let it cool, then box: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat a portion of the filling in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Shred the cabbage and toss it with the yogurt, vinegar and a pinch of salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Toast the split bun.",
+     "active": 1,
+     "passive": 2,
+     "after": []
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Pile the filling into the bun and serve the slaw on the side.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6",
+      "s7",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Lentil sloppy joes",
+     "replace": {
+      "beef_mince": [
+       [
+        "lentil",
+        45
+       ],
+       [
+        "tvp",
+        20
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        30
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Rinse the lentils and simmer them in plenty of water until just tender, then drain.",
+       "active": 1,
+       "passive": 20
+      },
+      "s3": {
+       "text": "Soften the vegetables in the oil in a large pan.",
+       "active": 7,
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Stir in the lentils, TVP, passata, tomato paste, ketchup, mustard, paprika, salt and a glass of water and simmer on low until thick.",
+       "after": [
+        "s2",
+        "s3"
+       ]
+      },
+      "s7": {
+       "text": "Shred the cabbage and toss it with the soy yogurt, vinegar and a pinch of salt."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_mac_cheese",
+   "name": "Mac & cheese with white beans & broccoli",
+   "desc": "Wholewheat macaroni and broccoli in a light cheddar sauce thickened with cornflour, with white beans for extra protein.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "pasta",
+     65
+    ],
+    [
+     "broccoli_frozen",
+     150
+    ],
+    [
+     "white_bean",
+     80
+    ],
+    [
+     "milk",
+     150
+    ],
+    [
+     "cornflour",
+     8
+    ],
+    [
+     "mustard",
+     3
+    ],
+    [
+     "nutmeg",
+     0.1
+    ],
+    [
+     "cheddar_light",
+     35
+    ],
+    [
+     "cottage",
+     60
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Bring a pan of salted water to the boil.",
+     "active": 1,
+     "passive": 8,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Cook the macaroni, adding the broccoli for the last 4 minutes.",
+     "active": 1,
+     "passive": 9,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Whisk the cornflour, mustard and nutmeg into the cold milk in a small pan, then heat, stirring, until it thickens.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Off the heat, stir in the grated cheddar and the cottage cheese until melted and smooth.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Drain the pasta and broccoli, return them to the pan with the rinsed beans and the sauce and stir over low heat for a minute.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy-based cheese sauce",
+     "replace": {
+      "milk": [
+       [
+        "soy_milk",
+        180
+       ]
+      ],
+      "cheddar_light": [
+       [
+        "nutritional_yeast",
+        15
+       ]
+      ],
+      "cottage": [
+       [
+        "silken_tofu",
+        120
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s4"
+     ],
+     "steps": {
+      "s3": {
+       "text": "Blend the silken tofu, soy milk, nutritional yeast, cornflour, mustard and nutmeg until smooth, then heat in a small pan, stirring, until it thickens.",
+       "active": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_chicken_noodle_soup",
+   "name": "Chicken noodle soup",
+   "desc": "Comforting broth with poached chicken, carrot, celery, leek and peas, with noodles cooked fresh in each bowl.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_breast",
+     130
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "celery",
+     60
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "leek",
+     50
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "stock",
+     4
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "salt",
+     0.3
+    ],
+    [
+     "wheat_noodles",
+     70
+    ],
+    [
+     "peas",
+     60
+    ],
+    [
+     "parsley",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the onion, carrot, celery and leek and crush the garlic.",
+     "active": 12,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soften the vegetables in the oil in a large pot.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the whole chicken breasts, thyme, bay leaf, crumbled stock cubes and a large bowl of water per portion, bring to a simmer and poach on low.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Lift out the chicken, shred it with two forks and return it to the pot.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let the soup cool, then box it: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Bring a portion of soup to the boil in a pan.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Add the noodles and peas and simmer until the noodles are tender.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Serve topped with chopped parsley.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu noodle soup",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        150
+       ],
+       [
+        "white_bean",
+        60
+       ]
+      ],
+      "wheat_noodles": [
+       [
+        "wheat_noodles",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Add the thyme, bay leaf, crumbled stock cubes, drained beans and a large bowl of water per portion and simmer on low.",
+       "passive": 15
+      },
+      "s4": {
+       "text": "Cut the tofu into small cubes and stir it into the soup.",
+       "active": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_split_pea",
+   "name": "Split-pea soup with ham",
+   "desc": "Thick, smoky green split-pea and vegetable soup topped with crisped ham and a swirl of yogurt.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "split_pea",
+     80
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "carrot",
+     70
+    ],
+    [
+     "celery",
+     50
+    ],
+    [
+     "potato",
+     100
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "ham",
+     70
+    ],
+    [
+     "greek_yogurt",
+     60
+    ],
+    [
+     "parsley",
+     3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Chop the onion, carrot, celery, potato and garlic.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soften the vegetables in the oil in a large pot.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the rinsed split peas, bay leaf, thyme, crumbled stock cube and a large bowl of water per portion and simmer on low, partly covered, until the peas collapse.",
+     "active": 2,
+     "passive": 50,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Remove the bay leaf and blend the soup roughly.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let it cool, then box: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat a portion in a pan until bubbling, adding a splash of water if thick.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Dice the ham and crisp it in a dry non-stick pan.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Top the soup with the ham, a swirl of yogurt and the parsley.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6",
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Smoked tofu",
+     "replace": {
+      "ham": [
+       [
+        "smoked_tofu",
+        70
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s7": {
+       "text": "Dice the smoked tofu and crisp it in a dry non-stick pan."
+      },
+      "s8": {
+       "text": "Top the soup with the smoked tofu, a swirl of soy yogurt and the parsley."
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "ham": [
+       [
+        "chicken_breast",
+        90
+       ]
+      ]
+     },
+     "add": [
+      [
+       "oil",
+       2
+      ],
+      [
+       "paprika",
+       0.5
+      ]
+     ],
+     "steps": {
+      "s7": {
+       "text": "Dice the chicken, season it with the paprika and a pinch of salt and sear it in a little oil until cooked through.",
+       "active": 6
+      },
+      "s8": {
+       "text": "Top the soup with the chicken, a swirl of yogurt and the parsley."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_stuffed_sweet_potato",
+   "name": "Stuffed sweet potatoes, black beans & feta",
+   "desc": "Baked sweet potatoes filled with cumin black beans, kale and corn, topped with feta and Greek yogurt.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "sweet_potato",
+     220
+    ],
+    [
+     "black_bean",
+     150
+    ],
+    [
+     "kale",
+     60
+    ],
+    [
+     "corn",
+     40
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "salt",
+     0.6
+    ],
+    [
+     "feta_light",
+     40
+    ],
+    [
+     "greek_yogurt",
+     120
+    ],
+    [
+     "spring_onion",
+     10
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s0",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Scrub the sweet potatoes and prick them all over.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Bake the sweet potatoes until soft right through.",
+     "active": 1,
+     "passive": 45,
+     "equip": "oven:200",
+     "after": [
+      "s0",
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Chop the onion and strip and shred the kale.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Soften the onion in the oil, add the cumin, paprika, kale, drained beans, corn and salt and cook until the kale wilts.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let everything cool, then box the potatoes and the bean filling: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Split a potato, spoon the filling over and microwave until piping hot.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Top with the crumbled feta, yogurt and sliced spring onion.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "No feta (tofu crumble)",
+     "replace": {
+      "feta_light": [
+       [
+        "tofu",
+        100
+       ],
+       [
+        "lemon",
+        5
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s7": {
+       "text": "Crumble the tofu with the lemon juice and a pinch of salt and scatter it over with the soy yogurt and sliced spring onion.",
+       "active": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_burger_bowl",
+   "name": "Burger bowls, corn & tomato",
+   "desc": "A lean beef patty with cheddar over potatoes, lettuce, cherry tomatoes, corn and pickles with a yogurt burger sauce.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "beef_mince",
+     130
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "salt",
+     0.8
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "potato",
+     220
+    ],
+    [
+     "lettuce",
+     60
+    ],
+    [
+     "cherry_tomato",
+     100
+    ],
+    [
+     "corn",
+     80
+    ],
+    [
+     "cornichons",
+     20
+    ],
+    [
+     "onion",
+     15
+    ],
+    [
+     "cheddar_light",
+     20
+    ],
+    [
+     "greek_yogurt",
+     40
+    ],
+    [
+     "ketchup",
+     10
+    ],
+    [
+     "mustard",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Halve the baby potatoes and microwave them covered with a splash of water until tender.",
+     "active": 1,
+     "passive": 8,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Season the mince with the paprika and salt and shape it into two thin patties.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Fry the patties in the oil over high heat, 3 minutes a side, laying the cheddar on top for the last minute.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Tear the lettuce, halve the tomatoes, slice the pickles and onion and drain the corn.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Stir the yogurt, ketchup and mustard into a sauce and build the bowl with the potatoes, salad and patties.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Turkey",
+     "replace": {
+      "beef_mince": [
+       [
+        "turkey_mince",
+        140
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Season the turkey mince with the paprika and salt and shape it into two thin patties."
+      },
+      "s3": {
+       "text": "Fry the patties in the oil over medium-high heat, 4 minutes a side until cooked through, laying the cheddar on top for the last minute.",
+       "active": 7
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Grilled tofu",
+     "replace": {
+      "beef_mince": [
+       [
+        "tofu",
+        200
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        50
+       ]
+      ],
+      "potato": [
+       [
+        "potato",
+        170
+       ]
+      ]
+     },
+     "remove": [
+      "cheddar_light"
+     ],
+     "add": [
+      [
+       "black_bean",
+       60
+      ],
+      [
+       "nutritional_yeast",
+       4
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Cut the tofu into thick slabs, pat dry and season with the paprika, salt and nutritional yeast."
+      },
+      "s3": {
+       "text": "Grill the tofu slabs in the oil in a hot griddle pan, 3 minutes a side, until charred."
+      },
+      "s4": {
+       "text": "Tear the lettuce, halve the tomatoes, slice the pickles and onion and drain the corn and beans."
+      },
+      "s5": {
+       "text": "Stir the soy yogurt, ketchup and mustard into a sauce and build the bowl with the potatoes, salad, beans and tofu."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_fish_tacos",
+   "name": "Fish tacos, pico de gallo",
+   "desc": "Lightly spiced pan-seared white fish in corn tortillas with mild pico de gallo, cabbage, avocado and lime yogurt, black beans on the side.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "white_fish",
+     160
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "salt",
+     0.8
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "corn_tortilla",
+     75
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "coriander_fresh",
+     5
+    ],
+    [
+     "lime",
+     15
+    ],
+    [
+     "cabbage",
+     60
+    ],
+    [
+     "greek_yogurt",
+     50
+    ],
+    [
+     "avocado",
+     30
+    ],
+    [
+     "black_bean",
+     80
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Pat the fish dry and season it with the paprika, cumin and half the salt.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Dice the tomato and onion, chop the coriander and mix with half the lime juice and a pinch of salt for a mild pico de gallo.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Shred the cabbage and stir the rest of the lime juice into the yogurt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Pan-sear the fish in the oil, 2 to 3 minutes a side, then flake it.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Warm the tortillas and the rinsed beans in the microwave.",
+     "active": 1,
+     "passive": 1,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Fill the tortillas with cabbage, fish, pico de gallo, sliced avocado and lime yogurt; beans on the side.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "white_fish": [
+       [
+        "chicken_breast",
+        140
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Slice the chicken into thin strips and season it with the paprika, cumin and half the salt."
+      },
+      "s4": {
+       "text": "Sear the chicken strips in the oil over high heat until cooked through."
+      },
+      "s6": {
+       "text": "Fill the tortillas with cabbage, chicken, pico de gallo, sliced avocado and lime yogurt; beans on the side."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "white_fish": [
+       [
+        "tofu",
+        160
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Pat the tofu dry, cut it into fingers and season with the paprika, cumin and half the salt."
+      },
+      "s3": {
+       "text": "Shred the cabbage and stir the rest of the lime juice into the soy yogurt."
+      },
+      "s4": {
+       "text": "Pan-fry the tofu in the oil until golden on all sides."
+      },
+      "s6": {
+       "text": "Fill the tortillas with cabbage, tofu, pico de gallo, sliced avocado and lime yogurt; beans on the side."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "us_cajun_salmon",
+   "name": "Cajun salmon, corn & greens",
+   "desc": "Salmon with a mild Cajun-paprika crust, baby potatoes, sautéed kale and corn, and a lime yogurt sauce.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "cook_servings": 1,
+   "flags": [],
+   "diet_specific": "pescatarian",
+   "ingredients": [
+    [
+     "salmon",
+     140
+    ],
+    [
+     "cajun",
+     1.5
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "salt",
+     0.8
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "potato",
+     200
+    ],
+    [
+     "kale",
+     100
+    ],
+    [
+     "corn",
+     80
+    ],
+    [
+     "greek_yogurt",
+     60
+    ],
+    [
+     "lime",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Halve the baby potatoes and microwave them covered with a splash of water until tender.",
+     "active": 1,
+     "passive": 8,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Rub the salmon with the Cajun spice, paprika and half the salt and sear it skin-side down in half the oil, 4 minutes, then 3 minutes on the other side.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Sauté the shredded kale and drained corn in the rest of the oil with the rest of the salt until the kale wilts.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Stir the lime juice into the yogurt and plate everything together.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    }
+   ],
+   "variants": [],
+   "note": "Cajun kept mild by default (small amount, paprika-led) so it fits a dinner slot."
+  },
+  {
+   "id": "us_turkey_meatloaf",
+   "name": "Turkey meatloaf + green beans",
+   "desc": "Lean turkey meatloaf with grated carrot and oats under a ketchup-mustard glaze, with mashed potatoes and green beans.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "omnivore",
+   "ingredients": [
+    [
+     "turkey_mince",
+     150
+    ],
+    [
+     "oats",
+     20
+    ],
+    [
+     "egg",
+     25
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "carrot",
+     40
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "ketchup",
+     15
+    ],
+    [
+     "mustard",
+     3
+    ],
+    [
+     "potato",
+     200
+    ],
+    [
+     "milk",
+     40
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "green_beans",
+     150
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s0",
+     "phase": "batch",
+     "text": "Preheat the oven to 180 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:180",
+     "after": []
+    },
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Finely chop the onion and grate the carrot.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Mix the turkey, oats, egg, onion, carrot, thyme, paprika and most of the salt and shape into a loaf on a lined tray.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brush the loaf with the ketchup mixed with the mustard and bake until cooked through (75 °C in the centre).",
+     "active": 1,
+     "passive": 50,
+     "equip": "oven:180",
+     "after": [
+      "s0",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Peel and cube the potatoes and boil them in salted water until tender.",
+     "active": 6,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Drain the potatoes and mash them with the warm milk, the oil and the rest of the salt.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let the meatloaf rest and cool, then slice it and box with the mash: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat the meatloaf and mash in the microwave until piping hot.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Steam the green beans in a covered bowl in the microwave with a splash of water until just tender.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Plate the meatloaf with the mash and green beans.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7",
+      "s8"
+     ]
+    }
+   ],
+   "variants": []
+  }
+ ]
+}

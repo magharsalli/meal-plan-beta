@@ -1,0 +1,3839 @@
+{
+ "cuisine": "italian",
+ "name": "Italian",
+ "new_ingredients": {
+  "nutritional_yeast": {
+   "name": "Nutritional yeast flakes",
+   "aisle": "pantry",
+   "kcal": 380,
+   "p": 50,
+   "c": 30,
+   "f": 5,
+   "fib": 20,
+   "flags": [],
+   "gf_alt": null
+  }
+ },
+ "recipes": [
+  {
+   "id": "it_tofu_ricotta_toast",
+   "name": "Tofu-ricotta toast with cherry tomatoes & basil",
+   "desc": "Wholegrain toast spread with lemony whipped tofu 'ricotta', topped with cherry tomatoes and basil.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "bread",
+     70
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "cherry_tomato",
+     100
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "basil",
+     3
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "black_pepper",
+     0.2
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Toast the bread.",
+     "active": 1,
+     "passive": 3,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Mash the tofu with the lemon juice, salt and pepper until creamy.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Halve the cherry tomatoes and tear the basil.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Spread the tofu ricotta on the toast, top with the tomatoes and basil and finish with the oil.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Ricotta & egg",
+     "replace": {
+      "tofu": [
+       [
+        "ricotta",
+        60
+       ],
+       [
+        "egg",
+        100
+       ]
+      ]
+     },
+     "remove": [
+      "oil",
+      "lemon"
+     ],
+     "steps": {
+      "s2": {
+       "text": "Soft-boil the eggs for 6 minutes, cool them in cold water and peel.",
+       "active": 2,
+       "passive": 8,
+       "equip": "hob"
+      },
+      "s4": {
+       "text": "Spread the ricotta on the toast, top with the tomatoes, sliced eggs, basil, salt and pepper."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_tiramisu_oats",
+   "name": "Tiramisù overnight oats",
+   "desc": "Oats soaked in coffee, layered with vanilla-style fromage blanc and dusted with cocoa.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "oats",
+     50
+    ],
+    [
+     "coffee",
+     60
+    ],
+    [
+     "milk",
+     50
+    ],
+    [
+     "fromage_blanc",
+     200
+    ],
+    [
+     "flax",
+     10
+    ],
+    [
+     "dates",
+     10
+    ],
+    [
+     "cocoa",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Brew the coffee and let it cool.",
+     "active": 1,
+     "passive": 15,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Finely chop the dates and stir them into the fromage blanc.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Mix the oats and flax with the coffee and milk in jars, spoon the fromage blanc on top and dust with cocoa. Close and refrigerate overnight; they keep 3 days.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Take a jar from the fridge and eat cold.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        200
+       ],
+       [
+        "silken_tofu",
+        100
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        50
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Blend the silken tofu with the soy yogurt until smooth, then stir in the finely chopped dates.",
+       "active": 5
+      },
+      "s3": {
+       "text": "Mix the oats and flax with the coffee and soy milk in jars, spoon the yogurt cream on top and dust with cocoa. Close and refrigerate overnight; they keep 3 days."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_rosemary_chickpeas",
+   "name": "Rosemary roasted chickpeas",
+   "desc": "Crunchy oven-roasted chickpeas with rosemary, garlic powder and a pinch of salt.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chickpea",
+     130
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "rosemary",
+     0.5
+    ],
+    [
+     "garlic",
+     1
+    ],
+    [
+     "salt",
+     0.4
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Drain, rinse and pat the chickpeas very dry with a tea towel.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Toss with the oil, chopped rosemary, crushed garlic and salt and spread on a lined tray.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Roast until crisp, shaking the tray halfway.",
+     "active": 1,
+     "passive": 30,
+     "equip": "oven:200",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool on the tray, then store in an open jar for 4 days.",
+     "active": 2,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Take a portion of chickpeas.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "it_ricotta_berries",
+   "name": "Ricotta, berries & toasted almonds",
+   "desc": "Creamy ricotta with thawed berries and a few toasted almonds.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "ricotta",
+     80
+    ],
+    [
+     "berries_frozen",
+     100
+    ],
+    [
+     "almonds",
+     8
+    ],
+    [
+     "cinnamon",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Thaw the berries in the microwave for a minute.",
+     "active": 0,
+     "passive": 1,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Toast the almonds in a dry pan until fragrant, then roughly chop.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Spoon the ricotta into a bowl, top with the berries, almonds and cinnamon.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "ricotta": [
+       [
+        "soy_yogurt",
+        170
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Spoon the soy yogurt into a bowl, top with the berries, almonds and cinnamon."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_tagliatelle_bolognese",
+   "name": "Wholewheat tagliatelle bolognese",
+   "desc": "Slow-simmered lean beef ragù with carrot, celery and a splash of milk, over wholewheat tagliatelle.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "beef_mince",
+     140
+    ],
+    [
+     "pasta",
+     80
+    ],
+    [
+     "passata",
+     150
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "celery",
+     40
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "milk",
+     30
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "nutmeg",
+     0.1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Finely chop the onion, carrot, celery and garlic.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the mince in a large pan over high heat, breaking it up, until no longer pink, then set aside.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "In the same pan, soften the chopped vegetables in the oil until sweet and golden.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Return the meat, add the passata, milk, bay leaf, nutmeg and salt, half-cover and simmer on low, stirring now and then.",
+     "active": 2,
+     "passive": 45,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Bring a large pot of salted water to the boil.",
+     "active": 0,
+     "passive": 12,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Cook the tagliatelle until just al dente, drain and toss with a spoon of sauce so it does not stick.",
+     "active": 2,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s4"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide the pasta and ragù between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Lentil ragù",
+     "replace": {
+      "beef_mince": [
+       [
+        "lentil",
+        35
+       ],
+       [
+        "tvp",
+        25
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        30
+       ]
+      ]
+     },
+     "add": [
+      [
+       "passata",
+       50
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Cover the soy mince with boiling water and leave to soak, then squeeze dry.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s4": {
+       "text": "Add the rinsed lentils, soy mince, passata, soy milk, bay leaf, nutmeg, salt and a glass of water, half-cover and simmer on low until the lentils are tender, stirring now and then.",
+       "passive": 35
+      }
+     }
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Lentil ragù with parmesan",
+     "replace": {
+      "beef_mince": [
+       [
+        "lentil",
+        30
+       ],
+       [
+        "tvp",
+        20
+       ]
+      ]
+     },
+     "add": [
+      [
+       "passata",
+       50
+      ],
+      [
+       "grana",
+       10
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Cover the soy mince with boiling water and leave to soak, then squeeze dry.",
+       "active": 2,
+       "passive": 10,
+       "equip": null
+      },
+      "s4": {
+       "text": "Add the rinsed lentils, soy mince, passata, milk, bay leaf, nutmeg, salt and a glass of water, half-cover and simmer on low until the lentils are tender, stirring now and then.",
+       "passive": 35
+      },
+      "s8": {
+       "text": "Reheat a box in the microwave until piping hot, stirring halfway, then grate the parmesan over."
+      }
+     }
+    },
+    {
+     "id": "pork",
+     "type": "pork",
+     "label": "Half pork mince",
+     "replace": {
+      "beef_mince": [
+       [
+        "beef_mince",
+        70
+       ],
+       [
+        "pork_mince",
+        65
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Brown the beef and pork mince in a large pan over high heat, breaking it up, until no longer pink, then set aside."
+      }
+     }
+    },
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With red wine",
+     "add": [
+      [
+       "red_wine",
+       30
+      ]
+     ],
+     "steps": {
+      "s3": {
+       "text": "In the same pan, soften the chopped vegetables in the oil until sweet and golden, then return the meat, pour in the wine and let it bubble away.",
+       "active": 9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_lasagne",
+   "name": "Lasagne alla bolognese",
+   "desc": "Layers of wholewheat lasagne, lean beef ragù and a light milk béchamel with a parmesan crust.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "pasta",
+     60
+    ],
+    [
+     "beef_mince",
+     125
+    ],
+    [
+     "passata",
+     170
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "celery",
+     30
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "milk",
+     130
+    ],
+    [
+     "flour",
+     8
+    ],
+    [
+     "grana",
+     8
+    ],
+    [
+     "nutmeg",
+     0.1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Finely chop the onion, carrot, celery and garlic.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Brown the mince in a large pan over high heat, breaking it up, then set aside.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "In the same pan, soften the chopped vegetables in the oil until golden.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Return the meat, add the passata and half the salt and simmer on low until thick.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Whisk the flour into the cold milk, then stir over medium heat until it thickens into a béchamel; season with nutmeg and the rest of the salt.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Preheat the oven to 180 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:180",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "In a baking dish, layer ragù, lasagne sheets and béchamel three times, finishing with béchamel and the parmesan.",
+     "active": 8,
+     "passive": 0,
+     "after": [
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Cover with foil and bake, uncovering for the last 10 minutes until golden.",
+     "active": 1,
+     "passive": 40,
+     "equip": "oven:180",
+     "after": [
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "batch",
+     "text": "Let rest and cool, then cut into portions and box: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 30,
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Reheat a portion in the microwave, covered, until piping hot in the middle.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s9"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu ricotta & spinach",
+     "replace": {
+      "beef_mince": [
+       [
+        "tofu",
+        140
+       ],
+       [
+        "spinach_frozen",
+        150
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        130
+       ]
+      ],
+      "grana": [
+       [
+        "nutritional_yeast",
+        8
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Thaw the spinach in the microwave and squeeze dry, then mash it with the tofu, half the yeast flakes and a pinch of salt into a tofu ricotta.",
+       "active": 8,
+       "passive": 0,
+       "equip": null
+      },
+      "s3": {
+       "text": "Soften the chopped vegetables in the oil until golden.",
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Add the passata and half the salt and simmer on low into a thick sauce.",
+       "passive": 20
+      },
+      "s5": {
+       "text": "Whisk the flour into the cold soy milk, then stir over medium heat until it thickens into a béchamel; season with nutmeg and the rest of the salt."
+      },
+      "s7": {
+       "text": "In a baking dish, layer tomato sauce, lasagne sheets, tofu ricotta and béchamel three times, finishing with béchamel and the rest of the yeast flakes.",
+       "after": [
+        "s2",
+        "s4",
+        "s5"
+       ]
+      }
+     }
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Ricotta & spinach",
+     "replace": {
+      "beef_mince": [
+       [
+        "ricotta",
+        50
+       ],
+       [
+        "cottage",
+        100
+       ],
+       [
+        "spinach_frozen",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Thaw the spinach in the microwave and squeeze dry, then mix it with the ricotta, cottage cheese and a pinch of salt.",
+       "active": 6,
+       "passive": 0,
+       "equip": null
+      },
+      "s3": {
+       "text": "Soften the chopped vegetables in the oil until golden.",
+       "after": [
+        "s1"
+       ]
+      },
+      "s4": {
+       "text": "Add the passata and half the salt and simmer on low into a thick sauce.",
+       "passive": 20
+      },
+      "s7": {
+       "text": "In a baking dish, layer tomato sauce, lasagne sheets, ricotta-spinach filling and béchamel three times, finishing with béchamel and the parmesan.",
+       "after": [
+        "s2",
+        "s4",
+        "s5"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_cacciatore",
+   "name": "Chicken cacciatore with farro",
+   "desc": "Chicken braised with peppers, mushrooms, tomato, olives and rosemary, over farro.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chicken_thigh",
+     170
+    ],
+    [
+     "farro",
+     65
+    ],
+    [
+     "tomato_pulp",
+     150
+    ],
+    [
+     "pepper",
+     100
+    ],
+    [
+     "mushroom",
+     80
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "olives",
+     15
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "rosemary",
+     0.5
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Slice the onion, peppers and mushrooms and crush the garlic.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the chicken pieces in half the oil in a large casserole over high heat, 3 minutes a side, then set aside.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "In the same pan, soften the onion, peppers, mushrooms and garlic in the rest of the oil.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the tomatoes, olives, rosemary and salt, put the chicken back, cover and simmer on low until the chicken is tender.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide the stew and farro between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "tofu",
+        160
+       ],
+       [
+        "white_bean",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Cut the tofu into cubes and brown them in half the oil over high heat, then set aside."
+      },
+      "s5": {
+       "text": "Add the tomatoes, beans, olives, rosemary and salt, put the tofu back and simmer on low for the flavours to blend.",
+       "passive": 15
+      }
+     }
+    },
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With white wine",
+     "add": [
+      [
+       "white_wine",
+       30
+      ]
+     ],
+     "steps": {
+      "s4": {
+       "text": "In the same pan, soften the onion, peppers, mushrooms and garlic in the rest of the oil, then pour in the wine and let it bubble for a minute.",
+       "active": 8
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_ribollita",
+   "name": "Ribollita (Tuscan bean & cavolo nero soup)",
+   "desc": "Thick Tuscan winter soup of white beans, cavolo nero, carrot and leek, poured over toasted bread with parmesan; fromage blanc with cinnamon for dessert. Mild.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "white_bean",
+     220
+    ],
+    [
+     "kale",
+     100
+    ],
+    [
+     "cabbage",
+     60
+    ],
+    [
+     "carrot",
+     70
+    ],
+    [
+     "leek",
+     50
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "celery",
+     30
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "rosemary",
+     0.3
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "bread",
+     25
+    ],
+    [
+     "grana",
+     12
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "cinnamon",
+     0.3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the onion, carrot and celery, slice the leek and garlic, strip and shred the cavolo nero and cabbage.",
+     "active": 12,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soften the onion, carrot, celery, leek and garlic in the oil in a large pot.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Stir in the tomato paste and rosemary, add the cavolo nero, cabbage, drained beans, stock cube and water to cover generously, and simmer on low.",
+     "active": 3,
+     "passive": 35,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Crush some of the beans against the side of the pot to thicken the soup.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat a box of soup until it bubbles.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Toast the bread.",
+     "active": 1,
+     "passive": 2,
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Tear the toast into a bowl, pour the hot soup over and top with the grated parmesan.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Dessert: fromage blanc with cinnamon.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Without parmesan",
+     "replace": {
+      "grana": [
+       [
+        "nutritional_yeast",
+        6
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        170
+       ]
+      ]
+     },
+     "add": [
+      [
+       "white_bean",
+       40
+      ]
+     ],
+     "steps": {
+      "s8": {
+       "text": "Tear the toast into a bowl, pour the hot soup over and sprinkle with the yeast flakes."
+      },
+      "s9": {
+       "text": "Dessert: soy yogurt with cinnamon."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_sausage_cavolo_nero",
+   "name": "Sausage, cavolo nero & cannellini",
+   "desc": "Tuscan pan of sliced pork sausage, cannellini beans and cavolo nero with garlic, rosemary and fennel seed.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "rich"
+   ],
+   "ingredients": [
+    [
+     "pork_sausage",
+     80
+    ],
+    [
+     "white_bean",
+     230
+    ],
+    [
+     "kale",
+     150
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "oil",
+     2
+    ],
+    [
+     "rosemary",
+     0.3
+    ],
+    [
+     "fennel_seeds",
+     0.5
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "stock",
+     2
+    ],
+    [
+     "lemon",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Slice the onion, dice the carrot, slice the garlic and strip and shred the cavolo nero.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Slice the sausages and brown them in the oil in a large pan over high heat, then set aside.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "In the same pan, soften the onion, carrot and garlic with the rosemary and fennel seeds.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Stir in the tomato paste, add the drained beans, cavolo nero, stock cube, the sausage and a glass of water, cover and simmer on low until the greens are tender.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, add a squeeze of lemon and divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken sausage",
+     "replace": {
+      "pork_sausage": [
+       [
+        "chicken_sausage",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Slice the chicken sausages and brown them in the oil in a large pan over high heat, then set aside."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Smoked tofu 'sausage'",
+     "replace": {
+      "pork_sausage": [
+       [
+        "smoked_tofu",
+        110
+       ]
+      ]
+     },
+     "add": [
+      [
+       "fennel_seeds",
+       0.5
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Cut the smoked tofu into thick slices and brown them in the oil with half the fennel seeds over high heat, then set aside."
+      },
+      "s4": {
+       "text": "Stir in the tomato paste, add the drained beans, cavolo nero, stock cube and a glass of water, cover and simmer on low until the greens are tender, then fold the tofu back in.",
+       "passive": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_polenta_sausage_mushroom",
+   "name": "Polenta with sausage & mushroom ragù",
+   "desc": "Soft parmesan polenta set in a tray, topped with a sausage, mushroom and borlotti tomato ragù.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "rich"
+   ],
+   "ingredients": [
+    [
+     "polenta",
+     55
+    ],
+    [
+     "milk",
+     120
+    ],
+    [
+     "grana",
+     10
+    ],
+    [
+     "pork_sausage",
+     65
+    ],
+    [
+     "borlotti",
+     80
+    ],
+    [
+     "mushroom",
+     200
+    ],
+    [
+     "passata",
+     120
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     2
+    ],
+    [
+     "rosemary",
+     0.3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Slice the mushrooms and finely chop the onion and garlic.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Skin the sausages, crumble and brown them in the oil in a large pan over high heat.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the onion, garlic, mushrooms and rosemary and cook until the mushrooms release their water and colour.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the passata, drained borlotti and half the salt and simmer on low until thick.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Bring the milk, an equal volume of water and the rest of the salt to the boil.",
+     "active": 0,
+     "passive": 8,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Whisk in the polenta in a thin stream and cook, stirring, until thick.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Stir the parmesan into the polenta and spread it into a lined tray to set.",
+     "active": 2,
+     "passive": 20,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let the ragù cool, then box it with squares of polenta: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s4",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave, covered, until piping hot.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken sausage",
+     "replace": {
+      "pork_sausage": [
+       [
+        "chicken_sausage",
+        85
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Skin the chicken sausages, crumble and brown them in the oil in a large pan over high heat."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Borlotti beans",
+     "replace": {
+      "pork_sausage": [
+       [
+        "borlotti",
+        150
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        120
+       ]
+      ],
+      "grana": [
+       [
+        "nutritional_yeast",
+        8
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s2"
+     ],
+     "steps": {
+      "s3": {
+       "text": "Cook the onion, garlic, mushrooms and rosemary in the oil in a large pan over high heat until the mushrooms release their water and colour."
+      },
+      "s5": {
+       "text": "Bring the soy milk, an equal volume of water and the rest of the salt to the boil."
+      },
+      "s7": {
+       "text": "Stir the yeast flakes into the polenta and spread it into a lined tray to set."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_caprese_pasta_salad",
+   "name": "Caprese pasta salad with chickpeas",
+   "desc": "Wholewheat fusilli with chickpeas, cherry tomatoes, rocket, basil and light mozzarella.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "pasta",
+     70
+    ],
+    [
+     "chickpea",
+     120
+    ],
+    [
+     "mozzarella_light",
+     80
+    ],
+    [
+     "cherry_tomato",
+     150
+    ],
+    [
+     "rocket",
+     30
+    ],
+    [
+     "basil",
+     5
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "vinegar",
+     5
+    ],
+    [
+     "salt",
+     0.8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Bring a large pot of salted water to the boil.",
+     "active": 0,
+     "passive": 12,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cook the pasta until al dente, drain and rinse under cold water.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Halve the cherry tomatoes and drain and rinse the chickpeas.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Whisk the oil, vinegar and salt, toss with the pasta, chickpeas and tomatoes and divide between boxes for the fridge.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Top a box with the rocket, torn mozzarella and basil and toss.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "mozzarella_light": [
+       [
+        "tofu",
+        120
+       ]
+      ]
+     },
+     "add": [
+      [
+       "oregano",
+       0.3
+      ]
+     ],
+     "steps": {
+      "s3": {
+       "text": "Halve the cherry tomatoes, drain and rinse the chickpeas, and cube the tofu.",
+       "active": 8
+      },
+      "s4": {
+       "text": "Whisk the oil, vinegar, oregano and salt, toss with the pasta, chickpeas, tomatoes and tofu and divide between boxes for the fridge."
+      },
+      "s5": {
+       "text": "Top a box with the rocket and basil and toss."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Tuna",
+     "replace": {
+      "mozzarella_light": [
+       [
+        "tuna",
+        90
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Top a box with the rocket, flaked tuna and basil and toss."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_panzanella",
+   "name": "Panzanella with white beans & tuna",
+   "desc": "Tuscan bread salad of toasted wholegrain bread, tomatoes, cucumber, red onion, white beans and tuna.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "bread",
+     70
+    ],
+    [
+     "tuna",
+     100
+    ],
+    [
+     "white_bean",
+     150
+    ],
+    [
+     "tomato",
+     200
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "onion",
+     20
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "basil",
+     5
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "vinegar",
+     10
+    ],
+    [
+     "salt",
+     0.8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the bread into cubes and spread on a tray.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Toast the bread until crisp, then let cool and store in a dry tin.",
+     "active": 1,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Chop the tomatoes and cucumber, thinly slice the red onion, and drain the beans and capers.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Dress the vegetables, beans and capers with the oil, vinegar and salt and divide between boxes with the drained tuna on top, for the fridge.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Toss a box with a portion of toasted bread and torn basil; let it soak for a few minutes.",
+     "active": 2,
+     "passive": 5,
+     "after": [
+      "s3",
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "tuna": [
+       [
+        "tofu",
+        140
+       ]
+      ],
+      "bread": [
+       [
+        "bread",
+        55
+       ]
+      ]
+     },
+     "add": [
+      [
+       "oregano",
+       0.3
+      ]
+     ],
+     "steps": {
+      "s5": {
+       "text": "Dress the vegetables, beans and capers with the oil, vinegar, oregano and salt, fold in the cubed tofu and divide between boxes for the fridge."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_peperoni_ripieni",
+   "name": "Peperoni ripieni (stuffed peppers)",
+   "desc": "Pepper halves stuffed with lean beef, brown rice, courgette and tomato, baked under a parmesan crust.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "pepper",
+     250
+    ],
+    [
+     "beef_mince",
+     120
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "courgette",
+     100
+    ],
+    [
+     "passata",
+     120
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "grana",
+     10
+    ],
+    [
+     "oregano",
+     0.3
+    ],
+    [
+     "basil",
+     3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Simmer the rice in plenty of salted water until just tender, then drain and spread out to cool.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Preheat the oven to 190 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:190",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Halve and seed the peppers; finely chop the onion, garlic and courgette.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Brown the mince with the onion, garlic and courgette in the oil over high heat.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Stir in half the passata, the oregano and salt and simmer on low until thick.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Mix the filling with the rice and basil, pack it into the peppers in a baking dish, pour the rest of the passata around and top with the parmesan.",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Cover with foil and bake until the peppers are soft, uncovering for the last 10 minutes.",
+     "active": 1,
+     "passive": 40,
+     "equip": "oven:190",
+     "after": [
+      "s2",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, then box: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 25,
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat in the microwave until piping hot, or eat at room temperature.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        45
+       ],
+       [
+        "white_bean",
+        90
+       ]
+      ],
+      "grana": [
+       [
+        "nutritional_yeast",
+        5
+       ]
+      ]
+     },
+     "add": [
+      [
+       "passata",
+       60
+      ]
+     ],
+     "steps": {
+      "s3": {
+       "text": "Halve and seed the peppers; finely chop the onion, garlic and courgette; soak the soy mince in boiling water, then squeeze dry.",
+       "active": 12
+      },
+      "s4": {
+       "text": "Fry the soaked soy mince with the onion, garlic and courgette in the oil over high heat until it browns."
+      },
+      "s5": {
+       "text": "Stir in half the passata, the drained beans, the oregano and salt and simmer on low until thick."
+      },
+      "s6": {
+       "text": "Mix the filling with the rice and basil, pack it into the peppers in a baking dish, pour the rest of the passata around and sprinkle with the yeast flakes."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_pasta_e_ceci",
+   "name": "Pasta e ceci (chickpea pasta soup)",
+   "desc": "Creamy Roman chickpea and rosemary soup with small wholewheat pasta, spinach and parmesan. Mild.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chickpea",
+     250
+    ],
+    [
+     "pasta",
+     45
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "carrot",
+     50
+    ],
+    [
+     "celery",
+     30
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "tomato_paste",
+     8
+    ],
+    [
+     "rosemary",
+     0.3
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "baby_spinach",
+     60
+    ],
+    [
+     "grana",
+     15
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Finely chop the onion, carrot, celery and garlic.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soften them in the oil with the rosemary in a large pot.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the tomato paste, drained chickpeas, stock cube and water to cover, and simmer on low.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Blend a third of the soup and stir it back in for a creamy base.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Bring a box of soup to a simmer in a small pan with a splash of water.",
+     "active": 1,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Add the pasta and simmer, stirring now and then, until al dente.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Stir in the spinach until wilted and serve topped with the grated parmesan.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Without parmesan",
+     "replace": {
+      "grana": [
+       [
+        "nutritional_yeast",
+        10
+       ]
+      ]
+     },
+     "steps": {
+      "s8": {
+       "text": "Stir in the spinach until wilted and serve sprinkled with the yeast flakes."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_minestrone",
+   "name": "Minestrone with cannellini & pesto",
+   "desc": "Vegetable and cannellini soup with small pasta, finished with a spoon of basil pesto and parmesan. Mild.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "white_bean",
+     260
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "celery",
+     40
+    ],
+    [
+     "courgette",
+     100
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "green_beans",
+     60
+    ],
+    [
+     "peas",
+     60
+    ],
+    [
+     "tomato_paste",
+     8
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "pasta",
+     30
+    ],
+    [
+     "pesto",
+     12
+    ],
+    [
+     "grana",
+     10
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the onion, carrot, celery and courgette and cut the green beans into short lengths.",
+     "active": 12,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soften the onion, carrot and celery in the oil in a large pot.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the tomato paste, courgette, green beans, peas, drained beans, stock cube and water to cover, and simmer on low until the vegetables are tender.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Bring a box of soup to a simmer in a small pan with a splash of water.",
+     "active": 1,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Add the pasta and simmer until al dente.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Serve with the pesto swirled in and the parmesan on top.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Vegan pesto",
+     "replace": {
+      "pesto": [
+       [
+        "vegan_pesto",
+        12
+       ]
+      ],
+      "grana": [
+       [
+        "nutritional_yeast",
+        8
+       ]
+      ]
+     },
+     "steps": {
+      "s7": {
+       "text": "Serve with the vegan pesto swirled in and the yeast flakes on top."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_puttanesca",
+   "name": "Spaghetti puttanesca with white beans",
+   "desc": "Wholewheat spaghetti in a quick tomato sauce with olives, capers, anchovies, tuna and white beans; no chilli.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "pasta",
+     75
+    ],
+    [
+     "tuna",
+     80
+    ],
+    [
+     "anchovy",
+     6
+    ],
+    [
+     "white_bean",
+     100
+    ],
+    [
+     "passata",
+     150
+    ],
+    [
+     "olives",
+     15
+    ],
+    [
+     "capers",
+     8
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Bring a pot of salted water to the boil.",
+     "active": 0,
+     "passive": 10,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Slice the garlic and olives, chop the parsley and drain the beans and capers.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Warm the oil with the garlic and anchovies until they melt, then add the passata, olives, capers and beans and simmer on low.",
+     "active": 3,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Cook the spaghetti until al dente.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Flake the tuna into the sauce, drain the spaghetti and toss it in the pan with a splash of cooking water and the parsley.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Capers & olives only",
+     "replace": {
+      "tuna": [
+       [
+        "white_bean",
+        150
+       ]
+      ],
+      "anchovy": [
+       [
+        "nutritional_yeast",
+        8
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Warm the oil with the garlic until fragrant, then add the passata, olives, capers and beans and simmer on low."
+      },
+      "s5": {
+       "text": "Drain the spaghetti and toss it in the pan with a splash of cooking water, the yeast flakes and the parsley."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_mushroom_farrotto",
+   "name": "Mushroom farro-otto with egg",
+   "desc": "Pre-cooked farro finished like a risotto with mushrooms, thyme and parmesan, topped with two eggs.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "farro",
+     65
+    ],
+    [
+     "mushroom",
+     250
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "grana",
+     15
+    ],
+    [
+     "egg",
+     110
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "parsley",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Spread the farro out to cool, then box it: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 15,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Slice the mushrooms and finely chop the onion and garlic.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Sauté the mushrooms, onion and garlic with the thyme in the oil over high heat until golden.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Add the farro and the stock dissolved in a little hot water and let it bubble until creamy.",
+     "active": 1,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s4",
+      "s2"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Poach or fry the eggs in a small pan.",
+     "active": 2,
+     "passive": 3,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Stir the parmesan and parsley into the farro and serve with the eggs on top.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5",
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        150
+       ]
+      ],
+      "grana": [
+       [
+        "nutritional_yeast",
+        8
+       ]
+      ]
+     },
+     "steps": {
+      "s6": {
+       "text": "Cube the tofu and brown it in a small non-stick pan over high heat, turning once.",
+       "active": 3,
+       "passive": 4
+      },
+      "s7": {
+       "text": "Stir the yeast flakes and parsley into the farro and serve with the tofu on top."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "egg": [
+       [
+        "prawns",
+        150
+       ]
+      ]
+     },
+     "add": [
+      [
+       "oil",
+       1
+      ]
+     ],
+     "steps": {
+      "s6": {
+       "text": "Sear the prawns in a hot pan with the extra oil until pink.",
+       "active": 3,
+       "passive": 1
+      },
+      "s7": {
+       "text": "Stir the parmesan and parsley into the farro and serve with the prawns on top."
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "egg": [
+       [
+        "chicken_breast",
+        130
+       ]
+      ]
+     },
+     "add": [
+      [
+       "oil",
+       1
+      ]
+     ],
+     "steps": {
+      "s6": {
+       "text": "Slice the chicken thinly and sear it in a hot pan with the extra oil until cooked through.",
+       "active": 3,
+       "passive": 3
+      },
+      "s7": {
+       "text": "Stir the parmesan and parsley into the farro and serve with the chicken on top."
+      }
+     }
+    },
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With white wine",
+     "add": [
+      [
+       "white_wine",
+       30
+      ]
+     ],
+     "steps": {
+      "s5": {
+       "text": "Add the farro, pour in the wine and let it bubble away, then add the stock dissolved in a little hot water and cook until creamy.",
+       "passive": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_pumpkin_gnocchi",
+   "name": "Pumpkin & sage gnocchi with white beans",
+   "desc": "Pan-crisped gnocchi with roasted squash, white beans, cavolo nero, sage and parmesan; skyr with cinnamon for dessert. Mild.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "gnocchi",
+     120
+    ],
+    [
+     "butternut",
+     200
+    ],
+    [
+     "white_bean",
+     180
+    ],
+    [
+     "kale",
+     80
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "sage",
+     1
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "grana",
+     15
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "skyr",
+     120
+    ],
+    [
+     "cinnamon",
+     0.3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Peel the squash and cut it into small cubes; toss with half the oil and the salt on a lined tray.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Roast the squash until soft and caramelised at the edges.",
+     "active": 1,
+     "passive": 30,
+     "equip": "oven:200",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Let cool, then box: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 15,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Strip and shred the cavolo nero, slice the garlic and drain the beans.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Crisp the gnocchi in the rest of the oil with the sage leaves in a non-stick pan over medium-high heat.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Add the garlic, cavolo nero, beans, squash and a splash of water, cover and cook until the greens wilt and everything is hot.",
+     "active": 2,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s6",
+      "s4"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Serve topped with the grated parmesan. Dessert: skyr with cinnamon.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Without parmesan",
+     "replace": {
+      "grana": [
+       [
+        "nutritional_yeast",
+        8
+       ]
+      ],
+      "skyr": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "add": [
+      [
+       "white_bean",
+       60
+      ]
+     ],
+     "steps": {
+      "s8": {
+       "text": "Serve sprinkled with the yeast flakes. Dessert: soy yogurt with cinnamon."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_cod_fennel_orange",
+   "name": "Baked cod with fennel & orange",
+   "desc": "Cod roasted on a bed of fennel, potato and white beans with orange slices, olives and thyme.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "cod",
+     180
+    ],
+    [
+     "fennel",
+     200
+    ],
+    [
+     "potato",
+     150
+    ],
+    [
+     "white_bean",
+     100
+    ],
+    [
+     "orange",
+     100
+    ],
+    [
+     "olives",
+     10
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "salt",
+     0.6
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Preheat the oven to 210 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:210",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Thinly slice the fennel and potato, toss with most of the oil, the thyme and half the salt in a baking dish.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Roast the vegetables until starting to soften.",
+     "active": 1,
+     "passive": 20,
+     "equip": "oven:210",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Slice the orange; stir the drained beans and olives into the dish, lay the cod on top with the orange slices, the rest of the oil and salt.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Bake until the cod flakes easily.",
+     "active": 1,
+     "passive": 12,
+     "equip": "oven:210",
+     "after": [
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "cod": [
+       [
+        "tofu",
+        170
+       ]
+      ]
+     },
+     "remove": [
+      "olives"
+     ],
+     "add": [
+      [
+       "white_bean",
+       30
+      ]
+     ],
+     "steps": {
+      "s4": {
+       "text": "Slice the orange and the tofu; stir the drained beans into the dish, lay the tofu on top with the orange slices, the rest of the oil and salt."
+      },
+      "s5": {
+       "text": "Bake until the tofu is golden at the edges.",
+       "passive": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_courgette_farro_prawns",
+   "name": "Courgette-lemon farro with prawns",
+   "desc": "Pre-cooked farro tossed with garlicky courgettes, peas, lemon zest, mint and seared prawns.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "farro",
+     75
+    ],
+    [
+     "prawns",
+     150
+    ],
+    [
+     "courgette",
+     250
+    ],
+    [
+     "peas",
+     80
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "salt",
+     0.6
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Spread the farro out to cool, then box it: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 15,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Dice the courgette, slice the garlic, zest and juice the lemon.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Sear the prawns in half the oil over high heat until pink, then set aside.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "In the same pan, sauté the courgette, garlic and peas in the rest of the oil until just tender.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Add the farro, lemon zest and juice, salt and torn mint, toss until hot and top with the prawns.",
+     "active": 2,
+     "passive": 1,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpeas",
+     "replace": {
+      "prawns": [
+       [
+        "chickpea",
+        190
+       ],
+       [
+        "nutritional_yeast",
+        8
+       ]
+      ],
+      "farro": [
+       [
+        "farro",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Drain the chickpeas, pat dry and crisp them in half the oil over high heat, then set aside.",
+       "active": 5
+      },
+      "s6": {
+       "text": "Add the farro, lemon zest and juice, salt, yeast flakes and torn mint, toss until hot and top with the chickpeas."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_farro_salad_tofu",
+   "name": "Farro salad with grilled vegetables & tofu",
+   "desc": "Farro with roasted aubergine, courgette and pepper, cherry tomatoes, rocket, basil and seared tofu.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "farro",
+     60
+    ],
+    [
+     "tofu",
+     180
+    ],
+    [
+     "aubergine",
+     100
+    ],
+    [
+     "courgette",
+     100
+    ],
+    [
+     "pepper",
+     100
+    ],
+    [
+     "cherry_tomato",
+     80
+    ],
+    [
+     "rocket",
+     30
+    ],
+    [
+     "basil",
+     3
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "vinegar",
+     5
+    ],
+    [
+     "oregano",
+     0.3
+    ],
+    [
+     "salt",
+     0.8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Preheat the oven to 220 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:220",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Cut the aubergine, courgette and pepper into chunks and toss with half the oil, the oregano and half the salt on lined trays.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Roast the vegetables until charred at the edges, turning once.",
+     "active": 1,
+     "passive": 30,
+     "equip": "oven:220",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let the farro and vegetables cool, dress with the vinegar and box together for the fridge.",
+     "active": 4,
+     "passive": 15,
+     "after": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Cube the tofu and sear it in the rest of the oil with the rest of the salt over high heat until golden.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Halve the cherry tomatoes and toss with a box of farro and vegetables, the rocket and basil; top with the tofu.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5",
+      "s6"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns",
+     "replace": {
+      "tofu": [
+       [
+        "prawns",
+        180
+       ]
+      ]
+     },
+     "add": [
+      [
+       "farro",
+       10
+      ]
+     ],
+     "steps": {
+      "s6": {
+       "text": "Sear the prawns in the rest of the oil with the rest of the salt over high heat until pink.",
+       "active": 4
+      },
+      "s7": {
+       "text": "Halve the cherry tomatoes and toss with a box of farro and vegetables, the rocket and basil; top with the prawns."
+      }
+     }
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Mozzarella",
+     "replace": {
+      "tofu": [
+       [
+        "mozzarella_light",
+        110
+       ],
+       [
+        "white_bean",
+        80
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s6"
+     ],
+     "steps": {
+      "s7": {
+       "text": "Halve the cherry tomatoes and toss with a box of farro and vegetables, the drained beans, rocket and basil; top with torn mozzarella and the rest of the oil and salt."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "it_acqua_pazza",
+   "name": "Sea bream all'acqua pazza",
+   "desc": "Sea bream fillets gently poached in a light broth of cherry tomatoes, garlic and parsley, with potatoes and green beans.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "diet_specific": "pescatarian",
+   "ingredients": [
+    [
+     "sea_bream",
+     180
+    ],
+    [
+     "cherry_tomato",
+     200
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "parsley",
+     8
+    ],
+    [
+     "capers",
+     5
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "potato",
+     220
+    ],
+    [
+     "green_beans",
+     150
+    ],
+    [
+     "salt",
+     0.6
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Cut the potatoes into chunks and simmer them in salted water, adding the trimmed green beans for the last 6 minutes, then drain.",
+     "active": 3,
+     "passive": 18,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Halve the cherry tomatoes, slice the garlic and chop the parsley.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Warm the oil with the garlic in a wide pan, add the tomatoes, capers, half the parsley and a glass of water and bring to a simmer.",
+     "active": 2,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Season the fish, lay it in the broth skin side up, cover and poach on low until just cooked.",
+     "active": 1,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Serve the fish and broth with the potatoes and beans and the rest of the parsley.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s4"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "it_chicken_piccata",
+   "name": "Chicken piccata with green beans",
+   "desc": "Thin chicken escalopes in a lemon, caper and parsley pan sauce, with green beans and boiled potatoes.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [
+    "acidic"
+   ],
+   "diet_specific": "omnivore",
+   "ingredients": [
+    [
+     "chicken_breast",
+     170
+    ],
+    [
+     "flour",
+     8
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "butter",
+     4
+    ],
+    [
+     "lemon",
+     30
+    ],
+    [
+     "capers",
+     8
+    ],
+    [
+     "stock",
+     1
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "green_beans",
+     200
+    ],
+    [
+     "potato",
+     200
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Cut the potatoes into chunks and simmer them in salted water, adding the trimmed green beans for the last 6 minutes, then drain.",
+     "active": 3,
+     "passive": 18,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Slice the chicken breast horizontally into thin escalopes, season and dust with the flour.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Fry the escalopes in the oil over medium-high heat until golden and cooked through, 2 to 3 minutes a side, then set aside.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Add the stock dissolved in a little hot water, the lemon juice and capers to the pan, bubble for a minute, then swirl in the butter and parsley and return the chicken.",
+     "active": 2,
+     "passive": 1,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Serve the chicken and sauce with the potatoes and green beans.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With white wine",
+     "add": [
+      [
+       "white_wine",
+       40
+      ]
+     ],
+     "steps": {
+      "s4": {
+       "text": "Pour the wine into the pan and let it reduce by half, then add the stock dissolved in a little hot water, the lemon juice and capers, bubble for a minute, swirl in the butter and parsley and return the chicken.",
+       "active": 3
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

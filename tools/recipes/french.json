@@ -1,0 +1,4411 @@
+{
+ "cuisine": "french",
+ "name": "French",
+ "new_ingredients": {
+  "chives": {
+   "name": "Chives, fresh",
+   "aisle": "produce",
+   "kcal": 30,
+   "p": 3.3,
+   "c": 1.9,
+   "f": 0.7,
+   "fib": 2.5,
+   "flags": [],
+   "gf_alt": null
+  }
+ },
+ "recipes": [
+  {
+   "id": "fr_tartine_fromage_blanc",
+   "name": "Tartine with herbed fromage blanc & radish",
+   "desc": "Toasted wholegrain bread spread with fromage blanc whipped with chives and parsley, topped with crisp radish and pumpkin seeds.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "bread",
+     80
+    ],
+    [
+     "fromage_blanc",
+     200
+    ],
+    [
+     "radish",
+     60
+    ],
+    [
+     "chives",
+     3
+    ],
+    [
+     "parsley",
+     3
+    ],
+    [
+     "pepitas",
+     10
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Finely chop the chives and parsley and slice the radishes thinly.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Season the fromage blanc with the herbs, salt and pepper and beat until smooth.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Toast the bread until crisp.",
+     "active": 1,
+     "passive": 3,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Spread the herbed fromage blanc thickly on the toast, top with the radish slices and scatter over the pumpkin seeds.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Herbed tofu spread",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "tofu",
+        130
+       ],
+       [
+        "soy_yogurt",
+        40
+       ]
+      ]
+     },
+     "add": [
+      [
+       "lemon",
+       5
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Blend the tofu with the soy yogurt, herbs, lemon juice, salt and pepper until smooth and spreadable.",
+       "active": 3
+      },
+      "s4": {
+       "text": "Spread the herbed tofu thickly on the toast, top with the radish slices and scatter over the pumpkin seeds."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_omelette_fines_herbes",
+   "name": "Fines-herbes omelette",
+   "desc": "A soft three-egg omelette with chives and parsley, cherry tomatoes on the side and a bowl of fromage blanc with apple.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "egg",
+     150
+    ],
+    [
+     "butter",
+     3
+    ],
+    [
+     "chives",
+     4
+    ],
+    [
+     "parsley",
+     4
+    ],
+    [
+     "cherry_tomato",
+     100
+    ],
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "apple",
+     120
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Finely chop the chives and parsley.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Beat the eggs with the herbs, salt and pepper until just combined.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Melt the butter in a non-stick pan over medium heat, pour in the eggs and stir gently until they begin to set, then leave until just soft in the centre and fold in three.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Halve the cherry tomatoes and dice the apple into the fromage blanc.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Slide the omelette onto a plate with the tomatoes and serve the fromage blanc and apple on the side.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpea-batter omelette",
+     "replace": {
+      "egg": [
+       [
+        "chickpea_flour",
+        50
+       ],
+       [
+        "tofu",
+        80
+       ]
+      ],
+      "butter": [
+       [
+        "oil",
+        4
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        125
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Whisk the chickpea flour with water to a smooth pouring batter, then stir in the crumbled tofu, herbs, salt and pepper.",
+       "active": 3
+      },
+      "s3": {
+       "text": "Heat the oil in a non-stick pan over medium heat, spread in the batter, cover and cook until set underneath, then fold and cook a little longer.",
+       "active": 3,
+       "passive": 5
+      },
+      "s4": {
+       "text": "Halve the cherry tomatoes and dice the apple into the soy yogurt."
+      },
+      "s5": {
+       "text": "Slide the omelette onto a plate with the tomatoes and serve the soy yogurt and apple on the side."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_fromage_blanc_fruit",
+   "name": "Fromage blanc & fruit",
+   "desc": "A bowl of fromage blanc with diced pear, cinnamon and a few walnuts.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "fromage_blanc",
+     200
+    ],
+    [
+     "pear",
+     100
+    ],
+    [
+     "walnut",
+     8
+    ],
+    [
+     "cinnamon",
+     0.3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Dice the pear.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Spoon the fromage blanc into a bowl, top with the pear and cinnamon and crumble over the walnuts.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt & fruit",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        250
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Spoon the soy yogurt into a bowl, top with the pear and cinnamon and crumble over the walnuts."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_crudites_cervelle",
+   "name": "Crudités with cervelle de canut",
+   "desc": "Lyon's herby fromage blanc dip with shallot and chives, with carrot, cucumber and radish sticks.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "fromage_blanc",
+     150
+    ],
+    [
+     "shallot",
+     10
+    ],
+    [
+     "chives",
+     3
+    ],
+    [
+     "parsley",
+     3
+    ],
+    [
+     "vinegar",
+     3
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "radish",
+     50
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "salt",
+     0.3
+    ],
+    [
+     "black_pepper",
+     0.1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Finely chop the shallot, chives and parsley.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Beat the fromage blanc with the shallot, herbs, vinegar, oil, salt and pepper, then spoon into small pots.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Cut the carrots and cucumber into sticks and halve the radishes.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Box the crudités with a damp paper towel and keep the dip pots alongside in the fridge.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Take a pot of dip and a box of crudités and dip away.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "White-bean herb dip",
+     "replace": {
+      "fromage_blanc": [
+       [
+        "white_bean",
+        120
+       ]
+      ]
+     },
+     "add": [
+      [
+       "lemon",
+       5
+      ]
+     ],
+     "steps": {
+      "s2": {
+       "text": "Blend the drained beans with the shallot, herbs, vinegar, oil, lemon juice, salt and a splash of water until smooth, then spoon into small pots.",
+       "active": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_lentilles_morteau",
+   "name": "Lentilles du Puy salad with Morteau sausage",
+   "desc": "Warm Puy lentils in a mustard vinaigrette with carrot, celery, shallot and parsley, topped with slices of smoked Morteau sausage.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "lentil",
+     95
+    ],
+    [
+     "morteau",
+     55
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "celery",
+     50
+    ],
+    [
+     "shallot",
+     20
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "mustard",
+     8
+    ],
+    [
+     "vinegar",
+     8
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "lettuce",
+     50
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the lentils, cover with plenty of cold unsalted water, add the bay leaf and thyme and simmer until tender but holding their shape.",
+     "active": 2,
+     "passive": 22,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Finely dice the carrots and celery and finely chop the shallot and parsley.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Poach the sausage in barely simmering water.",
+     "active": 1,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Whisk the mustard, vinegar, oil and salt into a dressing in a large bowl.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Drain the lentils and toss them warm with the dressing, carrot, celery, shallot and parsley.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Slice the sausage into rounds.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide everything between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Let a box sit out a few minutes (or warm it briefly in the microwave) and serve on a bed of lettuce.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Smoked tofu",
+     "replace": {
+      "morteau": [
+       [
+        "smoked_tofu",
+        90
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Cut the smoked tofu into small cubes.",
+       "active": 3,
+       "passive": 0,
+       "equip": null
+      }
+     },
+     "remove_steps": [
+      "s6"
+     ]
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Hard-boiled eggs",
+     "replace": {
+      "morteau": [
+       [
+        "egg",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Boil the eggs for 9 minutes, then cool them in cold water.",
+       "active": 1,
+       "passive": 12
+      },
+      "s6": {
+       "text": "Peel and quarter the eggs."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Smoked mackerel",
+     "replace": {
+      "morteau": [
+       [
+        "smoked_mackerel",
+        50
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s3",
+      "s6"
+     ],
+     "steps": {
+      "s8": {
+       "text": "Let a box sit out a few minutes, serve on a bed of lettuce and flake the smoked mackerel over the top."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_hachis_parmentier",
+   "name": "Hachis parmentier with cauliflower-potato mash",
+   "desc": "Lean beef mince with carrot, peas and thyme under a light cauliflower-potato mash, baked with a little emmental.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "beef_mince",
+     130
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "peas",
+     60
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "stock",
+     2.5
+    ],
+    [
+     "potato",
+     200
+    ],
+    [
+     "cauliflower_frozen",
+     150
+    ],
+    [
+     "milk",
+     40
+    ],
+    [
+     "emmental",
+     12
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "nutmeg",
+     0.1
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Peel the potatoes and cut them into chunks.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Boil the potatoes and cauliflower in salted water until very tender.",
+     "active": 1,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Chop the onion and finely dice the carrots.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Brown the beef in the oil over high heat, breaking it up, then add the onion and carrot and cook until soft.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Stir in the tomato paste, crumbled stock cube, thyme, peas and a splash of water and simmer until thick.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Drain the vegetables well and mash with the warm milk, nutmeg, salt and pepper.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Spread the filling in a baking dish, cover with the mash, sprinkle with the grated emmental and bake until golden.",
+     "active": 3,
+     "passive": 20,
+     "equip": "oven:200",
+     "after": [
+      "s5",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "batch",
+     "text": "Let cool, then cut into portions and box: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Reheat a portion in the microwave until piping hot.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s9"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Lentil parmentier",
+     "replace": {
+      "beef_mince": [
+       [
+        "lentil",
+        60
+       ],
+       [
+        "tvp",
+        20
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        40
+       ]
+      ]
+     },
+     "remove": [
+      "emmental"
+     ],
+     "steps": {
+      "s4": {
+       "text": "Soften the onion and carrot in the oil.",
+       "active": 6
+      },
+      "s5": {
+       "text": "Add the rinsed lentils, the TVP, tomato paste, crumbled stock cube, thyme and water to cover, simmer until the lentils are tender and the mix is thick, then stir in the peas.",
+       "active": 2,
+       "passive": 25
+      },
+      "s6": {
+       "text": "Drain the vegetables well and mash with the warm soy milk, nutmeg, salt and pepper."
+      },
+      "s8": {
+       "text": "Spread the filling in a baking dish, cover with the mash, rough up the top with a fork and bake until golden."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_blanquette",
+   "name": "Light blanquette de veau",
+   "desc": "Veal gently poached with carrots and onion, in a light lemony mushroom sauce finished with a spoon of cream, with brown rice.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "veal_stew",
+     150
+    ],
+    [
+     "carrot",
+     100
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "mushroom",
+     80
+    ],
+    [
+     "stock",
+     2.5
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "butter",
+     4
+    ],
+    [
+     "flour",
+     8
+    ],
+    [
+     "cream_light",
+     30
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "parsley",
+     3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Cut the veal into large cubes, cover with cold water, bring to the boil and skim off the foam.",
+     "active": 3,
+     "passive": 8,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the carrots into thick rounds and quarter the onion.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the carrots, onion, bay leaf, thyme and crumbled stock cube, cover and simmer on low until the veal is tender.",
+     "active": 2,
+     "passive": 75,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Slice the mushrooms and chop the parsley.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of water until tender, then drain and spread on a tray to cool quickly.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Lift out the meat and vegetables with a slotted spoon, then simmer the mushrooms in the broth until just tender.",
+     "active": 3,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Melt the butter in a saucepan, stir in the flour for a minute, then whisk in enough hot broth for a smooth sauce and simmer, stirring, until it coats a spoon.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Off the heat, stir in the light cream, lemon juice and parsley, then fold back the meat, mushrooms and vegetables.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "batch",
+     "text": "Let cool, then box the blanquette and rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s5",
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s9"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken blanquette",
+     "replace": {
+      "veal_stew": [
+       [
+        "chicken_thigh",
+        160
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Cut the chicken thighs into large pieces, cover with cold water, bring to the boil and skim off the foam."
+      },
+      "s3": {
+       "text": "Add the carrots, onion, bay leaf, thyme and crumbled stock cube, cover and simmer on low until the chicken is tender.",
+       "passive": 35
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu & mushroom blanquette",
+     "replace": {
+      "veal_stew": [
+       [
+        "tofu",
+        150
+       ],
+       [
+        "white_bean",
+        80
+       ]
+      ],
+      "butter": [
+       [
+        "oil",
+        4
+       ]
+      ],
+      "cream_light": [
+       [
+        "soy_milk",
+        60
+       ]
+      ]
+     },
+     "add": [
+      [
+       "mushroom",
+       60
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Cut the tofu into large cubes.",
+       "active": 3,
+       "passive": 0,
+       "equip": null
+      },
+      "s3": {
+       "text": "Put the carrots, onion, bay leaf, thyme and crumbled stock cube in a pot with water to cover and simmer until the carrots are tender, adding the tofu and drained beans for the last 10 minutes.",
+       "passive": 25
+      },
+      "s6": {
+       "text": "Lift out the tofu, beans and vegetables with a slotted spoon, then simmer the mushrooms in the broth until just tender."
+      },
+      "s7": {
+       "text": "Heat the oil in a saucepan, stir in the flour for a minute, then whisk in enough hot broth for a smooth sauce and simmer, stirring, until it coats a spoon."
+      },
+      "s8": {
+       "text": "Off the heat, stir in the soy milk, lemon juice and parsley, then fold back the tofu, beans, mushrooms and vegetables."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_boeuf_bourguignon",
+   "name": "Bœuf bourguignon",
+   "desc": "Lean beef braised slowly with mushrooms, carrots, onions and thyme in a rich dark sauce, with boiled potatoes.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "beef_stew",
+     150
+    ],
+    [
+     "turkey_bacon",
+     15
+    ],
+    [
+     "mushroom",
+     100
+    ],
+    [
+     "carrot",
+     100
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "flour",
+     6
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "vinegar",
+     5
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "potato",
+     200
+    ],
+    [
+     "parsley",
+     3
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Pat the beef dry, cut it into large cubes and dice the turkey bacon.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the carrots into thick rounds, chop the onion, crush the garlic and quarter the mushrooms.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the beef in batches in two-thirds of the oil in a casserole over high heat, then set aside.",
+     "active": 10,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "In the same pot, fry the turkey bacon, onion and carrots in the rest of the oil until golden, then stir in the garlic, tomato paste and flour for a minute.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Return the beef, add the crumbled stock cube, the vinegar, thyme, bay leaf and hot water to just cover, then cover and simmer on low until the beef is very tender.",
+     "active": 2,
+     "passive": 120,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Brown the mushrooms in a dry, very hot frying pan.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Stir the mushrooms into the stew and simmer uncovered until the sauce coats a spoon.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Peel the potatoes and cut them into chunks.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s9",
+     "phase": "batch",
+     "text": "Boil the potatoes in salted water until just tender, then drain.",
+     "active": 1,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "batch",
+     "text": "Let cool, sprinkle with chopped parsley, then box the stew with the potatoes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s7",
+      "s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s10"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With red wine",
+     "add": [
+      [
+       "red_wine",
+       80
+      ]
+     ],
+     "remove": [
+      "vinegar"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Return the beef, pour in the wine and let it bubble for 2 minutes, then add the crumbled stock cube, thyme, bay leaf and hot water to just cover, cover and simmer on low until the beef is very tender.",
+       "active": 3
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Mushroom & tempeh bourguignon",
+     "replace": {
+      "beef_stew": [
+       [
+        "tempeh",
+        120
+       ]
+      ],
+      "turkey_bacon": [
+       [
+        "smoked_tofu",
+        30
+       ]
+      ]
+     },
+     "add": [
+      [
+       "mushroom",
+       100
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Cut the tempeh into large cubes and dice the smoked tofu.",
+       "active": 4
+      },
+      "s3": {
+       "text": "Brown the tempeh in two-thirds of the oil in a casserole over high heat, then set aside.",
+       "active": 8
+      },
+      "s4": {
+       "text": "In the same pot, fry the smoked tofu, onion and carrots in the rest of the oil until golden, then stir in the garlic, tomato paste and flour for a minute."
+      },
+      "s5": {
+       "text": "Return the tempeh, add the crumbled stock cube, the vinegar, thyme, bay leaf and hot water to just cover, then cover and simmer on low for the flavours to blend.",
+       "passive": 25
+      }
+     }
+    }
+   ],
+   "note": "Default has no wine (stock + a little vinegar); the alcohol variant swaps the vinegar for red wine. GF via rice flour."
+  },
+  {
+   "id": "fr_cassoulet",
+   "name": "Light cassoulet",
+   "desc": "White beans baked slowly with chicken, a little Toulouse sausage, carrot, garlic and thyme under a crisp breadcrumb crust.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_thigh",
+     90
+    ],
+    [
+     "pork_sausage",
+     40
+    ],
+    [
+     "white_bean",
+     200
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "passata",
+     60
+    ],
+    [
+     "stock",
+     2.5
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "bread",
+     15
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Cut the chicken thighs into chunks and the sausage into thick slices.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Chop the onion, dice the carrot and crush the garlic.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the chicken and sausage in the oil in an ovenproof casserole over high heat, then set aside.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Soften the onion, carrot and garlic in the same pot.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the drained beans, passata, thyme, bay leaf, crumbled stock cube and water to just cover, return the meat and bring to a simmer.",
+     "active": 3,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Preheat the oven to 170 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:170",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Bake uncovered until a crust forms, pushing it down into the beans halfway.",
+     "active": 1,
+     "passive": 60,
+     "equip": "oven:170",
+     "after": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Blitz the bread into crumbs.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s9",
+     "phase": "batch",
+     "text": "Scatter the breadcrumbs over the cassoulet and bake until golden.",
+     "active": 1,
+     "passive": 15,
+     "equip": "oven:170",
+     "after": [
+      "s7",
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s9"
+     ]
+    },
+    {
+     "id": "s11",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s10"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken & duck cassoulet",
+     "replace": {
+      "pork_sausage": [
+       [
+        "duck_breast",
+        60
+       ]
+      ]
+     },
+     "add": [
+      [
+       "white_bean",
+       30
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Remove the skin from the duck, then cut the duck and chicken thighs into chunks."
+      },
+      "s3": {
+       "text": "Brown the chicken and duck in the oil in an ovenproof casserole over high heat, then set aside."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Smoked tofu & veggie sausage",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "smoked_tofu",
+        80
+       ]
+      ],
+      "pork_sausage": [
+       [
+        "veg_sausage",
+        50
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Cut the smoked tofu into cubes and the veggie sausages into thick slices.",
+       "active": 4
+      },
+      "s3": {
+       "text": "Brown the tofu and veggie sausage in the oil in an ovenproof casserole, then set aside.",
+       "active": 6
+      },
+      "s5": {
+       "text": "Add the drained beans, passata, thyme, bay leaf, crumbled stock cube and water to just cover, return the tofu and sausage and bring to a simmer."
+      },
+      "s7": {
+       "passive": 40
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_garbure",
+   "name": "Garbure (bean & cabbage soup)",
+   "desc": "Gascon farmhouse soup of cabbage, white beans, potato and root vegetables with duck and ham.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "duck_breast",
+     70
+    ],
+    [
+     "ham",
+     50
+    ],
+    [
+     "white_bean",
+     150
+    ],
+    [
+     "cabbage",
+     150
+    ],
+    [
+     "potato",
+     120
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "leek",
+     80
+    ],
+    [
+     "turnip",
+     60
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the onion, carrots, turnip and potatoes, crush the garlic and shred the cabbage.",
+     "active": 15,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Remove the skin from the duck and cut the duck and ham into bite-size pieces.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Brown the duck in the oil in a large pot over high heat.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the onion, leek and garlic and soften.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the carrots, turnip, potatoes, cabbage, ham, thyme, bay leaf, crumbled stock cube and water to cover, then cover and simmer on low until the vegetables are tender.",
+     "active": 2,
+     "passive": 40,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Stir in the drained beans and simmer a little longer until thick.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a bowl in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken garbure",
+     "replace": {
+      "duck_breast": [
+       [
+        "chicken_thigh",
+        120
+       ]
+      ]
+     },
+     "remove": [
+      "ham"
+     ],
+     "steps": {
+      "s2": {
+       "text": "Cut the chicken thighs into bite-size pieces."
+      },
+      "s3": {
+       "text": "Brown the chicken in the oil in a large pot over high heat."
+      },
+      "s5": {
+       "text": "Add the carrots, turnip, potatoes, cabbage, thyme, bay leaf, crumbled stock cube and water to cover, then cover and simmer on low until the vegetables are tender."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Smoked tofu garbure",
+     "replace": {
+      "duck_breast": [
+       [
+        "white_bean",
+        80
+       ]
+      ],
+      "ham": [
+       [
+        "smoked_tofu",
+        80
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the smoked tofu into cubes.",
+       "active": 3
+      },
+      "s3": {
+       "text": "Brown the smoked tofu in the oil in a large pot, then set it aside."
+      },
+      "s5": {
+       "text": "Add the carrots, turnip, potatoes, cabbage, thyme, bay leaf, crumbled stock cube and water to cover, then cover and simmer on low until the vegetables are tender."
+      },
+      "s6": {
+       "text": "Stir in the drained beans and the smoked tofu and simmer a little longer until thick."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_salade_nicoise",
+   "name": "Salade niçoise",
+   "desc": "Tuna, egg, new potatoes, green beans, tomato, pepper, olives and anchovies on lettuce with a mustard vinaigrette.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "tuna",
+     100
+    ],
+    [
+     "egg",
+     50
+    ],
+    [
+     "potato",
+     200
+    ],
+    [
+     "green_beans",
+     100
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "pepper",
+     50
+    ],
+    [
+     "olives",
+     15
+    ],
+    [
+     "anchovy",
+     5
+    ],
+    [
+     "lettuce",
+     50
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "vinegar",
+     5
+    ],
+    [
+     "mustard",
+     5
+    ],
+    [
+     "basil",
+     2
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Scrub and halve the potatoes and boil them in salted water until tender, then drain.",
+     "active": 3,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Trim the green beans.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Cook the green beans in boiling salted water until just tender, then cool under cold water.",
+     "active": 2,
+     "passive": 6,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Boil the eggs for 9 minutes, then cool them in cold water.",
+     "active": 1,
+     "passive": 12,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Peel and quarter the eggs.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Slice the cucumber and pepper, and shake the oil, vinegar, mustard and salt into a dressing in a small jar.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let the potatoes cool, then box the potatoes, beans, eggs and sliced vegetables with the dressing apart: fridge for up to 4 days (this salad does not freeze).",
+     "active": 4,
+     "passive": 15,
+     "after": [
+      "s1",
+      "s3",
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Cut the tomato into wedges and arrange everything on the lettuce with the drained tuna, olives and anchovies; dress and tear over the basil.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpeas & tofu",
+     "replace": {
+      "tuna": [
+       [
+        "chickpea",
+        120
+       ]
+      ],
+      "egg": [
+       [
+        "tofu",
+        140
+       ]
+      ],
+      "anchovy": [
+       [
+        "capers",
+        5
+       ]
+      ],
+      "potato": [
+       [
+        "potato",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Cut the tofu into cubes and brown them in a dry non-stick pan over high heat.",
+       "active": 6,
+       "passive": 0
+      },
+      "s5": {
+       "text": "Rinse and drain the chickpeas.",
+       "active": 2,
+       "after": []
+      },
+      "s7": {
+       "text": "Let the potatoes cool, then box the potatoes, beans, tofu, chickpeas and sliced vegetables with the dressing apart: fridge for up to 4 days (this salad does not freeze)."
+      },
+      "s8": {
+       "text": "Cut the tomato into wedges and arrange everything on the lettuce with the olives and capers; dress and tear over the basil."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_ratatouille_beans_quinoa",
+   "name": "Ratatouille, white beans & quinoa",
+   "desc": "Slow-stewed Provençal courgette, aubergine, pepper and tomato with herbs, white beans and tofu, served with quinoa. Mild.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "courgette",
+     150
+    ],
+    [
+     "aubergine",
+     150
+    ],
+    [
+     "pepper",
+     100
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "herbes_provence",
+     0.5
+    ],
+    [
+     "white_bean",
+     150
+    ],
+    [
+     "tofu",
+     100
+    ],
+    [
+     "quinoa",
+     45
+    ],
+    [
+     "basil",
+     3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the aubergine, courgettes, peppers, onion and tomatoes and slice the garlic.",
+     "active": 15,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soften the onion and peppers in the oil in a large pot.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the aubergine and courgette and cook, stirring, until they start to colour.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the tomatoes, garlic, herbes de Provence and salt, cover and simmer on low.",
+     "active": 1,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Uncover, simmer until thick, then stir in the drained beans.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Rinse the quinoa and simmer it until tender, then drain and spread out to cool quickly.",
+     "active": 2,
+     "passive": 15,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Cut the tofu into cubes.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, then box the ratatouille with the tofu cubes on top and the quinoa alongside: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s5",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot and tear over the basil.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "With baked eggs",
+     "replace": {
+      "tofu": [
+       [
+        "egg",
+        100
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s7"
+     ],
+     "steps": {
+      "s8": {
+       "text": "Let cool, then box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest."
+      },
+      "s9": {
+       "text": "Tip the ratatouille into a microwave dish, heat until hot, make two hollows and crack in the eggs, then cover and microwave in short bursts until the whites are set; tear over the basil.",
+       "active": 2,
+       "passive": 5
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "With cod",
+     "replace": {
+      "tofu": [
+       [
+        "cod",
+        150
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s7"
+     ],
+     "steps": {
+      "s8": {
+       "text": "Let cool, then box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest."
+      },
+      "s9": {
+       "text": "Tip the ratatouille into a microwave dish, lay the cod on top, season, cover and microwave until the fish flakes; tear over the basil.",
+       "active": 2,
+       "passive": 5
+      }
+     }
+    }
+   ],
+   "note": "Keeps the spirit of the site favourite w_ratatouille (tofu cubes reheated in the ratatouille); bulgur -> quinoa + white beans per the approved list."
+  },
+  {
+   "id": "fr_pan_bagnat",
+   "name": "Pan bagnat",
+   "desc": "Niçoise sandwich: a wholegrain roll soaked with olive-oil dressing and filled with tuna, egg, tomato, pepper, onion, olives and basil.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "bread",
+     100
+    ],
+    [
+     "tuna",
+     100
+    ],
+    [
+     "egg",
+     50
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "pepper",
+     50
+    ],
+    [
+     "onion",
+     15
+    ],
+    [
+     "olives",
+     10
+    ],
+    [
+     "lettuce",
+     30
+    ],
+    [
+     "radish",
+     30
+    ],
+    [
+     "basil",
+     2
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "vinegar",
+     3
+    ],
+    [
+     "salt",
+     0.3
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Boil the eggs for 9 minutes, then cool them in cold water.",
+     "active": 1,
+     "passive": 12,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Peel and slice the eggs.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Thinly slice the pepper, onion and radishes and halve the olives.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Shake the oil, vinegar and salt into a dressing in a small jar.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Box the eggs and sliced vegetables with the dressing apart: fridge for up to 4 days (do not freeze).",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Split the roll, sprinkle both halves with dressing, then layer lettuce, sliced tomato, the vegetables, drained tuna, egg and basil; close and press firmly.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpea 'tuna'",
+     "replace": {
+      "tuna": [
+       [
+        "chickpea",
+        120
+       ],
+       [
+        "mustard",
+        5
+       ],
+       [
+        "capers",
+        5
+       ]
+      ],
+      "egg": [
+       [
+        "smoked_tofu",
+        90
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Rinse and drain the chickpeas, then mash them roughly with the mustard, capers and a pinch of salt.",
+       "active": 4,
+       "passive": 0,
+       "equip": null
+      },
+      "s2": {
+       "text": "Slice the smoked tofu.",
+       "active": 2,
+       "after": []
+      },
+      "s5": {
+       "text": "Box the chickpea 'tuna', tofu and sliced vegetables with the dressing apart: fridge for up to 4 days (do not freeze)."
+      },
+      "s6": {
+       "text": "Split the roll, sprinkle both halves with dressing, then layer lettuce, sliced tomato, the vegetables, chickpea 'tuna', smoked tofu and basil; close and press firmly."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_flan_legumes",
+   "name": "Crustless vegetable flan",
+   "desc": "A light quiche without pastry: eggs, milk and fromage blanc baked with leek, courgette and spinach, with potatoes and a green salad.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "egg",
+     125
+    ],
+    [
+     "milk",
+     100
+    ],
+    [
+     "fromage_blanc",
+     100
+    ],
+    [
+     "leek",
+     100
+    ],
+    [
+     "spinach_frozen",
+     100
+    ],
+    [
+     "courgette",
+     100
+    ],
+    [
+     "emmental",
+     15
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "potato",
+     150
+    ],
+    [
+     "lettuce",
+     60
+    ],
+    [
+     "mustard",
+     3
+    ],
+    [
+     "vinegar",
+     3
+    ],
+    [
+     "nutmeg",
+     0.1
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the courgette.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Thaw the spinach in the microwave, then squeeze it dry.",
+     "active": 2,
+     "passive": 4,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the leek and courgette in half the oil until tender.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Preheat the oven to 180 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:180",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Whisk the eggs with the milk, fromage blanc, nutmeg, salt and pepper.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Stir in the vegetables and half the grated emmental, pour into a lightly oiled dish, top with the rest of the cheese and bake until set and golden.",
+     "active": 3,
+     "passive": 35,
+     "equip": "oven:180",
+     "after": [
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Scrub the potatoes and boil them in salted water until tender, then drain.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, cut the flan into portions and box with the potatoes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a portion of flan with the potatoes in the microwave until hot.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Whisk the mustard, vinegar, rest of the oil and a pinch of salt and toss with the lettuce.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu flan",
+     "replace": {
+      "egg": [
+       [
+        "silken_tofu",
+        200
+       ],
+       [
+        "chickpea_flour",
+        30
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        100
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "tofu",
+        80
+       ]
+      ]
+     },
+     "remove": [
+      "emmental"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Blend the silken tofu, firm tofu, chickpea flour, soy milk, nutmeg, salt and pepper until smooth.",
+       "active": 4
+      },
+      "s6": {
+       "text": "Stir in the vegetables, pour into a lightly oiled dish and bake until set and golden.",
+       "passive": 40
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "With chicken",
+     "replace": {
+      "egg": [
+       [
+        "egg",
+        100
+       ]
+      ],
+      "potato": [
+       [
+        "potato",
+        120
+       ]
+      ]
+     },
+     "add": [
+      [
+       "chicken_breast",
+       80
+      ]
+     ],
+     "steps": {
+      "s1": {
+       "text": "Dice the courgette and cut the chicken into small cubes.",
+       "active": 7
+      },
+      "s3": {
+       "text": "Brown the chicken in half the oil, then add the leek and courgette and soften until tender.",
+       "active": 10
+      },
+      "s6": {
+       "text": "Stir in the chicken, vegetables and half the grated emmental, pour into a lightly oiled dish, top with the rest of the cheese and bake until set and golden."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_soupe_pistou",
+   "name": "Soupe au pistou with white beans",
+   "desc": "Provençal vegetable and bean soup with small pasta, finished with a basil, garlic and parmesan pistou.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "white_bean",
+     150
+    ],
+    [
+     "borlotti",
+     100
+    ],
+    [
+     "green_beans",
+     80
+    ],
+    [
+     "courgette",
+     100
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "potato",
+     60
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "leek",
+     50
+    ],
+    [
+     "pasta",
+     25
+    ],
+    [
+     "basil",
+     10
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "grana",
+     20
+    ],
+    [
+     "stock",
+     2.5
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the carrots, potatoes, courgettes and tomatoes and cut the green beans into short lengths.",
+     "active": 13,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soften the leek and carrot in a third of the oil in a large pot.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the potatoes, courgette, tomato, crumbled stock cube and water to cover generously, and simmer.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the green beans and the drained white and borlotti beans and simmer until the green beans are tender.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Blend the basil, garlic, rest of the oil and grated parmesan into a pistou and press film onto the surface.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let the soup cool, then box it, with the pistou in a small jar: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Bring a portion of soup to a simmer in a small pan, add the pasta and cook until tender.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Take off the heat and stir in a spoonful of pistou.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Vegan pistou",
+     "replace": {
+      "grana": [
+       [
+        "tofu",
+        80
+       ],
+       [
+        "almonds",
+        5
+       ]
+      ]
+     },
+     "steps": {
+      "s5": {
+       "text": "Blend the basil, garlic, almonds and rest of the oil into a pistou and press film onto the surface."
+      },
+      "s7": {
+       "text": "Bring a portion of soup to a simmer in a small pan, add the pasta and the diced tofu and cook until the pasta is tender.",
+       "active": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_gratin_poireaux_haricots",
+   "name": "Leek & white-bean gratin",
+   "desc": "Soft leeks and white beans in a light nutmeg béchamel, baked under emmental until bubbling.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "leek",
+     250
+    ],
+    [
+     "white_bean",
+     200
+    ],
+    [
+     "milk",
+     200
+    ],
+    [
+     "flour",
+     15
+    ],
+    [
+     "butter",
+     5
+    ],
+    [
+     "fromage_blanc",
+     80
+    ],
+    [
+     "emmental",
+     30
+    ],
+    [
+     "nutmeg",
+     0.1
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Sweat the frozen leeks in a covered pan with a splash of water and a pinch of salt until soft, then drain off any liquid.",
+     "active": 2,
+     "passive": 12,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Melt the butter, stir in the flour for a minute, whisk in the milk and simmer, stirring, until thick; off the heat stir in the nutmeg and fromage blanc.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Mix the leeks and drained beans with half the sauce, spread in individual ovenproof dishes, cover with the rest of the sauce and the grated emmental, then cover: fridge for the first 3 days, freezer for the rest.",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Bake a dish uncovered until bubbling and golden.",
+     "active": 1,
+     "passive": 25,
+     "equip": "oven:200",
+     "after": [
+      "s4",
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu béchamel",
+     "replace": {
+      "milk": [
+       [
+        "soy_milk",
+        200
+       ]
+      ],
+      "butter": [
+       [
+        "oil",
+        5
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "silken_tofu",
+        150
+       ]
+      ]
+     },
+     "remove": [
+      "emmental"
+     ],
+     "add": [
+      [
+       "white_bean",
+       40
+      ]
+     ],
+     "steps": {
+      "s3": {
+       "text": "Blend the silken tofu with the soy milk, flour, nutmeg and salt, then heat with the oil in a pan, whisking, until thick.",
+       "active": 7
+      },
+      "s4": {
+       "text": "Mix the leeks and drained beans with half the sauce, spread in individual ovenproof dishes, cover with the rest of the sauce, then cover: fridge for the first 3 days, freezer for the rest."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "With smoked haddock",
+     "replace": {
+      "white_bean": [
+       [
+        "white_bean",
+        100
+       ]
+      ]
+     },
+     "add": [
+      [
+       "smoked_haddock",
+       120
+      ]
+     ],
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Cut the smoked haddock into chunks and tuck them under the leeks.",
+       "active": 2,
+       "passive": 0,
+       "after": [
+        "s4"
+       ]
+      }
+     ],
+     "steps": {
+      "s6": {
+       "after": [
+        "s4",
+        "s5",
+        "v1"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_cabillaud_papillote",
+   "name": "Cod en papillote with vegetables",
+   "desc": "Cod steamed in a parcel on courgette, carrot, leek and green beans with lemon and thyme, with potatoes and a chive fromage blanc sauce.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "cod",
+     200
+    ],
+    [
+     "courgette",
+     100
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "leek",
+     60
+    ],
+    [
+     "green_beans",
+     100
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "potato",
+     250
+    ],
+    [
+     "fromage_blanc",
+     100
+    ],
+    [
+     "chives",
+     3
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Scrub the potatoes, cut into chunks and boil in salted water until tender.",
+     "active": 3,
+     "passive": 18,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Cut the courgette and carrot into thin batons and trim the green beans.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Lay the vegetables on a sheet of baking paper, top with the cod, lemon slices, thyme, oil, salt and pepper, fold into a sealed parcel and bake until the fish flakes.",
+     "active": 3,
+     "passive": 15,
+     "equip": "oven:200",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Stir the snipped chives and a pinch of salt into the fromage blanc.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Drain the potatoes, open the parcel and serve with the chive sauce.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s4",
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu en papillote",
+     "replace": {
+      "cod": [
+       [
+        "tofu",
+        180
+       ]
+      ],
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Lay the vegetables on a sheet of baking paper, top with thick slices of tofu, lemon slices, thyme, oil, salt and pepper, fold into a sealed parcel and bake until the vegetables are tender."
+      },
+      "s5": {
+       "text": "Stir the snipped chives and a pinch of salt into the soy yogurt."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_pot_au_feu",
+   "name": "Pot-au-feu",
+   "desc": "Beef simmered for hours with carrots, leeks, turnips and celery; the clear broth first, then the meat and vegetables with mustard and cornichons.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "beef_stew",
+     170
+    ],
+    [
+     "carrot",
+     120
+    ],
+    [
+     "leek",
+     100
+    ],
+    [
+     "turnip",
+     100
+    ],
+    [
+     "celery",
+     50
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "potato",
+     200
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "mustard",
+     8
+    ],
+    [
+     "cornichons",
+     20
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Put the beef in a large pot, cover with cold water, bring to the boil and skim off the foam.",
+     "active": 3,
+     "passive": 15,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Add the halved onion, bay leaf, thyme and crumbled stock cube and simmer very gently, partly covered.",
+     "active": 2,
+     "passive": 120,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Peel the carrots and turnips and cut them and the celery into large chunks.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the vegetables and the frozen leeks and simmer until tender.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, skim the fat off the top, then box the meat, vegetables and broth: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 30,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Peel the potatoes and cut them into chunks.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Simmer the potatoes in a portion of broth until tender, adding the meat and vegetables for the last minutes to heat through.",
+     "active": 2,
+     "passive": 18,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Serve the broth first, then the meat, vegetables and potatoes with mustard and cornichons.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu pot-au-feu",
+     "replace": {
+      "beef_stew": [
+       [
+        "tofu",
+        180
+       ],
+       [
+        "white_bean",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Cut the tofu into thick slices.",
+       "active": 3,
+       "passive": 0,
+       "equip": null
+      },
+      "s2": {
+       "text": "Put the halved onion, bay leaf, thyme, crumbled stock cube and water in a large pot and simmer to make a broth.",
+       "passive": 20,
+       "after": []
+      },
+      "s4": {
+       "text": "Add the vegetables and the frozen leeks and simmer until tender, adding the tofu and drained beans for the last 10 minutes.",
+       "after": [
+        "s1",
+        "s2",
+        "s3"
+       ]
+      },
+      "s5": {
+       "text": "Let cool, then box the tofu, beans, vegetables and broth: fridge for the first 3 days, freezer for the rest.",
+       "passive": 20
+      },
+      "s7": {
+       "text": "Simmer the potatoes in a portion of broth until tender, adding the tofu, beans and vegetables for the last minutes to heat through."
+      },
+      "s8": {
+       "text": "Serve the broth first, then the tofu, vegetables and potatoes with mustard and cornichons."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_endives_jambon",
+   "name": "Endives au jambon, light gratin",
+   "desc": "Braised chicory rolled in ham under a light béchamel and a little emmental, with potatoes.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "endive",
+     300
+    ],
+    [
+     "ham",
+     90
+    ],
+    [
+     "milk",
+     200
+    ],
+    [
+     "flour",
+     15
+    ],
+    [
+     "butter",
+     5
+    ],
+    [
+     "emmental",
+     25
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "potato",
+     200
+    ],
+    [
+     "nutmeg",
+     0.1
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Trim the endives and cut out the bitter core at the base.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Braise the endives in a covered pan with the lemon juice, a pinch of salt and a splash of water until tender, then drain and squeeze gently.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Melt the butter, stir in the flour for a minute, whisk in the milk and simmer, stirring, until thick; season with nutmeg, salt and pepper.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Scrub the potatoes and boil them in salted water until tender, then drain.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then box the endives, sauce and potatoes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Wrap each endive in a slice of ham, lay them in a small baking dish with the potatoes, cover with the sauce and the grated emmental.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Bake until bubbling and golden.",
+     "active": 1,
+     "passive": 20,
+     "equip": "oven:200",
+     "after": [
+      "s6",
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken ham",
+     "replace": {
+      "ham": [
+       [
+        "turkey_ham",
+        90
+       ]
+      ]
+     },
+     "steps": {
+      "s7": {
+       "text": "Wrap each endive in a slice of chicken ham, lay them in a small baking dish with the potatoes, cover with the sauce and the grated emmental."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Smoked tofu",
+     "replace": {
+      "ham": [
+       [
+        "smoked_tofu",
+        100
+       ],
+       [
+        "white_bean",
+        60
+       ]
+      ],
+      "milk": [
+       [
+        "soy_milk",
+        200
+       ]
+      ],
+      "butter": [
+       [
+        "oil",
+        5
+       ]
+      ]
+     },
+     "remove": [
+      "emmental"
+     ],
+     "steps": {
+      "s3": {
+       "text": "Heat the oil, stir in the flour for a minute, whisk in the soy milk and simmer, stirring, until thick; season with nutmeg, salt and pepper."
+      },
+      "s7": {
+       "text": "Lay the endives in a small baking dish with slices of smoked tofu, the drained beans and the potatoes, and cover with the sauce.",
+       "active": 3
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_piperade",
+   "name": "Piperade with eggs",
+   "desc": "Basque stew of slow-cooked peppers, onion and tomato with sweet paprika, eggs set into it, with white beans and quinoa.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "pepper",
+     200
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "thyme",
+     0.3
+    ],
+    [
+     "white_bean",
+     100
+    ],
+    [
+     "quinoa",
+     30
+    ],
+    [
+     "egg",
+     150
+    ],
+    [
+     "parsley",
+     3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Slice the peppers and onion into strips, dice the tomatoes and crush the garlic.",
+     "active": 12,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Soften the onion and peppers in the oil on medium-low, stirring now and then, until very soft.",
+     "active": 3,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the tomatoes, garlic, paprika, thyme and salt and simmer uncovered until thick.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Rinse the quinoa and simmer it until tender, then drain and spread out to cool quickly.",
+     "active": 2,
+     "passive": 15,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Stir the drained beans into the piperade, let cool and box with the quinoa: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Heat a portion of piperade in a small frying pan until bubbling.",
+     "active": 1,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Make hollows, crack in the eggs, cover and cook on low until the whites are set; scatter with parsley.",
+     "active": 2,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat the quinoa in the microwave and serve alongside.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "pork",
+     "type": "pork",
+     "label": "+ jambon de Bayonne",
+     "add": [
+      [
+       "cured_ham",
+       20
+      ]
+     ],
+     "steps": {
+      "s7": {
+       "text": "Make hollows, crack in the eggs, cover and cook on low until the whites are set; lay the jambon de Bayonne on top to warm for the last minute and scatter with parsley."
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Scrambled tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        200
+       ]
+      ]
+     },
+     "steps": {
+      "s7": {
+       "text": "Crumble the tofu into the pan and stir over medium heat until hot; scatter with parsley.",
+       "active": 3,
+       "passive": 2
+      }
+     }
+    },
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken basquaise",
+     "replace": {
+      "egg": [
+       [
+        "chicken_breast",
+        140
+       ]
+      ],
+      "quinoa": [
+       [
+        "quinoa",
+        50
+       ]
+      ]
+     },
+     "steps": {
+      "s6": {
+       "text": "Slice the chicken into strips and brown it in a hot non-stick pan until cooked through.",
+       "active": 6,
+       "passive": 0,
+       "after": []
+      },
+      "s7": {
+       "text": "Add a portion of piperade to the chicken, cover and heat until bubbling; scatter with parsley.",
+       "active": 1,
+       "passive": 4,
+       "after": [
+        "s5",
+        "s6"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_tian_lentilles",
+   "name": "Tian provençal with lentils",
+   "desc": "Thin rounds of courgette, tomato and aubergine baked upright over herby green lentils and onion, gratinated with emmental, with a spoon of fromage blanc.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "lentil",
+     80
+    ],
+    [
+     "courgette",
+     150
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "aubergine",
+     120
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "herbes_provence",
+     1
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "emmental",
+     30
+    ],
+    [
+     "fromage_blanc",
+     80
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the lentils and simmer them with the bay leaf until just tender, then drain.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Finely slice the onion, crush the garlic and slice the courgette, aubergine and tomatoes into thin rounds.",
+     "active": 12,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the onion and garlic in a third of the oil.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Preheat the oven to 190 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:190",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Mix the lentils with the onion and half the herbs and spread in individual ovenproof dishes.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Stand the vegetable rounds upright in alternating rows on top, drizzle with the rest of the oil, season with the rest of the herbs and salt, and bake until soft and browned at the edges.",
+     "active": 8,
+     "passive": 45,
+     "equip": "oven:190",
+     "after": [
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then cover the dishes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Scatter the grated emmental over a dish and microwave until piping hot and the cheese has melted.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Season the fromage blanc with salt and pepper and serve a spoonful on the side.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "No cheese",
+     "remove": [
+      "emmental"
+     ],
+     "replace": {
+      "fromage_blanc": [
+       [
+        "soy_yogurt",
+        100
+       ]
+      ]
+     },
+     "add": [
+      [
+       "white_bean",
+       80
+      ]
+     ],
+     "steps": {
+      "s5": {
+       "text": "Mix the lentils and drained beans with the onion and half the herbs and spread in individual ovenproof dishes."
+      },
+      "s8": {
+       "text": "Microwave a dish until piping hot."
+      },
+      "s9": {
+       "text": "Season the soy yogurt with salt and pepper and serve a spoonful on the side."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fr_moules_marinieres",
+   "name": "Moules marinières, light",
+   "desc": "Mussels steamed with shallot, garlic and parsley, finished with a spoon of light cream, with potatoes and green beans.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "diet_specific": "pescatarian",
+   "ingredients": [
+    [
+     "mussels",
+     900
+    ],
+    [
+     "shallot",
+     30
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "butter",
+     5
+    ],
+    [
+     "parsley",
+     8
+    ],
+    [
+     "vinegar",
+     5
+    ],
+    [
+     "cream_light",
+     30
+    ],
+    [
+     "potato",
+     300
+    ],
+    [
+     "green_beans",
+     100
+    ],
+    [
+     "black_pepper",
+     0.2
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Rinse the mussels in cold water, pull off any beards and discard any open ones that do not close when tapped.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Scrub the potatoes, cut them into chunks and boil in salted water until tender.",
+     "active": 2,
+     "passive": 18,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Steam the green beans until just tender.",
+     "active": 1,
+     "passive": 8,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Chop the shallot, garlic and parsley.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Melt the butter in a large pot and soften the shallot and garlic.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Add the vinegar and a ladle of water, tip in the mussels, cover and cook over high heat, shaking the pot, until they open.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Stir in the cream, parsley and pepper and discard any mussels that stayed closed.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Drain the potatoes and serve with the mussels, their broth and the green beans.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2",
+      "s3",
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "alc",
+     "type": "alcohol",
+     "label": "With white wine",
+     "add": [
+      [
+       "white_wine",
+       60
+      ]
+     ],
+     "remove": [
+      "vinegar"
+     ],
+     "steps": {
+      "s6": {
+       "text": "Pour in the wine and let it bubble for a minute, tip in the mussels, cover and cook over high heat, shaking the pot, until they open.",
+       "active": 2
+      }
+     }
+    }
+   ],
+   "note": "Mussel weight is shell-on. Default has no wine (water + a little vinegar); the alcohol variant uses white wine."
+  },
+  {
+   "id": "fr_poulet_roti_haricots",
+   "name": "Herb roast chicken + haricots verts",
+   "desc": "Chicken thighs roasted with garlic, thyme, rosemary and lemon alongside potato wedges, with green beans and shallot.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "diet_specific": "omnivore",
+   "ingredients": [
+    [
+     "chicken_thigh",
+     200
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "thyme",
+     0.5
+    ],
+    [
+     "rosemary",
+     0.5
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "potato",
+     250
+    ],
+    [
+     "green_beans",
+     200
+    ],
+    [
+     "shallot",
+     10
+    ],
+    [
+     "parsley",
+     3
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "black_pepper",
+     0.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Toss the chicken with half the oil, the crushed garlic, thyme, rosemary, lemon zest and juice, salt and pepper.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Cut the potatoes into wedges and toss with the rest of the oil and a pinch of salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Roast the chicken and potatoes on a tray until the chicken is cooked through and the potatoes are golden.",
+     "active": 1,
+     "passive": 35,
+     "equip": "oven:200",
+     "after": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Trim the green beans and finely chop the shallot and parsley.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Steam the green beans until just tender, then toss with the shallot and parsley.",
+     "active": 1,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Let the chicken rest for a few minutes, then serve with the potatoes and beans.",
+     "active": 1,
+     "passive": 3,
+     "after": [
+      "s4",
+      "s6"
+     ]
+    }
+   ],
+   "variants": []
+  }
+ ]
+}

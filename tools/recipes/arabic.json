@@ -1,0 +1,3975 @@
+{
+ "cuisine": "arabic",
+ "name": "Arabic (Levant, Egypt, Morocco)",
+ "new_ingredients": {
+  "fava_whole_dry": {
+   "name": "Whole dried fava beans (ful)",
+   "aisle": "protein",
+   "kcal": 341,
+   "p": 26,
+   "c": 33,
+   "f": 1.5,
+   "fib": 25,
+   "flags": [],
+   "gf_alt": null
+  },
+  "chickpea_dry": {
+   "name": "Chickpeas, dry",
+   "aisle": "protein",
+   "kcal": 355,
+   "p": 20.5,
+   "c": 49,
+   "f": 5.5,
+   "fib": 13,
+   "flags": [],
+   "gf_alt": null
+  }
+ },
+ "recipes": [
+  {
+   "id": "ar_ful_medames",
+   "name": "Ful medames with tahini & egg",
+   "desc": "Egyptian slow-cooked fava beans mashed with cumin, lemon and a spoon of tahini, topped with tomato, parsley and a boiled egg.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "fava_whole_dry",
+     60
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "tahini",
+     8
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "lemon",
+     12
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Rinse the dried fava beans and soak them in plenty of cold water overnight.",
+     "active": 2,
+     "passive": 600,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Drain, cover with fresh water and simmer on low, lid ajar, until the beans crush easily between two fingers.",
+     "active": 2,
+     "passive": 120,
+     "equip": "hob",
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Season with half the salt and half the cumin, let cool, then box the beans with a little of their liquid: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "b2"
+     ]
+    },
+    {
+     "id": "v1",
+     "phase": "serve",
+     "text": "Lower the egg into boiling water and cook until just set, then cool it in cold water and peel.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "v2",
+     "phase": "serve",
+     "text": "Reheat a portion of beans with a splash of water in the microwave until hot.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "v3",
+     "phase": "serve",
+     "text": "Crush the garlic with the rest of the salt and whisk the tahini with a little lemon juice and water until creamy.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "v4",
+     "phase": "serve",
+     "text": "Roughly mash the beans with the garlic, the rest of the lemon and cumin and the oil, spoon the tahini over, and top with diced tomato, chopped parsley and the halved egg.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "v1",
+      "v2",
+      "v3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Without egg",
+     "remove": [
+      "egg"
+     ],
+     "add": [
+      [
+       "fava_whole_dry",
+       20
+      ]
+     ],
+     "remove_steps": [
+      "v1"
+     ],
+     "steps": {
+      "v4": {
+       "text": "Roughly mash the beans with the garlic, the rest of the lemon and cumin and the oil, spoon the tahini over, and top with diced tomato and chopped parsley."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_zaatar_toast",
+   "name": "Za'atar toast with labneh & egg",
+   "desc": "Wholegrain toast brushed with za'atar oil, spread with labneh and topped with cucumber, tomato, mint and a boiled egg.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "bread",
+     70
+    ],
+    [
+     "labneh",
+     100
+    ],
+    [
+     "egg",
+     55
+    ],
+    [
+     "zaatar",
+     4
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "cucumber",
+     60
+    ],
+    [
+     "tomato",
+     60
+    ],
+    [
+     "mint_fresh",
+     2
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "f1",
+     "phase": "serve",
+     "text": "Lower the egg into boiling water and cook until just set, then cool it in cold water and peel.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "f2",
+     "phase": "serve",
+     "text": "Mix the za'atar with the oil, brush it over the bread and toast in a dry pan until crisp.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "f3",
+     "phase": "serve",
+     "text": "Slice the cucumber and tomato and pick the mint leaves.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "f4",
+     "phase": "serve",
+     "text": "Spread the labneh on the toast, top with the cucumber, tomato, mint and sliced egg, and season with salt.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "f1",
+      "f2",
+      "f3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy labneh (tofu & soy yogurt)",
+     "replace": {
+      "labneh": [
+       [
+        "tofu",
+        110
+       ],
+       [
+        "soy_yogurt",
+        60
+       ]
+      ]
+     },
+     "remove": [
+      "egg"
+     ],
+     "add": [
+      [
+       "lemon",
+       5
+      ]
+     ],
+     "remove_steps": [
+      "f1"
+     ],
+     "add_steps": [
+      {
+       "id": "x1",
+       "phase": "serve",
+       "text": "Blend the tofu with the soy yogurt, lemon juice and salt until thick and smooth.",
+       "active": 2,
+       "passive": 0,
+       "after": []
+      }
+     ],
+     "steps": {
+      "f4": {
+       "text": "Spread the soy labneh on the toast and top with the cucumber, tomato and mint.",
+       "after": [
+        "f2",
+        "f3",
+        "x1"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_hummus_crudites",
+   "name": "Hummus & crudités",
+   "desc": "Smooth lemon-tahini hummus with carrot, cucumber and pepper sticks.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chickpea",
+     95
+    ],
+    [
+     "tahini",
+     8
+    ],
+    [
+     "lemon",
+     8
+    ],
+    [
+     "garlic",
+     1
+    ],
+    [
+     "cumin",
+     0.3
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "cucumber",
+     60
+    ],
+    [
+     "pepper",
+     50
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Drain and rinse the chickpeas, keeping a few spoons of the liquid.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Blend the chickpeas with the tahini, lemon juice, garlic, cumin, salt and a splash of ice-cold water until very smooth.",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Spoon into small pots: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "b2"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Cut the carrot, cucumber and pepper into sticks and serve with a pot of hummus.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "ar_zaatar_chickpeas",
+   "name": "Za'atar roasted chickpeas",
+   "desc": "Crunchy oven-roasted chickpeas tossed with za'atar.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chickpea",
+     125
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "zaatar",
+     3
+    ],
+    [
+     "salt",
+     0.4
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b0",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Drain and rinse the chickpeas, then pat them very dry with a clean towel.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Toss with the oil and salt, spread on a lined tray and roast, shaking once, until crunchy.",
+     "active": 2,
+     "passive": 35,
+     "equip": "oven:200",
+     "after": [
+      "b0",
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Toss with the za'atar while hot, cool completely on the tray, then store in an airtight jar.",
+     "active": 1,
+     "passive": 30,
+     "after": [
+      "b2"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Take a portion from the jar.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Labneh balls",
+     "replace": {
+      "chickpea": [
+       [
+        "labneh",
+        120
+       ],
+       [
+        "cucumber",
+        80
+       ]
+      ]
+     },
+     "remove_steps": [
+      "b0",
+      "b2"
+     ],
+     "steps": {
+      "b1": {
+       "text": "Roll the labneh into small balls with oiled hands and chill them on a plate until firm.",
+       "active": 8,
+       "passive": 60
+      },
+      "b3": {
+       "text": "Roll the balls in the za'atar, pack them into a jar with the rest of the oil and keep in the fridge.",
+       "active": 4,
+       "passive": 0,
+       "after": [
+        "b1"
+       ]
+      },
+      "s1": {
+       "text": "Serve a few labneh balls with cucumber sticks.",
+       "active": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_koshari",
+   "name": "Koshari",
+   "desc": "Egypt's street classic: lentils, brown rice, macaroni and chickpeas under a garlicky tomato-vinegar sauce and crisp brown onions.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "lentil",
+     80
+    ],
+    [
+     "pasta",
+     30
+    ],
+    [
+     "brown_rice",
+     15
+    ],
+    [
+     "chickpea",
+     80
+    ],
+    [
+     "tomato_pulp",
+     150
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "vinegar",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Rinse the lentils and simmer them in plenty of water until tender but whole, then drain.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered with twice its volume of salted water until tender.",
+     "active": 1,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Bring a pan of salted water to the boil and cook the macaroni until al dente, then drain.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Slice the onions thinly and crush the garlic.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Cook the onions slowly in two thirds of the oil, stirring now and then, until deep brown and crisp at the edges.",
+     "active": 6,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "b4"
+     ]
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Sizzle the garlic and cumin in the rest of the oil, add the tomato paste, tomato pulp, vinegar and salt, and simmer until thick.",
+     "active": 4,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "b4"
+     ]
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Mix the lentils, rice, macaroni and drained chickpeas, spread out to cool fast, then box with the sauce in a separate pot and the onions on top: fridge for the first 3 days, freezer for the rest.",
+     "active": 6,
+     "passive": 20,
+     "after": [
+      "b1",
+      "b2",
+      "b3",
+      "b5",
+      "b6"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Reheat the koshari and its sauce in the microwave until piping hot, then pour the sauce over.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b7"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "ar_harira",
+   "name": "Harira with lamb",
+   "desc": "Moroccan tomato, lentil and chickpea soup with lamb, celery, herbs and a little vermicelli, finished with lemon.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "lamb_lean",
+     90
+    ],
+    [
+     "lentil",
+     35
+    ],
+    [
+     "chickpea",
+     80
+    ],
+    [
+     "tomato_pulp",
+     200
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "celery",
+     40
+    ],
+    [
+     "parsley",
+     8
+    ],
+    [
+     "coriander_fresh",
+     8
+    ],
+    [
+     "pasta",
+     15
+    ],
+    [
+     "flour",
+     8
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "ginger",
+     0.5
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "cinnamon",
+     0.3
+    ],
+    [
+     "black_pepper",
+     0.3
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Chop the onion, celery, parsley and coriander.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Cut the lamb into small cubes.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Brown the lamb with the onion and celery in the oil, then stir in the ginger, turmeric, cinnamon and pepper.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "b1",
+      "b2"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Add the tomato pulp and paste, the rinsed lentils, half the herbs and plenty of water, cover and simmer on low until the lamb is tender.",
+     "active": 2,
+     "passive": 60,
+     "equip": "hob",
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Add the chickpeas and the vermicelli and simmer until the pasta is soft.",
+     "active": 2,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "b4"
+     ]
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Whisk the flour with a little cold water, stir it into the soup with the salt and simmer, stirring, until silky; stir in the rest of the herbs.",
+     "active": 4,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "b5"
+     ]
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 30,
+     "after": [
+      "b6"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway, and squeeze the lemon over.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "m",
+     "type": "meat",
+     "label": "Chicken",
+     "replace": {
+      "lamb_lean": [
+       [
+        "chicken_thigh",
+        110
+       ]
+      ]
+     },
+     "steps": {
+      "b2": {
+       "text": "Cut the chicken thighs into small pieces."
+      },
+      "b3": {
+       "text": "Brown the chicken with the onion and celery in the oil, then stir in the ginger, turmeric, cinnamon and pepper."
+      },
+      "b4": {
+       "text": "Add the tomato pulp and paste, the rinsed lentils, half the herbs and plenty of water, cover and simmer on low until the lentils are soft.",
+       "passive": 35
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Extra lentils & tofu",
+     "replace": {
+      "lamb_lean": [
+       [
+        "tofu",
+        120
+       ]
+      ]
+     },
+     "add": [
+      [
+       "lentil",
+       15
+      ]
+     ],
+     "steps": {
+      "b2": {
+       "text": "Cut the tofu into small cubes.",
+       "active": 3
+      },
+      "b3": {
+       "text": "Soften the onion and celery in the oil, then stir in the ginger, turmeric, cinnamon and pepper.",
+       "after": [
+        "b1"
+       ]
+      },
+      "b4": {
+       "text": "Add the tomato pulp and paste, the rinsed lentils, half the herbs and plenty of water, cover and simmer on low until the lentils are soft.",
+       "passive": 35
+      },
+      "b5": {
+       "text": "Add the chickpeas, tofu and vermicelli and simmer until the pasta is soft.",
+       "after": [
+        "b2",
+        "b4"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_chicken_tagine",
+   "name": "Chicken tagine with olives & preserved lemon",
+   "desc": "Moroccan chicken simmered with onion, saffron and ginger, potatoes, carrots and chickpeas, finished with olives and preserved lemon.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chicken_thigh",
+     150
+    ],
+    [
+     "onion",
+     100
+    ],
+    [
+     "potato",
+     150
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "chickpea",
+     60
+    ],
+    [
+     "olives",
+     15
+    ],
+    [
+     "preserved_lemon",
+     15
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "ginger",
+     0.5
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "saffron",
+     0.05
+    ],
+    [
+     "coriander_fresh",
+     8
+    ],
+    [
+     "parsley",
+     8
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Slice the onion, crush the garlic and chop the herbs.",
+     "active": 7,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Peel the potatoes and carrots and cut them into large chunks.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Rub the chicken with the ginger, turmeric, cumin, salt and half the garlic and leave to marinate.",
+     "active": 3,
+     "passive": 30,
+     "after": []
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Cook the chicken and onion in the oil in a wide casserole over medium heat, turning, until lightly coloured.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "b1",
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Add the rest of the garlic, the saffron and water to half cover, then cover and simmer on low.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "b4"
+     ]
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Add the potatoes, carrots and chickpeas and simmer, covered, until the vegetables are tender.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "b2",
+      "b5"
+     ]
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Add the olives, the sliced preserved lemon rind and the herbs and simmer uncovered until the sauce thickens.",
+     "active": 2,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "b6"
+     ]
+    },
+    {
+     "id": "b8",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 30,
+     "after": [
+      "b7"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu & vegetables",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "tofu",
+        170
+       ],
+       [
+        "courgette",
+        100
+       ]
+      ]
+     },
+     "add": [
+      [
+       "chickpea",
+       40
+      ]
+     ],
+     "steps": {
+      "b2": {
+       "text": "Peel the potatoes and carrots, cut them and the courgette into large chunks.",
+       "active": 9
+      },
+      "b3": {
+       "text": "Cut the tofu into cubes and rub them with the ginger, turmeric, cumin, salt and half the garlic.",
+       "active": 4,
+       "passive": 15
+      },
+      "b4": {
+       "text": "Soften the onion in the oil in a wide casserole, add the tofu and colour it lightly."
+      },
+      "b5": {
+       "text": "Add the rest of the garlic, the saffron and water to half cover, then cover and simmer on low.",
+       "passive": 5
+      },
+      "b6": {
+       "text": "Add the potatoes, carrots, courgette and chickpeas and simmer, covered, until the vegetables are tender."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Fish mqualli",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "white_fish",
+        190
+       ]
+      ]
+     },
+     "add": [
+      [
+       "chickpea",
+       30
+      ],
+      [
+       "oil",
+       2
+      ]
+     ],
+     "remove_steps": [
+      "b3"
+     ],
+     "steps": {
+      "b4": {
+       "text": "Soften the onion in the oil in a wide casserole with the ginger, turmeric and half the garlic."
+      },
+      "b5": {
+       "text": "Add the saffron and water to half cover, then cover and simmer on low.",
+       "passive": 10
+      },
+      "b8": {
+       "text": "Let the sauce and vegetables cool, then divide between boxes: fridge for the first 3 days, freezer for the rest."
+      },
+      "s1": {
+       "text": "Bring a box of sauce and vegetables to a simmer in a small pan, lay the fish on top, cover and cook on low until it flakes.",
+       "active": 2,
+       "passive": 8,
+       "equip": "hob",
+       "after": [
+        "b8",
+        "x1"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "x1",
+       "phase": "serve",
+       "text": "Season the fish with the cumin, salt and the rest of the garlic.",
+       "active": 1,
+       "passive": 0,
+       "after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ar_kofta_tomato",
+   "name": "Kofta in tomato sauce with bulgur",
+   "desc": "Lean beef kofta with parsley and baharat, baked then simmered in a tomato and pepper sauce, with bulgur pilaf.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "beef_mince",
+     140
+    ],
+    [
+     "bread",
+     15
+    ],
+    [
+     "onion",
+     70
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "baharat",
+     1
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "pepper",
+     80
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "tomato_pulp",
+     200
+    ],
+    [
+     "bulgur",
+     50
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Grate half the onion and chop the parsley; soak the bread in a little water and squeeze it.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Knead the mince with the grated onion, bread, parsley, half the baharat and cumin and half the salt, then shape into small fingers.",
+     "active": 10,
+     "passive": 0,
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Preheat the oven to 220 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:220",
+     "after": []
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Bake the kofta on a lined tray until browned.",
+     "active": 1,
+     "passive": 12,
+     "equip": "oven:220",
+     "after": [
+      "b2",
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Slice the rest of the onion and the pepper and crush the garlic.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Soften the onion, pepper and garlic in the oil.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "b5"
+     ]
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Add the tomato pulp, the rest of the spices and salt and simmer until slightly thick.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "b6"
+     ]
+    },
+    {
+     "id": "b8",
+     "phase": "batch",
+     "text": "Slide the kofta into the sauce and simmer on low to finish cooking.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "b4",
+      "b7"
+     ]
+    },
+    {
+     "id": "b9",
+     "phase": "batch",
+     "text": "Simmer the bulgur covered with twice its volume of salted water until the water is absorbed, then fluff.",
+     "active": 1,
+     "passive": 15,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b10",
+     "phase": "batch",
+     "text": "Let cool, then divide the kofta, sauce and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "b8",
+      "b9"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b10"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Lentil & TVP kofta",
+     "replace": {
+      "beef_mince": [
+       [
+        "lentil",
+        40
+       ],
+       [
+        "tvp",
+        35
+       ],
+       [
+        "chickpea_flour",
+        10
+       ]
+      ],
+      "bulgur": [
+       [
+        "bulgur",
+        40
+       ]
+      ]
+     },
+     "add_steps": [
+      {
+       "id": "x1",
+       "phase": "batch",
+       "text": "Simmer the lentils in plenty of water until very soft, then drain well.",
+       "active": 2,
+       "passive": 25,
+       "equip": "hob",
+       "after": []
+      },
+      {
+       "id": "x2",
+       "phase": "batch",
+       "text": "Soak the TVP in boiling water, then squeeze it dry.",
+       "active": 2,
+       "passive": 10,
+       "after": []
+      }
+     ],
+     "steps": {
+      "b2": {
+       "text": "Mash the lentils and TVP with the grated onion, bread, chickpea flour, parsley, half the baharat and cumin and half the salt, then shape into small fingers.",
+       "after": [
+        "b1",
+        "x1",
+        "x2"
+       ]
+      },
+      "b4": {
+       "text": "Bake the kofta on a lined tray until firm and browned.",
+       "passive": 18
+      },
+      "b8": {
+       "text": "Slide the kofta into the sauce and simmer gently, without stirring, so they hold together.",
+       "passive": 5
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Fish kofta",
+     "replace": {
+      "beef_mince": [
+       [
+        "white_fish",
+        170
+       ]
+      ],
+      "bulgur": [
+       [
+        "bulgur",
+        60
+       ]
+      ]
+     },
+     "add": [
+      [
+       "oil",
+       2
+      ]
+     ],
+     "remove_steps": [
+      "b3",
+      "b4",
+      "b8"
+     ],
+     "steps": {
+      "b2": {
+       "text": "Pulse the fish briefly with the grated onion, bread, parsley, half the baharat and cumin and half the salt, shape into small balls, freeze them on a tray and bag them."
+      },
+      "b10": {
+       "text": "Let cool, then divide the sauce and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+       "after": [
+        "b7",
+        "b9"
+       ]
+      },
+      "s1": {
+       "text": "Bring a box of sauce to a simmer in a small pan, add the frozen fish kofta, cover and cook on low until cooked through, turning once; reheat the bulgur in the microwave.",
+       "active": 3,
+       "passive": 15,
+       "equip": "hob",
+       "after": [
+        "b2",
+        "b10"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_mahshi_cabbage",
+   "name": "Mahshi cabbage rolls",
+   "desc": "Egyptian-Levantine cabbage leaves rolled around lean beef, rice and herbs, simmered in a light tomato and lemon broth.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "cabbage",
+     250
+    ],
+    [
+     "beef_mince",
+     140
+    ],
+    [
+     "rice",
+     45
+    ],
+    [
+     "tomato_pulp",
+     150
+    ],
+    [
+     "tomato_paste",
+     10
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "mint_dried",
+     0.5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Bring a large pot of water to the boil.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Core the cabbage, blanch the leaves a few at a time until pliable, drain and cool; cut out the thick ribs.",
+     "active": 8,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Chop the onion and parsley and crush the garlic.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Mix the rinsed rice with the mince, onion, parsley, mint, cumin, half the tomato pulp and half the salt.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Roll a spoon of filling in each piece of leaf and pack the rolls tightly into a pot lined with the spare leaves.",
+     "active": 20,
+     "passive": 0,
+     "after": [
+      "b2",
+      "b4"
+     ]
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Pour over the rest of the tomato pulp, the tomato paste diluted in water, the garlic, lemon juice, oil and the rest of the salt; weigh down with a plate, cover and simmer on low until the rice is cooked.",
+     "active": 3,
+     "passive": 50,
+     "equip": "hob",
+     "after": [
+      "b5"
+     ]
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Let cool in the broth, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 30,
+     "after": [
+      "b6"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Reheat a box of rolls with some broth in the microwave until piping hot.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "TVP & rice",
+     "replace": {
+      "beef_mince": [
+       [
+        "tvp",
+        50
+       ]
+      ]
+     },
+     "add": [
+      [
+       "rice",
+       10
+      ]
+     ],
+     "add_steps": [
+      {
+       "id": "x1",
+       "phase": "batch",
+       "text": "Soak the TVP in boiling water, then squeeze it dry.",
+       "active": 2,
+       "passive": 10,
+       "after": []
+      }
+     ],
+     "steps": {
+      "b4": {
+       "text": "Mix the rinsed rice with the TVP, onion, parsley, mint, cumin, half the tomato pulp and half the salt.",
+       "after": [
+        "b3",
+        "x1"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_molokhia",
+   "name": "Molokhia with chicken & rice",
+   "desc": "Egyptian jute-leaf soup simmered in chicken broth with a garlic-coriander ta'leya, with poached chicken and rice.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_thigh",
+     150
+    ],
+    [
+     "molokhia",
+     200
+    ],
+    [
+     "rice",
+     55
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     8
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "bay_leaf",
+     0.2
+    ],
+    [
+     "cardamom",
+     0.3
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Put the chicken in a pot with the quartered onion, bay leaf, cardamom, stock cube and water to cover, and simmer on low until tender.",
+     "active": 3,
+     "passive": 35,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it covered with its volume and a half of salted water, then spread it out to cool fast.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Lift out the chicken and pull it into pieces, then strain the broth.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Bring the broth back to a simmer and stir in the frozen molokhia; cook uncovered without letting it boil hard.",
+     "active": 3,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Crush the garlic with the ground coriander and salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Fry the garlic paste in the oil until golden and fragrant, then stir it into the molokhia.",
+     "active": 3,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "b4",
+      "b5"
+     ]
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Let cool, then box the molokhia with the chicken and the rice on the side: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 30,
+     "after": [
+      "b2",
+      "b6"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Reheat the molokhia, chicken and rice in the microwave until piping hot and squeeze the lemon over.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawns (Alexandria style)",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "prawns",
+        180
+       ]
+      ]
+     },
+     "add": [
+      [
+       "rice",
+       10
+      ]
+     ],
+     "steps": {
+      "b1": {
+       "text": "Put the quartered onion, bay leaf, cardamom and stock cube in a pot of water and simmer to make a light broth.",
+       "active": 2,
+       "passive": 15
+      },
+      "b3": {
+       "text": "Strain the broth.",
+       "active": 2
+      },
+      "b7": {
+       "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest."
+      },
+      "s1": {
+       "text": "Bring a box of molokhia to a simmer in a small pan, add the prawns and cook until pink; reheat the rice in the microwave and squeeze the lemon over.",
+       "active": 3,
+       "passive": 5,
+       "equip": "hob"
+      }
+     }
+    },
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpeas & tofu",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "tofu",
+        150
+       ],
+       [
+        "chickpea",
+        80
+       ]
+      ],
+      "rice": [
+       [
+        "rice",
+        40
+       ]
+      ]
+     },
+     "steps": {
+      "b1": {
+       "text": "Put the quartered onion, bay leaf, cardamom and stock cube in a pot of water and simmer to make a light broth.",
+       "active": 2,
+       "passive": 15
+      },
+      "b3": {
+       "text": "Strain the broth and cut the tofu into cubes.",
+       "active": 4
+      },
+      "b4": {
+       "text": "Bring the broth back to a simmer and stir in the frozen molokhia, the tofu and the chickpeas; cook uncovered without letting it boil hard."
+      },
+      "b7": {
+       "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest."
+      },
+      "s1": {
+       "text": "Reheat the molokhia and rice in the microwave until piping hot and squeeze the lemon over."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_fattoush",
+   "name": "Fattoush with chickpeas & tofu",
+   "desc": "Levantine chopped salad with sumac-lemon dressing, baked pita chips, chickpeas and sumac-roasted tofu.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "lettuce",
+     60
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "pepper",
+     60
+    ],
+    [
+     "radish",
+     40
+    ],
+    [
+     "spring_onion",
+     15
+    ],
+    [
+     "parsley",
+     10
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "pita",
+     35
+    ],
+    [
+     "chickpea",
+     120
+    ],
+    [
+     "tofu",
+     160
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "sumac",
+     1.5
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b0",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Cut the tofu into cubes and toss with a third of the oil, half the sumac and a pinch of salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Cut the pita into small squares.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Roast the tofu on a lined tray, turning once, until golden.",
+     "active": 1,
+     "passive": 25,
+     "equip": "oven:200",
+     "after": [
+      "b0",
+      "b1"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Bake the pita squares on a second tray until crisp.",
+     "active": 1,
+     "passive": 8,
+     "equip": "oven:200",
+     "after": [
+      "b0",
+      "b2"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Dice the cucumber, pepper and radish, slice the spring onion and chop the parsley and mint.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Whisk the lemon juice with the rest of the oil and sumac, the crushed garlic and salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Let the tofu cool, then box the vegetables, herbs, drained chickpeas and tofu, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
+     "active": 5,
+     "passive": 15,
+     "after": [
+      "b3",
+      "b4",
+      "b5",
+      "b6"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Tear the lettuce and dice the tomato into the box, toss with the dressing and top with the pita chips.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "b7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Halloumi",
+     "replace": {
+      "tofu": [
+       [
+        "halloumi_light",
+        90
+       ]
+      ]
+     },
+     "remove_steps": [
+      "b1",
+      "b3"
+     ],
+     "steps": {
+      "b6": {
+       "text": "Whisk the lemon juice with the oil, sumac, crushed garlic and salt."
+      },
+      "b7": {
+       "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
+       "passive": 0
+      }
+     },
+     "add_steps": [
+      {
+       "id": "x1",
+       "phase": "serve",
+       "text": "Slice the halloumi and sear it in a dry non-stick pan until golden on both sides.",
+       "active": 3,
+       "passive": 0,
+       "equip": "hob",
+       "after": []
+      }
+     ]
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Tuna",
+     "replace": {
+      "tofu": [
+       [
+        "tuna",
+        120
+       ]
+      ]
+     },
+     "add": [
+      [
+       "chickpea",
+       30
+      ]
+     ],
+     "remove_steps": [
+      "b1",
+      "b3"
+     ],
+     "steps": {
+      "b6": {
+       "text": "Whisk the lemon juice with the oil, sumac, crushed garlic and salt."
+      },
+      "b7": {
+       "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
+       "passive": 0
+      },
+      "s1": {
+       "text": "Tear the lettuce and dice the tomato into the box, flake the drained tuna over, toss with the dressing and top with the pita chips.",
+       "active": 4
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_bamia",
+   "name": "Bamia (okra & lamb stew) with rice",
+   "desc": "Egyptian-Levantine okra and lamb stew in tomato with garlic and coriander, served with rice.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "lamb_lean",
+     130
+    ],
+    [
+     "okra",
+     200
+    ],
+    [
+     "tomato_pulp",
+     200
+    ],
+    [
+     "tomato_paste",
+     15
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "garlic",
+     6
+    ],
+    [
+     "coriander_fresh",
+     8
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "rice",
+     50
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Cut the lamb into cubes, chop the onion, crush the garlic and chop the fresh coriander.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Brown the lamb and onion in the oil over high heat.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Stir in the tomato paste, tomato pulp, ground coriander, salt and a glass of water, cover and simmer on low until the lamb is tender.",
+     "active": 2,
+     "passive": 60,
+     "equip": "hob",
+     "after": [
+      "b2"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Trim the okra stems without cutting into the pods.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Add the okra, garlic and fresh coriander and simmer uncovered until the okra is tender.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "b3",
+      "b4"
+     ]
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it covered with its volume and a half of salted water, then spread it out to cool fast.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Let the stew cool, then box it with the rice on the side: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 30,
+     "after": [
+      "b5",
+      "b6"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Reheat the stew and rice in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Chickpeas (with tofu)",
+     "replace": {
+      "lamb_lean": [
+       [
+        "chickpea",
+        160
+       ],
+       [
+        "tofu",
+        100
+       ]
+      ],
+      "rice": [
+       [
+        "rice",
+        30
+       ]
+      ]
+     },
+     "steps": {
+      "b1": {
+       "text": "Cut the tofu into cubes, chop the onion, crush the garlic and chop the fresh coriander.",
+       "active": 7
+      },
+      "b2": {
+       "text": "Soften the onion in the oil, then add the tofu and colour it lightly.",
+       "active": 6
+      },
+      "b3": {
+       "text": "Stir in the tomato paste, tomato pulp, chickpeas, ground coriander, salt and a glass of water, cover and simmer on low.",
+       "passive": 15
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_mujaddara",
+   "name": "Mujaddara with yogurt-cucumber salad",
+   "desc": "Levantine lentils and bulgur with slow-cooked golden onions and cumin, tofu cubes, and a cool yogurt, cucumber and mint salad.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "lentil",
+     65
+    ],
+    [
+     "bulgur",
+     30
+    ],
+    [
+     "onion",
+     120
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "cinnamon",
+     0.3
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "tofu",
+     100
+    ],
+    [
+     "greek_yogurt",
+     150
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "mint_dried",
+     0.5
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Rinse the lentils and simmer them in plenty of water with the stock cube until just tender.",
+     "active": 2,
+     "passive": 15,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Slice the onions thinly.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Cook the onions slowly in the oil with the cumin, stirring now and then, until golden, not burnt.",
+     "active": 4,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "b2"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Pour off the lentil water down to just covering, add the bulgur and cinnamon, cover and cook on low until the water is absorbed; fold in half the onions and put the rest on top.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "b1",
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "b4"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Cut the tofu into cubes and reheat it on top of a box of mujaddara with a splash of water in the microwave.",
+     "active": 2,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "b5"
+     ]
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Grate the cucumber, squeeze it, and mix with the yogurt, mint and salt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Grate the cucumber, squeeze it, and mix with the soy yogurt, mint and salt."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_falafel_bowl",
+   "name": "Baked falafel bowl with tahini",
+   "desc": "Herby baked falafel on green lentils with a crunchy salad and a lemony tahini-yogurt sauce.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chickpea_dry",
+     70
+    ],
+    [
+     "chickpea_flour",
+     10
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "parsley",
+     15
+    ],
+    [
+     "coriander_fresh",
+     10
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "lentil",
+     40
+    ],
+    [
+     "tahini",
+     10
+    ],
+    [
+     "soy_yogurt",
+     60
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "lettuce",
+     50
+    ],
+    [
+     "cabbage",
+     60
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Rinse the dried chickpeas and soak them in plenty of cold water overnight.",
+     "active": 2,
+     "passive": 600,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Drain the chickpeas well and pulse them with the onion, garlic, herbs, spices, chickpea flour and salt to a coarse, sticky paste.",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Shape into small patties and brush them with the oil on a lined tray.",
+     "active": 10,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Bake, turning halfway, until crisp and golden.",
+     "active": 1,
+     "passive": 25,
+     "equip": "oven:200",
+     "after": [
+      "b2",
+      "b4"
+     ]
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Rinse the lentils and simmer them in salted water until tender, then drain.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Whisk the tahini with the soy yogurt, lemon juice, a pinch of salt and a little water.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b8",
+     "phase": "batch",
+     "text": "Let the falafel and lentils cool, then box them with the sauce in a small jar: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "b5",
+      "b6",
+      "b7"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Warm the falafel in a dry non-stick pan, turning, until crisp; warm the lentils in the microwave.",
+     "active": 2,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "b8"
+     ]
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Shred the lettuce and cabbage and dice the tomato and cucumber.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Pile the salad and lentils in a bowl, add the falafel and spoon the tahini sauce over.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "ar_chickpea_fatteh",
+   "name": "Chickpea fatteh",
+   "desc": "Levantine layers of toasted wholemeal pita, warm cumin chickpeas and a tahini-yogurt sauce, topped with paprika almonds and parsley.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "chickpea",
+     200
+    ],
+    [
+     "pita",
+     40
+    ],
+    [
+     "greek_yogurt",
+     180
+    ],
+    [
+     "tahini",
+     10
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "lemon",
+     8
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "almonds",
+     5
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "f1",
+     "phase": "serve",
+     "text": "Tear the pita into pieces and toast them in a dry pan until crisp.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "f2",
+     "phase": "serve",
+     "text": "Warm the drained chickpeas with the cumin, half the salt and a splash of water on low.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "f3",
+     "phase": "serve",
+     "text": "Crush the garlic and whisk it with the yogurt, tahini, lemon juice and the rest of the salt.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "f4",
+     "phase": "serve",
+     "text": "Chop the almonds and toast them in the oil with the paprika until golden.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "f5",
+     "phase": "serve",
+     "text": "Chop the parsley.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "f6",
+     "phase": "serve",
+     "text": "Layer the pita, the chickpeas with a little of their liquid and the sauce, then spoon over the almond oil and scatter the parsley.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt",
+     "replace": {
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        150
+       ],
+       [
+        "silken_tofu",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "f3": {
+       "text": "Crush the garlic and blend it with the soy yogurt, silken tofu, tahini, lemon juice and the rest of the salt until smooth."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_shish_tawook",
+   "name": "Shish tawook with garlic yogurt sauce",
+   "desc": "Lebanese yogurt-lemon marinated chicken and pepper skewers, baked, with a mild garlic yogurt sauce, brown rice and salad.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_breast",
+     140
+    ],
+    [
+     "greek_yogurt",
+     100
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "tomato_paste",
+     5
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "pepper",
+     80
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "parsley",
+     10
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Rinse the brown rice and simmer it covered with twice its volume of salted water until tender.",
+     "active": 1,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Spread the rice out to cool fast, then box it: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 20,
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "s0",
+     "phase": "serve",
+     "text": "Preheat the oven to 220 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:220",
+     "after": []
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Cube the chicken and mix it with a third of the yogurt, half the lemon juice, the paprika, tomato paste, oil, half the garlic and salt; leave to marinate.",
+     "active": 4,
+     "passive": 20,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Thread the chicken and chunks of pepper onto skewers and bake on a lined tray until charred at the edges and cooked through.",
+     "active": 3,
+     "passive": 15,
+     "equip": "oven:220",
+     "after": [
+      "s0",
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Mix the rest of the yogurt with the rest of the garlic, crushed, and a pinch of salt.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Dice the tomato and cucumber, chop the parsley and dress with the rest of the lemon.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Reheat a box of rice in the microwave.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "b2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        200
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Cube the tofu and mix it with a third of the soy yogurt, half the lemon juice, the paprika, tomato paste, oil, half the garlic and salt; leave to marinate."
+      },
+      "s2": {
+       "text": "Thread the tofu and chunks of pepper onto skewers and bake on a lined tray until golden at the edges."
+      },
+      "s3": {
+       "text": "Mix the rest of the soy yogurt with the rest of the garlic, crushed, and a pinch of salt."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Fish skewers",
+     "replace": {
+      "chicken_breast": [
+       [
+        "white_fish",
+        180
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Cube the firm white fish and mix it gently with a third of the yogurt, half the lemon juice, the paprika, tomato paste, oil, half the garlic and salt; leave to marinate.",
+       "passive": 15
+      },
+      "s2": {
+       "text": "Thread the fish and chunks of pepper onto skewers and bake on a lined tray until the fish flakes.",
+       "passive": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_bissara",
+   "name": "Bissara (fava soup)",
+   "desc": "Moroccan velvety split fava bean soup with cumin and a measured swirl of olive oil, topped with crisp roasted chickpeas.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "fava_dry",
+     110
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "chickpea",
+     70
+    ],
+    [
+     "parsley",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Rinse the split fava beans and soak them in cold water overnight.",
+     "active": 2,
+     "passive": 600,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Chop the onion and garlic.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Drain the fava and simmer them with the onion, garlic, half the cumin and plenty of water, stirring now and then, until they fall apart.",
+     "active": 3,
+     "passive": 50,
+     "equip": "hob",
+     "after": [
+      "b1",
+      "b2"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Blend until velvety with the lemon juice and salt, adding water for a thick soup.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Pat the chickpeas dry, toss with a quarter of the oil and a pinch of cumin, and roast until crisp.",
+     "active": 3,
+     "passive": 30,
+     "equip": "oven:200",
+     "after": [
+      "b5"
+     ]
+    },
+    {
+     "id": "b7",
+     "phase": "batch",
+     "text": "Let cool, then box the soup (fridge for the first 3 days, freezer for the rest) and keep the chickpeas in a jar.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "b4",
+      "b6"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Reheat a box of soup in a small pan with a splash of water, whisking until smooth and hot.",
+     "active": 2,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "b7"
+     ]
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Chop the parsley, then top the soup with the rest of the oil and cumin, the paprika, the chickpeas and the parsley.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "ar_shorbat_adas",
+   "name": "Shorbat adas (lentil soup) with egg",
+   "desc": "Levantine red lentil, carrot and cumin soup, blended smooth, with two soft-boiled eggs and lemon on the side.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "red_lentil",
+     80
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "egg",
+     110
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Chop the onion and carrot.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Soften them in the oil with the cumin and turmeric.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Add the rinsed lentils, the stock cube and plenty of water and simmer until the lentils fall apart.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "b2"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Blend until smooth and season with the salt.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "b4"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Lower the eggs into boiling water and cook until soft-boiled, then cool them in cold water and peel.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Reheat a box of soup in the microwave until piping hot, stirring halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "b5"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Serve the soup with the halved eggs on top and a lemon wedge.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu",
+     "replace": {
+      "egg": [
+       [
+        "tofu",
+        130
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Cut the tofu into cubes and brown them in a dry non-stick pan with a pinch of salt.",
+       "active": 5,
+       "passive": 0
+      },
+      "s3": {
+       "text": "Serve the soup topped with the tofu and a lemon wedge."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_tabbouleh_halloumi",
+   "name": "Tabbouleh with grilled halloumi",
+   "desc": "Lebanese parsley-heavy tabbouleh with bulgur, chickpeas, tomato, mint and lemon, with seared light halloumi.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "bulgur",
+     45
+    ],
+    [
+     "parsley",
+     60
+    ],
+    [
+     "mint_fresh",
+     10
+    ],
+    [
+     "spring_onion",
+     20
+    ],
+    [
+     "lemon",
+     20
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "chickpea",
+     60
+    ],
+    [
+     "tomato",
+     150
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "halloumi_light",
+     100
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Cover the bulgur with boiling water and leave to soften, then drain and squeeze well.",
+     "active": 2,
+     "passive": 20,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Chop the parsley and mint finely and slice the spring onion.",
+     "active": 12,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Mix the bulgur, herbs, spring onion and drained chickpeas with the lemon juice, oil and salt, then box: fridge for up to 3 days.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "b1",
+      "b2"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Dice the tomato and cucumber and fold them into a box of tabbouleh.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Slice the halloumi and sear it in a dry non-stick pan until golden on both sides.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Grilled tofu",
+     "replace": {
+      "halloumi_light": [
+       [
+        "tofu",
+        180
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Slice the tofu, pat it dry, salt it and sear it in a hot griddle pan until marked on both sides.",
+       "active": 5
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_baba_ghanouj_bowl",
+   "name": "Baba ghanouj bowl with lentils & tofu",
+   "desc": "Smoky roasted-aubergine baba ghanouj with green lentils, seared tofu and a tomato-cucumber-parsley salad.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 3,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "aubergine",
+     250
+    ],
+    [
+     "tahini",
+     12
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "lentil",
+     50
+    ],
+    [
+     "tofu",
+     150
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "paprika",
+     0.3
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "parsley",
+     8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Preheat the oven to 220 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:220",
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Prick the aubergines and roast them whole, turning once, until collapsed and charred.",
+     "active": 2,
+     "passive": 45,
+     "equip": "oven:220",
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Rinse the lentils and simmer them in salted water until tender, then drain.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Scoop out the aubergine flesh, drain it in a sieve and mash it with the tahini, lemon juice, crushed garlic and half the salt.",
+     "active": 6,
+     "passive": 10,
+     "after": [
+      "b2"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Let cool, then box the baba ghanouj and the lentils: fridge for up to 3 days.",
+     "active": 4,
+     "passive": 15,
+     "after": [
+      "b3",
+      "b4"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Cut the tofu into slices and sear them in the oil with the cumin and the rest of the salt until golden.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Dice the tomato and cucumber and chop the parsley.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Spread the baba ghanouj in a bowl, add the lentils, salad and tofu and dust with paprika.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "b5",
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Grilled fish",
+     "replace": {
+      "tofu": [
+       [
+        "sea_bream",
+        160
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Season the fish fillet with the cumin and the rest of the salt and cook it skin-side down in the oil in a hot non-stick pan until crisp, then turn it for a minute.",
+       "active": 6
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ar_sayadieh",
+   "name": "Sayadieh (fish & spiced rice)",
+   "desc": "Levantine fisherman's dish: white fish on brown rice cooked with deep-brown onions and cumin, with toasted almonds and tahini-lemon sauce.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "pescatarian",
+   "ingredients": [
+    [
+     "white_fish",
+     180
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "onion",
+     120
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "cinnamon",
+     0.3
+    ],
+    [
+     "baharat",
+     0.5
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "almonds",
+     6
+    ],
+    [
+     "tahini",
+     8
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "tomato",
+     80
+    ],
+    [
+     "cucumber",
+     80
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Slice the onions thinly.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Cook the onions slowly in most of the oil, stirring now and then, until deep brown.",
+     "active": 5,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Add the rinsed rice, most of the cumin, the cinnamon, baharat, stock cube and water, cover and simmer on low until tender.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": [
+      "b2"
+     ]
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Spread the rice out to cool fast, then box it: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "b3"
+     ]
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Season the fish with the rest of the cumin and salt and cook it in the rest of the oil in a non-stick pan until it flakes.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Reheat a box of rice in the microwave.",
+     "active": 1,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "b4"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Toast the almonds in a dry pan until golden.",
+     "active": 1,
+     "passive": 3,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Whisk the tahini with the lemon juice and a little water, and dice the tomato and cucumber with the parsley.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Serve the fish on the rice with the almonds, tahini sauce and salad.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "ar_musakhan_chicken",
+   "name": "Musakhan-style sumac chicken",
+   "desc": "Palestinian sumac-roasted chicken on wholemeal flatbread with jammy onions and almonds, with a yogurt-cucumber side.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "omnivore",
+   "ingredients": [
+    [
+     "chicken_thigh",
+     150
+    ],
+    [
+     "onion",
+     150
+    ],
+    [
+     "oil",
+     8
+    ],
+    [
+     "sumac",
+     3
+    ],
+    [
+     "baharat",
+     1
+    ],
+    [
+     "cinnamon",
+     0.3
+    ],
+    [
+     "salt",
+     1
+    ],
+    [
+     "pita",
+     60
+    ],
+    [
+     "almonds",
+     6
+    ],
+    [
+     "greek_yogurt",
+     100
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "parsley",
+     5
+    ],
+    [
+     "lemon",
+     10
+    ]
+   ],
+   "steps": [
+    {
+     "id": "b1",
+     "phase": "batch",
+     "text": "Slice the onions thinly.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "b2",
+     "phase": "batch",
+     "text": "Rub the chicken with half the sumac, the baharat, cinnamon, half the salt and a spoon of the oil and leave to marinate.",
+     "active": 3,
+     "passive": 30,
+     "after": []
+    },
+    {
+     "id": "b3",
+     "phase": "batch",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "b4",
+     "phase": "batch",
+     "text": "Roast the chicken on a tray until cooked through and golden.",
+     "active": 1,
+     "passive": 30,
+     "equip": "oven:200",
+     "after": [
+      "b2",
+      "b3"
+     ]
+    },
+    {
+     "id": "b5",
+     "phase": "batch",
+     "text": "Cook the onions slowly in the rest of the oil with the rest of the sumac, stirring now and then, until soft and jammy.",
+     "active": 4,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b6",
+     "phase": "batch",
+     "text": "Shred the chicken, mix it with the onions and roasting juices, let cool and box: fridge for the first 3 days, freezer for the rest.",
+     "active": 6,
+     "passive": 20,
+     "after": [
+      "b4",
+      "b5"
+     ]
+    },
+    {
+     "id": "s0",
+     "phase": "serve",
+     "text": "Preheat the oven to 200 °C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Spread a box of chicken and onions over the flatbread and scatter the almonds on top.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "b6"
+     ]
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Bake until hot and the bread is crisp at the edges.",
+     "active": 1,
+     "passive": 8,
+     "equip": "oven:200",
+     "after": [
+      "s0",
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Dice the cucumber and mix with the yogurt, chopped parsley, lemon juice and the rest of the salt.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    }
+   ],
+   "variants": []
+  }
+ ]
+}

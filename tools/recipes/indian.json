@@ -1,0 +1,4079 @@
+{
+ "cuisine": "indian",
+ "name": "Indian",
+ "new_ingredients": {
+  "cauliflower": {
+   "name": "Cauliflower",
+   "aisle": "produce",
+   "kcal": 27,
+   "p": 2.0,
+   "c": 3.0,
+   "f": 0.3,
+   "fib": 2.2,
+   "flags": [],
+   "gf_alt": null
+  }
+ },
+ "recipes": [
+  {
+   "id": "in_besan_chilla",
+   "name": "Besan chilla with paneer and mint yogurt",
+   "desc": "Savoury chickpea-flour pancakes with onion, tomato and coriander, filled with crumbled paneer, with a mint yogurt dip.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "chickpea_flour",
+     55
+    ],
+    [
+     "paneer",
+     30
+    ],
+    [
+     "greek_yogurt",
+     100
+    ],
+    [
+     "onion",
+     30
+    ],
+    [
+     "tomato",
+     50
+    ],
+    [
+     "coriander_fresh",
+     4
+    ],
+    [
+     "mint_fresh",
+     2
+    ],
+    [
+     "ginger_fresh",
+     3
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "salt",
+     0.8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Whisk the chickpea flour with the turmeric, cumin, half the salt and enough water for a pouring batter, then let it rest.",
+     "active": 2,
+     "passive": 5,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Finely chop the onion, tomato and coriander, grate the ginger and crumble the paneer. Stir the chopped mint and the rest of the salt into the yogurt.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Stir the onion, tomato, ginger and coriander into the batter. Cook two thin pancakes in the oil in a non-stick pan, 2 minutes a side, scattering the paneer over before folding. Serve with the mint yogurt.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu chilla with soy yogurt",
+     "replace": {
+      "paneer": [
+       [
+        "tofu",
+        60
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Finely chop the onion, tomato and coriander, grate the ginger and crumble the tofu. Stir the chopped mint and the rest of the salt into the soy yogurt."
+      },
+      "s3": {
+       "text": "Stir the onion, tomato, ginger and coriander into the batter. Cook two thin pancakes in the oil in a non-stick pan, 2 minutes a side, scattering the tofu over before folding. Serve with the mint soy yogurt."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_poha",
+   "name": "Poha with peanuts, peas and dahi",
+   "desc": "Maharashtrian flattened rice tempered with mustard seeds, turmeric and peanuts, with peas, lemon and a bowl of thick dahi.",
+   "slot": "breakfast",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "poha",
+     50
+    ],
+    [
+     "peanuts",
+     15
+    ],
+    [
+     "peas",
+     60
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "greek_yogurt",
+     150
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "mustard_seeds",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "coriander_fresh",
+     3
+    ],
+    [
+     "salt",
+     0.8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Rinse the poha in a sieve under cold water until just soft, then leave it to drain and swell.",
+     "active": 1,
+     "passive": 5,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Chop the onion and the coriander.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Heat the oil, add the mustard seeds and peanuts until the seeds pop, then the onion until soft.",
+     "active": 4,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Add the peas, turmeric and salt, cover and cook on low.",
+     "active": 1,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Fold in the poha and heat through, then finish with the lemon juice and coriander. Serve with the dahi.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "With soy yogurt",
+     "replace": {
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        200
+       ]
+      ],
+      "peas": [
+       [
+        "edamame",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Add the edamame, turmeric and salt, cover and cook on low."
+      },
+      "s5": {
+       "text": "Fold in the poha and heat through, then finish with the lemon juice and coriander. Serve with the soy yogurt."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_roasted_chana",
+   "name": "Roasted chana",
+   "desc": "Crunchy oven-roasted chickpeas with cumin, coriander and paprika, a jar of snack portions for the week.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chickpea",
+     120
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "coriander",
+     0.5
+    ],
+    [
+     "paprika",
+     0.5
+    ],
+    [
+     "mint_dried",
+     0.2
+    ],
+    [
+     "salt",
+     0.5
+    ],
+    [
+     "lemon",
+     5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 200°C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:200",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Drain and rinse the chickpeas, then pat them very dry with a clean tea towel.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Toss the chickpeas with the oil, cumin, coriander, paprika, dried mint and salt on a lined tray.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Roast until crisp and golden, shaking the tray halfway.",
+     "active": 2,
+     "passive": 30,
+     "equip": "oven:200",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool completely on the tray, then divide between airtight jars.",
+     "active": 2,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Eat a portion with a squeeze of lemon.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "in_masala_chaas",
+   "name": "Masala chaas",
+   "desc": "Savoury spiced buttermilk blended with roasted cumin, ginger, mint and coriander.",
+   "slot": "snack",
+   "season": "all",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [],
+   "ingredients": [
+    [
+     "buttermilk",
+     300
+    ],
+    [
+     "cumin",
+     0.5
+    ],
+    [
+     "ginger_fresh",
+     2
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "coriander_fresh",
+     2
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Toast the cumin in a dry pan for a few seconds until fragrant.",
+     "active": 1,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Blend the buttermilk with the ginger, mint, coriander, toasted cumin, salt and a few ice cubes until frothy.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy yogurt chaas",
+     "replace": {
+      "buttermilk": [
+       [
+        "soy_yogurt",
+        250
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Blend the soy yogurt with a glass of cold water, the ginger, mint, coriander, toasted cumin, salt and a few ice cubes until frothy."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_chana_masala",
+   "name": "Chana masala with brown basmati and raita",
+   "desc": "Punjabi chickpeas in a ginger, tomato and garam masala gravy (with a little soy mince for protein), brown rice and a cucumber soy-yogurt raita.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chickpea",
+     220
+    ],
+    [
+     "tvp",
+     15
+    ],
+    [
+     "brown_rice",
+     35
+    ],
+    [
+     "onion",
+     70
+    ],
+    [
+     "tomato_pulp",
+     120
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger_fresh",
+     6
+    ],
+    [
+     "chilli_fresh",
+     4
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "coriander_fresh",
+     5
+    ],
+    [
+     "soy_yogurt",
+     150
+    ],
+    [
+     "cucumber",
+     60
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
+     "active": 2,
+     "passive": 10,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Finely chop the onion, garlic, ginger and chilli. Drain and rinse the chickpeas.",
+     "active": 9,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Fry the onion in the oil until deep golden, then add the garlic, ginger, chilli, cumin, ground coriander and turmeric for a minute.",
+     "active": 10,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the tomatoes, chickpeas, soy mince, salt and a glass of water. Simmer on low until thick, crushing a few chickpeas, then stir in the garam masala.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway. Grate the cucumber into the soy yogurt with a pinch of salt, and top the curry with chopped coriander.",
+     "active": 3,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "in_rajma",
+   "name": "Rajma with brown basmati and raita",
+   "desc": "North Indian kidney beans slow-cooked in an onion, tomato and ginger masala, with brown rice and a cucumber soy-yogurt raita.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "kidney_bean",
+     230
+    ],
+    [
+     "tvp",
+     15
+    ],
+    [
+     "brown_rice",
+     40
+    ],
+    [
+     "onion",
+     70
+    ],
+    [
+     "tomato_pulp",
+     120
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger_fresh",
+     6
+    ],
+    [
+     "chilli_fresh",
+     4
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "fenugreek",
+     0.5
+    ],
+    [
+     "bay_leaf",
+     0.1
+    ],
+    [
+     "coriander_fresh",
+     5
+    ],
+    [
+     "soy_yogurt",
+     150
+    ],
+    [
+     "cucumber",
+     60
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
+     "active": 2,
+     "passive": 10,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Finely chop the onion, garlic, ginger and chilli. Drain and rinse the kidney beans.",
+     "active": 9,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Fry the bay leaf and onion in the oil until deep golden, then add the garlic, ginger, chilli, cumin, ground coriander and turmeric for a minute.",
+     "active": 10,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the tomatoes, beans, soy mince, salt and two glasses of water. Simmer on low until creamy, mashing some beans against the pan, then stir in the garam masala and crumbled fenugreek leaves.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway. Grate the cucumber into the soy yogurt with a pinch of salt, and top the rajma with chopped coriander.",
+     "active": 3,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s6"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "in_tikka_masala",
+   "name": "Chicken tikka masala with brown basmati",
+   "desc": "Yogurt-marinated chicken, seared and simmered with peppers in a smoky tomato masala lightened with a little cream, over brown rice.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chicken_breast",
+     150
+    ],
+    [
+     "greek_yogurt",
+     40
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "pepper",
+     80
+    ],
+    [
+     "tomato_pulp",
+     150
+    ],
+    [
+     "cream_light",
+     15
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "paprika",
+     2
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "chilli_flakes",
+     0.3
+    ],
+    [
+     "fenugreek",
+     0.5
+    ],
+    [
+     "coriander_fresh",
+     4
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the chicken into chunks and mix with the yogurt, half the garam masala, the paprika and half the salt. Leave to marinate in the fridge.",
+     "active": 4,
+     "passive": 30,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Chop the onion and peppers, and grate the garlic and ginger.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Fry the onion in half the oil until golden, then add the garlic, ginger, cumin, ground coriander, turmeric and chilli flakes for a minute.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the tomatoes and the rest of the salt and simmer on low until thick, then blend smooth.",
+     "active": 3,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Sear the marinated chicken in the rest of the oil in a very hot pan until charred at the edges.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Add the chicken and peppers to the sauce with the cream, the fenugreek leaves and the rest of the garam masala, and simmer on low until the chicken is cooked through.",
+     "active": 1,
+     "passive": 12,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, then divide the curry and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway, and scatter with coriander.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tofu tikka masala",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        170
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        50
+       ]
+      ],
+      "cream_light": [
+       [
+        "chickpea",
+        40
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Press the tofu dry, cut it into cubes and mix with the soy yogurt, half the garam masala, the paprika and half the salt. Leave to marinate.",
+       "passive": 20
+      },
+      "s6": {
+       "text": "Sear the marinated tofu in the rest of the oil in a very hot pan until golden at the edges."
+      },
+      "s7": {
+       "text": "Add the tofu, peppers and drained chickpeas to the sauce with the fenugreek leaves and the rest of the garam masala, and simmer on low for the flavours to blend.",
+       "passive": 10
+      }
+     }
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Paneer tikka masala",
+     "replace": {
+      "chicken_breast": [
+       [
+        "paneer",
+        70
+       ]
+      ],
+      "cream_light": [],
+      "greek_yogurt": [
+       [
+        "greek_yogurt",
+        120
+       ]
+      ],
+      "brown_rice": [
+       [
+        "brown_rice",
+        50
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the paneer into cubes and mix with a quarter of the yogurt, half the garam masala, the paprika and half the salt. Leave to marinate in the fridge.",
+       "passive": 20
+      },
+      "s6": {
+       "text": "Sear the marinated paneer in the rest of the oil in a very hot pan until golden at the edges."
+      },
+      "s7": {
+       "text": "Add the paneer and peppers to the sauce with the fenugreek leaves and the rest of the garam masala, simmer on low, then take off the heat and stir in the rest of the yogurt.",
+       "passive": 8
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawn tikka masala",
+     "replace": {
+      "chicken_breast": [
+       [
+        "prawns",
+        180
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s2",
+      "s6"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Add the tomatoes, half the paprika and the rest of the salt and simmer on low until thick, then blend smooth."
+      },
+      "s7": {
+       "text": "Add the peppers to the sauce with the cream, the fenugreek leaves and half the garam masala, and simmer on low until the peppers are soft.",
+       "passive": 10
+      },
+      "s8": {
+       "text": "Let cool, then divide the sauce and rice between boxes: fridge for the first 3 days, freezer for the rest."
+      },
+      "s9": {
+       "text": "Reheat the sauce in a small pan until bubbling, add the prawns and simmer until pink and just cooked. Warm the rice in the microwave and scatter with coriander.",
+       "active": 4,
+       "passive": 4,
+       "equip": "hob",
+       "after": [
+        "s8",
+        "v1"
+       ]
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Toss the prawns with the yogurt, the rest of the paprika, half the garam masala and a pinch of salt.",
+       "active": 1,
+       "passive": 0,
+       "after": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in_biryani",
+   "name": "Chicken biryani",
+   "desc": "Layered brown basmati with yogurt-spiced chicken, golden onions, peas, carrot, saffron and mint, steamed dum-style.",
+   "slot": "lunch",
+   "season": "all",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_thigh",
+     150
+    ],
+    [
+     "greek_yogurt",
+     50
+    ],
+    [
+     "brown_rice",
+     60
+    ],
+    [
+     "onion",
+     90
+    ],
+    [
+     "peas",
+     60
+    ],
+    [
+     "carrot",
+     60
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "garam_masala",
+     2.5
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "cardamom",
+     0.3
+    ],
+    [
+     "cinnamon",
+     0.2
+    ],
+    [
+     "bay_leaf",
+     0.1
+    ],
+    [
+     "saffron",
+     0.05
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "coriander_fresh",
+     3
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Mix the chicken pieces with the yogurt, half the garam masala, the turmeric, grated garlic and ginger and half the salt. Leave to marinate in the fridge.",
+     "active": 5,
+     "passive": 30,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Rinse the rice until the water runs clear, then leave it to soak in cold water.",
+     "active": 2,
+     "passive": 20,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Thinly slice the onions, dice the carrot and chop the mint and coriander.",
+     "active": 9,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Fry the onions in the oil over medium-high heat until deep golden, then lift out a third for the topping.",
+     "active": 12,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the marinated chicken to the onions in the pan and cook on low, covered, until just cooked.",
+     "active": 3,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Boil the drained rice with the cardamom, cinnamon, bay leaf and the rest of the salt until three-quarters cooked, then drain.",
+     "active": 2,
+     "passive": 18,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Scatter the peas and carrot over the chicken, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat.",
+     "active": 4,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Gently mix, let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Sprinkle a box with a spoon of water and reheat in the microwave until piping hot, fluffing halfway.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy chunk biryani",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "tvp",
+        45
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        60
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Soak the soy chunks in boiling water, squeeze them dry, then mix with the soy yogurt, half the garam masala, the turmeric, grated garlic and ginger and half the salt. Leave to marinate.",
+       "active": 6,
+       "passive": 30
+      },
+      "s5": {
+       "text": "Add the marinated soy chunks to the onions in the pan and cook on low, covered, with a splash of water.",
+       "passive": 10
+      },
+      "s7": {
+       "text": "Scatter the peas and carrot over the soy chunks, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat."
+      }
+     }
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Egg biryani",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "egg",
+        110
+       ],
+       [
+        "chickpea",
+        30
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "greek_yogurt",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s1": {
+       "text": "Boil the eggs for 9 minutes, cool them in cold water, then peel and halve.",
+       "active": 3,
+       "passive": 15,
+       "equip": "hob"
+      },
+      "s5": {
+       "text": "Stir a third of the yogurt, half the garam masala, the turmeric, grated garlic and ginger, the drained chickpeas and half the salt into the onions, cook gently for a few minutes, then nestle in the eggs.",
+       "active": 4,
+       "passive": 5
+      },
+      "s7": {
+       "text": "Scatter the peas and carrot over the egg masala, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the rest of the garam masala and the reserved onions. Cover tightly and steam on the lowest heat."
+      },
+      "s9": {
+       "text": "Sprinkle a box with a spoon of water and reheat in the microwave until piping hot. Serve with the rest of the yogurt."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Prawn biryani",
+     "replace": {
+      "chicken_thigh": [
+       [
+        "prawns",
+        170
+       ],
+       [
+        "chickpea",
+        40
+       ]
+      ],
+      "oil": [
+       [
+        "oil",
+        9
+       ]
+      ]
+     },
+     "remove_steps": [
+      "s1"
+     ],
+     "steps": {
+      "s5": {
+       "text": "Stir the yogurt, half the garam masala, the turmeric, grated garlic and ginger, the drained chickpeas and half the salt into the onions and cook gently until thick.",
+       "active": 4,
+       "passive": 5
+      },
+      "s7": {
+       "text": "Scatter the peas and carrot over the masala, layer the rice on top with the saffron soaked in a splash of hot water, the mint, coriander, the reserved onions and all but a pinch of the remaining garam masala. Cover tightly and steam on the lowest heat."
+      }
+     },
+     "add_steps": [
+      {
+       "id": "v1",
+       "phase": "serve",
+       "text": "Sear the prawns in a teaspoon of oil with the last pinch of garam masala over high heat until pink, then fold them into the hot biryani.",
+       "active": 4,
+       "passive": 0,
+       "equip": "hob",
+       "after": [
+        "s9"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "in_aloo_gobi",
+   "name": "Aloo gobi with chickpeas and raita",
+   "desc": "Oven-roasted cauliflower and potato tossed in a cumin, ginger and turmeric masala with chickpeas and tofu, with a cucumber soy-yogurt raita.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": false,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "cauliflower",
+     220
+    ],
+    [
+     "potato",
+     90
+    ],
+    [
+     "chickpea",
+     170
+    ],
+    [
+     "tofu",
+     70
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "tomato_pulp",
+     80
+    ],
+    [
+     "oil",
+     7
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "ginger_fresh",
+     6
+    ],
+    [
+     "chilli_fresh",
+     4
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "garam_masala",
+     1.5
+    ],
+    [
+     "coriander_fresh",
+     5
+    ],
+    [
+     "soy_yogurt",
+     150
+    ],
+    [
+     "cucumber",
+     60
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven to 220°C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:220",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the cauliflower into florets and the potato and tofu into small cubes.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Toss the cauliflower, potato and tofu with half the oil, the turmeric, half the cumin and half the salt on two lined trays, and roast until golden at the edges, turning once.",
+     "active": 3,
+     "passive": 25,
+     "equip": "oven:220",
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Chop the onion, garlic, ginger and chilli, and drain and rinse the chickpeas.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Fry the onion in the rest of the oil until soft, then add the garlic, ginger, chilli and the rest of the cumin for a minute.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Add the tomatoes, chickpeas and the rest of the salt and simmer on low until thick.",
+     "active": 1,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Fold the roasted vegetables and tofu into the masala with the garam masala and half the coriander.",
+     "active": 2,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, the rest on day 4.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot. Grate the cucumber into the soy yogurt with a pinch of salt and scatter the rest of the coriander over the curry.",
+     "active": 3,
+     "passive": 3,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": [],
+   "note": "Potato texture suffers in the freezer: eat within 4 days."
+  },
+  {
+   "id": "in_keema_mattar",
+   "name": "Keema mattar with brown basmati",
+   "desc": "Lean lamb mince and peas cooked down with onion, ginger, tomato and garam masala, over brown rice.",
+   "slot": "lunch",
+   "season": "winter",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy"
+   ],
+   "ingredients": [
+    [
+     "lamb_lean",
+     130
+    ],
+    [
+     "peas",
+     100
+    ],
+    [
+     "brown_rice",
+     50
+    ],
+    [
+     "onion",
+     70
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "greek_yogurt",
+     30
+    ],
+    [
+     "oil",
+     4
+    ],
+    [
+     "garlic",
+     5
+    ],
+    [
+     "ginger_fresh",
+     6
+    ],
+    [
+     "chilli_fresh",
+     4
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "garam_masala",
+     2
+    ],
+    [
+     "bay_leaf",
+     0.1
+    ],
+    [
+     "coriander_fresh",
+     4
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Finely chop the onion, garlic, ginger and chilli.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Fry the bay leaf and onion in the oil until golden, then add the garlic, ginger and chilli for a minute.",
+     "active": 8,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the lamb mince and brown it over high heat, breaking it up, then stir in the cumin, ground coriander and turmeric.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Add the tomatoes, yogurt, salt and a splash of water, cover and simmer on low until the lamb is tender.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Stir in the frozen peas and garam masala and cook until the peas are tender and the keema is thick.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Let cool, then divide the keema and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway, and top with chopped coriander.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Soy keema mattar",
+     "replace": {
+      "lamb_lean": [
+       [
+        "tvp",
+        50
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        40
+       ]
+      ],
+      "oil": [
+       [
+        "oil",
+        7
+       ]
+      ]
+     },
+     "steps": {
+      "s4": {
+       "text": "Soak the soy mince in boiling water, squeeze it dry, then add it to the onions and fry over high heat until it starts to brown. Stir in the cumin, ground coriander and turmeric.",
+       "active": 7,
+       "passive": 10
+      },
+      "s5": {
+       "text": "Add the tomatoes, soy yogurt, salt and a glass of water, cover and simmer on low for the flavours to blend.",
+       "passive": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_baingan_bharta",
+   "name": "Baingan bharta with chana and brown basmati",
+   "desc": "Smoky charred aubergine mashed with onion, tomato, ginger and garlic, stirred through with chickpeas, over brown rice.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "spicy",
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "aubergine",
+     300
+    ],
+    [
+     "chickpea",
+     190
+    ],
+    [
+     "tvp",
+     23
+    ],
+    [
+     "brown_rice",
+     30
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "tomato",
+     130
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "garlic",
+     6
+    ],
+    [
+     "ginger_fresh",
+     6
+    ],
+    [
+     "chilli_fresh",
+     4
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "garam_masala",
+     1.5
+    ],
+    [
+     "coriander_fresh",
+     5
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Preheat the oven grill to 240°C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:240",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Prick the aubergines all over and grill them, turning once, until the skin is black and the flesh collapses.",
+     "active": 2,
+     "passive": 35,
+     "equip": "oven:240",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
+     "active": 2,
+     "passive": 10,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Chop the onion, tomatoes, garlic, ginger and chilli, and drain and rinse the chickpeas.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Leave the aubergines to cool in a covered bowl, then peel and roughly mash the flesh.",
+     "active": 4,
+     "passive": 10,
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Fry the onion in the oil until golden, then add the garlic, ginger, chilli, cumin, ground coriander and turmeric for a minute, then the tomatoes until they collapse.",
+     "active": 12,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Stir in the aubergine, chickpeas, soy mince and salt and cook on low until thick and smoky, then add the garam masala.",
+     "active": 2,
+     "passive": 12,
+     "equip": "hob",
+     "after": [
+      "s4",
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "batch",
+     "text": "Let cool, then divide the bharta and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s3",
+      "s8"
+     ]
+    },
+    {
+     "id": "s10",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway, and scatter with coriander.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s9"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "in_courgette_chana_dal",
+   "name": "Courgette chana dal with brown basmati",
+   "desc": "Split chickpea dal cooked with courgette, tomato, ginger and cumin, over brown rice with a soy-yogurt side.",
+   "slot": "lunch",
+   "season": "summer",
+   "batch": "full",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "chana_dal",
+     70
+    ],
+    [
+     "tvp",
+     12
+    ],
+    [
+     "courgette",
+     200
+    ],
+    [
+     "brown_rice",
+     30
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "tomato",
+     100
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "garlic",
+     4
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "chilli_fresh",
+     2
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "mustard_seeds",
+     0.5
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "coriander_fresh",
+     5
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "soy_yogurt",
+     120
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the chana dal and leave it to soak in plenty of cold water, then drain.",
+     "active": 2,
+     "passive": 60,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Simmer the chana dal with the turmeric and three times its volume of water, half covered, until soft but holding its shape.",
+     "active": 2,
+     "passive": 40,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
+     "active": 2,
+     "passive": 10,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Dice the courgettes, onion and tomatoes, and chop the garlic, ginger and chilli.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Fry the mustard seeds and cumin in the oil until they pop, then the onion until soft, then the garlic, ginger, chilli, courgettes and tomatoes until the courgettes are just tender.",
+     "active": 10,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "batch",
+     "text": "Stir the vegetables and soy mince into the dal with the salt, simmer on low for the flavours to blend, then add the garam masala and lemon juice.",
+     "active": 2,
+     "passive": 10,
+     "equip": "hob",
+     "after": [
+      "s2",
+      "s4",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "batch",
+     "text": "Let cool, then divide the dal and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 20,
+     "after": [
+      "s3",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat a box in the microwave until piping hot, stirring halfway. Top with coriander and serve with the soy yogurt.",
+     "active": 2,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s8"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "in_dal_tadka",
+   "name": "Dal tadka with spinach and cumin tofu",
+   "desc": "Mild red lentil and spinach dal (dal palak) with a little ginger, topped with tofu browned in a cumin tadka, with soy yogurt.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "red_lentil",
+     75
+    ],
+    [
+     "spinach_frozen",
+     120
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "garlic",
+     2
+    ],
+    [
+     "ginger",
+     0.5
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "curry",
+     1
+    ],
+    [
+     "tomato_paste",
+     5
+    ],
+    [
+     "oil",
+     6
+    ],
+    [
+     "stock",
+     3
+    ],
+    [
+     "tofu",
+     120
+    ],
+    [
+     "soy_yogurt",
+     120
+    ],
+    [
+     "salt",
+     0.5
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the red lentils until the water runs clear.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Chop the onion and garlic.",
+     "active": 4,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the onion, garlic and ginger in two-thirds of the oil, then stir in two-thirds of the cumin, the curry powder and tomato paste.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the lentils, frozen spinach, stock cube and plenty of water, and simmer on low, stirring now and then, until creamy.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat a portion of dal with a splash of water until bubbling.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cut the tofu into cubes and brown them in the rest of the oil with the rest of the cumin and the salt.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Serve the dal topped with the tofu and its cumin oil, with the soy yogurt on the side.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6",
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "With paneer and dahi",
+     "replace": {
+      "tofu": [
+       [
+        "paneer",
+        55
+       ]
+      ],
+      "soy_yogurt": [
+       [
+        "greek_yogurt",
+        130
+       ]
+      ]
+     },
+     "steps": {
+      "s7": {
+       "text": "Cut the paneer into cubes and brown them in the rest of the oil with the rest of the cumin and the salt.",
+       "active": 5
+      },
+      "s8": {
+       "text": "Serve the dal topped with the paneer and its cumin oil, with the dahi on the side."
+      }
+     }
+    }
+   ],
+   "note": "Kept close to the existing favourite w_dal/wb_dal; bread side dropped to keep it gluten-free, fromage blanc side becomes soy yogurt (vegan default)."
+  },
+  {
+   "id": "in_saag_paneer",
+   "name": "Saag paneer with chickpeas and brown basmati",
+   "desc": "Gently spiced puréed spinach with golden paneer cubes and chickpeas, finished with yogurt instead of cream, over brown rice.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "spinach_frozen",
+     250
+    ],
+    [
+     "paneer",
+     60
+    ],
+    [
+     "chickpea",
+     80
+    ],
+    [
+     "greek_yogurt",
+     80
+    ],
+    [
+     "brown_rice",
+     40
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "fenugreek",
+     0.5
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Chop the onion and grate the garlic and ginger.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the onion in two-thirds of the oil, then add the garlic, ginger, cumin and ground coriander for a minute.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the frozen spinach, the salt and a splash of water, cover and simmer on low until thawed and soft.",
+     "active": 1,
+     "passive": 12,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Blend the spinach to a coarse purée, then stir in the drained chickpeas, garam masala and fenugreek leaves.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide the saag and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cut the paneer into cubes and brown them in the rest of the oil in a non-stick pan.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Add a portion of saag to the pan with a splash of water and heat until bubbling. Take off the heat and stir in the yogurt.",
+     "active": 2,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave and serve with the saag.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s6",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Saag tofu",
+     "replace": {
+      "paneer": [
+       [
+        "tofu",
+        110
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s7": {
+       "text": "Cut the tofu into cubes and brown them in the rest of the oil in a non-stick pan.",
+       "active": 6
+      },
+      "s8": {
+       "text": "Add a portion of saag to the pan with a splash of water and heat until bubbling. Take off the heat and stir in the soy yogurt."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_khichdi",
+   "name": "Moong dal khichdi with cumin tofu",
+   "desc": "Comforting yellow moong dal and rice porridge with carrot and peas, mildly spiced with turmeric and ginger, topped with tofu in a cumin tadka.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "moong_dal",
+     50
+    ],
+    [
+     "brown_rice",
+     30
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "peas",
+     50
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "tofu",
+     120
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "bay_leaf",
+     0.1
+    ],
+    [
+     "coriander_fresh",
+     4
+    ],
+    [
+     "lemon",
+     5
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the moong dal and rice together and leave to soak in cold water, then drain.",
+     "active": 2,
+     "passive": 30,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Dice the carrot and onion and grate the ginger.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the onion with the bay leaf in half the oil, then add the ginger, turmeric and half the cumin.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the dal, rice, carrot and plenty of water, cover and simmer on low, stirring now and then, until soft and porridge-like. Stir in the frozen peas and half the salt at the end.",
+     "active": 2,
+     "passive": 35,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat a portion of khichdi with a splash of hot water, stirring, until loose and bubbling.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cut the tofu into cubes and brown them in the rest of the oil with the rest of the cumin and salt.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Serve the khichdi topped with the tofu and its cumin oil, coriander and a squeeze of lemon.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6",
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "With dahi",
+     "add": [
+      [
+       "yogurt",
+       150
+      ]
+     ],
+     "replace": {
+      "tofu": [
+       [
+        "tofu",
+        100
+       ]
+      ]
+     },
+     "steps": {
+      "s8": {
+       "text": "Serve the khichdi topped with the tofu and its cumin oil, coriander and a squeeze of lemon, with the dahi on the side."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_mattar_paneer",
+   "name": "Mattar paneer with brown basmati",
+   "desc": "Peas and golden paneer in a mild onion, tomato and ginger gravy finished with yogurt and kasuri methi, over brown rice.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "paneer",
+     60
+    ],
+    [
+     "peas",
+     150
+    ],
+    [
+     "greek_yogurt",
+     120
+    ],
+    [
+     "brown_rice",
+     45
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "fenugreek",
+     0.5
+    ],
+    [
+     "coriander_fresh",
+     3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Chop the onion and grate the garlic and ginger.",
+     "active": 5,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the onion in two-thirds of the oil, then add the garlic, ginger, cumin, ground coriander and turmeric for a minute.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the tomatoes, salt and a glass of water and simmer on low, then blend smooth.",
+     "active": 3,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Stir the frozen peas, garam masala and fenugreek leaves into the gravy and simmer until the peas are tender.",
+     "active": 1,
+     "passive": 6,
+     "equip": "hob",
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "batch",
+     "text": "Let cool, then divide the gravy and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cut the paneer into cubes and brown them in the rest of the oil in a non-stick pan.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Add a portion of gravy and heat until bubbling, then take off the heat and stir in the yogurt. Scatter with coriander.",
+     "active": 2,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s6",
+      "s7"
+     ]
+    },
+    {
+     "id": "s9",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave and serve with the curry.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s6",
+      "s8"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Mattar tofu",
+     "replace": {
+      "paneer": [
+       [
+        "tofu",
+        120
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        120
+       ]
+      ]
+     },
+     "steps": {
+      "s7": {
+       "text": "Cut the tofu into cubes and brown them in the rest of the oil in a non-stick pan.",
+       "active": 6
+      },
+      "s8": {
+       "text": "Add a portion of gravy and heat until bubbling, then take off the heat and stir in the soy yogurt. Scatter with coriander."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_sambar",
+   "name": "Sambar with winter vegetables and tempered tofu",
+   "desc": "South Indian lentil and vegetable stew with carrot, turnip and squash, soured with tamarind and kept mild, topped with tofu in a mustard-seed tadka.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "red_lentil",
+     80
+    ],
+    [
+     "carrot",
+     80
+    ],
+    [
+     "turnip",
+     80
+    ],
+    [
+     "butternut",
+     100
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "tomato_pulp",
+     60
+    ],
+    [
+     "tamarind",
+     6
+    ],
+    [
+     "tofu",
+     100
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "mustard_seeds",
+     1
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     2
+    ],
+    [
+     "fenugreek",
+     0.3
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "paprika",
+     1
+    ],
+    [
+     "coriander_fresh",
+     4
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the lentils and simmer them with the turmeric in plenty of water until completely soft, then whisk smooth.",
+     "active": 2,
+     "passive": 25,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Peel and cut the carrot, turnip, butternut and onion into chunks.",
+     "active": 12,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Simmer the vegetables with the tomatoes, tamarind, ground coriander, paprika, fenugreek leaves, salt and enough water to cover until just tender.",
+     "active": 2,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Stir the lentils into the vegetables and simmer on low for the flavours to blend, adding water for a thick soup.",
+     "active": 1,
+     "passive": 8,
+     "equip": "hob",
+     "after": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Reheat a portion of sambar until bubbling.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cut the tofu into cubes. Heat the oil, add the mustard seeds and cumin until they pop, then brown the tofu in it.",
+     "active": 6,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Pour the tofu and its spiced oil over the sambar and scatter with coriander.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6",
+      "s7"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "in_gajar_mattar",
+   "name": "Gajar-mattar sabzi with paneer and raita",
+   "desc": "Dry-cooked carrots and peas with cumin, ginger and chickpeas, tossed with golden paneer, with a cucumber-mint raita.",
+   "slot": "dinner",
+   "season": "winter",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "carrot",
+     200
+    ],
+    [
+     "peas",
+     120
+    ],
+    [
+     "chickpea",
+     80
+    ],
+    [
+     "onion",
+     40
+    ],
+    [
+     "paneer",
+     60
+    ],
+    [
+     "greek_yogurt",
+     150
+    ],
+    [
+     "cucumber",
+     60
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "cumin",
+     1.5
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "mint_dried",
+     0.3
+    ],
+    [
+     "coriander_fresh",
+     3
+    ],
+    [
+     "salt",
+     1
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Dice the carrots and onion and grate the ginger.",
+     "active": 10,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Fry half the cumin in two-thirds of the oil until fragrant, then soften the onion and ginger.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Add the carrots, ground coriander, turmeric, half the salt and a splash of water, cover and cook on low until the carrots are just tender.",
+     "active": 1,
+     "passive": 12,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Stir in the frozen peas, drained chickpeas and garam masala and cook uncovered until dry.",
+     "active": 2,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Cut the paneer into cubes and brown them in the rest of the oil with the rest of the cumin in a non-stick pan.",
+     "active": 5,
+     "passive": 0,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Add a portion of sabzi to the pan and toss until hot.",
+     "active": 2,
+     "passive": 3,
+     "equip": "hob",
+     "after": [
+      "s5",
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Grate the cucumber into the yogurt with the dried mint and the rest of the salt, and serve with the sabzi scattered with coriander.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "With tofu and soy-yogurt raita",
+     "replace": {
+      "paneer": [
+       [
+        "tofu",
+        110
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        150
+       ]
+      ]
+     },
+     "steps": {
+      "s6": {
+       "text": "Cut the tofu into cubes and brown them in the rest of the oil with the rest of the cumin in a non-stick pan.",
+       "active": 6
+      },
+      "s8": {
+       "text": "Grate the cucumber into the soy yogurt with the dried mint and the rest of the salt, and serve with the sabzi scattered with coriander."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_sprout_chaat",
+   "name": "Moong-sprout chaat with paneer and kachumber",
+   "desc": "Lightly steamed mung sprouts and chickpeas tossed with paneer, cucumber, tomato, onion, mint and a lemon-cumin yogurt dressing.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "fresh",
+   "freezes": false,
+   "cook_servings": 1,
+   "flags": [
+    "acidic"
+   ],
+   "ingredients": [
+    [
+     "mung_sprouts",
+     200
+    ],
+    [
+     "chickpea",
+     120
+    ],
+    [
+     "paneer",
+     65
+    ],
+    [
+     "cucumber",
+     120
+    ],
+    [
+     "tomato",
+     120
+    ],
+    [
+     "onion",
+     25
+    ],
+    [
+     "greek_yogurt",
+     100
+    ],
+    [
+     "lemon",
+     15
+    ],
+    [
+     "oil",
+     3
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "coriander_fresh",
+     4
+    ],
+    [
+     "salt",
+     0.8
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "serve",
+     "text": "Rinse the sprouts and steam them in a covered bowl in the microwave until just tender, then spread out to cool.",
+     "active": 1,
+     "passive": 5,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "serve",
+     "text": "Dice the cucumber, tomato and onion, and chop the mint and coriander.",
+     "active": 7,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "serve",
+     "text": "Drain and rinse the chickpeas and cut the paneer into small cubes.",
+     "active": 2,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Whisk the yogurt with the lemon juice, oil, cumin and salt.",
+     "active": 1,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Toss the sprouts, chickpeas, paneer and vegetables with the herbs and dressing.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "With tofu",
+     "replace": {
+      "paneer": [
+       [
+        "tofu",
+        130
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        100
+       ]
+      ],
+      "chickpea": [
+       [
+        "chickpea",
+        140
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Drain and rinse the chickpeas and cut the tofu into small cubes."
+      },
+      "s4": {
+       "text": "Whisk the soy yogurt with the lemon juice, oil, cumin and salt."
+      },
+      "s5": {
+       "text": "Toss the sprouts, chickpeas, tofu and vegetables with the herbs and dressing."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "With prawns",
+     "replace": {
+      "paneer": [
+       [
+        "prawns",
+        130
+       ]
+      ],
+      "chickpea": [
+       [
+        "chickpea",
+        150
+       ]
+      ],
+      "oil": [
+       [
+        "oil",
+        6
+       ]
+      ]
+     },
+     "steps": {
+      "s3": {
+       "text": "Drain and rinse the chickpeas. Sear the prawns in half the oil with a pinch of the cumin in a very hot pan until pink.",
+       "active": 4,
+       "equip": "hob"
+      },
+      "s4": {
+       "text": "Whisk the yogurt with the lemon juice, the rest of the oil and cumin, and the salt."
+      },
+      "s5": {
+       "text": "Toss the sprouts, chickpeas, prawns and vegetables with the herbs and dressing."
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_tandoori_skewers",
+   "name": "Tandoori chicken skewers with raita and brown basmati",
+   "desc": "Chicken marinated in yogurt, ginger, garlic and mild tandoori spices, grilled on skewers with pepper, onion and courgette, with a cucumber-mint raita.",
+   "slot": "dinner",
+   "season": "summer",
+   "batch": "partial",
+   "keeps_days": 2,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "ingredients": [
+    [
+     "chicken_breast",
+     140
+    ],
+    [
+     "greek_yogurt",
+     180
+    ],
+    [
+     "brown_rice",
+     45
+    ],
+    [
+     "pepper",
+     100
+    ],
+    [
+     "onion",
+     50
+    ],
+    [
+     "courgette",
+     100
+    ],
+    [
+     "cucumber",
+     100
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "paprika",
+     2
+    ],
+    [
+     "garam_masala",
+     1.5
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "lemon",
+     10
+    ],
+    [
+     "mint_fresh",
+     3
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Cut the chicken into large chunks. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the chicken.",
+     "active": 6,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Divide the marinated chicken and the rice between boxes: fridge for the first 2 days, freezer for the rest (the chicken marinates as it thaws).",
+     "active": 4,
+     "passive": 15,
+     "after": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "serve",
+     "text": "Preheat the oven grill to 240°C.",
+     "active": 0,
+     "passive": 10,
+     "equip": "oven:240",
+     "after": []
+    },
+    {
+     "id": "s5",
+     "phase": "serve",
+     "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the chicken. Brush the vegetables with the oil.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Grill the skewers on a lined tray, turning once, until the chicken is charred at the edges and cooked through.",
+     "active": 1,
+     "passive": 14,
+     "equip": "oven:240",
+     "after": [
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Grate the cucumber into the rest of the yogurt with the chopped mint and the rest of the salt.",
+     "active": 3,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave and serve with the skewers and raita.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s3",
+      "s6",
+      "s7"
+     ]
+    }
+   ],
+   "variants": [
+    {
+     "id": "vg",
+     "type": "vegan",
+     "label": "Tandoori tofu skewers",
+     "replace": {
+      "chicken_breast": [
+       [
+        "tofu",
+        190
+       ]
+      ],
+      "greek_yogurt": [
+       [
+        "soy_yogurt",
+        170
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Press the tofu dry and cut it into large cubes. Mix a third of the soy yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the tofu."
+      },
+      "s3": {
+       "text": "Divide the marinated tofu and the rice between boxes: fridge for the first 3 days, freezer for the rest."
+      },
+      "s5": {
+       "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the tofu. Brush the vegetables with the oil."
+      },
+      "s6": {
+       "text": "Grill the skewers on a lined tray, turning once, until the tofu is charred at the edges.",
+       "passive": 12
+      },
+      "s7": {
+       "text": "Grate the cucumber into the rest of the soy yogurt with the chopped mint and the rest of the salt."
+      }
+     }
+    },
+    {
+     "id": "v",
+     "type": "vegetarian",
+     "label": "Paneer tikka skewers",
+     "replace": {
+      "chicken_breast": [
+       [
+        "paneer",
+        70
+       ],
+       [
+        "chickpea",
+        40
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "text": "Cut the paneer into large cubes. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the paneer."
+      },
+      "s3": {
+       "text": "Divide the marinated paneer and the rice between boxes: fridge for the first 3 days, freezer for the rest."
+      },
+      "s5": {
+       "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the paneer. Brush the vegetables with the oil."
+      },
+      "s6": {
+       "text": "Grill the skewers on a lined tray, turning once, until the paneer is charred at the edges.",
+       "passive": 10
+      },
+      "s7": {
+       "text": "Grate the cucumber into the rest of the yogurt with the chopped mint and the rest of the salt, then stir in the drained chickpeas with a pinch of cumin."
+      }
+     }
+    },
+    {
+     "id": "p",
+     "type": "pescatarian",
+     "label": "Fish tikka skewers",
+     "replace": {
+      "chicken_breast": [
+       [
+        "cod",
+        180
+       ]
+      ]
+     },
+     "steps": {
+      "s2": {
+       "phase": "serve",
+       "text": "Cut the fish into large chunks. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, coat the fish and leave it to marinate in the fridge.",
+       "active": 5,
+       "passive": 15
+      },
+      "s3": {
+       "text": "Divide the rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "after": [
+        "s1"
+       ]
+      },
+      "s5": {
+       "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the fish. Brush the vegetables with the oil.",
+       "after": [
+        "s2"
+       ]
+      },
+      "s6": {
+       "text": "Grill the skewers on a lined tray, turning once, until the fish flakes.",
+       "passive": 9
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "in_goan_fish_curry",
+   "name": "Goan fish curry with brown basmati",
+   "desc": "White fish poached in a mild coconut, tomato and tamarind sauce with coriander, cumin and turmeric, with green beans and brown rice.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "pescatarian",
+   "ingredients": [
+    [
+     "white_fish",
+     180
+    ],
+    [
+     "coconut_milk",
+     100
+    ],
+    [
+     "brown_rice",
+     55
+    ],
+    [
+     "green_beans",
+     100
+    ],
+    [
+     "onion",
+     60
+    ],
+    [
+     "tomato_pulp",
+     100
+    ],
+    [
+     "tamarind",
+     5
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "coriander",
+     2
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "turmeric",
+     0.5
+    ],
+    [
+     "paprika",
+     2
+    ],
+    [
+     "coriander_fresh",
+     3
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Slice the onion, grate the garlic and ginger, and top and tail the green beans.",
+     "active": 8,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the onion in the oil, then add the garlic, ginger, ground coriander, cumin, turmeric and paprika for a minute.",
+     "active": 7,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the tomatoes, tamarind, coconut milk, salt and a splash of water and simmer on low until slightly thickened.",
+     "active": 2,
+     "passive": 15,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Let cool, then divide the sauce, beans and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Bring a portion of sauce to a simmer in a small pan with the green beans and cook until the beans are nearly tender.",
+     "active": 1,
+     "passive": 5,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Cut the fish into large chunks, slide them into the sauce, cover and poach gently until the fish just flakes.",
+     "active": 2,
+     "passive": 6,
+     "equip": "hob",
+     "after": [
+      "s6"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave and serve with the curry, scattered with coriander.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s5",
+      "s7"
+     ]
+    }
+   ],
+   "variants": []
+  },
+  {
+   "id": "in_chicken_korma",
+   "name": "Mild chicken korma with brown basmati",
+   "desc": "Chicken simmered in a fragrant almond, onion and yogurt sauce with cardamom and cinnamon, with green beans and brown rice.",
+   "slot": "dinner",
+   "season": "all",
+   "batch": "partial",
+   "keeps_days": 4,
+   "freezes": true,
+   "cook_servings": 4,
+   "flags": [],
+   "diet_specific": "omnivore",
+   "ingredients": [
+    [
+     "chicken_breast",
+     140
+    ],
+    [
+     "greek_yogurt",
+     80
+    ],
+    [
+     "almonds",
+     10
+    ],
+    [
+     "onion",
+     80
+    ],
+    [
+     "brown_rice",
+     50
+    ],
+    [
+     "green_beans",
+     120
+    ],
+    [
+     "oil",
+     5
+    ],
+    [
+     "garlic",
+     3
+    ],
+    [
+     "ginger_fresh",
+     5
+    ],
+    [
+     "cardamom",
+     0.3
+    ],
+    [
+     "cinnamon",
+     0.2
+    ],
+    [
+     "bay_leaf",
+     0.1
+    ],
+    [
+     "cumin",
+     1
+    ],
+    [
+     "coriander",
+     1
+    ],
+    [
+     "turmeric",
+     0.3
+    ],
+    [
+     "garam_masala",
+     1
+    ],
+    [
+     "coriander_fresh",
+     3
+    ],
+    [
+     "salt",
+     1.2
+    ]
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "phase": "batch",
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
+     "active": 2,
+     "passive": 30,
+     "equip": "hob",
+     "after": []
+    },
+    {
+     "id": "s2",
+     "phase": "batch",
+     "text": "Slice the onion, grate the garlic and ginger, and cut the chicken into bite-size pieces.",
+     "active": 9,
+     "passive": 0,
+     "after": []
+    },
+    {
+     "id": "s3",
+     "phase": "batch",
+     "text": "Soften the onion with the bay leaf, cardamom and cinnamon in the oil on medium-low heat until pale golden, then add the garlic, ginger, cumin, ground coriander and turmeric for a minute.",
+     "active": 10,
+     "passive": 0,
+     "equip": "hob",
+     "after": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "phase": "batch",
+     "text": "Add the chicken, ground almonds, salt and a glass of water, cover and simmer on low until the chicken is tender.",
+     "active": 2,
+     "passive": 20,
+     "equip": "hob",
+     "after": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "phase": "batch",
+     "text": "Take the pan off the heat and stir in the garam masala, then let cool and divide the korma and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 20,
+     "after": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "phase": "serve",
+     "text": "Steam the green beans in a covered bowl in the microwave until tender.",
+     "active": 1,
+     "passive": 4,
+     "equip": "micro",
+     "after": []
+    },
+    {
+     "id": "s7",
+     "phase": "serve",
+     "text": "Reheat a portion of korma in a small pan until bubbling, then take off the heat and stir in the yogurt so it stays creamy.",
+     "active": 2,
+     "passive": 4,
+     "equip": "hob",
+     "after": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s8",
+     "phase": "serve",
+     "text": "Reheat the rice in the microwave and serve with the korma and beans, scattered with coriander.",
+     "active": 1,
+     "passive": 2,
+     "equip": "micro",
+     "after": [
+      "s5",
+      "s6",
+      "s7"
+     ]
+    }
+   ],
+   "variants": []
+  }
+ ]
+}
