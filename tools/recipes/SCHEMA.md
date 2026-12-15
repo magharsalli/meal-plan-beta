@@ -84,6 +84,10 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
 - Food safety: fish and seafood are cooked at serve time (never batch-cooked) unless canned. Cooked rice is cooled
   fast (spread out) before the fridge. Batch boxes eaten from day 5 go to the freezer on Sunday; say so in the
   portioning step for batch recipes ("fridge for the first 3 days, freezer for the rest").
+- Cooling and boxing are two steps: the cooling wait keeps the id (`"Let the stew cool."`, active 0 (1 when it
+  includes a quick stir or spreading out), passive = cooling time, `end_text` "The stew has cooled: divide it between
+  boxes."), then `<id>_box` does the hands-on boxing (text with the fridge/freezer sentence, passive 0,
+  `after: ["<id>"]`). Later steps depend on `<id>_box`.
 
 ## Variants
 ```json
@@ -95,6 +99,21 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
  "remove_steps": ["s5"]}
 ```
 - `type`: vegan / vegetarian / pescatarian / meat (other meat) / pork / alcohol / spice / other.
+- Add-ons (`pork`, `alcohol`, `spice`, `other`) are applied AFTER the chosen diet variant, and their `steps`
+  overrides would replace the diet variant's text (vegan bourguignon + wine reading "brown the beef"). When an add-on
+  and a diet variant override the same step, the add-on must give the combined version for that diet variant in
+  `steps_for` (the validator errors otherwise):
+  ```json
+  {"id": "alc", "type": "alcohol", "add": [["red_wine", 80]],
+   "steps": {"s5": {"text": "Return the beef, pour in the wine ...", "active": 3, "end_text": "...", "doneness": true}},
+   "steps_for": {"vg": {"s5": {"text": "Return the tempeh, pour in the wine ...", "active": 3,
+                               "end_text": "The tempeh stew has simmered: add the mushrooms.", "doneness": false}}}}
+  ```
+  When the add-on follows diet variant X, each `steps_for[X][step]` entry is used INSTEAD of the add-on's plain
+  `steps[step]` entry (other steps keep the plain overrides). It is applied on top of the diet variant's override,
+  so fields it leaves out (e.g. the diet's shorter `passive`) stay; give it its own `end_text`/`doneness`/`checks`
+  like any text rewrite. Only combinations that are offered need it (pork is never offered on vegan, vegetarian or
+  pescatarian versions). `--show <id> vg+alc` prints a combination.
 - Every switch in the approved list = one variant. Vegan/vegetarian/pescatarian variants are checked against
   ingredient flags. Alcohol and pork are add-ons to the default (non-alcoholic default is fine too: then the
   `alcohol` variant adds the wine). A variant must rewrite every step text that names a replaced ingredient and

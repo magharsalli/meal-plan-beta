@@ -87,14 +87,24 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Let the pancakes cool on a rack, then stack them in boxes with baking paper between: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the pancakes cool on a rack.",
+     "active": 0,
      "passive": 15,
      "after": [
       "s3"
      ],
      "end_text": "The pancakes have cooled: stack them in boxes with baking paper between.",
      "doneness": false
+    },
+    {
+     "id": "s4_box",
+     "phase": "batch",
+     "text": "Stack the pancakes in boxes with baking paper between: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -104,7 +114,7 @@
      "passive": 1,
      "equip": "micro",
      "after": [
-      "s4"
+      "s4_box"
      ],
      "end_text": "The pancakes and berries are warm: top them and serve.",
      "doneness": false
@@ -262,8 +272,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let the filling cool a little, then fill each tortilla with egg, bacon, beans and cheddar, fold in the sides and roll up tightly.",
-     "active": 8,
+     "text": "Let the filling cool a little.",
+     "active": 0,
      "passive": 10,
      "after": [
       "s2",
@@ -273,13 +283,23 @@
      "doneness": false
     },
     {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Fill each tortilla with egg, bacon, beans and cheddar, fold in the sides and roll up tightly.",
+     "active": 8,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
      "id": "s6",
      "phase": "batch",
      "text": "Wrap each burrito in baking paper: fridge for the first 3 days, freezer for the rest.",
      "active": 3,
      "passive": 0,
      "after": [
-      "s5"
+      "s5_box"
      ]
     },
     {
@@ -320,9 +340,12 @@
        "text": "Cook the turkey bacon in a dry pan until browned, then chop it."
       },
       "s5": {
-       "text": "Let the filling cool a little, then fill each tortilla with egg, turkey bacon, beans and cheddar, fold in the sides and roll up tightly.",
+       "text": "Let the filling cool a little.",
        "end_text": "The filling has cooled a little: fill and roll the tortillas.",
        "doneness": false
+      },
+      "s5_box": {
+       "text": "Fill each tortilla with egg, turkey bacon, beans and cheddar, fold in the sides and roll up tightly."
       }
      }
     },
@@ -344,9 +367,12 @@
      ],
      "steps": {
       "s5": {
-       "text": "Let the filling cool a little, then fill each tortilla with egg, beans and cheddar, fold in the sides and roll up tightly.",
+       "text": "Let the filling cool a little.",
        "end_text": "The filling has cooled a little: fill and roll the tortillas.",
        "doneness": false
+      },
+      "s5_box": {
+       "text": "Fill each tortilla with egg, beans and cheddar, fold in the sides and roll up tightly."
       }
      }
     },
@@ -385,9 +411,12 @@
        "active": 6
       },
       "s5": {
-       "text": "Let the filling cool a little, then fill each tortilla with tofu scramble and beans, fold in the sides and roll up tightly.",
+       "text": "Let the filling cool a little.",
        "end_text": "The filling has cooled a little: fill and roll the tortillas.",
        "doneness": false
+      },
+      "s5_box": {
+       "text": "Fill each tortilla with tofu scramble and beans, fold in the sides and roll up tightly."
       }
      }
     }
@@ -682,8 +711,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let the chili cool, then divide chili and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the chili cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s5",
@@ -693,6 +722,16 @@
      "doneness": false
     },
     {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Divide the chili and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    },
+    {
      "id": "s9",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -700,7 +739,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the chili: it should be piping hot.",
      "doneness": true,
@@ -768,9 +807,12 @@
        "doneness": true
       },
       "s8": {
-       "text": "Let the chili cool, then divide it between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the chili cool.",
        "end_text": "The chili has cooled: divide it between boxes.",
        "doneness": false
+      },
+      "s8_box": {
+       "text": "Divide the chili between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s10": {
        "text": "Top with the soy yogurt and coriander."
@@ -918,8 +960,8 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let everything cool, then box the pork, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days).",
-     "active": 6,
+     "text": "Let everything cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s3",
@@ -930,6 +972,16 @@
      "doneness": false
     },
     {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Box the pork, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days).",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
      "id": "s8",
      "phase": "serve",
      "text": "Reheat the pork, sweet potato and beans in the microwave until piping hot.",
@@ -937,7 +989,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the bowl: the pork, sweet potato and beans should be piping hot.",
      "doneness": true
@@ -981,9 +1033,12 @@
        "text": "Shred the chicken with two forks and toss it with the cooking juices and the rest of the BBQ sauce."
       },
       "s7": {
-       "text": "Let everything cool, then box the chicken, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days).",
+       "text": "Let everything cool.",
        "end_text": "Everything has cooled: box the chicken, sweet potato and beans, with the slaw separate.",
        "doneness": false
+      },
+      "s7_box": {
+       "text": "Box the chicken, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days)."
       },
       "s8": {
        "text": "Reheat the chicken, sweet potato and beans in the microwave until piping hot.",
@@ -1036,9 +1091,12 @@
        "text": "Shred the cabbage and grate the carrot, then mix with the soy yogurt, mustard, vinegar and the rest of the salt."
       },
       "s7": {
-       "text": "Let everything cool, then box the BBQ tofu, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days).",
+       "text": "Let everything cool.",
        "end_text": "Everything has cooled: box the BBQ tofu, sweet potato and beans, with the slaw separate.",
        "doneness": false
+      },
+      "s7_box": {
+       "text": "Box the BBQ tofu, sweet potato and drained beans, with the slaw in small separate boxes: fridge for the first 3 days, freezer for the rest of the hot part (slaw keeps 4 days)."
       },
       "s8": {
        "text": "Reheat the BBQ tofu, sweet potato and beans in the microwave until piping hot.",
@@ -1201,8 +1259,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Divide the rice, drained beans, corn-pepper mix and chicken between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
-     "active": 6,
+     "text": "Let the rice, corn-pepper mix and chicken cool.",
+     "active": 0,
      "passive": 10,
      "after": [
       "s2",
@@ -1210,8 +1268,18 @@
       "s6",
       "s7"
      ],
-     "end_text": "The boxes have cooled: close them and put them away.",
+     "end_text": "Everything has cooled: divide it between boxes, with the salsa and lettuce in small pots.",
      "doneness": false
+    },
+    {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Divide the rice, drained beans, corn-pepper mix and chicken between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     },
     {
      "id": "s9",
@@ -1221,7 +1289,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the rice box: it should be piping hot.",
      "doneness": true
@@ -1278,9 +1346,12 @@
        "text": "Char the pepper, onion, drained corn and edamame in the oil over high heat, seasoning with the cumin and paprika."
       },
       "s8": {
-       "text": "Divide the rice, drained beans and the corn-pepper-edamame mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
-       "end_text": "The boxes have cooled: close them and put them away.",
+       "text": "Let the rice and the corn-pepper-edamame mix cool.",
+       "end_text": "Everything has cooled: divide it between boxes, with the salsa and lettuce in small pots.",
        "doneness": false
+      },
+      "s8_box": {
+       "text": "Divide the rice, drained beans and the corn-pepper-edamame mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
       },
       "s10": {
        "text": "Top with the lettuce, salsa and soy yogurt."
@@ -1327,9 +1398,12 @@
        "text": "Char the pepper, onion and drained corn in the oil over high heat, seasoning with the cumin and paprika."
       },
       "s8": {
-       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the grated cheddar, salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
-       "end_text": "The boxes have cooled: close them and put them away.",
+       "text": "Let the rice and corn-pepper mix cool.",
+       "end_text": "Everything has cooled: divide it between boxes, with the cheddar, salsa and lettuce in small pots.",
        "doneness": false
+      },
+      "s8_box": {
+       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the grated cheddar, salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
       },
       "s9": {
        "text": "Scatter the cheddar over the rice box and microwave until piping hot and melted.",
@@ -1367,9 +1441,12 @@
        "text": "Char the pepper, onion and drained corn in most of the oil over high heat."
       },
       "s8": {
-       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part.",
-       "end_text": "The boxes have cooled: close them and put them away.",
+       "text": "Let the rice and corn-pepper mix cool.",
+       "end_text": "Everything has cooled: divide it between boxes, with the salsa and lettuce in small pots.",
        "doneness": false
+      },
+      "s8_box": {
+       "text": "Divide the rice, drained beans and corn-pepper mix between boxes, with the salsa and lettuce in small separate pots: fridge for the first 3 days, freezer for the rest of the hot part."
       },
       "s10": {
        "text": "Top with the prawns, lettuce, salsa, sliced avocado and fromage blanc.",
@@ -1532,8 +1609,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let the chicken cool, then box it: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge.",
-     "active": 4,
+     "text": "Let the chicken cool.",
+     "active": 0,
      "passive": 15,
      "after": [
       "s3",
@@ -1544,6 +1621,16 @@
      "doneness": false
     },
     {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Box the chicken: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
      "id": "s7",
      "phase": "serve",
      "text": "Warm the chicken in the microwave, then warm the tortilla for a few seconds.",
@@ -1551,7 +1638,7 @@
      "passive": 1,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "The chicken is warm: now warm the tortilla for a few seconds.",
      "doneness": false
@@ -1621,9 +1708,12 @@
        "text": "Stir the mustard into the soy yogurt for the dressing."
       },
       "s6": {
-       "text": "Let the tofu cool, then box it: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge.",
+       "text": "Let the tofu cool.",
        "end_text": "The tofu has cooled: box it.",
        "doneness": false
+      },
+      "s6_box": {
+       "text": "Box the tofu: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge."
       },
       "s7": {
        "text": "Warm the tofu in the microwave, then warm the tortilla for a few seconds.",
@@ -1805,14 +1895,24 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let it cool, then cut into portions and box: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the pie cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s7"
      ],
      "end_text": "The pie has cooled: cut it into portions and box them.",
      "doneness": false
+    },
+    {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Cut the pie into portions and box them: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     },
     {
      "id": "s9",
@@ -1822,7 +1922,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the pie: it should be piping hot.",
      "doneness": true
@@ -2031,14 +2131,24 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Spread the jambalaya out to cool fast, then box it with the spring onions on top: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Spread the jambalaya out to cool fast.",
+     "active": 1,
      "passive": 15,
      "after": [
       "s5"
      ],
      "end_text": "The jambalaya has cooled: box it with the spring onions on top.",
      "doneness": false
+    },
+    {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Box the jambalaya with the spring onions on top: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -2048,7 +2158,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the jambalaya: it should be piping hot.",
      "doneness": true,
@@ -2101,9 +2211,12 @@
        ]
       },
       "s6": {
-       "text": "Spread the rice out to cool fast, then box it with the spring onions on top: fridge for the first 3 days, freezer for the rest.",
+       "text": "Spread the rice out to cool fast.",
        "end_text": "The rice has cooled: box it with the spring onions on top.",
        "doneness": false
+      },
+      "s6_box": {
+       "text": "Box the rice with the spring onions on top: fridge for the first 3 days, freezer for the rest."
       },
       "s7": {
        "text": "Tip a box into a pan with a splash of water, bury the prawns in it, cover and cook on medium until the prawns are pink and the rice is piping hot.",
@@ -2997,14 +3110,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let it cool, then box: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the filling cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The filling has cooled: box it.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Box the filling: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3014,7 +3137,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the filling: it should be piping hot.",
      "doneness": true,
@@ -3376,14 +3499,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let the soup cool, then box it: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the soup cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The soup has cooled: box it.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Box the soup: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3393,7 +3526,7 @@
      "passive": 5,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "The soup is boiling: add the noodles and peas.",
      "doneness": false
@@ -3571,14 +3704,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let it cool, then box: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the soup cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The soup has cooled: box it.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Box the soup: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3588,7 +3731,7 @@
      "passive": 5,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the soup: it should be bubbling. Add a splash of water if it's thick.",
      "doneness": true
@@ -3793,8 +3936,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let everything cool, then box the potatoes and the bean filling: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let everything cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s2",
@@ -3804,6 +3947,16 @@
      "doneness": false
     },
     {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Box the potatoes and the bean filling: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
      "id": "s6",
      "phase": "serve",
      "text": "Split a potato, spoon the filling over and microwave until piping hot.",
@@ -3811,7 +3964,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the sweet potato: it should be piping hot.",
      "doneness": true
@@ -4481,8 +4634,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let the meatloaf rest and cool, then slice it and box with the mash: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the meatloaf rest and cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s3",
@@ -4492,6 +4645,16 @@
      "doneness": false
     },
     {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Slice the meatloaf and box it with the mash: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
      "id": "s7",
      "phase": "serve",
      "text": "Reheat the meatloaf and mash in the microwave until piping hot.",
@@ -4499,7 +4662,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the meatloaf and mash: they should be piping hot.",
      "doneness": true

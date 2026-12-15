@@ -367,8 +367,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool completely on the tray, then divide between airtight jars.",
-     "active": 2,
+     "text": "Let the chickpeas cool completely on the tray.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
@@ -377,13 +377,23 @@
      "doneness": false
     },
     {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the chickpeas between airtight jars.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
      "id": "s6",
      "phase": "serve",
      "text": "Eat a portion with a squeeze of lemon.",
      "active": 1,
      "passive": 0,
      "after": [
-      "s5"
+      "s5_box"
      ]
     }
    ],
@@ -615,8 +625,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the curry cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -626,6 +636,16 @@
      "doneness": false
     },
     {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Divide the curry between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
      "id": "s7",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway. Grate the cucumber into the soy yogurt with a pinch of salt, and top the curry with chopped coriander.",
@@ -633,7 +653,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the curry: it should be piping hot. Top it with coriander.",
      "doneness": true,
@@ -803,8 +823,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the rajma cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -814,6 +834,16 @@
      "doneness": false
     },
     {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Divide the rajma between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
      "id": "s7",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway. Grate the cucumber into the soy yogurt with a pinch of salt, and top the rajma with chopped coriander.",
@@ -821,7 +851,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the rajma: it should be piping hot. Top it with coriander.",
      "doneness": true,
@@ -1008,8 +1038,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, then divide the curry and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the curry cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -1019,6 +1049,16 @@
      "doneness": false
     },
     {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Divide the curry and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    },
+    {
      "id": "s9",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway, and scatter with coriander.",
@@ -1026,7 +1066,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the curry: it should be piping hot. Scatter with coriander.",
      "doneness": true,
@@ -1153,9 +1193,12 @@
        "doneness": true
       },
       "s8": {
-       "text": "Let cool, then divide the sauce and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the sauce cool.",
        "end_text": "The sauce has cooled: divide it and the rice between boxes.",
        "doneness": false
+      },
+      "s8_box": {
+       "text": "Divide the sauce and rice between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s9": {
        "text": "Reheat the sauce in a small pan until bubbling, add the prawns and simmer until pink and just cooked. Warm the rice in the microwave and scatter with coriander.",
@@ -1163,7 +1206,7 @@
        "passive": 4,
        "equip": "hob",
        "after": [
-        "s8",
+        "s8_box",
         "v1"
        ],
        "end_text": "Check the prawns: they should be pink and just cooked. Warm the rice now.",
@@ -1353,14 +1396,24 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Gently mix, let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Gently mix the biryani and let it cool.",
+     "active": 1,
      "passive": 20,
      "after": [
       "s7"
      ],
      "end_text": "The biryani has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Divide the biryani between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     },
     {
      "id": "s9",
@@ -1370,7 +1423,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the biryani: it should be piping hot.",
      "doneness": true,
@@ -1698,14 +1751,24 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, the rest on day 4.",
-     "active": 5,
+     "text": "Let the aloo gobi cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s7"
      ],
      "end_text": "The aloo gobi has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Divide the aloo gobi between boxes: fridge for the first 3 days, the rest on day 4.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     },
     {
      "id": "s9",
@@ -1715,7 +1778,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the curry: it should be piping hot. Scatter the coriander over.",
      "doneness": true
@@ -1878,8 +1941,8 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide the keema and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the keema cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -1889,6 +1952,16 @@
      "doneness": false
     },
     {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the keema and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
      "id": "s8",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway, and top with chopped coriander.",
@@ -1896,7 +1969,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the keema: it should be piping hot. Top it with coriander.",
      "doneness": true,
@@ -2132,8 +2205,8 @@
     {
      "id": "s9",
      "phase": "batch",
-     "text": "Let cool, then divide the bharta and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the bharta cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s3",
@@ -2143,6 +2216,16 @@
      "doneness": false
     },
     {
+     "id": "s9_box",
+     "phase": "batch",
+     "text": "Divide the bharta and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s9"
+     ]
+    },
+    {
      "id": "s10",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway, and scatter with coriander.",
@@ -2150,7 +2233,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s9"
+      "s9_box"
      ],
      "end_text": "Check the bharta: it should be piping hot. Scatter with coriander.",
      "doneness": true,
@@ -2333,8 +2416,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, then divide the dal and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the dal cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s3",
@@ -2344,6 +2427,16 @@
      "doneness": false
     },
     {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Divide the dal and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    },
+    {
      "id": "s9",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway. Top with coriander and serve with the soy yogurt.",
@@ -2351,7 +2444,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the dal: it should be piping hot. Top it with coriander.",
      "doneness": true,
@@ -2481,14 +2574,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the dal cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The dal has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the dal between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -2498,7 +2601,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the dal: it should be bubbling.",
      "doneness": true
@@ -2682,8 +2785,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then divide the saag and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the saag cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -2691,6 +2794,16 @@
      ],
      "end_text": "The saag has cooled: divide it and the rice between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Divide the saag and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -2709,7 +2822,7 @@
      "passive": 4,
      "equip": "hob",
      "after": [
-      "s6",
+      "s6_box",
       "s7"
      ],
      "end_text": "Check the saag: when it's bubbling, take it off the heat and stir in the yogurt.",
@@ -2723,7 +2836,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s6",
+      "s6_box",
       "s8"
      ],
      "end_text": "The rice is hot: serve it with the saag.",
@@ -2885,14 +2998,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the khichdi cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The khichdi has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the khichdi between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -2902,7 +3025,7 @@
      "passive": 0,
      "equip": "micro",
      "after": [
-      "s5"
+      "s5_box"
      ]
     },
     {
@@ -3090,8 +3213,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then divide the gravy and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the gravy cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -3099,6 +3222,16 @@
      ],
      "end_text": "The gravy has cooled: divide it and the rice between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Divide the gravy and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -3117,7 +3250,7 @@
      "passive": 4,
      "equip": "hob",
      "after": [
-      "s6",
+      "s6_box",
       "s7"
      ],
      "end_text": "Check the curry: when it's bubbling, take it off the heat and stir in the yogurt.",
@@ -3131,7 +3264,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s6",
+      "s6_box",
       "s8"
      ],
      "end_text": "The rice is hot: serve it with the curry.",
@@ -3302,14 +3435,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the sambar cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The sambar has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the sambar between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3319,7 +3462,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the sambar: it should be bubbling.",
      "doneness": true
@@ -3473,14 +3616,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the sabzi cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The sabzi has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the sabzi between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3499,7 +3652,7 @@
      "passive": 3,
      "equip": "hob",
      "after": [
-      "s5",
+      "s5_box",
       "s6"
      ],
      "end_text": "Check the sabzi: it should be hot.",
@@ -3844,15 +3997,25 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Divide the marinated chicken and the rice between boxes: fridge for the first 2 days, freezer for the rest (the chicken marinates as it thaws).",
-     "active": 4,
+     "text": "Let the rice cool completely.",
+     "active": 0,
      "passive": 15,
      "after": [
       "s1",
       "s2"
      ],
-     "end_text": "The boxes have cooled: close them and put them away.",
+     "end_text": "The rice has cooled: divide it and the marinated chicken between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s3_box",
+     "phase": "batch",
+     "text": "Divide the marinated chicken and the rice between boxes: fridge for the first 2 days, freezer for the rest (the chicken marinates as it thaws).",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
     },
     {
      "id": "s4",
@@ -3872,7 +4035,7 @@
      "active": 5,
      "passive": 0,
      "after": [
-      "s3"
+      "s3_box"
      ]
     },
     {
@@ -3911,7 +4074,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s3",
+      "s3_box",
       "s6",
       "s7"
      ],
@@ -3943,9 +4106,12 @@
        "text": "Press the tofu dry and cut it into large cubes. Mix a third of the soy yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the tofu."
       },
       "s3": {
-       "text": "Divide the marinated tofu and the rice between boxes: fridge for the first 3 days, freezer for the rest.",
-       "end_text": "The boxes have cooled: close them and put them away.",
+       "text": "Let the rice cool completely.",
+       "end_text": "The rice has cooled: divide it and the marinated tofu between boxes.",
        "doneness": false
+      },
+      "s3_box": {
+       "text": "Divide the marinated tofu and the rice between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s5": {
        "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the tofu. Brush the vegetables with the oil."
@@ -3988,9 +4154,12 @@
        "text": "Cut the paneer into large cubes. Mix a third of the yogurt with the grated garlic and ginger, paprika, garam masala, cumin, turmeric, lemon juice and half the salt, and coat the paneer."
       },
       "s3": {
-       "text": "Divide the marinated paneer and the rice between boxes: fridge for the first 3 days, freezer for the rest.",
-       "end_text": "The boxes have cooled: close them and put them away.",
+       "text": "Let the rice cool completely.",
+       "end_text": "The rice has cooled: divide it and the marinated paneer between boxes.",
        "doneness": false
+      },
+      "s3_box": {
+       "text": "Divide the marinated paneer and the rice between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s5": {
        "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the paneer. Brush the vegetables with the oil."
@@ -4034,12 +4203,15 @@
        "doneness": false
       },
       "s3": {
-       "text": "Divide the rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the rice cool completely.",
        "after": [
         "s1"
        ],
-       "end_text": "The rice boxes have cooled: close them and put them away.",
+       "end_text": "The rice has cooled: divide it between boxes.",
        "doneness": false
+      },
+      "s3_box": {
+       "text": "Divide the rice between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s5": {
        "text": "Cut the pepper, onion and courgette into chunks and thread them on skewers with the fish. Brush the vegetables with the oil.",
@@ -4188,8 +4360,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide the sauce, beans and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the sauce cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -4200,6 +4372,16 @@
      "doneness": false
     },
     {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the sauce, beans and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
      "id": "s6",
      "phase": "serve",
      "text": "Bring a portion of sauce to a simmer in a small pan with the green beans and cook until the beans are nearly tender.",
@@ -4207,7 +4389,7 @@
      "passive": 5,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the green beans: they should be nearly tender. Then add the fish.",
      "doneness": true
@@ -4233,7 +4415,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s5",
+      "s5_box",
       "s7"
      ],
      "end_text": "The rice is hot: serve it with the curry and coriander.",
@@ -4375,8 +4557,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Take the pan off the heat and stir in the garam masala, then let cool and divide the korma and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Take the pan off the heat, stir in the garam masala and let the korma cool.",
+     "active": 1,
      "passive": 20,
      "after": [
       "s1",
@@ -4384,6 +4566,16 @@
      ],
      "end_text": "The korma has cooled: divide it and the rice between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the korma and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -4404,7 +4596,7 @@
      "passive": 4,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the korma: when it's bubbling, take it off the heat and stir in the yogurt.",
      "doneness": true
@@ -4417,7 +4609,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s5",
+      "s5_box",
       "s6",
       "s7"
      ],

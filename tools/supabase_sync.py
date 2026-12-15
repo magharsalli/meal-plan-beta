@@ -90,12 +90,15 @@ def tables():
                                               carbs=m["c"], fat=m["f"], fibre=m["fib"], batch_min=tb, serve_min=tv))
                 if vid:
                     v = next(v for v in r["variants"] if v["id"] == vid)
-                    spec = {k: v[k] for k in ("replace", "add", "remove", "steps", "add_steps", "remove_steps") if k in v}
+                    spec = {k: v[k] for k in ("replace", "add", "remove", "steps", "steps_for", "add_steps", "remove_steps") if k in v}
                     T["variant"].append(dict(recipe_id=r["id"], id=vid, type=v["type"], label=v.get("label", ""),
                                              diet=rb.diet_of(vi, ING)[0], spec=spec))
                     T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.label", lang="en", text=v.get("label", "")))
                     for sid, o in v.get("steps", {}).items():
                         T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.s.{sid}", o)
+                    for dv, ovs in v.get("steps_for", {}).items():   # add-on text combined with diet variant dv
+                        for sid, o in ovs.items():
+                            T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.for.{dv}.s.{sid}", o)
                     for s in v.get("add_steps", []):
                         T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.s.{s['id']}", s)
     # translations kept next to the sources: tools/recipes/i18n/<lang>.json  {key: text}

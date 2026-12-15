@@ -391,6 +391,13 @@
       "s1": {
        "text": "Slice the nectarine over the fromage blanc and sprinkle with the cinnamon."
       }
+     },
+     "steps_for": {
+      "vg": {
+       "s1": {
+        "text": "Slice the nectarine over the soy yogurt and sprinkle with the cinnamon."
+       }
+      }
      }
     },
     {
@@ -712,14 +719,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the chorba cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s5"
      ],
      "end_text": "The chorba has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the chorba between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -729,7 +746,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the chorba: when it's bubbling, stir the harissa into your bowl and add the lemon and parsley.",
      "doneness": true
@@ -1252,14 +1269,24 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Let the chickpeas cool, then box them with their broth: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the chickpeas cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1"
      ],
      "end_text": "The chickpeas have cooled: box them with their broth.",
      "doneness": false
+    },
+    {
+     "id": "s4_box",
+     "phase": "batch",
+     "text": "Box the chickpeas with their broth: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -1269,7 +1296,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s4"
+      "s4_box"
      ],
      "end_text": "The chickpeas are boiling: ladle them over the bread.",
      "doneness": false
@@ -1463,14 +1490,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the sauce cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The sauce has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the sauce between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -1510,7 +1547,7 @@
      "passive": 2,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "The mince is hot: toss everything together.",
      "doneness": false
@@ -2061,14 +2098,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the broth cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s5"
      ],
      "end_text": "The broth has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the broth between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -2088,7 +2135,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the broth: when it's bubbling, stir in the rest of the harissa.",
      "doneness": true
@@ -2192,7 +2239,7 @@
         "s8",
         "s9",
         "s6",
-        "s7"
+        "s7_box"
        ],
        "end_text": "Check the broth: when it's bubbling, ladle it over the couscous and add the toppings.",
        "doneness": true
@@ -2381,8 +2428,8 @@
     {
      "id": "s20",
      "phase": "batch",
-     "text": "Let everything cool, then box the bulgur, mince and omek houria: fridge for the first 3 days, freezer for the rest.",
-     "active": 6,
+     "text": "Let everything cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -2393,6 +2440,16 @@
      "doneness": false
     },
     {
+     "id": "s20_box",
+     "phase": "batch",
+     "text": "Box the bulgur, mince and omek houria: fridge for the first 3 days, freezer for the rest.",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "s20"
+     ]
+    },
+    {
      "id": "s21",
      "phase": "serve",
      "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave and stir the harissa into the mince.",
@@ -2400,7 +2457,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s20"
+      "s20_box"
      ],
      "end_text": "The bulgur and mince are hot: stir the harissa into the mince.",
      "doneness": false
@@ -2568,6 +2625,13 @@
       },
       "s22": {
        "text": "Mix the fromage blanc with the dried mint, a pinch of cumin and salt."
+      }
+     },
+     "steps_for": {
+      "vg": {
+       "s22": {
+        "text": "Mix the soy yogurt with the dried mint, a pinch of cumin and salt."
+       }
       }
      },
      "remove_steps": [
@@ -2797,8 +2861,8 @@
     {
      "id": "s20",
      "phase": "batch",
-     "text": "Let everything cool, then box the bulgur, mince and mechouia: fridge for the first 3 days, freezer for the rest.",
-     "active": 6,
+     "text": "Let everything cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -2809,6 +2873,16 @@
      "doneness": false
     },
     {
+     "id": "s20_box",
+     "phase": "batch",
+     "text": "Box the bulgur, mince and mechouia: fridge for the first 3 days, freezer for the rest.",
+     "active": 6,
+     "passive": 0,
+     "after": [
+      "s20"
+     ]
+    },
+    {
      "id": "s21",
      "phase": "serve",
      "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave and stir the harissa into the mince.",
@@ -2816,7 +2890,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s20"
+      "s20_box"
      ],
      "end_text": "The bulgur and mince are hot: stir the harissa into the mince.",
      "doneness": false
@@ -2987,6 +3061,13 @@
        "text": "Mix the fromage blanc with the dried mint, a pinch of cumin and salt."
       }
      },
+     "steps_for": {
+      "vg": {
+       "s22": {
+        "text": "Mix the soy yogurt with the dried mint, a pinch of cumin and salt."
+       }
+      }
+     },
      "remove_steps": [
       "s6"
      ]
@@ -3137,8 +3218,8 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let the vegetables cool, then box them with the tofu feta for the fridge (this salad doesn't freeze: up to 4 days).",
-     "active": 4,
+     "text": "Let the vegetables cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s3",
@@ -3148,13 +3229,23 @@
      "doneness": false
     },
     {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Box the vegetables with the tofu feta for the fridge (this salad doesn't freeze: up to 4 days).",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
      "id": "s8",
      "phase": "serve",
      "text": "Rinse the chickpeas and combine them with the roasted vegetables (warmed for 1 minute if you like), the tofu feta and the sliced egg.",
      "active": 3,
      "passive": 0,
      "after": [
-      "s7",
+      "s7_box",
       "s5"
      ]
     },
@@ -3280,14 +3371,24 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 2,
+     "text": "Let the bulgur cool.",
+     "active": 0,
      "passive": 10,
      "after": [
       "s1"
      ],
      "end_text": "The bulgur has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s2_box",
+     "phase": "batch",
+     "text": "Divide the bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -3325,7 +3426,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s2",
+      "s2_box",
       "s3",
       "s4",
       "s5"
@@ -3513,14 +3614,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, cut into portions and box: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the tajine cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s6"
      ],
      "end_text": "The tajine has cooled: cut it into portions and box them.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Cut the tajine into portions and box them: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -3530,7 +3641,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "The tajine slice is hot: serve.",
      "doneness": false
@@ -3735,14 +3846,24 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the markat cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s5"
      ],
      "end_text": "The markat has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Divide the markat between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -3752,7 +3873,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the markat: it should be bubbling.",
      "doneness": true
@@ -4187,14 +4308,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the chakchouka cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s3"
      ],
      "end_text": "The chakchouka has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the chakchouka between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -4204,7 +4335,7 @@
      "passive": 3,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "The sauce is hot: make hollows for the eggs.",
      "doneness": false
@@ -4304,7 +4435,7 @@
       "s6": {
        "text": "Add a portion of the sauce to the merguez and heat it through.",
        "after": [
-        "s5",
+        "s5_box",
         "v1"
        ],
        "end_text": "The sauce and merguez are hot: make hollows for the eggs.",
@@ -4477,14 +4608,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the sauce cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The sauce has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the sauce between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -4524,7 +4665,7 @@
      "passive": 2,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "The mince is hot: toss everything together.",
      "doneness": false
@@ -5212,14 +5353,24 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Drain, spread out to cool quickly, then box: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Drain the lentils and spread them out to cool quickly.",
+     "active": 1,
      "passive": 20,
      "after": [
       "s1"
      ],
      "end_text": "The lentils have cooled: box them.",
      "doneness": false
+    },
+    {
+     "id": "s2_box",
+     "phase": "batch",
+     "text": "Box the lentils: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -5246,7 +5397,7 @@
      "passive": 0,
      "after": [
       "s4",
-      "s2",
+      "s2_box",
       "s3"
      ]
     },
@@ -5609,14 +5760,24 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Drain, spread out to cool quickly, then box: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Drain the lentils and spread them out to cool quickly.",
+     "active": 1,
      "passive": 20,
      "after": [
       "s1"
      ],
      "end_text": "The lentils have cooled: box them.",
      "doneness": false
+    },
+    {
+     "id": "s2_box",
+     "phase": "batch",
+     "text": "Box the lentils: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -5638,7 +5799,7 @@
      "equip": "hob",
      "after": [
       "s3",
-      "s2"
+      "s2_box"
      ],
      "end_text": "The lentils and tofu are warm: finish with parsley and mint.",
      "doneness": false
@@ -5809,14 +5970,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the peppers cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s6"
      ],
      "end_text": "The peppers have cooled: divide them between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the peppers between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -5826,7 +5997,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "The peppers are hot: serve.",
      "doneness": false
@@ -5996,14 +6167,24 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 2,
+     "text": "Let the bulgur cool.",
+     "active": 0,
      "passive": 10,
      "after": [
       "s1"
      ],
      "end_text": "The bulgur has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s2_box",
+     "phase": "batch",
+     "text": "Divide the bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -6039,7 +6220,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s2",
+      "s2_box",
       "s3",
       "s4",
       "s5"
@@ -6261,14 +6442,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, cut into portions and box: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the tajine cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s6"
      ],
      "end_text": "The tajine has cooled: cut it into portions and box them.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Cut the tajine into portions and box them: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -6278,7 +6469,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "The tajine slice is hot: serve.",
      "doneness": false
@@ -6929,14 +7120,24 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, cut into portions and box: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the malsouqa cool.",
+     "active": 0,
      "passive": 30,
      "after": [
       "s7"
      ],
      "end_text": "The malsouqa has cooled: cut it into portions and box them.",
      "doneness": false
+    },
+    {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Cut the malsouqa into portions and box them: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     },
     {
      "id": "s9a",
@@ -6957,7 +7158,7 @@
      "passive": 8,
      "equip": "oven:180",
      "after": [
-      "s8",
+      "s8_box",
       "s9a"
      ],
      "end_text": "The malsouqa is hot and crisp: serve it.",
@@ -7357,14 +7558,24 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the kamounia cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s5"
      ],
      "end_text": "The kamounia has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Divide the kamounia between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -7374,7 +7585,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the kamounia: it should be bubbling.",
      "doneness": true

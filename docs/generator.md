@@ -26,6 +26,9 @@ batch and meal-time minutes, and the full step-by-step schedule.
 | `protein_min_g` | daily protein floor | sum of the per-meal minimum every recipe meets (22 g breakfast, 33 g lunch/dinner, 8 g snack) |
 | `eggs_per_week_max` | weekly egg cap (one egg = 55 g) | none |
 | `protein_style` | `classic` (the dish as written) or `high_protein` (the richest-in-protein version) | classic |
+| `slow_carbs` | slow carbs: breakfasts capped in net carbs, legume dishes favoured over pasta and pastry (section 3) | false |
+| `breakfast_carbs_max_g` | the breakfast cap used by `slow_carbs` (net carbs per breakfast) | 40 g |
+| `favourite_dishes` | recipe ids offered first in the dish selector (section 5); never used to generate the week | none |
 | `liked`, `disliked` | recipe ids to favour / never suggest | none |
 | `max_repeats` | most times one dish may appear in a meal slot per week | 2 per slot |
 | `pins` | weekday pins, e.g. "Tuesday dinner = my tofu dish" (section 3) | none |
@@ -77,6 +80,8 @@ version for this user (section 2), and could fit the egg cap on their own.
 * a dish at most `max_repeats` times in one slot (default 2). When a slot simply has too few
   dishes to fill 7 days (two breakfasts, say) the cap rises to what is needed (2 dishes -> 4 each);
 * never the same dish twice on one day;
+* `slow_carbs`: no breakfast above `breakfast_carbs_max_g` net carbs (40 g; this removes bsissa, 51 g).
+  If no breakfast of the chosen cuisines fits, the generator says so ("no breakfast recipe fits");
 * pins.
 
 **Soft score (lower is better).** Among the weeks that pass the rules, the generator prefers the
@@ -94,6 +99,8 @@ one with the lowest score. Points, roughly "minutes of the user's life":
 | two servings of a dish less than 3 days apart | 5 per missing day |
 | a batch portion waiting in the fridge | 2 per day (a frozen one counts 1) |
 | a liked dish | -8 per meal |
+| `slow_carbs`: a pasta/brick/filo-based dish | +60 per meal |
+| `slow_carbs`: a legume-based dish | -6 per meal |
 | distance of each day from the kcal target | 0.5 per % |
 | uneven mix of the chosen cuisines | 6 x variance |
 | seeded jitter (only breaks ties; same seed = same week) | 0..0.5 per meal |
@@ -106,7 +113,16 @@ search backs up and tries the next candidate. Then it improves the finished week
 replace one meal, or swap two days of one slot, whenever that lowers the score, until nothing
 helps. Everything is deterministic: the same preferences, season and seed always give the same week.
 
-**Pins.** `{"day": "tuesday", "slot": "dinner", "recipe": ["tn_tofu_broccoli", "tn_tofu_courgette"]}`
+**Slow carbs: what counts.** Ingredient carbs are net carbs (EU labels). A dish is *pasta/brick/filo-based*
+when pasta, gluten-free pasta, brick, filo or wheat noodles give at least a quarter of its net carbs
+(makarouna, brik, malsouqa, lasagne; a spoon of vermicelli in harira does not count), and
+*legume-based* when lentils, chickpeas, beans, split peas, dal, chickpea flour or legume pasta give at
+least a quarter (lablabi, markat, chorba, lentil salad). Whole grains (bulgur, freekeh, oats) are
+neutral. +60 is twice the cost of a repeated lunch, so a pasta dish only comes in when the alternative
+is worse (e.g. a third repeat); it is a preference, not a ban (use `avoid: ["pasta"]` for a ban).
+Favourites play no part here: the same preferences without `favourite_dishes` give the same week.
+
+**Pins** (optional, no test user needs them). `{"day": "tuesday", "slot": "dinner", "recipe": ["tn_tofu_broccoli", "tn_tofu_courgette"]}`
 fixes a meal. A pin may list alternatives (typically the winter and the summer version of the same
 idea); the first one in season applies, and a pin with nothing in season sleeps until its season.
 
@@ -146,39 +162,74 @@ idea); the first one in season applies, and a pin with nothing in season sleeps 
 It returns the evening-before list, the Sunday timeline (start, end, text, recipe, "Meanwhile"),
 the total minutes, the per-dish fridge/freezer/top-up portions and any storage warning.
 
-**Worked example: Ayoub's winter week.** 10 batch dishes; Sunday takes **158 minutes** (summer:
-147). Excerpt:
+**Worked example: Ayoub's generated winter week.** 10 batch dishes; Sunday takes **158 minutes**
+(summer: 145). Excerpt:
 
 ```
 [  0- 10] chorba    Dice the onion, celery and part of the carrots ... and crush the garlic.
 [ 10- 15] chorba    Soften the diced vegetables, leek and garlic in the oil ... (hob)
 [ 21- 29] salad     Peel and dice the butternut and toss it with the frozen cauliflower ...
+[ 30- 51] markat    Meanwhile, simmer the lentils in plenty of water until just tender ...
 [ 37- 47] salad     Preheat the oven to 220 °C.              <- shifted to end as the tray goes in
-[ 38- 71] chorba    Rinse the lentils and add them with the bulgur ... simmer (3 min + 30 min)
+[ 38- 71] chorba    Rinse the lentils and add them with the bulgur ... simmer
 [ 41- 45] couscous  Meanwhile, fry the onion in half the oil ...   <- chorba simmers meanwhile
 [ 47- 78] salad     Roast, turning once ... (oven 220 °C)
-[ 69- 79] tajine    Preheat the oven to 180 °C.              <- only once the 220 °C roast is out
-[ 79-105] tajine    Meanwhile, pour into a small oiled dish and bake until set.
 ```
 
-Chorba is eaten 3 times (Sunday dinner, Wednesday lunch, Saturday dinner): the Saturday portion
-goes to the freezer. The dip and the oat-jar dry mix are made on Sunday for Monday-Thursday and
-again on Wednesday evening (2 steps, 7 minutes) for Friday and Saturday.
+Chorba is eaten twice (Monday dinner, Thursday lunch): the Thursday portion goes to the freezer.
+Without a top-up evening the dip and the oat jars (4 days, don't freeze) are only planned up to
+Thursday; Friday and Saturday get the fruit snack and the scramble.
 
-## 5. The test user (test_ayoub)
+## 5. Favourite dishes and the user's own edits
 
-`tools/recipes/test_users/test_ayoub.json` holds the live hand-made Tunisian plan (winter and
-summer, mapped to the database ids and versions) and the preferences that reproduce it; each field
-is explained in its `_doc` block. The generator reproduces both seasons exactly, every version
-included. The generic rules alone get every version right but pick a slightly different set of
-repeated dishes and arrange many lunches and dinners differently, with the same or a better score: the hand plan follows a weekday rhythm
-(tofu dish on Tuesday, tajine on Wednesday, the two salads on Tuesday and Thursday, chorba / lentil
-stew on Sunday and Saturday...) that no generic rule implies. That rhythm is written as 13 weekday
-pins (11 of them list the winter and the summer dish, so they fix 24 of the 56 meals). Everything
-else (breakfast and snack alternation, the other lunches and dinners, every version) comes from
-the generic rules.
+The generated week is the starting point; the user can then change any **lunch or dinner** (breakfast
+and snack follow the plan, site rule). Code: `generator.js`.
 
-## 6. Limits
+* **Dish selector.** `swapCandidates(snapshot, prefs, plan, day, slot[, season])` lists the dishes the
+  user can put in that cell: **favourites first** (`favourite_dishes`, in the user's order), then every
+  other dish of the user's cuisines written for that meal (or listing it in `also_slots`), in season,
+  not disliked, with a version for the user, and that keeps until that day (same storage rule as the
+  generator). Each comes with the version `pickVersion` picks for that slot, so a spicy dish offered
+  at dinner to a `mild_dinners` user comes as its mild version, and flags `favourite`, `current`
+  (the dish now in the cell) and `in_week` (already a lunch/dinner this week). Breakfast and snack
+  return an empty list. Kcal, eggs and repeats are not checked: the user decides, and the nutrition
+  shown follows the edit.
+* **Saved edits.** `edits = {weekKey: {"<day>.<slot>": {recipe, variants}}}`, e.g.
+  `{"2026-W51": {"tuesday.dinner": {"recipe": "tn_chorba_frik", "variants": ["veg", "mild"]}}}`.
+  `setEdit(snapshot, prefs, season, edits, weekKey, plan, day, slot, recipe)` adds one (version chosen
+  by `pickVersion`; refuses breakfast/snack and dishes not in the selector).
+  `applyEdits(week, edits, weekKey)` returns the week with the edits on top (edits on other slots
+  or unknown days are ignored). `resetEdit(edits, weekKey, day, slot)` removes one edit (the cell
+  shows the generated dish again); `resetWeek(edits, weekKey)` removes every edit of that week. All
+  three return new objects. Because the generated week is deterministic, storing only the edits is
+  enough to rebuild what the user sees.
+* `weekNutrition(snapshot, prefs, week)` gives daily and average kcal/protein/carbs/fat/fibre of any
+  week (generated or edited).
+
+## 6. The test user (test_ayoub)
+
+`tools/recipes/test_users/test_ayoub.json` holds the live hand-made Tunisian plan (`expected_plan`,
+winter and summer, mapped to database ids and versions) and his profile: vegetarian, high protein,
+`slow_carbs`, mild dinners, 1,780 kcal, >= 130 g protein, <= 14 eggs; no pins, no avoid list, no
+top-up evening. His plan is rebuilt as **generated week + favourites + edits**:
+
+* `favourite_dishes` = every dish of `expected_plan` missing from the generated week of that season.
+  Today this list is **empty**: the generator already uses every one of his dishes, only on other days.
+* `edits` = for each lunch/dinner cell where the generated dish differs from his plan, an edit to his
+  dish (all of them are valid swaps): 13 in winter, 14 in summer.
+* What edits can't reach: breakfast and snack. Without the top-up evening the generator plans the
+  dip and the oat jars only up to Thursday, and alternates breakfasts/snacks on other days than his
+  plan (12 winter cells, 8 summer cells differ).
+
+`node tests/engine.test.mjs` checks that generated + edits equals his plan on every lunch/dinner cell,
+that each `resetEdit` brings back exactly the generated dish (and keeps the other edits), that
+`resetWeek` brings back the whole generated week, that favourites don't change the generated week,
+that the selector puts favourites first with the right versions (mild at dinner), and prints the
+weeks, the remaining differences and the nutrition of generated vs edited weeks (winter
+1,777 vs 1,784 kcal, 142.8 vs 142.6 g protein a day). After a recipe or generator change,
+`node tests/engine.test.mjs --update-ayoub` rewrites the favourites and edits.
+
+## 7. Limits
 
 * The score weights were set by hand; other sensible weights give other, equally valid weeks.
 * Portions are fixed per recipe (no portion scaling), so `kcal_target` has to suit the chosen
@@ -186,3 +237,6 @@ the generic rules.
 * Identical steps of different dishes (toasting pumpkin seeds for several dishes) are not merged.
 * The search is a heuristic (best-first with backtracking, then hill climbing): it always returns
   a valid week when it finds one within its budget, but not necessarily the best possible one.
+* `favourite_dishes` only orders the selector; a user who wants a dish more often must add it by
+  hand (or list it in `liked`, which does change generation).
+* `slow_carbs` checks the breakfast cap only; lunches and dinners are steered by the score, not capped.

@@ -83,14 +83,24 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Let cool, then divide into boxes: fridge for the first 4 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the congee cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s2"
      ],
      "end_text": "The congee has cooled: divide it into boxes.",
      "doneness": false
+    },
+    {
+     "id": "s3_box",
+     "phase": "batch",
+     "text": "Divide the congee into boxes: fridge for the first 4 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
     },
     {
      "id": "s4",
@@ -100,7 +110,7 @@
      "passive": 3,
      "equip": "hob",
      "after": [
-      "s3"
+      "s3_box"
      ],
      "end_text": "Check the congee: it should be bubbling. Then add the greens and eggs.",
      "doneness": true
@@ -498,8 +508,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then box the eggs in their broth in the fridge to steep for at least a night.",
-     "active": 2,
+     "text": "Let the eggs cool in their broth.",
+     "active": 0,
      "passive": 30,
      "after": [
       "s5"
@@ -508,13 +518,23 @@
      "doneness": false
     },
     {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Box the eggs in their broth and keep them in the fridge to steep for at least a night.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
      "id": "s7",
      "phase": "serve",
      "text": "Peel the eggs.",
      "active": 2,
      "passive": 0,
      "after": [
-      "s6"
+      "s6_box"
      ]
     }
    ],
@@ -548,9 +568,12 @@
        "doneness": false
       },
       "s6": {
-       "text": "Let cool, then box the tofu in its broth in the fridge to steep for at least a night.",
+       "text": "Let the tofu cool in its broth.",
        "end_text": "The tofu has cooled: box it in its broth and let it steep in the fridge overnight.",
        "doneness": false
+      },
+      "s6_box": {
+       "text": "Box the tofu in its broth and keep it in the fridge to steep for at least a night."
       },
       "s7": {
        "text": "Drain the tofu bites.",
@@ -710,8 +733,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, then divide the kung pao and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the kung pao cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -721,6 +744,16 @@
      "doneness": false
     },
     {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Divide the kung pao and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    },
+    {
      "id": "s9",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -728,7 +761,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the kung pao: it should be piping hot.",
      "doneness": true,
@@ -774,9 +807,12 @@
        "text": "Stir-fry the peppers, courgette, garlic, ginger and spring onions until just tender, return the tofu, add the sauce and stir until glossy, then add the peanuts."
       },
       "s8": {
-       "text": "Let cool, then divide the kung pao tofu and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the kung pao tofu cool.",
        "end_text": "The kung pao tofu has cooled: divide it and the rice between boxes.",
        "doneness": false
+      },
+      "s8_box": {
+       "text": "Divide the kung pao tofu and rice between boxes: fridge for the first 3 days, freezer for the rest."
       }
      }
     },
@@ -807,7 +843,7 @@
        ]
       },
       "s8": {
-       "text": "Let cool, then divide the vegetables and rice between boxes and keep the rest of the sauce in a jar: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the vegetables cool.",
        "after": [
         "s1",
         "s7"
@@ -815,10 +851,13 @@
        "end_text": "The vegetables have cooled: divide them and the rice between boxes, and jar the sauce.",
        "doneness": false
       },
+      "s8_box": {
+       "text": "Divide the vegetables and rice between boxes and keep the rest of the sauce in a jar: fridge for the first 3 days, freezer for the rest."
+      },
       "s9": {
        "text": "Reheat the box in the microwave until piping hot.",
        "after": [
-        "s8"
+        "s8_box"
        ],
        "end_text": "Check the box: it should be piping hot. Then stir-fry the prawns.",
        "doneness": true,
@@ -1007,8 +1046,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, then divide the soup and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the soup cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -1018,6 +1057,16 @@
      "doneness": false
     },
     {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Divide the soup and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    },
+    {
      "id": "s9",
      "phase": "serve",
      "text": "Reheat the soup in a pan until boiling.",
@@ -1025,7 +1074,7 @@
      "passive": 4,
      "equip": "hob",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "The soup is boiling: pour in the egg.",
      "doneness": false
@@ -1245,8 +1294,8 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide the pork and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the pork cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -1256,6 +1305,16 @@
      "doneness": false
     },
     {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the pork and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
      "id": "s8",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -1263,7 +1322,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the box: it should be piping hot.",
      "doneness": true,
@@ -1328,9 +1387,12 @@
        "doneness": true
       },
       "s7": {
-       "text": "Let cool, then divide the tofu and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the tofu cool.",
        "end_text": "The tofu has cooled: divide it and the rice between boxes.",
        "doneness": false
+      },
+      "s7_box": {
+       "text": "Divide the tofu and rice between boxes: fridge for the first 3 days, freezer for the rest."
       }
      }
     },
@@ -1363,9 +1425,12 @@
        "doneness": true
       },
       "s7": {
-       "text": "Let cool, then divide the chicken and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the chicken cool.",
        "end_text": "The chicken has cooled: divide it and the rice between boxes.",
        "doneness": false
+      },
+      "s7_box": {
+       "text": "Divide the chicken and rice between boxes: fridge for the first 3 days, freezer for the rest."
       }
      }
     },
@@ -1384,6 +1449,22 @@
        "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender.",
        "end_text": "Check the pork: it should be tender. Then add the mushrooms.",
        "doneness": true
+      }
+     },
+     "steps_for": {
+      "vg": {
+       "s5": {
+        "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice, edamame and a little water, cover and simmer on low.",
+        "end_text": "The tofu has simmered: add the mushrooms.",
+        "doneness": false
+       }
+      },
+      "m": {
+       "s5": {
+        "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and a little water, put the lid on and simmer on low until the chicken is tender.",
+        "end_text": "Check the chicken: it should be tender. Then add the mushrooms.",
+        "doneness": true
+       }
       }
      }
     }
@@ -1508,8 +1589,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then divide the mapo tofu and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the mapo tofu cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -1519,6 +1600,16 @@
      "doneness": false
     },
     {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Divide the mapo tofu and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
      "id": "s7",
      "phase": "serve",
      "text": "Reheat the mapo tofu and bulgur in the microwave until bubbling.",
@@ -1526,7 +1617,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the mapo tofu: it should be bubbling.",
      "doneness": true
@@ -1618,6 +1709,13 @@
      "steps": {
       "s4": {
        "text": "Add the onion, garlic and ginger and fry for 2 minutes, then stir in the chilli bean paste and fry for 1 minute until the oil turns red; add the paprika and the soy sauce."
+      }
+     },
+     "steps_for": {
+      "vg": {
+       "s4": {
+        "text": "Fry the onion, garlic and ginger in the oil for 2 minutes, then stir in the chilli bean paste and fry for 1 minute until the oil turns red; add the paprika and the soy sauce."
+       }
       }
      }
     }
@@ -1757,16 +1855,26 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Divide the noodles, bok choy and pork between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the noodles, bok choy and pork cool.",
+     "active": 0,
      "passive": 10,
      "after": [
       "s2",
       "s5",
       "s6"
      ],
-     "end_text": "The boxes have cooled: close them and put them away.",
+     "end_text": "Everything has cooled: divide it between boxes, with the sauce on the side.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the noodles, bok choy and pork between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -1776,7 +1884,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "The noodles are hot: toss them with the sauce and spring onions.",
      "doneness": false
@@ -1810,6 +1918,19 @@
       },
       "s4": {
        "text": "Heat most of the oil until shimmering and pour it over the chilli flakes and Sichuan pepper in a heatproof bowl."
+      },
+      "s7": {
+       "text": "Let the noodles, bok choy and TVP cool.",
+       "end_text": "Everything has cooled: divide it between boxes, with the sauce on the side.",
+       "doneness": false
+      },
+      "s7_box": {
+       "text": "Divide the noodles, bok choy and TVP between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest."
+      },
+      "s8": {
+       "text": "Microwave the noodles, bok choy and TVP with a splash of water until hot, then toss with the sauce and spring onions.",
+       "end_text": "The noodles are hot: toss them with the sauce and spring onions.",
+       "doneness": false
       }
      },
      "add_steps": [
@@ -1840,6 +1961,19 @@
      "steps": {
       "s6": {
        "text": "Fry the beef mince in a dry wok over high heat until browned and crispy, then add the rest of the soy sauce."
+      },
+      "s7": {
+       "text": "Let the noodles, bok choy and beef cool.",
+       "end_text": "Everything has cooled: divide it between boxes, with the sauce on the side.",
+       "doneness": false
+      },
+      "s7_box": {
+       "text": "Divide the noodles, bok choy and beef between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest."
+      },
+      "s8": {
+       "text": "Microwave the noodles, bok choy and beef with a splash of water until hot, then toss with the sauce and spring onions.",
+       "end_text": "The noodles are hot: toss them with the sauce and spring onions.",
+       "doneness": false
       }
      }
     }
@@ -1971,8 +2105,8 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide the beef and rice between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the beef cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -1982,6 +2116,16 @@
      "doneness": false
     },
     {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the beef and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
      "id": "s8",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -1989,7 +2133,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the box: it should be piping hot.",
      "doneness": true,
@@ -2044,9 +2188,12 @@
        "doneness": true
       },
       "s7": {
-       "text": "Let cool, then divide the tempeh and rice between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the tempeh cool.",
        "end_text": "The tempeh has cooled: divide it and the rice between boxes.",
        "doneness": false
+      },
+      "s7_box": {
+       "text": "Divide the tempeh and rice between boxes: fridge for the first 3 days, freezer for the rest."
       }
      }
     },
@@ -2065,6 +2212,15 @@
        "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and water to cover, put the lid on and simmer on low.",
        "end_text": "The beef has simmered: add the daikon and carrots.",
        "doneness": false
+      }
+     },
+     "steps_for": {
+      "vg": {
+       "s5": {
+        "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice, daikon, carrots and water to cover, put the lid on and simmer on low.",
+        "end_text": "The tempeh and daikon have simmered: take the lid off.",
+        "doneness": false
+       }
       }
      }
     }
@@ -2417,8 +2573,8 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide the aubergine and rice between boxes with the rest of the spring onion: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the aubergine cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -2428,6 +2584,16 @@
      "doneness": false
     },
     {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the aubergine and rice between boxes with the rest of the spring onion: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
      "id": "s8",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -2435,7 +2601,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the box: it should be piping hot.",
      "doneness": true,
@@ -2871,6 +3037,15 @@
        "text": "Lay the fish on a plate on half the ginger, splash over the Shaoxing wine and steam it with the bok choy, mushrooms and edamame alongside until the fish just flakes.",
        "end_text": "Check the fish: it should just flake.",
        "doneness": true
+      }
+     },
+     "steps_for": {
+      "vg": {
+       "s5": {
+        "text": "Cut the tofu into thick slices, lay them on a plate on half the ginger, splash over the Shaoxing wine and steam with the bok choy, mushrooms and edamame alongside until hot through.",
+        "end_text": "Check the tofu: it should be hot through.",
+        "doneness": true
+       }
       }
      }
     }

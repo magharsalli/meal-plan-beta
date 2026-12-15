@@ -21,8 +21,16 @@
 //      taking the candidate that gives the lowest score so far (with backtracking when a day can no
 //      longer meet its kcal/protein window), then improve the whole week by hill climbing (replace
 //      one meal, swap two days of one slot) until no move lowers the score.
+//   slow_carbs (preference): breakfasts above breakfast_carbs_max_g net carbs are not candidates;
+//      pasta/brick/filo-based dishes cost W.slow_refined per meal, legume-based ones earn W.slow_legume.
+//
+// User edits (the dish selector, lunch and dinner only), applied on top of the generated week:
+//   swapCandidates(snapshot, prefs, plan, day, slot[, season]) -> favourites first, then the other
+//     compatible dishes, each with the version pickVersion picks for that slot (mild at dinner...).
+//   setEdit / applyEdits / resetEdit / resetWeek: edits = {weekKey: {"<day>.<slot>": {recipe, variants}}}.
+//   prefs.favourite_dishes only orders the selector: generation never reads it.
 import {
-  loadSnapshot, pickVersion, eggsOf, weekBatchGuide, keepsOk, dayOffset, DAYS, SLOTS,
+  loadSnapshot, pickVersion, eggsOf, weekBatchGuide, keepsOk, dayOffset, resolve, macros, DAYS, SLOTS,
 } from "./engine.js";
 
 export const DEFAULTS = {
@@ -56,7 +64,35 @@ export const W = {
   fridge_day: 2,            // per day a batch portion waits in the fridge (frozen portions count 1)
   spacing: 5,               // per day short of spacing_days between two servings of a dish (any slot)
   spacing_days: 3,
+  slow_refined: 60,         // slow_carbs: per meal of a pasta/brick/filo-based dish
+  slow_legume: -6,          // slow_carbs: per meal of a legume-based dish (bonus)
 };
+
+// slow_carbs preference. A dish is "X-based" when the X ingredients give at least BASE_SHARE of its
+// net carbs (ingredient carbs are net carbs, EU labelling), so a spoon of pasta in a soup doesn't count.
+export const SLOW_CARBS = {
+  breakfast_carbs_max_g: 40,
+  base_share: 0.25,
+  refined: new Set(["pasta", "gf_pasta", "brick", "filo", "wheat_noodles"]),
+  legumes: new Set(["lentil", "red_lentil", "chickpea", "chickpea_dry", "kidney_bean", "white_bean", "black_bean",
+    "borlotti", "fava_dry", "fava_whole_dry", "split_pea", "moong_dal", "chana_dal", "chickpea_flour", "legume_pasta"]),
+};
+
+/** {refined, legume}: is this ingredient list pasta/brick/filo-based, legume-based (see SLOW_CARBS). */
+export function carbBase(db, ings) {
+  let tot = 0, ref = 0, leg = 0;
+  for (const [i, g] of ings) {
+    const c = (db.ing[i].c * g) / 100;
+    tot += c;
+    if (SLOW_CARBS.refined.has(i)) ref += c;
+    if (SLOW_CARBS.legumes.has(i)) leg += c;
+  }
+  const s = SLOW_CARBS.base_share;
+  return { refined: tot > 0 && ref >= s * tot - 1e-9, legume: tot > 0 && leg >= s * tot - 1e-9 };
+}
+
+/** Slots the user may change by hand (site rule: breakfast and snack follow the plan). */
+export const SWAP_SLOTS = ["lunch", "dinner"];
 
 const BASE_AISLES = new Set(["grains", "protein"]);
 
@@ -92,7 +128,15 @@ export function normalizePrefs(p = {}) {
     disliked: p.disliked || [],
     max_repeats: { ...DEFAULTS.max_repeats, ...(p.max_repeats || {}) },
     pins: p.pins || [],
+    slow_carbs: !!p.slow_carbs,
+    breakfast_carbs_max_g: p.breakfast_carbs_max_g ?? SLOW_CARBS.breakfast_carbs_max_g,
+    favourite_dishes: p.favourite_dishes || [],      // dish selector only, never read by generation
   };
+}
+
+/** Breakfast net-carb cap of a slow_carbs user (Infinity otherwise / for other slots). */
+function carbCap(P, slot) {
+  return P.slow_carbs && slot === "breakfast" ? P.breakfast_carbs_max_g : Infinity;
 }
 
 /** Weekday pin {day, slot, recipe}: `recipe` is one recipe id or a list of alternatives ("Tuesday
@@ -122,6 +166,7 @@ export function candidates(db, prefs, season) {
       if (disliked.has(r.id)) continue;
       const v = pickVersion(r, P, slot, season, { db });
       if (!v) continue;
+      if (v.macros.c > carbCap(P, slot) + 1e-9) continue;     // slow_carbs breakfast cap
       const c = makeCand(db, r, v, slot, liked.has(r.id));
       if (c.eggs > P.eggs_per_week_max + 1e-9) continue;       // could never fit the weekly egg cap
       out[slot].push(c);
@@ -137,7 +182,7 @@ function makeCand(db, r, v, slot, liked) {
     : new Set(ings.filter(([i]) => BASE_AISLES.has(db.ing[i].aisle)).map(([i]) => i));
   const serveActive = v.steps.filter((s) => s.phase === "serve" && !s.overnight).reduce((n, s) => n + (s.active || 0), 0);
   return { id: r.id, r, slot, variants: v.variants, macros: v.macros, eggs: eggsOf(ings), cuisine: r.cuisine,
-    produce, bases, serveActive, liked, steps: v.steps, ingredients: ings };
+    produce, bases, serveActive, liked, steps: v.steps, ingredients: ings, carb: carbBase(db, ings) };
 }
 
 // ------------------------------------------------------------------ scoring
@@ -164,7 +209,7 @@ function sundayMinutes(ctx, cells) {
 export function scoreWeek(ctx, cells, parts = null) {
   const { P, seed } = ctx;
   const t = { sunday: sundayMinutes(ctx, cells) * W.sunday_min, shared: 0, produce: 0, serve: 0, liked: 0,
-    consecutive: 0, repeat: 0, cuisine: 0, kcal: 0, jitter: 0, fridge: 0, spacing: 0 };
+    consecutive: 0, repeat: 0, cuisine: 0, kcal: 0, jitter: 0, fridge: 0, spacing: 0, slow: 0 };
   const lastSeen = new Map();
   const baseUse = new Map(), produce = new Set(), perSlot = new Map(), perAny = new Map(), cui = new Map();
   const distinct = new Set();
@@ -191,6 +236,7 @@ export function scoreWeek(ctx, cells, parts = null) {
     if (prev != null && d - prev < W.spacing_days) t.spacing += W.spacing * (W.spacing_days - (d - prev));
     lastSeen.set(c.id, d);
     if (c.liked) t.liked -= W.liked;
+    if (P.slow_carbs) t.slow += (c.carb.refined ? W.slow_refined : 0) + (c.carb.legume ? W.slow_legume : 0);
     if (d > 0 && cells[d - 1][si] && cells[d - 1][si].id === c.id) t.consecutive += W.consecutive;
     t.jitter += W.jitter * hash01(`${seed}|${d}|${slot}|${c.id}`);
   }));
@@ -263,6 +309,7 @@ export function checkWeek(db, prefs, season, days) {
       else {
         k += v.macros.kcal; p += v.macros.p; eggs += eggsOf(v.ingredients);
         if (slot === "dinner" && P.mild_dinners && v.flags.has("spicy")) errs.push(`${DAYS[d]} dinner: ${r.id} is spicy`);
+        if (v.macros.c > carbCap(P, slot) + 1e-9) errs.push(`${DAYS[d]} ${slot}: ${r.id} has ${v.macros.c} g net carbs (max ${carbCap(P, slot)})`);
       }
       if (!keepsOk(r, dayOffset(d, P), P)) errs.push(`${DAYS[d]} ${slot}: ${r.id} does not keep ${dayOffset(d, P)} days`);
       if (seen.has(r.id)) errs.push(`${DAYS[d]}: ${r.id} twice`);
@@ -452,4 +499,110 @@ export function scoreDays(snapshot, prefs, season, days, seed = 1, parts = null)
 /** 7 day objects (Sunday..Saturday) x prefs.meals, each {recipe, variants}. Deterministic per seed. */
 export function generateWeek(snapshot, prefs, season, seed = 1) {
   return generateWeekDetailed(snapshot, prefs, season, seed).days;
+}
+
+// ------------------------------------------------------------------ dish selector and user edits
+const dbOf = (snapshot) => (snapshot && snapshot.__indexed ? snapshot : loadSnapshot(snapshot));
+function dayIndex(day) {
+  const d = typeof day === "number" ? day : DAYS.indexOf(String(day).toLowerCase());
+  if (!(d >= 0 && d < 7)) throw new Error(`bad day ${day}`);
+  return d;
+}
+/** Edit key of a cell: "<day name>.<slot>", e.g. "monday.lunch". */
+export function editKey(day, slot) { return `${DAYS[dayIndex(day)]}.${slot}`; }
+
+/** Dishes the user may put in one cell (lunch or dinner only), each as {recipe, variants, favourite,
+ *  current, in_week} with the version pickVersion picks for that slot (so a spicy dish offered at a
+ *  mild_dinners dinner comes as its mild version). A dish qualifies when it is of the user's cuisines,
+ *  written for that slot (or lists it in also_slots), in season, not disliked, has a version for the
+ *  user, and keeps until that day (same storage rule as generation). Order: prefs.favourite_dishes in
+ *  their own order, then every other dish in database order. Kcal/eggs/repeats are not checked: the
+ *  user decides, the nutrition shown on the plan follows the edit.
+ *  `season` defaults to plan.season, then prefs.season. */
+export function swapCandidates(snapshot, prefs, plan, day, slot, season = null) {
+  const db = dbOf(snapshot);
+  const P = normalizePrefs(prefs);
+  season = season || (plan && plan.season) || prefs.season;
+  if (!season) throw new Error("swapCandidates: season needed (argument, plan.season or prefs.season)");
+  if (!SWAP_SLOTS.includes(slot)) return [];
+  const d = dayIndex(day);
+  const days = Array.isArray(plan) ? plan : (plan && plan.days) || [];
+  const cur = days[d] && days[d][slot] ? days[d][slot].recipe : null;
+  const inWeek = new Set();
+  for (const x of days) for (const s of SWAP_SLOTS) if (x && x[s]) inWeek.add(x[s].recipe);
+  const disliked = new Set(P.disliked), fav = P.favourite_dishes;
+  const ok = (r) => r && (r.slot === slot || r.also_slots.includes(slot)) && (r.season === "all" || r.season === season)
+    && (!P.cuisines.length || P.cuisines.includes(r.cuisine)) && !disliked.has(r.id) && keepsOk(r, dayOffset(d, P), P);
+  const out = [];
+  const push = (r, favourite) => {
+    const v = pickVersion(r, P, slot, season, { db });
+    if (!v) return;
+    out.push({ recipe: r.id, variants: v.variants, favourite, current: r.id === cur, in_week: inWeek.has(r.id) });
+  };
+  const seen = new Set();
+  for (const id of fav) { const r = db.recipes[id]; if (!seen.has(id) && ok(r)) { seen.add(id); push(r, true); } }
+  for (const r of db.list) if (!seen.has(r.id) && ok(r)) push(r, false);
+  return out;
+}
+
+/** Returns a new edits object with one cell set to `recipe` (its version is chosen by pickVersion for
+ *  that slot: mild at dinner for mild_dinners). Throws when the slot can't be swapped or the dish is
+ *  not one of swapCandidates for that cell. */
+export function setEdit(snapshot, prefs, season, edits, weekKey, plan, day, slot, recipe) {
+  if (!SWAP_SLOTS.includes(slot)) throw new Error(`${slot} can't be changed (only ${SWAP_SLOTS.join(" and ")})`);
+  const c = swapCandidates(snapshot, prefs, plan, day, slot, season).find((x) => x.recipe === recipe);
+  if (!c) throw new Error(`${recipe} is not available for ${editKey(day, slot)} in ${season}`);
+  const out = JSON.parse(JSON.stringify(edits || {}));
+  out[weekKey] = { ...(out[weekKey] || {}), [editKey(day, slot)]: { recipe: c.recipe, variants: [...c.variants] } };
+  return out;
+}
+
+/** The week with the user's edits on top: a copy of `week` (7 days) where every edited lunch/dinner
+ *  cell is replaced by the edit's {recipe, variants}. `edits` is either the whole edits object (pass
+ *  weekKey) or one week's cell map. Edits on other slots or unknown days are ignored. */
+export function applyEdits(week, edits, weekKey = null) {
+  const cellMap = (weekKey == null ? edits : (edits || {})[weekKey]) || {};
+  const out = JSON.parse(JSON.stringify(week));
+  for (const [k, e] of Object.entries(cellMap)) {
+    const [dn, slot] = k.split(".");
+    const d = DAYS.indexOf(dn);
+    if (d < 0 || !SWAP_SLOTS.includes(slot) || !out[d] || !e || !e.recipe) continue;
+    out[d][slot] = { recipe: e.recipe, variants: [...(e.variants || [])] };
+  }
+  return out;
+}
+
+/** New edits object without the edit of one cell (the cell shows the generated dish again). */
+export function resetEdit(edits, weekKey, day, slot) {
+  const out = JSON.parse(JSON.stringify(edits || {}));
+  if (out[weekKey]) {
+    delete out[weekKey][editKey(day, slot)];
+    if (!Object.keys(out[weekKey]).length) delete out[weekKey];
+  }
+  return out;
+}
+
+/** New edits object without any edit of that week (the whole generated week again). */
+export function resetWeek(edits, weekKey) {
+  const out = JSON.parse(JSON.stringify(edits || {}));
+  delete out[weekKey];
+  return out;
+}
+
+/** Daily and average {kcal, p, c, f, fib} of a week (any day objects {slot: {recipe, variants}}). */
+export function weekNutrition(snapshot, prefs, week) {
+  const db = dbOf(snapshot);
+  const days = week.map((day) => {
+    const t = { kcal: 0, p: 0, c: 0, f: 0, fib: 0 };
+    for (const slot of SLOTS) {
+      const m = day[slot];
+      if (!m) continue;
+      const x = macros(resolve(m.recipe, m.variants || [], { glutenFree: !!prefs.gluten_free, db }).ingredients, { db });
+      for (const k of Object.keys(t)) t[k] += x[k];
+    }
+    return t;
+  });
+  const avg = {};
+  for (const k of ["kcal", "p", "c", "f", "fib"]) avg[k] = Math.round(days.reduce((s, x) => s + x[k], 0) / days.length * 10) / 10;
+  return { days, avg };
 }

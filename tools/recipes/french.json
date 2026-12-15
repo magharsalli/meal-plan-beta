@@ -604,8 +604,8 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide everything between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let everything cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s5",
@@ -615,13 +615,23 @@
      "doneness": false
     },
     {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide everything between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
      "id": "s8",
      "phase": "serve",
      "text": "Let a box sit out a few minutes (or warm it briefly in the microwave) and serve on a bed of lettuce.",
      "active": 2,
      "passive": 0,
      "after": [
-      "s7"
+      "s7_box"
      ]
     }
    ],
@@ -865,14 +875,24 @@
     {
      "id": "s9",
      "phase": "batch",
-     "text": "Let cool, then cut into portions and box: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the hachis parmentier cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s8"
      ],
      "end_text": "The hachis parmentier has cooled: cut it into portions and box them.",
      "doneness": false
+    },
+    {
+     "id": "s9_box",
+     "phase": "batch",
+     "text": "Cut the hachis parmentier into portions and box them: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s9"
+     ]
     },
     {
      "id": "s10",
@@ -882,7 +902,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s9"
+      "s9_box"
      ],
      "end_text": "Check the hachis parmentier: it should be piping hot.",
      "doneness": true
@@ -1098,8 +1118,8 @@
     {
      "id": "s9",
      "phase": "batch",
-     "text": "Let cool, then box the blanquette and rice: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the blanquette cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s5",
@@ -1109,6 +1129,16 @@
      "doneness": false
     },
     {
+     "id": "s9_box",
+     "phase": "batch",
+     "text": "Box the blanquette and rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s9"
+     ]
+    },
+    {
      "id": "s10",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -1116,7 +1146,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s9"
+      "s9_box"
      ],
      "end_text": "Check the blanquette: it should be piping hot.",
      "doneness": true,
@@ -1406,8 +1436,8 @@
     {
      "id": "s10",
      "phase": "batch",
-     "text": "Let cool, sprinkle with chopped parsley, then box the stew with the potatoes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the stew cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s7",
@@ -1417,6 +1447,16 @@
      "doneness": false
     },
     {
+     "id": "s10_box",
+     "phase": "batch",
+     "text": "Sprinkle the stew with chopped parsley, then box it with the potatoes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s10"
+     ]
+    },
+    {
      "id": "s11",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -1424,7 +1464,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s10"
+      "s10_box"
      ],
      "end_text": "Check the stew: it should be piping hot.",
      "doneness": true,
@@ -1456,6 +1496,16 @@
        "active": 3,
        "end_text": "Check the beef: it should be very tender. Then add the mushrooms.",
        "doneness": true
+      }
+     },
+     "steps_for": {
+      "vg": {
+       "s5": {
+        "text": "Return the tempeh, pour in the wine and let it bubble for 2 minutes, then add the crumbled stock cube, thyme, bay leaf and hot water to just cover, cover and simmer on low for the flavours to blend.",
+        "active": 3,
+        "end_text": "The tempeh stew has simmered: add the mushrooms.",
+        "doneness": false
+       }
       }
      }
     },
@@ -1684,14 +1734,24 @@
     {
      "id": "s10",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the cassoulet cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s9"
      ],
      "end_text": "The cassoulet has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s10_box",
+     "phase": "batch",
+     "text": "Divide the cassoulet between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s10"
+     ]
     },
     {
      "id": "s11",
@@ -1701,7 +1761,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s10"
+      "s10_box"
      ],
      "end_text": "Check the cassoulet: it should be piping hot.",
      "doneness": true,
@@ -1926,14 +1986,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the garbure cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s6"
      ],
      "end_text": "The garbure has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the garbure between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -1943,7 +2013,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the garbure: it should be piping hot.",
      "doneness": true,
@@ -2165,8 +2235,8 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let the potatoes cool, then box the potatoes, beans, eggs and sliced vegetables with the dressing apart: fridge for up to 4 days (this salad does not freeze).",
-     "active": 4,
+     "text": "Let the potatoes cool.",
+     "active": 0,
      "passive": 15,
      "after": [
       "s1",
@@ -2178,13 +2248,23 @@
      "doneness": false
     },
     {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Box the potatoes, beans, eggs and sliced vegetables with the dressing apart: fridge for up to 4 days (this salad does not freeze).",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
+    },
+    {
      "id": "s8",
      "phase": "serve",
      "text": "Cut the tomato into wedges and arrange everything on the lettuce with the drained tuna, olives and anchovies; dress and tear over the basil.",
      "active": 5,
      "passive": 0,
      "after": [
-      "s7"
+      "s7_box"
      ]
     }
    ],
@@ -2231,9 +2311,12 @@
        "after": []
       },
       "s7": {
-       "text": "Let the potatoes cool, then box the potatoes, beans, tofu, chickpeas and sliced vegetables with the dressing apart: fridge for up to 4 days (this salad does not freeze).",
+       "text": "Let the potatoes cool.",
        "end_text": "The potatoes have cooled: box everything, with the dressing apart.",
        "doneness": false
+      },
+      "s7_box": {
+       "text": "Box the potatoes, beans, tofu, chickpeas and sliced vegetables with the dressing apart: fridge for up to 4 days (this salad does not freeze)."
       },
       "s8": {
        "text": "Cut the tomato into wedges and arrange everything on the lettuce with the olives and capers; dress and tear over the basil."
@@ -2386,8 +2469,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, then box the ratatouille with the tofu cubes on top and the quinoa alongside: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the ratatouille cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s5",
@@ -2398,6 +2481,16 @@
      "doneness": false
     },
     {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Box the ratatouille with the tofu cubes on top and the quinoa alongside: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    },
+    {
      "id": "s9",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot and tear over the basil.",
@@ -2405,7 +2498,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the ratatouille: it should be piping hot. Tear over the basil.",
      "doneness": true
@@ -2429,9 +2522,12 @@
      ],
      "steps": {
       "s8": {
-       "text": "Let cool, then box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the ratatouille cool.",
        "end_text": "The ratatouille has cooled: box it with the quinoa alongside.",
        "doneness": false
+      },
+      "s8_box": {
+       "text": "Box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest."
       },
       "s9": {
        "text": "Tip the ratatouille into a microwave dish and heat it until hot.",
@@ -2472,9 +2568,12 @@
      ],
      "steps": {
       "s8": {
-       "text": "Let cool, then box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the ratatouille cool.",
        "end_text": "The ratatouille has cooled: box it with the quinoa alongside.",
        "doneness": false
+      },
+      "s8_box": {
+       "text": "Box the ratatouille with the quinoa alongside: fridge for the first 3 days, freezer for the rest."
       },
       "s9": {
        "text": "Tip the ratatouille into a microwave dish, lay the cod on top, season, cover and microwave until the fish flakes; tear over the basil.",
@@ -2818,8 +2917,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, cut the flan into portions and box with the potatoes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the flan cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s6",
@@ -2829,6 +2928,16 @@
      "doneness": false
     },
     {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Cut the flan into portions and box them with the potatoes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    },
+    {
      "id": "s9",
      "phase": "serve",
      "text": "Reheat a portion of flan with the potatoes in the microwave until hot.",
@@ -2836,7 +2945,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the flan: it should be hot.",
      "doneness": true
@@ -3067,8 +3176,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let the soup cool, then box it, with the pistou in a small jar: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the soup cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4",
@@ -3078,6 +3187,16 @@
      "doneness": false
     },
     {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Box the soup, with the pistou in a small jar: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
      "id": "s7",
      "phase": "serve",
      "text": "Bring a portion of soup to a simmer in a small pan, add the pasta and cook until tender.",
@@ -3085,7 +3204,7 @@
      "passive": 10,
      "equip": "hob",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the pasta: it should be tender. Then stir in the pistou.",
      "doneness": true
@@ -3610,14 +3729,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, skim the fat off the top, then box the meat, vegetables and broth: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the pot-au-feu cool.",
+     "active": 0,
      "passive": 30,
      "after": [
       "s4"
      ],
      "end_text": "The pot-au-feu has cooled: skim off the fat and box the meat, vegetables and broth.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Skim the fat off the top, then box the meat, vegetables and broth: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3635,7 +3764,7 @@
      "passive": 18,
      "equip": "hob",
      "after": [
-      "s5",
+      "s5_box",
       "s6"
      ],
      "end_text": "Check the potatoes: they should be tender, and the meat hot.",
@@ -3706,10 +3835,13 @@
        ]
       },
       "s5": {
-       "text": "Let cool, then box the tofu, beans, vegetables and broth: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the pot-au-feu cool.",
        "passive": 20,
        "end_text": "The pot-au-feu has cooled: box the tofu, beans, vegetables and broth.",
        "doneness": false
+      },
+      "s5_box": {
+       "text": "Box the tofu, beans, vegetables and broth: fridge for the first 3 days, freezer for the rest."
       },
       "s7": {
        "text": "Simmer the potatoes in a portion of broth until tender, adding the tofu, beans and vegetables for the last minutes to heat through.",
@@ -3831,8 +3963,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then box the endives, sauce and potatoes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let everything cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s2",
@@ -3841,6 +3973,16 @@
      ],
      "end_text": "Everything has cooled: box the endives, sauce and potatoes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Box the endives, sauce and potatoes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3860,7 +4002,7 @@
      "active": 4,
      "passive": 0,
      "after": [
-      "s5"
+      "s5_box"
      ]
     },
     {
@@ -4058,8 +4200,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Stir the drained beans into the piperade, let cool and box with the quinoa: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Stir the drained beans into the piperade and let it cool.",
+     "active": 1,
      "passive": 20,
      "after": [
       "s3",
@@ -4069,6 +4211,16 @@
      "doneness": false
     },
     {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Box the piperade with the quinoa: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
      "id": "s6",
      "phase": "serve",
      "text": "Heat a portion of piperade in a small frying pan until bubbling.",
@@ -4076,7 +4228,7 @@
      "passive": 3,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the piperade: it should be bubbling. Then crack in the eggs.",
      "doneness": true
@@ -4102,7 +4254,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "The quinoa is hot: serve it alongside.",
      "doneness": false
@@ -4130,6 +4282,21 @@
          "text": "Lay the jambon de Bayonne on the piperade."
         }
        ]
+      }
+     },
+     "steps_for": {
+      "m": {
+       "s7": {
+        "text": "Add a portion of piperade to the chicken, cover and heat until bubbling; lay the jambon de Bayonne on top to warm for the last minute and scatter with parsley.",
+        "end_text": "Check the piperade: it should be bubbling. Scatter with parsley.",
+        "doneness": true,
+        "checks": [
+         {
+          "at": 0.75,
+          "text": "Lay the jambon de Bayonne on the piperade."
+         }
+        ]
+       }
       }
      }
     },
@@ -4185,7 +4352,7 @@
        "active": 1,
        "passive": 4,
        "after": [
-        "s5",
+        "s5_box",
         "s6"
        ],
        "end_text": "Check the piperade: it should be bubbling. Scatter with parsley.",
@@ -4330,14 +4497,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then cover the dishes: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the tian cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s6"
      ],
      "end_text": "The tian has cooled: cover the dishes.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Cover the dishes: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -4347,7 +4524,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the tian: it should be piping hot with the cheese melted.",
      "doneness": true

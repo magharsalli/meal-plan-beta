@@ -1,17 +1,13 @@
 {
  "id": "test_ayoub",
- "description": "Test user whose preferences must make the generator reproduce the current hand-made Tunisian plan (live site, Dec 2026). Days are Sunday..Saturday; Sunday is batch day.",
+ "description": "Test user: Ayoub's hand-made Tunisian plan (live site, Dec 2026) = the generated week (no pins) + favourite_dishes + saved edits (lunch/dinner swaps to his dishes). Days are Sunday..Saturday; Sunday is batch day.",
  "preferences": {
   "cuisines": [
    "tunisian"
   ],
   "diet": "vegetarian",
   "protein_style": "high_protein",
-  "avoid": [
-   "pasta",
-   "brick",
-   "dates"
-  ],
+  "slow_carbs": true,
   "gluten_free": false,
   "pork": false,
   "alcohol": false,
@@ -23,43 +19,177 @@
    "dinner"
   ],
   "batch_day": "sunday",
-  "midweek_top_up": "wednesday",
   "kcal_target": 1780,
   "protein_min_g": 130,
   "eggs_per_week_max": 14,
-  "pins": [
-   {"day": "sunday", "slot": "dinner", "recipe": ["tn_chorba_frik", "tn_lentil_courgette"]},
-   {"day": "monday", "slot": "lunch", "recipe": ["tn_lablabi", "tn_bulgur_bowl_s"]},
-   {"day": "tuesday", "slot": "lunch", "recipe": ["tn_winter_salad", "tn_salade_tunisienne"]},
-   {"day": "tuesday", "slot": "dinner", "recipe": ["tn_tofu_broccoli", "tn_tofu_courgette"]},
-   {"day": "wednesday", "slot": "lunch", "recipe": ["tn_chorba_frik", "tn_lentil_salad"]},
-   {"day": "wednesday", "slot": "dinner", "recipe": ["tn_tajine_spinach", "tn_tajine_courgette"]},
-   {"day": "thursday", "slot": "lunch", "recipe": ["tn_winter_salad", "tn_salade_tunisienne"]},
-   {"day": "thursday", "slot": "dinner", "recipe": ["tn_markat", "tn_kafteji"]},
-   {"day": "friday", "slot": "dinner", "recipe": ["tn_leek_chickpea", "tn_chickpea_courgette"]},
-   {"day": "friday", "slot": "snack", "recipe": "tn_dip_crudites"},
-   {"day": "saturday", "slot": "lunch", "recipe": ["tn_couscous_express", "tn_couscous_salad"]},
-   {"day": "saturday", "slot": "dinner", "recipe": ["tn_chorba_frik", "tn_lentil_courgette"]},
-   {"day": "saturday", "slot": "snack", "recipe": "tn_dip_crudites"}
-  ],
+  "favourite_dishes": [],
   "_doc": {
    "cuisines": "Only Tunisian dishes: the live plan is the Tunisian menu.",
    "diet": "Lacto-ovo vegetarian: eggs and dairy yes, no meat or fish.",
    "protein_style": "high_protein: among the vegetarian versions of a dish, take the one with the most protein (ojja/chakchouka with tofu + eggs, scramble with tofu).",
-   "avoid": "Ingredients he does not want: white pasta (prefers whole grains/legumes), fried brick pastry, dates (very sweet). Removes makarouna, brik, malsouqa and bsissa.",
+   "slow_carbs": "Slow carbs: breakfasts at most 40 g net carbs (removes bsissa); pasta/brick/filo-based dishes are penalised and legume-based ones favoured in the score (replaces the old avoid list).",
    "gluten_free": "No gluten restriction.",
    "pork": "No pork add-ons.",
    "alcohol": "No alcohol add-ons.",
    "mild_dinners": "Dinners must be mild: spicy dishes get their 'mild' version at dinner (chorba, bulgur bowl) or stay at lunch.",
    "meals": "Breakfast, lunch, snack and dinner every day.",
-   "batch_day": "Cooks once on Sunday.",
-   "midweek_top_up": "5-minute top-up on Wednesday evening: dishes whose Sunday part is tiny and equipment-free (dip, dry oat-jar mix) are re-made, so they can be eaten Friday/Saturday without breaking their 4-day fridge life.",
+   "batch_day": "Cooks once on Sunday (no mid-week top-up: dishes that keep 4 days and don't freeze, like the dip and the oat jars, are not planned after Thursday).",
    "kcal_target": "1780 kcal/day; every day must be within +-7 % (1655-1905).",
    "protein_min_g": "At least 130 g protein every day (high-protein profile).",
    "eggs_per_week_max": "At most 14 eggs a week.",
-   "pins": "13 weekday pins (each lists the winter and/or summer dish for that day and meal; the in-season one applies). Needed because the generator's generic score finds other, equally good arrangements; see docs/generator.md."
+   "favourite_dishes": "Dishes of his hand-made plan that the generator did not pick: offered first in the dish selector. They never change the generated week. Derived by tests/engine.test.mjs (--update-ayoub)."
   }
  },
+ "edits": {
+  "winter": {
+   "sunday.lunch": {
+    "recipe": "tn_ojja_spinach",
+    "variants": [
+     "veg"
+    ]
+   },
+   "sunday.dinner": {
+    "recipe": "tn_chorba_frik",
+    "variants": [
+     "veg",
+     "mild"
+    ]
+   },
+   "monday.lunch": {
+    "recipe": "tn_lablabi",
+    "variants": [
+     "veg"
+    ]
+   },
+   "monday.dinner": {
+    "recipe": "tn_bulgur_bowl_w",
+    "variants": [
+     "veg",
+     "mild"
+    ]
+   },
+   "tuesday.lunch": {
+    "recipe": "tn_winter_salad",
+    "variants": []
+   },
+   "tuesday.dinner": {
+    "recipe": "tn_tofu_broccoli",
+    "variants": []
+   },
+   "wednesday.lunch": {
+    "recipe": "tn_chorba_frik",
+    "variants": [
+     "veg"
+    ]
+   },
+   "wednesday.dinner": {
+    "recipe": "tn_tajine_spinach",
+    "variants": []
+   },
+   "thursday.lunch": {
+    "recipe": "tn_winter_salad",
+    "variants": []
+   },
+   "thursday.dinner": {
+    "recipe": "tn_markat",
+    "variants": [
+     "veg"
+    ]
+   },
+   "friday.lunch": {
+    "recipe": "tn_bulgur_bowl_w",
+    "variants": [
+     "veg"
+    ]
+   },
+   "friday.dinner": {
+    "recipe": "tn_leek_chickpea",
+    "variants": []
+   },
+   "saturday.dinner": {
+    "recipe": "tn_chorba_frik",
+    "variants": [
+     "veg",
+     "mild"
+    ]
+   }
+  },
+  "summer": {
+   "sunday.lunch": {
+    "recipe": "tn_chakchouka",
+    "variants": [
+     "veg"
+    ]
+   },
+   "sunday.dinner": {
+    "recipe": "tn_lentil_courgette",
+    "variants": []
+   },
+   "monday.lunch": {
+    "recipe": "tn_bulgur_bowl_s",
+    "variants": [
+     "veg"
+    ]
+   },
+   "monday.dinner": {
+    "recipe": "tn_felfel_mahchi",
+    "variants": [
+     "veg"
+    ]
+   },
+   "tuesday.lunch": {
+    "recipe": "tn_salade_tunisienne",
+    "variants": [
+     "veg"
+    ]
+   },
+   "tuesday.dinner": {
+    "recipe": "tn_tofu_courgette",
+    "variants": []
+   },
+   "wednesday.lunch": {
+    "recipe": "tn_lentil_salad",
+    "variants": []
+   },
+   "wednesday.dinner": {
+    "recipe": "tn_tajine_courgette",
+    "variants": []
+   },
+   "thursday.lunch": {
+    "recipe": "tn_salade_tunisienne",
+    "variants": [
+     "veg"
+    ]
+   },
+   "thursday.dinner": {
+    "recipe": "tn_kafteji",
+    "variants": [
+     "veg"
+    ]
+   },
+   "friday.lunch": {
+    "recipe": "tn_bulgur_bowl_s",
+    "variants": [
+     "veg"
+    ]
+   },
+   "friday.dinner": {
+    "recipe": "tn_chickpea_courgette",
+    "variants": []
+   },
+   "saturday.lunch": {
+    "recipe": "tn_couscous_salad",
+    "variants": [
+     "vg"
+    ]
+   },
+   "saturday.dinner": {
+    "recipe": "tn_lentil_courgette",
+    "variants": []
+   }
+  }
+ },
+ "_doc_edits": "Saved user edits {weekKey: {'<day>.<slot>': {recipe, variants}}}, weekKey = season here. One edit per lunch/dinner cell where the generated dish differs from expected_plan. Derived by tests/engine.test.mjs (--update-ayoub).",
  "expected_plan": {
   "winter": [
    {

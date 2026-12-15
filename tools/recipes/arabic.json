@@ -84,14 +84,24 @@
     {
      "id": "b3",
      "phase": "batch",
-     "text": "Season with half the salt and half the cumin, let cool, then box the beans with a little of their liquid: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Season the beans with half the salt and half the cumin and let them cool.",
+     "active": 1,
      "passive": 20,
      "after": [
       "b2"
      ],
      "end_text": "The beans have cooled: box them with a little of their liquid.",
      "doneness": false
+    },
+    {
+     "id": "b3_box",
+     "phase": "batch",
+     "text": "Box the beans with a little of their liquid: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
     },
     {
      "id": "v1",
@@ -112,7 +122,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "b3"
+      "b3_box"
      ],
      "end_text": "Check the beans: they should be hot. Then mash them.",
      "doneness": true
@@ -468,8 +478,8 @@
     {
      "id": "b3",
      "phase": "batch",
-     "text": "Toss with the za'atar while hot, cool completely on the tray, then store in an airtight jar.",
-     "active": 1,
+     "text": "Toss the chickpeas with the za'atar while hot and leave them to cool completely on the tray.",
+     "active": 0,
      "passive": 30,
      "after": [
       "b2"
@@ -478,13 +488,23 @@
      "doneness": false
     },
     {
+     "id": "b3_box",
+     "phase": "batch",
+     "text": "Store the chickpeas in an airtight jar.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
+    },
+    {
      "id": "s1",
      "phase": "serve",
      "text": "Take a portion from the jar.",
      "active": 1,
      "passive": 0,
      "after": [
-      "b3"
+      "b3_box"
      ]
     }
    ],
@@ -507,7 +527,8 @@
      },
      "remove_steps": [
       "b0",
-      "b2"
+      "b2",
+      "b3"
      ],
      "steps": {
       "b1": {
@@ -517,17 +538,16 @@
        "end_text": "Check the labneh balls: they should be firm. Then roll them in the za'atar.",
        "doneness": true
       },
-      "b3": {
-       "text": "Roll the balls in the za'atar, pack them into a jar with the rest of the oil and keep in the fridge.",
-       "active": 4,
-       "passive": 0,
-       "after": [
-        "b1"
-       ]
-      },
       "s1": {
        "text": "Serve a few labneh balls with cucumber sticks.",
        "active": 2
+      },
+      "b3_box": {
+       "text": "Roll the balls in the za'atar, pack them into a jar with the rest of the oil and keep in the fridge.",
+       "active": 4,
+       "after": [
+        "b1"
+       ]
       }
      }
     }
@@ -673,8 +693,8 @@
     {
      "id": "b7",
      "phase": "batch",
-     "text": "Mix the lentils, rice, macaroni and drained chickpeas, spread out to cool fast, then box with the sauce in a separate pot and the onions on top: fridge for the first 3 days, freezer for the rest.",
-     "active": 6,
+     "text": "Mix the lentils, rice, macaroni and drained chickpeas and spread them out to cool fast.",
+     "active": 1,
      "passive": 20,
      "after": [
       "b1",
@@ -687,6 +707,16 @@
      "doneness": false
     },
     {
+     "id": "b7_box",
+     "phase": "batch",
+     "text": "Box the koshari with the sauce in a separate pot and the onions on top: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b7"
+     ]
+    },
+    {
      "id": "s1",
      "phase": "serve",
      "text": "Reheat the koshari and its sauce in the microwave until piping hot, then pour the sauce over.",
@@ -694,7 +724,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "b7"
+      "b7_box"
      ],
      "end_text": "Check the koshari: it should be piping hot. Then pour the sauce over.",
      "doneness": true
@@ -858,14 +888,24 @@
     {
      "id": "b7",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the harira cool.",
+     "active": 0,
      "passive": 30,
      "after": [
       "b6"
      ],
      "end_text": "The harira has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "b7_box",
+     "phase": "batch",
+     "text": "Divide the harira between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b7"
+     ]
     },
     {
      "id": "s1",
@@ -875,7 +915,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "b7"
+      "b7_box"
      ],
      "end_text": "Check the harira: it should be piping hot. Then squeeze the lemon over.",
      "doneness": true,
@@ -1124,14 +1164,24 @@
     {
      "id": "b8",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the tagine cool.",
+     "active": 0,
      "passive": 30,
      "after": [
       "b7"
      ],
      "end_text": "The tagine has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "b8_box",
+     "phase": "batch",
+     "text": "Divide the tagine between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b8"
+     ]
     },
     {
      "id": "s1",
@@ -1141,7 +1191,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "b8"
+      "b8_box"
      ],
      "end_text": "Check the tagine: it should be piping hot.",
      "doneness": true,
@@ -1240,9 +1290,12 @@
        "doneness": false
       },
       "b8": {
-       "text": "Let the sauce and vegetables cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the sauce and vegetables cool.",
        "end_text": "The sauce and vegetables have cooled: divide them between boxes.",
        "doneness": false
+      },
+      "b8_box": {
+       "text": "Divide the sauce and vegetables between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s1": {
        "text": "Bring a box of sauce and vegetables to a simmer in a small pan, lay the fish on top, cover and cook on low until it flakes.",
@@ -1250,7 +1303,7 @@
        "passive": 8,
        "equip": "hob",
        "after": [
-        "b8",
+        "b8_box",
         "x1"
        ],
        "end_text": "Check the fish: it should flake easily.",
@@ -1438,8 +1491,8 @@
     {
      "id": "b10",
      "phase": "batch",
-     "text": "Let cool, then divide the kofta, sauce and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the kofta, sauce and bulgur cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "b8",
@@ -1449,6 +1502,16 @@
      "doneness": false
     },
     {
+     "id": "b10_box",
+     "phase": "batch",
+     "text": "Divide the kofta, sauce and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b10"
+     ]
+    },
+    {
      "id": "s1",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -1456,7 +1519,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "b10"
+      "b10_box"
      ],
      "end_text": "Check the kofta: they should be piping hot.",
      "doneness": true,
@@ -1575,13 +1638,16 @@
        "text": "Pulse the fish briefly with the grated onion, bread, parsley, half the baharat and cumin and half the salt, shape into small balls, freeze them on a tray and bag them."
       },
       "b10": {
-       "text": "Let cool, then divide the sauce and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the sauce and bulgur cool.",
        "after": [
         "b7",
         "b9"
        ],
        "end_text": "The sauce and bulgur have cooled: divide them between boxes.",
        "doneness": false
+      },
+      "b10_box": {
+       "text": "Divide the sauce and bulgur between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s1": {
        "text": "Bring a box of sauce to a simmer in a small pan, add the frozen fish kofta, cover and cook on low until cooked through, turning once; reheat the bulgur in the microwave.",
@@ -1590,7 +1656,7 @@
        "equip": "hob",
        "after": [
         "b2",
-        "b10"
+        "b10_box"
        ],
        "end_text": "Check the fish kofta: they should be cooked through. Reheat the bulgur now.",
        "doneness": true,
@@ -1742,14 +1808,24 @@
     {
      "id": "b7",
      "phase": "batch",
-     "text": "Let cool in the broth, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the rolls cool in the broth.",
+     "active": 0,
      "passive": 30,
      "after": [
       "b6"
      ],
      "end_text": "The rolls have cooled in the broth: divide them between boxes.",
      "doneness": false
+    },
+    {
+     "id": "b7_box",
+     "phase": "batch",
+     "text": "Divide the rolls and their broth between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b7"
+     ]
     },
     {
      "id": "s1",
@@ -1759,7 +1835,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "b7"
+      "b7_box"
      ],
      "end_text": "Check the rolls: they should be piping hot.",
      "doneness": true
@@ -1936,8 +2012,8 @@
     {
      "id": "b7",
      "phase": "batch",
-     "text": "Let cool, then box the molokhia with the chicken and the rice on the side: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the molokhia cool.",
+     "active": 0,
      "passive": 30,
      "after": [
       "b2",
@@ -1947,6 +2023,16 @@
      "doneness": false
     },
     {
+     "id": "b7_box",
+     "phase": "batch",
+     "text": "Box the molokhia with the chicken and the rice on the side: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b7"
+     ]
+    },
+    {
      "id": "s1",
      "phase": "serve",
      "text": "Reheat the molokhia, chicken and rice in the microwave until piping hot and squeeze the lemon over.",
@@ -1954,7 +2040,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "b7"
+      "b7_box"
      ],
      "end_text": "Check the molokhia: it should be piping hot. Then squeeze the lemon over.",
      "doneness": true
@@ -1992,9 +2078,12 @@
        "active": 2
       },
       "b7": {
-       "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the molokhia cool.",
        "end_text": "The molokhia has cooled: box it, with the rice on the side.",
        "doneness": false
+      },
+      "b7_box": {
+       "text": "Box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest."
       },
       "s1": {
        "text": "Bring a box of molokhia to a simmer in a small pan, add the prawns and cook until pink; reheat the rice in the microwave and squeeze the lemon over.",
@@ -2046,9 +2135,12 @@
        "passive": 0
       },
       "b7": {
-       "text": "Let cool, then box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest.",
+       "text": "Let the molokhia cool.",
        "end_text": "The molokhia has cooled: box it, with the rice on the side.",
        "doneness": false
+      },
+      "b7_box": {
+       "text": "Box the molokhia with the rice on the side: fridge for the first 3 days, freezer for the rest."
       },
       "s1": {
        "text": "Reheat the molokhia and rice in the microwave until piping hot and squeeze the lemon over.",
@@ -2219,8 +2311,8 @@
     {
      "id": "b7",
      "phase": "batch",
-     "text": "Let the tofu cool, then box the vegetables, herbs, drained chickpeas and tofu, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
-     "active": 5,
+     "text": "Let the tofu cool.",
+     "active": 0,
      "passive": 15,
      "after": [
       "b3",
@@ -2232,13 +2324,23 @@
      "doneness": false
     },
     {
+     "id": "b7_box",
+     "phase": "batch",
+     "text": "Box the vegetables, herbs, drained chickpeas and tofu, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b7"
+     ]
+    },
+    {
      "id": "s1",
      "phase": "serve",
      "text": "Tear the lettuce and dice the tomato into the box, toss with the dressing and top with the pita chips.",
      "active": 3,
      "passive": 0,
      "after": [
-      "b7"
+      "b7_box"
      ]
     }
    ],
@@ -2257,15 +2359,21 @@
      },
      "remove_steps": [
       "b1",
-      "b3"
+      "b3",
+      "b7"
      ],
      "steps": {
       "b6": {
        "text": "Whisk the lemon juice with the oil, sumac, crushed garlic and salt."
       },
-      "b7": {
+      "b7_box": {
        "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
-       "passive": 0
+       "after": [
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+       ]
       }
      },
      "add_steps": [
@@ -2300,19 +2408,25 @@
      ],
      "remove_steps": [
       "b1",
-      "b3"
+      "b3",
+      "b7"
      ],
      "steps": {
       "b6": {
        "text": "Whisk the lemon juice with the oil, sumac, crushed garlic and salt."
       },
-      "b7": {
-       "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
-       "passive": 0
-      },
       "s1": {
        "text": "Tear the lettuce and dice the tomato into the box, flake the drained tuna over, toss with the dressing and top with the pita chips.",
        "active": 4
+      },
+      "b7_box": {
+       "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
+       "after": [
+        "b3",
+        "b4",
+        "b5",
+        "b6"
+       ]
       }
      }
     }
@@ -2446,8 +2560,8 @@
     {
      "id": "b7",
      "phase": "batch",
-     "text": "Let the stew cool, then box it with the rice on the side: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the stew cool.",
+     "active": 0,
      "passive": 30,
      "after": [
       "b5",
@@ -2457,6 +2571,16 @@
      "doneness": false
     },
     {
+     "id": "b7_box",
+     "phase": "batch",
+     "text": "Box the stew with the rice on the side: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b7"
+     ]
+    },
+    {
      "id": "s1",
      "phase": "serve",
      "text": "Reheat the stew and rice in the microwave until piping hot, stirring halfway.",
@@ -2464,7 +2588,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "b7"
+      "b7_box"
      ],
      "end_text": "Check the stew: it should be piping hot.",
      "doneness": true,
@@ -2635,14 +2759,24 @@
     {
      "id": "b5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the mujaddara cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "b4"
      ],
      "end_text": "The mujaddara has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "b5_box",
+     "phase": "batch",
+     "text": "Divide the mujaddara between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b5"
+     ]
     },
     {
      "id": "s1",
@@ -2652,7 +2786,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "b5"
+      "b5_box"
      ],
      "end_text": "The tofu and mujaddara are hot: serve.",
      "doneness": false
@@ -2857,8 +2991,8 @@
     {
      "id": "b8",
      "phase": "batch",
-     "text": "Let the falafel and lentils cool, then box them with the sauce in a small jar: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the falafel and lentils cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "b5",
@@ -2869,6 +3003,16 @@
      "doneness": false
     },
     {
+     "id": "b8_box",
+     "phase": "batch",
+     "text": "Box the falafel and lentils with the sauce in a small jar: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b8"
+     ]
+    },
+    {
      "id": "s1",
      "phase": "serve",
      "text": "Warm the lentils in the microwave.",
@@ -2876,7 +3020,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "b8"
+      "b8_box"
      ],
      "end_text": "The lentils are warm.",
      "doneness": false
@@ -2889,7 +3033,7 @@
      "passive": 0,
      "equip": "hob",
      "after": [
-      "b8"
+      "b8_box"
      ]
     },
     {
@@ -3141,14 +3285,24 @@
     {
      "id": "b2",
      "phase": "batch",
-     "text": "Spread the rice out to cool fast, then box it: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Spread the rice out to cool fast.",
+     "active": 1,
      "passive": 20,
      "after": [
       "b1"
      ],
      "end_text": "The rice has cooled: box it.",
      "doneness": false
+    },
+    {
+     "id": "b2_box",
+     "phase": "batch",
+     "text": "Box the rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "b2"
+     ]
     },
     {
      "id": "s0",
@@ -3209,7 +3363,7 @@
      "passive": 2,
      "equip": "micro",
      "after": [
-      "b2"
+      "b2_box"
      ],
      "end_text": "The rice is hot: plate up.",
      "doneness": false
@@ -3409,8 +3563,8 @@
     {
      "id": "b7",
      "phase": "batch",
-     "text": "Let cool, then box the soup (fridge for the first 3 days, freezer for the rest) and keep the chickpeas in a jar.",
-     "active": 5,
+     "text": "Let the soup cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "b4",
@@ -3420,6 +3574,16 @@
      "doneness": false
     },
     {
+     "id": "b7_box",
+     "phase": "batch",
+     "text": "Box the soup (fridge for the first 3 days, freezer for the rest) and keep the chickpeas in a jar.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b7"
+     ]
+    },
+    {
      "id": "s1",
      "phase": "serve",
      "text": "Reheat a box of soup in a small pan with a splash of water, whisking until smooth and hot.",
@@ -3427,7 +3591,7 @@
      "passive": 0,
      "equip": "hob",
      "after": [
-      "b7"
+      "b7_box"
      ]
     },
     {
@@ -3542,14 +3706,24 @@
     {
      "id": "b5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the soup cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "b4"
      ],
      "end_text": "The soup has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "b5_box",
+     "phase": "batch",
+     "text": "Divide the soup between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "b5"
+     ]
     },
     {
      "id": "s1",
@@ -3570,7 +3744,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "b5"
+      "b5_box"
      ],
      "end_text": "Check the soup: it should be piping hot.",
      "doneness": true,
@@ -3880,8 +4054,8 @@
     {
      "id": "b5",
      "phase": "batch",
-     "text": "Let cool, then box the baba ghanouj and the lentils: fridge for up to 3 days.",
-     "active": 4,
+     "text": "Let the baba ghanouj and lentils cool.",
+     "active": 0,
      "passive": 15,
      "after": [
       "b3",
@@ -3889,6 +4063,16 @@
      ],
      "end_text": "The baba ghanouj and lentils have cooled: box them.",
      "doneness": false
+    },
+    {
+     "id": "b5_box",
+     "phase": "batch",
+     "text": "Box the baba ghanouj and the lentils: fridge for up to 3 days.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "b5"
+     ]
     },
     {
      "id": "s1",
@@ -3914,7 +4098,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "b5",
+      "b5_box",
       "s1",
       "s2"
      ]
@@ -4060,14 +4244,24 @@
     {
      "id": "b4",
      "phase": "batch",
-     "text": "Spread the rice out to cool fast, then box it: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Spread the rice out to cool fast.",
+     "active": 1,
      "passive": 20,
      "after": [
       "b3"
      ],
      "end_text": "The rice has cooled: box it.",
      "doneness": false
+    },
+    {
+     "id": "b4_box",
+     "phase": "batch",
+     "text": "Box the rice: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "b4"
+     ]
     },
     {
      "id": "s1",
@@ -4086,7 +4280,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "b4"
+      "b4_box"
      ],
      "end_text": "The rice is hot: plate it up.",
      "doneness": false
@@ -4258,8 +4452,8 @@
     {
      "id": "b6",
      "phase": "batch",
-     "text": "Shred the chicken, mix it with the onions and roasting juices, let cool and box: fridge for the first 3 days, freezer for the rest.",
-     "active": 6,
+     "text": "Shred the chicken, mix it with the onions and roasting juices and let it cool.",
+     "active": 3,
      "passive": 20,
      "after": [
       "b4",
@@ -4267,6 +4461,16 @@
      ],
      "end_text": "The chicken and onions have cooled: box them.",
      "doneness": false
+    },
+    {
+     "id": "b6_box",
+     "phase": "batch",
+     "text": "Box the chicken and onions: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "b6"
+     ]
     },
     {
      "id": "s0",
@@ -4286,7 +4490,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "b6"
+      "b6_box"
      ]
     },
     {

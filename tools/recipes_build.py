@@ -9,6 +9,7 @@ Usage:
   python tools/recipes_build.py --check-all                          validate every cuisine file
   python tools/recipes_build.py --build                              validate all + write data/recipes.db
   python tools/recipes_build.py --show <recipe_id> [variant]          print the scheduled recipe
+                                                                     (variant may be a combination: vg+alc)
 """
 import glob, json, os, sqlite3, sys
 from collections import defaultdict
@@ -50,11 +51,12 @@ ADDON = ("spice", "alcohol", "pork", "other")
 
 def resolve(r, vid=None):
     """Return (ingredients [[id, g]], steps [dict]) for the default, one variant id, or a list of
-    variant ids applied in order (a diet variant first, then add-ons such as spice/alcohol/other)."""
+    variant ids applied in order (a diet variant first, then add-ons such as spice/alcohol/other).
+    An add-on's `steps_for[<earlier variant id>]` step overrides replace its plain `steps` entries for those steps."""
     if isinstance(vid, (list, tuple)):
         ings, steps = [list(x) for x in r["ingredients"]], [dict(s) for s in r["steps"]]
-        for v in vid:
-            ings, steps = _apply(r, v, ings, steps)
+        for n, v in enumerate(vid):
+            ings, steps = _apply(r, v, ings, steps, prior=vid[:n])
         return ings, steps
     ings = [list(x) for x in r["ingredients"]]
     steps = [dict(s) for s in r["steps"]]
@@ -63,7 +65,16 @@ def resolve(r, vid=None):
     return _apply(r, vid, ings, steps)
 
 
-def _apply(r, vid, ings, steps):
+def step_overrides(v, prior=()):
+    """Step overrides of variant v when applied after the variants in `prior`: the plain `steps`, with any
+    `steps_for[<prior id>][<step id>]` entry replacing the plain entry of that step (combined diet + add-on text)."""
+    ovs = dict(v.get("steps", {}))
+    for p in prior:
+        ovs.update(v.get("steps_for", {}).get(p, {}))
+    return ovs
+
+
+def _apply(r, vid, ings, steps, prior=()):
     ings = [list(x) for x in ings]
     steps = [dict(s) for s in steps]
     v = next((v for v in r.get("variants", []) if v["id"] == vid), None)
@@ -85,8 +96,9 @@ def _apply(r, vid, ings, steps):
             ings.append(list(a))
     rs = set(v.get("remove_steps", []))
     steps = [s for s in steps if s["id"] not in rs]
+    ovs = step_overrides(v, prior)
     for s in steps:
-        s.update(v.get("steps", {}).get(s["id"], {}))
+        s.update(ovs.get(s["id"], {}))
         s["after"] = [d for d in s.get("after", []) if d not in rs]
     steps += [dict(s) for s in v.get("add_steps", [])]
     return ings, steps
@@ -319,10 +331,23 @@ def check_file(path, ING, quiet=False):
             if v.get("type") not in VTYPES:
                 errs.append(f"{rid}/{v['id']}: bad variant type {v.get('type')}")
             base = {s["id"]: s for s in r.get("steps", [])}
-            for sid, ov in v.get("steps", {}).items():   # rewritten text needs its own spoken end
-                p = ov.get("passive", base.get(sid, {}).get("passive", 0))
-                if "text" in ov and p > 0 and not base.get(sid, {}).get("overnight") and "end_text" not in ov:
-                    errs.append(f"{rid}/{v['id']}/{sid}: override rewrites the text but has no end_text of its own")
+            ovsets = [(v["id"], v.get("steps", {}))] + [(f"{v['id']}/for {k}", o) for k, o in v.get("steps_for", {}).items()]
+            for tagv, ovset in ovsets:
+                for sid, ov in ovset.items():   # rewritten text needs its own spoken end
+                    p = ov.get("passive", base.get(sid, {}).get("passive", 0))
+                    if "text" in ov and p > 0 and not base.get(sid, {}).get("overnight") and "end_text" not in ov:
+                        errs.append(f"{rid}/{tagv}/{sid}: override rewrites the text but has no end_text of its own")
+            if v.get("steps_for") and v.get("type") not in ADDON:
+                errs.append(f"{rid}/{v['id']}: steps_for is only for add-on variants ({', '.join(ADDON)})")
+            for k, o in v.get("steps_for", {}).items():
+                kv = next((x for x in r.get("variants", []) if x["id"] == k), None)
+                if kv is None or kv.get("type") in ADDON:
+                    errs.append(f"{rid}/{v['id']}: steps_for key {k} is not a diet variant of this recipe")
+                    continue
+                known = set(base) | {s["id"] for s in kv.get("add_steps", [])}
+                for sid in o:
+                    if sid not in known:
+                        errs.append(f"{rid}/{v['id']}: steps_for {k} overrides unknown step {sid}")
         diets_avail = set()
         for vid in vids:
             tag = f"{rid}/{vid or 'default'}"
@@ -389,6 +414,11 @@ def check_file(path, ING, quiet=False):
                     ci, cs = resolve(r, [dv["id"], a["id"]])
                 except KeyError:
                     continue   # add-on targets an ingredient the diet variant removed: not offered together
+                clash = (set(a.get("steps", {})) & set(dv.get("steps", {}))) - set(a.get("steps_for", {}).get(dv["id"], {}))
+                for sid in sorted(clash):
+                    errs.append(f"{tag}/{sid}: add-on and diet variant both override this step; write the combined "
+                                f"text in {a['id']}.steps_for.{dv['id']}.{sid} (otherwise the add-on text wins)")
+                check_steps(tag, cs, errs)
                 cm = macros(ci, ING)
                 (lo, hi), pmin = TARGET[r["slot"]]
                 if not (lo - 20 <= cm["kcal"] <= hi + 20) or cm["p"] < pmin - 2:
@@ -531,6 +561,6 @@ if __name__ == "__main__":
     if a and a[0] == "--build":
         sys.exit(build())
     if a and a[0] == "--show":
-        show(a[1], a[2] if len(a) > 2 else None)
+        show(a[1], (a[2].split("+") if "+" in a[2] else a[2]) if len(a) > 2 else None)
         sys.exit(0)
     print(__doc__)

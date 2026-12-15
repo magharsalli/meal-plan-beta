@@ -327,8 +327,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool on the tray, then store in an open jar for 4 days.",
-     "active": 2,
+     "text": "Let the chickpeas cool on the tray.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
@@ -337,13 +337,23 @@
      "doneness": false
     },
     {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Store the chickpeas in an open jar for 4 days.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
      "id": "s6",
      "phase": "serve",
      "text": "Take a portion of chickpeas.",
      "active": 1,
      "passive": 0,
      "after": [
-      "s5"
+      "s5_box"
      ]
     }
    ],
@@ -571,14 +581,24 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let cool, then divide the pasta and ragù between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the pasta and ragù cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s6"
      ],
      "end_text": "The pasta and ragù have cooled: divide them between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s7_box",
+     "phase": "batch",
+     "text": "Divide the pasta and ragù between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -588,7 +608,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s7"
+      "s7_box"
      ],
      "end_text": "Check the pasta: it should be piping hot.",
      "doneness": true,
@@ -917,14 +937,24 @@
     {
      "id": "s9",
      "phase": "batch",
-     "text": "Let rest and cool, then cut into portions and box: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the lasagne rest and cool.",
+     "active": 0,
      "passive": 30,
      "after": [
       "s8"
      ],
      "end_text": "The lasagne has cooled: cut it into portions and box them.",
      "doneness": false
+    },
+    {
+     "id": "s9_box",
+     "phase": "batch",
+     "text": "Cut the lasagne into portions and box them: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s9"
+     ]
     },
     {
      "id": "s10",
@@ -934,7 +964,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s9"
+      "s9_box"
      ],
      "end_text": "Check the lasagne: it should be piping hot in the middle.",
      "doneness": true
@@ -1168,8 +1198,8 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let cool, then divide the stew and farro between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the stew and farro cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s1",
@@ -1179,6 +1209,16 @@
      "doneness": false
     },
     {
+     "id": "s6_box",
+     "phase": "batch",
+     "text": "Divide the stew and farro between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
+    },
+    {
      "id": "s7",
      "phase": "serve",
      "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
@@ -1186,7 +1226,7 @@
      "passive": 3,
      "equip": "micro",
      "after": [
-      "s6"
+      "s6_box"
      ],
      "end_text": "Check the cacciatore: it should be piping hot.",
      "doneness": true,
@@ -1369,14 +1409,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the ribollita cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The ribollita has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the ribollita between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -1386,7 +1436,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the soup: it should be bubbling.",
      "doneness": true
@@ -1568,14 +1618,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, add a squeeze of lemon and divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the stew cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The stew has cooled: add a squeeze of lemon and divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Add a squeeze of lemon to the stew and divide it between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -1585,7 +1645,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "Check the stew: it should be piping hot.",
      "doneness": true,
@@ -1791,8 +1851,8 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let the ragù cool, then box it with squares of polenta: fridge for the first 3 days, freezer for the rest.",
-     "active": 5,
+     "text": "Let the ragù cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4",
@@ -1802,6 +1862,16 @@
      "doneness": false
     },
     {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Box the ragù with squares of polenta: fridge for the first 3 days, freezer for the rest.",
+     "active": 5,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
+    },
+    {
      "id": "s9",
      "phase": "serve",
      "text": "Reheat a box in the microwave, covered, until piping hot.",
@@ -1809,7 +1879,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the box: it should be piping hot.",
      "doneness": true
@@ -2343,14 +2413,24 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Let cool, then box: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the peppers cool.",
+     "active": 0,
      "passive": 25,
      "after": [
       "s7"
      ],
      "end_text": "The peppers have cooled: box them.",
      "doneness": false
+    },
+    {
+     "id": "s8_box",
+     "phase": "batch",
+     "text": "Box the peppers: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     },
     {
      "id": "s9",
@@ -2360,7 +2440,7 @@
      "passive": 4,
      "equip": "micro",
      "after": [
-      "s8"
+      "s8_box"
      ],
      "end_text": "Check the peppers: they should be piping hot.",
      "doneness": true
@@ -2522,14 +2602,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the soup cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s4"
      ],
      "end_text": "The soup has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Divide the soup between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -2539,7 +2629,7 @@
      "passive": 4,
      "equip": "hob",
      "after": [
-      "s5"
+      "s5_box"
      ],
      "end_text": "The soup is simmering: add the pasta.",
      "doneness": false
@@ -2696,14 +2786,24 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Let cool, then divide between boxes: fridge for the first 3 days, freezer for the rest.",
-     "active": 4,
+     "text": "Let the minestrone cool.",
+     "active": 0,
      "passive": 20,
      "after": [
       "s3"
      ],
      "end_text": "The minestrone has cooled: divide it between boxes.",
      "doneness": false
+    },
+    {
+     "id": "s4_box",
+     "phase": "batch",
+     "text": "Divide the minestrone between boxes: fridge for the first 3 days, freezer for the rest.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -2713,7 +2813,7 @@
      "passive": 4,
      "equip": "hob",
      "after": [
-      "s4"
+      "s4_box"
      ],
      "end_text": "The soup is simmering: add the pasta.",
      "doneness": false
@@ -2986,14 +3086,24 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Spread the farro out to cool, then box it: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Spread the farro out to cool.",
+     "active": 1,
      "passive": 15,
      "after": [
       "s1"
      ],
      "end_text": "The farro has cooled: box it.",
      "doneness": false
+    },
+    {
+     "id": "s2_box",
+     "phase": "batch",
+     "text": "Box the farro: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -3023,7 +3133,7 @@
      "equip": "hob",
      "after": [
       "s4",
-      "s2"
+      "s2_box"
      ],
      "end_text": "Check the farrotto: it should be creamy.",
      "doneness": true
@@ -3252,14 +3362,24 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Let cool, then box: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Let the squash cool.",
+     "active": 0,
      "passive": 15,
      "after": [
       "s3"
      ],
      "end_text": "The squash has cooled: box it.",
      "doneness": false
+    },
+    {
+     "id": "s4_box",
+     "phase": "batch",
+     "text": "Box the squash: fridge for the first 3 days, freezer for the rest.",
+     "active": 3,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -3288,7 +3408,7 @@
      "after": [
       "s5",
       "s6",
-      "s4"
+      "s4_box"
      ],
      "end_text": "Check the greens: they should be wilted and everything hot.",
      "doneness": true
@@ -3545,14 +3665,24 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Spread the farro out to cool, then box it: fridge for the first 3 days, freezer for the rest.",
-     "active": 3,
+     "text": "Spread the farro out to cool.",
+     "active": 1,
      "passive": 15,
      "after": [
       "s1"
      ],
      "end_text": "The farro has cooled: box it.",
      "doneness": false
+    },
+    {
+     "id": "s2_box",
+     "phase": "batch",
+     "text": "Box the farro: fridge for the first 3 days, freezer for the rest.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -3592,7 +3722,7 @@
      "equip": "hob",
      "after": [
       "s5",
-      "s2"
+      "s2_box"
      ],
      "end_text": "The farro is hot: top it with the prawns.",
      "doneness": false
@@ -3750,8 +3880,8 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let the farro and vegetables cool, dress with the vinegar and box together for the fridge.",
-     "active": 4,
+     "text": "Let the farro and vegetables cool.",
+     "active": 0,
      "passive": 15,
      "after": [
       "s1",
@@ -3759,6 +3889,16 @@
      ],
      "end_text": "The farro and vegetables have cooled: dress them and box them together.",
      "doneness": false
+    },
+    {
+     "id": "s5_box",
+     "phase": "batch",
+     "text": "Dress the farro and vegetables with the vinegar and box them together for the fridge.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3776,7 +3916,7 @@
      "active": 3,
      "passive": 0,
      "after": [
-      "s5",
+      "s5_box",
       "s6"
      ]
     }

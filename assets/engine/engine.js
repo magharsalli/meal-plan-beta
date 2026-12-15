@@ -50,6 +50,10 @@ export function loadSnapshot(json) {
       after: [...(s.after || [])] };
     if (s.equip) o.equip = s.equip;
     if (s.overnight) o.overnight = true;
+    // voice cooking fields
+    if (s.end_text) o.end_text = s.end_text;
+    if (s.doneness) o.doneness = true;
+    if (s.checks && s.checks.length) o.checks = s.checks.map((c) => ({ ...c }));
     recipes[s.recipe_id].steps.push(o);
   }
   for (const v of json.variant) {
@@ -84,7 +88,8 @@ export function resolve(recipeId, variantIds = [], opts = {}) {
   const vids = variantIds == null ? [] : Array.isArray(variantIds) ? variantIds : [variantIds];
   let ings = r.ingredients.map((x) => [x[0], x[1]]);
   let steps = r.steps.map((s) => clone(s));
-  for (const vid of vids) if (vid) [ings, steps] = applyVariant(r, vid, ings, steps);
+  const prior = [];
+  for (const vid of vids) if (vid) { [ings, steps] = applyVariant(r, vid, ings, steps, prior); prior.push(vid); }
   if (opts.glutenFree) {
     ings = ings.map(([i, g]) => {
       const x = db.ing[i];
@@ -94,7 +99,7 @@ export function resolve(recipeId, variantIds = [], opts = {}) {
   return { ingredients: ings, steps };
 }
 
-function applyVariant(r, vid, ings0, steps0) {
+function applyVariant(r, vid, ings0, steps0, prior = []) {
   let ings = ings0.map((x) => [x[0], x[1]]);
   let steps = steps0.map((s) => clone(s));
   const v = r.variants.find((v) => v.id === vid);
@@ -112,7 +117,9 @@ function applyVariant(r, vid, ings0, steps0) {
   }
   const rs = new Set(v.remove_steps || []);
   steps = steps.filter((s) => !rs.has(s.id));
-  const over = v.steps || {};
+  // add-on combined texts: steps_for[<earlier variant id>] replaces the plain override of those steps
+  const over = Object.assign({}, v.steps || {});
+  for (const p of prior) Object.assign(over, (v.steps_for || {})[p] || {});
   for (const s of steps) {
     Object.assign(s, clone(over[s.id] || {}));
     s.after = (s.after || []).filter((d) => !rs.has(d));
