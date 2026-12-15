@@ -306,9 +306,10 @@ def check_file(path, ING, quiet=False):
                 errs.append(f"{tag}: {m['kcal']} kcal outside {lo}-{hi}")
             if m["p"] < pmin:
                 errs.append(f"{tag}: protein {m['p']} g < {pmin}")
-            if m["f"] > FAT_MAX[r["slot"]]:
+            veggie = d in ("vegan", "vegetarian")   # fat/fibre limits apply to vegetarian versions only
+            if veggie and m["f"] > FAT_MAX[r["slot"]]:
                 warns.append(f"{tag}: fat {m['f']} g > {FAT_MAX[r['slot']]}")
-            if r["slot"] in ("lunch", "dinner") and m["fib"] < 6:
+            if veggie and r["slot"] in ("lunch", "dinner") and m["fib"] < 6:
                 warns.append(f"{tag}: fibre {m['fib']} g < 6")
             gl = [i for i, _ in ings if "gluten" in ING[i]["flags"] and not ING[i].get("gf_alt")]
             if gl:
