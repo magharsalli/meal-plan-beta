@@ -810,5 +810,14 @@
  "i.quinoa": "Quinoa, sec",
  "home.mild": "Dîners doux",
  "home.mild.text": "Les dîners sont doux : pas de harissa ni de piment, peu de tomate, d'ail ou d'agrumes, peu gras. Les plats épicés se mangent au déjeuner. Finissez de manger environ 3 heures avant le coucher.",
- "plan.mild": "Dîners doux : pas de harissa ni de piment, peu de tomate, d'ail ou d'agrumes, peu gras ; les plats tunisiens épicés sont au déjeuner. Finissez de manger environ 3 heures avant le coucher."
+ "plan.mild": "Dîners doux : pas de harissa ni de piment, peu de tomate, d'ail ou d'agrumes, peu gras ; les plats tunisiens épicés sont au déjeuner. Finissez de manger environ 3 heures avant le coucher.",
+ "i.mapo_chilli": "Pâte de piment du mapo tofu",
+ "i.doubanjiang": "Pâte de piment aux fèves (doubanjiang)",
+ "isw.step.mapo_chilli.doubanjiang.r.wb_mapo.s1": "Faites revenir l'oignon haché, l'ail et le gingembre dans l'huile 2 min ; ajoutez la pâte de piment aux fèves et faites-la revenir 1 min jusqu'à ce que l'huile rougisse, puis le paprika et la moitié de la sauce soja (la pâte est déjà salée).",
+ "isw.step.mapo_chilli.doubanjiang.r.w_mapo.desc": "Tofu fondant à la sichuanaise dans une sauce épicée et aillée à la pâte de piment aux fèves (doubanjiang).",
+ "isw.step.mapo_chilli.doubanjiang.r.wb_mapo.desc": "Tofu fondant à la sichuanaise dans une sauce épicée et aillée à la pâte de piment aux fèves (doubanjiang).",
+ "isw.opt.mapo_chilli.harissa": "Harissa + paprika (Super U)",
+ "isw.note.mapo_chilli.harissa": "Le remplaçant du supermarché : piquant et fumé, sans la profondeur fermentée.",
+ "isw.opt.mapo_chilli.doubanjiang": "Pâte de piment aux fèves (doubanjiang), épicerie asiatique",
+ "isw.note.mapo_chilli.doubanjiang": "La vraie pâte du Sichuan, à base de fèves fermentées et de piment : plus profonde et plus salée, la recette utilise donc moitié moins de sauce soja. Un pot de 500 g se garde des mois au réfrigérateur. Contient du blé."
 }

@@ -177,7 +177,8 @@
   const iswOptName = (sl, o) => o.name ? T(o.name) : T("i." + (Array.isArray(o.to) ? o.to[0][0] : (o.to || sl.ing)));
   // ingredient shown on screen -> switch slots that control it
   function iswSlotsFor(shown) {
-    return (DATA.ingredient_switches || []).filter((sl) => { const m = {}; iswResolve(sl.ing, 1, m, 0); return m[shown] !== undefined; });
+    // scoped switches (one dish only, e.g. the mapo tofu chilli paste) live on the My ingredients page only
+    return (DATA.ingredient_switches || []).filter((sl) => { if (sl.scoped) return false; const m = {}; iswResolve(sl.ing, 1, m, 0); return m[shown] !== undefined; });
   }
   function iswButton(shown) {
     const slots = iswSlotsFor(shown); if (!slots.length) return "";

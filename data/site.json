@@ -631,6 +631,22 @@
    "c": 58,
    "f": 4,
    "fib": 14
+  },
+  "mapo_chilli": {
+   "aisle": "pantry",
+   "kcal": 70,
+   "p": 3,
+   "c": 8,
+   "f": 3,
+   "fib": 5
+  },
+  "doubanjiang": {
+   "aisle": "pantry",
+   "kcal": 180,
+   "p": 8,
+   "c": 15,
+   "f": 10,
+   "fib": 5
   }
  },
  "subs_superu": {
@@ -3286,7 +3302,7 @@
      12
     ],
     [
-     "harissa",
+     "mapo_chilli",
      8
     ],
     [
@@ -5611,6 +5627,31 @@
      "id": "pepper",
      "to": "pepper",
      "f": 1
+    }
+   ]
+  },
+  {
+   "ing": "mapo_chilli",
+   "scoped": true,
+   "options": [
+    {
+     "id": "harissa",
+     "to": "harissa",
+     "f": 1,
+     "name": "isw.opt.mapo_chilli.harissa",
+     "note": "isw.note.mapo_chilli.harissa"
+    },
+    {
+     "id": "doubanjiang",
+     "to": "doubanjiang",
+     "f": 1.5,
+     "name": "isw.opt.mapo_chilli.doubanjiang",
+     "note": "isw.note.mapo_chilli.doubanjiang",
+     "steps": {
+      "r.wb_mapo.s1": "isw.step.mapo_chilli.doubanjiang.r.wb_mapo.s1",
+      "r.w_mapo.desc": "isw.step.mapo_chilli.doubanjiang.r.w_mapo.desc",
+      "r.wb_mapo.desc": "isw.step.mapo_chilli.doubanjiang.r.wb_mapo.desc"
+     }
     }
    ]
   },
