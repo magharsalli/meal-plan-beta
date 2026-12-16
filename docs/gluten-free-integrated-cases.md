@@ -111,3 +111,31 @@ original method and time; the phase-2 prep templates (quinoa: rinse + 15 min sim
 - `tn_tofu_courgette` s1 (bulgur -> quinoa)
 - `us_mac_cheese` s5 (pasta -> gf_pasta)
 - `us_sloppy_joes` s8 (bread -> gf_bread)
+
+
+## 4. Owner decisions (2026-12-16): apply these in phase 2
+
+| # | Dish | Gluten-free version |
+|---|---|---|
+| 1 | `ar_harira` | Rice instead of vermicelli (traditional harira variant): rice added with the chickpeas, simmered until tender |
+| 2 | `ar_mujaddara` | Rice instead of bulgur (classic mujaddara): rice cooked by absorption in the lentil water with rice timing |
+| 3 | `cn_dan_dan` | Rice noodles: soak/boil per packet, bok choy blanched separately |
+| 4 | `cn_sesame_noodles` | Rice noodles, edamame cooked separately |
+| 5 | `cn_wonton_soup` | EXCLUDED for gluten-free profiles |
+| 6 | `fr_soupe_pistou` | Gluten-free pasta cooked separately, added to each reheated portion |
+| 7 | `it_minestrone` | Gluten-free pasta cooked separately, added per bowl |
+| 8 | `it_pasta_e_ceci` | Gluten-free pasta cooked separately, added at the end; name "Pasta e ceci (gluten-free pasta)" / fr "Pasta e ceci (pâtes sans gluten)" |
+| 9 | `it_mushroom_farrotto` | Risotto rice instead of farro, risotto method (~18 min, creamy), all versions incl. wine / no wine |
+| 10 | `it_pumpkin_gnocchi` | New ingredient `gf_gnocchi` (gluten-free gnocchi, supermarket) as gnocchi's gf_alt, same method |
+| 11 | `tn_brik_carrot`, `tn_brik_salad` | EXCLUDED for gluten-free profiles |
+| 12 | `tn_malsouqa` | Crustless bake (no sheets, oiled dish); name "Tajine malsouqa (crustless)" / fr "Tajine malsouqa sans feuilles" |
+| 13 | `tn_chorba_frik` | Quinoa added for the last 15 min of the simmer; name "Chorba with quinoa" / fr "Chorba au quinoa" |
+| 14 | `tn_makarouna_broccoli`, `tn_makarouna_courgette` | Gluten-free pasta at packet time, vegetables for the same last minutes; name + "(gluten-free pasta)" / fr "(pâtes sans gluten)" |
+| 15 | `us_mac_cheese` | Gluten-free macaroni at packet time, broccoli last 4 min |
+| 16 | `us_chicken_noodle_soup` | Rice noodles soaked separately, added per bowl when reheating |
+| 17 | `us_pot_pie` | Thin potato-slice top instead of filo (brushed with the oil, baked golden); name "Chicken pot pie (potato top)" |
+| 18 | `cn_mapo_tofu` side, `tn_couscous_salad` | Phase-2 quinoa template |
+| 19 | `cn_napa_hotpot` p | More white fish instead of fish balls, label "Fish" |
+
+Names: `tn_couscous_express` keeps "couscous" with a millet/corn couscous switch, "... with quinoa" with quinoa (gluten-free default); `tn_bsissa` gluten-free name "Bsissa (barley-free)" / fr "Bsissa (sans orge)"; `fr_cassoulet` vg label in gluten-free "Smoked tofu" / fr "Tofu fumé".
+Exclusion = not a generator candidate nor a swap candidate for gluten_free profiles; the recipe page says "not available gluten-free".
