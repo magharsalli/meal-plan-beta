@@ -7,6 +7,8 @@
 //     when only background work remains
 // (b) merged Sunday guide of test_ayoub's generated winter week (and summer)
 // (c) reload/resume, tab sleep, +2/+5 extension, auto-advance, i18n fallback
+// (d) background-part sentences (tag, "It carries on by itself...", "It's started..."), the hands-on
+//     stopwatch, timer buttons parsed from step texts (coverage over every recipe, chaining, reload)
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -149,7 +151,35 @@ function checkAgainstEngine(def, r, label) {
   for (const pz of r.pauses) assert(pz.end == null || pz.end > pz.start, `${label}: empty pause`);
   const cb = chainBreaks(def, S);
   assert(!cb.bad.length, `${label}: ${cb.bad.join("; ")}`);
+  checkBgSentences(def, r, label);
   return expRem.length;
+}
+
+/** Background-part sentences, independent of the player's code: a step with a wait gets, unless the wait
+ *  is overnight or a <= 2-min hold between two parts of a split step, ONE "It carries on by itself"
+ *  right after its reading (hands-on steps) and ONE "It's started" when its hands-on part is done;
+ *  "Next:" when a hands-on step is read at that moment, else "Nothing else to do for now". */
+let bgSeen = { note: 0, next: 0, idle: 0 };
+function checkBgSentences(def, r, label) {
+  const L = links(def);
+  const isDish = (u, s) => !def.multi || u.text.startsWith(s.recipeName + ": ");
+  for (const s of def.steps) {
+    const want = s.passive > 0 && !s.overnight && !(L[s.id] && s.passive <= 2) && s.active > 0;
+    const notes = r.spoken.filter((u) => u.kind === "bgnote" && u.stepId === s.id);
+    const la = r.spoken.filter((u) => u.kind === "launched" && u.stepId === s.id);
+    if (!want) { assert(!notes.length && !la.length, `${label} ${s.id}: background sentence for a ${s.passive}-min hold/overnight/0-min step`); continue; }
+    assert(notes.length === 1 && la.length === 1, `${label} ${s.id}: ${notes.length} notes, ${la.length} launched`);
+    const i = r.spoken.indexOf(notes[0]);
+    assert(r.spoken[i - 1].kind === "step" && r.spoken[i - 1].stepId === s.id, `${label} ${s.id}: note not right after the reading`);
+    assert(notes[0].text.includes(String(Math.max(1, Math.round(s.passive)))) && isDish(notes[0], s), `${label} ${s.id}: note "${notes[0].text}"`);
+    const x = r.p.state.st[s.id];
+    assert(eq(la[0].at, (x.handsEnd ?? x.start) - r.p.state.t0), `${label} ${s.id}: launched at ${la[0].at / MS}`);
+    const readNow = r.spoken.some((u) => u.kind === "step" && u.at === la[0].at && r.spoken.indexOf(u) > r.spoken.indexOf(la[0]));
+    assert(isDish(la[0], s), `${label} ${s.id}: no dish name`);
+    if (readNow) { assert(/Next:$/.test(la[0].text), `${label} ${s.id}: "${la[0].text}"`); bgSeen.next++; }
+    else { assert(/Nothing else to do for now, I'll let you know in (about )?\d+ minutes?\.$/.test(la[0].text), `${label} ${s.id}: "${la[0].text}"`); bgSeen.idle++; }
+    bgSeen.note++;
+  }
 }
 
 /** with_prev chains in a played session: a follow-on part starts when the previous part ends, or (late
@@ -249,9 +279,13 @@ for (const season of ["winter", "summer"]) {
     assert(nEnd === def.steps.filter((s) => s.passive > 0).length, "every end_text spoken");
     // spoken interruptions = everything said outside the reading of a new hands-on step
     const interruptions = r.spoken.filter((u) => ["end", "start", "check", "reminder", "resume"].includes(u.kind)).length;
+    const nNote = r.spoken.filter((u) => u.kind === "bgnote").length, nLaunch = r.spoken.filter((u) => u.kind === "launched").length;
+    const nIdle = r.spoken.filter((u) => u.kind === "launched" && !/Next:$/.test(u.text)).length;
+    assert(nNote > 0 && nLaunch > 0, "background sentences missing in the Sunday guide");
     console.log(`Sunday guide test_ayoub ${season}: ${def.steps.length} steps from ${new Set(def.steps.map((s) => s.recipe)).size} dishes, ` +
       `${r.elapsed / MS} min (engine ${g.total}), ${r.pauses.length} pauses, ${nEnd} end texts, ${nCheck} checks, ` +
-      `${interruptions} spoken interruptions, ${r.spoken.length} utterances, evening items ${def.evening.length}`);
+      `${interruptions} spoken interruptions, ${nNote} "carries on" + ${nLaunch} "it's started" (${nIdle} idle) background sentences, ` +
+      `${r.spoken.length} utterances, evening items ${def.evening.length}`);
     if (VERBOSE && season === "winter") for (const u of r.spoken) console.log(`  [${(u.at / MS).toFixed(1).padStart(6)}] ${u.kind.padEnd(8)} ${u.text}`);
   });
 }
@@ -464,6 +498,158 @@ test("language: translated texts when present, English fallback", () => {
   assert(C.buildTexts(snap).get(s0.text, "fr") === null || true, "snapshot texts index");
 });
 
+// ------------------------------------------------------------------ (d) background sentences, stopwatch, timer buttons
+const salmon = () => C.recipeSession("us_cajun_salmon", [], "serve", { db });
+function live(def, lang = "en", t0 = T0) {
+  const clk = makeClock(t0), spoken = [], chimes = [];
+  const deps = { clock: clk.now, speak: (u) => spoken.push(u), chime: (c) => chimes.push(c), settings: () => ({}), lang };
+  const p = C.createPlayer(def, deps).start();
+  return { p, clk, spoken, chimes, deps };
+}
+test("background part: tag, \"carries on\" after the reading, \"It's started\" on Done (fr, Cajun salmon)", () => {
+  const def = salmon();
+  const { p, clk, spoken } = live(def, "fr");
+  const v = p.view();
+  assert(v.current.id === "s1", `first step ${v.current.id}`);
+  assert(v.current.tag === "1 min à faire, puis ~8 min sans vous", `tag "${v.current.tag}"`);   // s1 is a doneness step: "~"
+  assert(spoken.map((u) => u.kind).join(",") === "step,bgnote", spoken.map((u) => u.kind).join(","));
+  assert(spoken[1].text === "Ça continue tout seul pendant environ 8 minutes." && spoken[1].lang === "fr", spoken[1].text);
+  assert(v.current.note === spoken[1].text, "note shown");
+  clk.set(T0 + MS); p.done();
+  const k = spoken.slice(2).map((u) => `${u.kind}:${u.text}`);
+  assert(k[0] === "launched:C'est lancé, je vous préviens. Ensuite :" && /^step:(Meanwhile, r|R)ub the salmon/.test(k[1]), k.join(" | "));
+  const w = p.view();
+  assert(w.current.id === "s2" && w.current.tag === null && w.current.note === null, "salmon step: no background tag");
+  assert(w.launched && w.launched.id === "s1" && w.launched.text === "C'est lancé, je vous préviens." && !w.launched.idle, "launched shown");
+  assert(w.timers.length === 1 && w.timers[0].own && w.timers[0].remainingMs === 8 * MS, "potato card runs on its own, 8:00");
+  // en, non-doneness wording and the idle variant on a synthetic case
+  const st = [{ id: "a", text: "Put the pot on.", active: 2, passive: 10, after: [] }, { id: "b", text: "Serve.", active: 1, passive: 0, after: ["a"] }];
+  const d2 = caseDef(st);
+  const e = live(d2, "en");
+  assert(e.p.view().current.tag === "2 min to do, then 10 min without you", e.p.view().current.tag);
+  assert(e.spoken[1].text === "It carries on by itself for 10 minutes.", e.spoken[1].text);
+  e.clk.set(T0 + 2 * MS); e.p.done();
+  const last = e.spoken[e.spoken.length - 1];
+  assert(last.kind === "launched" && last.text === "It's started. Nothing else to do for now, I'll let you know in 10 minutes.", last.text);
+  assert(e.p.view().status === "paused" && e.p.view().launched.idle, "idle note in the pause");
+  const fr = live(d2, "fr"); fr.clk.set(T0 + 2 * MS); fr.p.done();
+  assert(fr.spoken[fr.spoken.length - 1].text === "C'est lancé. Rien d'autre à faire pour l'instant, je vous préviens dans 10 minutes.", "fr idle");
+  const ar = live(d2, "ar");
+  assert(ar.p.view().current.tag.includes("2") && ar.p.view().current.tag.includes("10") && ar.spoken[1].lang === "ar", "ar tag");
+  // cooling (<id> followed by <id>_box) and 0-minute waits: "{p} min without you"
+  const d3 = caseDef([{ id: "c", text: "Spread out to cool.", active: 2, passive: 30, after: [] }, { id: "c_box", text: "Box.", active: 2, passive: 0, after: ["c"] }]);
+  assert(live(d3).p.view().current.tag === "30 min without you", "cooling tag");
+});
+test("no background sentence for overnight steps or <= 2-min holds between split parts", () => {
+  const d = caseDef(CHAIN_CASE);                      // d1: 2-min hold before d1b; c1b: 10-min wait before c1c
+  const r = run(d);
+  const said = (id, k) => r.spoken.filter((u) => u.kind === k && u.stepId === id).length;
+  assert(said("d1", "bgnote") === 0 && said("d1", "launched") === 0, "sentence for a 2-min hold");
+  assert(said("c1b", "bgnote") === 1 && said("c1b", "launched") === 1, "no sentence for a 10-min wait between parts");
+  const ov = caseDef([{ id: "o", text: "Soak overnight.", active: 2, passive: 600, after: [] }, { id: "z", text: "Cook.", active: 3, passive: 0, after: [] }]);
+  ov.steps[0].overnight = true;                        // (splitPhase keeps them out of sessions; the player is safe anyway)
+  const q = run(ov);
+  assert(!q.spoken.some((u) => u.kind === "bgnote" || u.kind === "launched"), "sentence for an overnight step");
+  const evening = firstWith((d) => d.evening.length > 0);
+  const e = run(evening);
+  assert(!e.spoken.some((u) => (u.kind === "bgnote" || u.kind === "launched") && evening.evening.some((s) => s.id === u.stepId)), "evening step spoken");
+  assert(bgSeen.note > 500 && bgSeen.idle > 50 && bgSeen.next > 100, `background sentences checked: ${JSON.stringify(bgSeen)}`);
+});
+test("hands-on stopwatch: counts up next to the estimate; auto-advance still off by default", () => {
+  const { p, clk } = live(salmon());
+  clk.set(T0 + 12000); p.tick();
+  let c = p.view().current;
+  assert(c.stopwatch && c.elapsedMs === 12000 && c.estimateMin === 1, `stopwatch ${c.elapsedMs} / ~${c.estimateMin}`);
+  clk.set(T0 + 3 * MS); p.tick();                        // over the estimate: still counting, nothing happens
+  c = p.view().current;
+  assert(c.id === "s1" && c.elapsedMs === 3 * MS, "moved on without Done");
+});
+test("timer buttons: parsing", () => {
+  const P = (t, st = {}) => C.stepTimers(t, st).map((b) => `${b.loSec ?? ""}${b.loSec != null ? "-" : ""}${b.sec}${b.chain ? ">" : ""}${b.cue === "flip" ? "F" : ""}`).join(" ");
+  const cases = [
+    ["sear it skin-side down, 4 minutes, then 3 minutes on the other side.", "240>F 180"],
+    ["Toast 30 seconds.", "30"], ["Simmer 2-3 minutes.", "120-180"], ["simmer 2 to 3 minutes", "120-180"],
+    ["stir in the flour for a minute", "60"], ["cook for 1 minute", "60"], ["2 minutes a side", "120>F 120"],
+    ["Cook for 4 minutes, then turn it and cook for 1-2 minutes more", "240>F 60-120"],
+    ["Fry 4 minutes, add the tofu for 5 minutes, then 1 minute", "240> 300> 60"],
+    ["Bake 25 min at 180 °C (or cook in a pan 12 min).", "1500 720"], ["Add 200 g rice and 3 eggs at 180 °C.", ""],
+    ["Bake the pita on a second tray.", ""], ["simmer 1 h 30", "5400"], ["leave half an hour", "1800"],
+    ["sizzle for a few seconds", ""], ["microwave in 30-second bursts", "30"],
+  ];
+  for (const [t, want] of cases) assert(P(t) === want, `"${t}" -> "${P(t)}", want "${want}"`);
+  // the step's own wait is the background countdown, and durations longer than the hands-on part belong to it
+  assert(P("Simmer for 20 minutes.", { active: 1, passive: 20 }) === "", "passive duration");
+  assert(P("Boil the eggs for 10 minutes, then cool them.", { active: 1, passive: 14 }) === "", "inside the wait");
+  assert(P("Brown it for 3 minutes, then cover and soften for 5 minutes.", { active: 4, passive: 5 }) === "180", "hands-on part kept");
+});
+test("timer buttons: coverage over every recipe step text", () => {
+  const seen = new Map();
+  for (const m of snap.recipe_macro) for (const s of E.resolve(m.recipe_id, m.variant_id === "default" ? [] : [m.variant_id], { db }).steps) {
+    if (!(s.active > 0) || s.overnight) continue;
+    const k = `${s.text}|${s.passive || 0}|${s.active}`;
+    if (!seen.has(k)) seen.set(k, { id: `${m.recipe_id}:${s.id}`, s });
+  }
+  let withButtons = 0, buttons = 0, chained = 0;
+  const amb = [];
+  for (const { id, s } of seen.values()) {
+    const b = C.stepTimers(s.text, s), all = C.stepTimers(s.text, s, { all: true });
+    if (b.length) withButtons++;
+    buttons += b.length; chained += b.filter((x) => x.chain).length;
+    for (const x of b) assert(x.sec > 0 && x.sec <= 2 * 3600, `${id}: ${x.sec} s`);
+    const why = [];
+    if (b.some((x) => x.loSec != null)) why.push("range (times the upper bound)");
+    if (b.some((x) => x.side)) why.push("'a side' doubled into two turns");
+    if (C.stepTimers(s.text.replace(/\([^)]*\)/g, ""), s).length !== b.length) why.push("duration in a parenthesis (optional/alternative)");
+    if (b.length > 1 && b.some((x, i) => i < b.length - 1 && !x.chain)) why.push("several durations, not chained");
+    if (/burst/i.test(s.text) && b.length) why.push("repeated bursts");
+    if (all.length > b.length && b.length) why.push(`${all.length - b.length} duration(s) left to the background countdown`);
+    if (why.length) amb.push(`${id} [${why.join("; ")}]: ${s.text}`);
+  }
+  // the reported example
+  const sal = C.recipeSession("us_cajun_salmon", [], "serve", { db }).steps.find((s) => s.id === "s2");
+  assert(C.stepTimers(sal.text, sal).map((b) => b.sec).join(",") === "240,180", "salmon buttons");
+  assert(withButtons >= 60, `only ${withButtons} steps with buttons`);
+  console.log(`timer buttons: ${withButtons} of ${seen.size} distinct hands-on step texts get buttons (${buttons} buttons, ${chained} chained); ${amb.length} ambiguous`);
+  if (VERBOSE) for (const a of amb) console.log("  ? " + a);
+});
+test("timer buttons: chain, cue, reload, cleared on Done", () => {
+  const def = salmon();
+  const a = live(def, "fr");
+  a.clk.set(T0 + MS); a.p.done();                                    // s2 = salmon: [4 min] -> [3 min]
+  const t1 = T0 + MS;
+  assert(a.p.view().current.buttons.map((b) => b.sec).join() === "240,180", "salmon buttons in view");
+  assert(a.p.startTimer(0), "start refused");
+  a.clk.set(t1 + 60000); a.p.tick();
+  let bt = a.p.view().current.buttons;
+  assert(bt[0].running && bt[0].remainingMs === 180000 && !bt[1].running, "first button counts down");
+  a.clk.set(t1 + 4 * MS); a.p.tick();
+  const cue = a.spoken.filter((u) => u.kind === "timer");
+  assert(cue.length === 1 && cue[0].text === "Retournez." && a.chimes.some((c) => c.kind === "timer"), `cue ${cue.map((u) => u.text)}`);
+  bt = a.p.view().current.buttons;
+  assert(!bt[0].running && bt[1].running && bt[1].remainingMs === 180000, "second button did not start by itself");
+  // reload mid-timer (what localStorage keeps), then the tab sleeps past the end
+  const saved = JSON.parse(JSON.stringify(a.p.toJSON()));
+  const clk = makeClock(t1 + 8 * MS), spoken = [];
+  const b = C.restorePlayer(saved, { clock: clk.now, speak: (u) => spoken.push(u), settings: () => ({}), lang: "fr" });
+  b.tick();
+  const up = spoken.filter((u) => u.kind === "timer");
+  assert(up.length === 1 && up[0].text === "Temps écoulé." && up[0].at === 8 * MS, `after reload: ${up.map((u) => u.text + "@" + u.at / MS)}`);
+  assert(!b.view().current.buttons.some((x) => x.running), "still running");
+  // a button alone, then Done clears it
+  assert(b.startTimer(1) && b.view().current.buttons[1].running, "second button alone");
+  clk.set(t1 + 8.5 * MS); b.done();
+  assert(!(b.state.bt || []).length, "timers not cleared on Done");
+  clk.set(t1 + 20 * MS); b.tick();
+  assert(spoken.filter((u) => u.kind === "timer").length === 1, "cleared timer still fired");
+  // en cues; a 4-then-1 sequence without flip wording says "Time's up."
+  const d = caseDef([{ id: "f", text: "Fry the onion for 4 minutes, then stir in the paste for 1 minute.", active: 5, passive: 0, after: [] }]);
+  const e = live(d, "en");
+  assert(e.p.startTimer(0), "start");
+  e.clk.set(T0 + 5 * MS); e.p.tick();
+  assert(e.spoken.filter((u) => u.kind === "timer").map((u) => u.text).join("|") === "Time's up.|Time's up.", "chained en cues");
+  assert(!e.p.startTimer(9) && C.storageKey(d).startsWith("mp.cook."), "bad index / storage key");
+});
+
 const V = await import(pathToFileURL(path.join(ROOT, "assets/engine/voice.js")).href);
 const ST = await import(pathToFileURL(path.join(ROOT, "assets/engine/settings.js")).href);
 test("voice command parsing", () => {
@@ -486,7 +672,8 @@ test("settings defaults and storage (mp.settings)", () => {
   assert(ST.effectiveLang(s, mem) === "ar", "site language");
 });
 
-console.log(`sessions simulated: ${sessions} (+ the same with reminders off), pauses ${pausesSeen}, reminders checked ${remindersSeen}`);
+console.log(`sessions simulated: ${sessions} (+ the same with reminders off), pauses ${pausesSeen}, reminders checked ${remindersSeen}, ` +
+  `background sentences checked: ${bgSeen.note} "carries on", ${bgSeen.next} "it's started, next", ${bgSeen.idle} "it's started, nothing else"`);
 if (VERBOSE && longPause.length) console.log("pauses >= 60 min:\n  " + longPause.join("\n  "));
 console.log(`${passed} passed, ${failed} failed`);
 if (fails.length) { console.log(fails.slice(0, 40).join("\n")); process.exit(1); }

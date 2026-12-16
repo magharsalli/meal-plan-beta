@@ -6,7 +6,7 @@
 <title>Cooking mode</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="assets/style.css?v=20">
-<link rel="stylesheet" href="assets/cook.css?v=1">
+<link rel="stylesheet" href="assets/cook.css?v=2">
 </head>
 <body data-page="cook">
 <main class="ck" id="app"><p>…</p></main>
@@ -33,19 +33,22 @@ const UI = {
     saved: "Sessions in progress", settings: "Settings", back: "Back", done: "Done", waiting: "Nothing to do right now: waiting.",
     left: "left", over: "over", starts: "starts in", tonight: "Tonight", morning: "next morning", finished: "All done!",
     more2: "+2 min", more5: "+5 min", ok: "It's ready", check: "Check:", progress: "steps", planned: "planned", quit: "Stop",
-    mic: "Say “next”", noSteps: "No steps in this part.", demoPrefs: "Your edited week (profile and edits from the meal plan).", site: "Meal plan" },
+    mic: "Say “next”", noSteps: "No steps in this part.", demoPrefs: "Your edited week (profile and edits from the meal plan).", site: "Meal plan",
+    own: "Running on its own", min: "min", sec: "s", h: "h", timerHint: "Timers in this step", stopT: "Stop timer" },
   fr: { title: "Mode cuisine", recipe: "Recette", version: "Version", phase: "Partie", batch: "Jour de batch", serve: "Au moment du repas",
     def: "Par défaut", start: "Commencer", week: "Guide du dimanche de la semaine", weekBtn: "Lancer le guide du dimanche", resume: "Reprendre",
     discard: "Abandonner", saved: "Sessions en cours", settings: "Réglages", back: "Retour", done: "Fait", waiting: "Rien à faire pour l'instant : on attend.",
     left: "restant", over: "de plus", starts: "dans", tonight: "Ce soir", morning: "demain matin", finished: "Terminé !",
     more2: "+2 min", more5: "+5 min", ok: "C'est prêt", check: "Vérifier :", progress: "étapes", planned: "prévu", quit: "Arrêter",
-    mic: "Dites « suivant »", noSteps: "Aucune étape dans cette partie.", demoPrefs: "Votre semaine modifiée (profil et modifications du menu).", site: "Menu" },
+    mic: "Dites « suivant »", noSteps: "Aucune étape dans cette partie.", demoPrefs: "Votre semaine modifiée (profil et modifications du menu).", site: "Menu",
+    own: "Tourne tout seul", min: "min", sec: "s", h: "h", timerHint: "Minuteurs de cette étape", stopT: "Arrêter le minuteur" },
   ar: { title: "وضع الطبخ", recipe: "الوصفة", version: "النسخة", phase: "الجزء", batch: "يوم الطبخ المسبق", serve: "وقت الوجبة",
     def: "الأصلية", start: "ابدأ", week: "دليل يوم الأحد لهذا الأسبوع", weekBtn: "ابدأ دليل الأحد", resume: "متابعة", discard: "حذف",
     saved: "جلسات جارية", settings: "الإعدادات", back: "رجوع", done: "تم", waiting: "لا شيء الآن: ننتظر.",
     left: "متبقية", over: "إضافية", starts: "تبدأ بعد", tonight: "الليلة", morning: "صباح الغد", finished: "انتهينا!",
     more2: "+2 د", more5: "+5 د", ok: "جاهز", check: "تحقق:", progress: "خطوات", planned: "المتوقع", quit: "إيقاف",
-    mic: "قل «التالي»", noSteps: "لا خطوات في هذا الجزء.", demoPrefs: "أسبوعك المعدَّل (الملف الشخصي والتعديلات من قائمة الوجبات).", site: "قائمة الوجبات" },
+    mic: "قل «التالي»", noSteps: "لا خطوات في هذا الجزء.", demoPrefs: "أسبوعك المعدَّل (الملف الشخصي والتعديلات من قائمة الوجبات).", site: "قائمة الوجبات",
+    own: "يعمل وحده", min: "د", sec: "ث", h: "س", timerHint: "مؤقتات هذه الخطوة", stopT: "إيقاف المؤقت" },
 };
 let settings = loadSettings();
 let lang = effectiveLang(settings);
@@ -54,6 +57,15 @@ document.documentElement.lang = lang;
 document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
 const esc = (x) => String(x ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const mmss = (ms) => { const s = Math.round(Math.abs(ms) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+// stopwatch: whole seconds elapsed, rounded down (a countdown rounds the other way)
+const mmssUp = (ms) => { const s = Math.floor(Math.max(0, ms) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+/** Timer button label: "4 min", "2–3 min", "30 s", "1 h 30". */
+function durLabel(sec, lo) {
+  const one = (x) => (x < 60 ? `${Math.round(x)}` : x < 3600 ? `${+(x / 60).toFixed(1)}` : `${Math.floor(x / 3600)} ${T.h}${x % 3600 ? " " + Math.round((x % 3600) / 60) : ""}`);
+  const unit = sec < 60 ? T.sec : sec < 3600 ? T.min : "";
+  const sameUnit = lo != null && (lo < 60) === (sec < 60) && sec < 3600;
+  return (lo != null && sameUnit ? `${one(lo)}–${one(sec)}` : one(sec)) + (unit ? " " + unit : "");
+}
 
 let raw, db, texts, player = null, timer = null;
 const voice = createVoice({ getSettings: () => settings, onNext: () => act("done"), onMore: (n) => act("more", n) });
@@ -183,6 +195,7 @@ function act(what, arg) {
   else if (what === "more") player.extendLatest(arg);
   else if (what === "extend") player.extend(arg[0], arg[1]);
   else if (what === "dismiss") player.dismissOffer(arg);
+  else if (what === "timer") { const b = (player.view().current || { buttons: [] }).buttons[arg]; if (b && b.running) player.stopTimer(arg); else player.startTimer(arg); }
   save(); render();
 }
 
@@ -197,6 +210,7 @@ function render() {
   const card = (t) => {
     bars[t.id] = t.totalMs ? Math.min(100, 100 * (1 - t.remainingMs / t.totalMs)) : 0;
     return `<div class="timer ${t.upcoming ? "upcoming" : t.remainingMs < 60000 ? "soon" : ""}">
+      ${t.own ? `<div class="own">↻ ${esc(T.own)}</div>` : ""}
       <div class="lbl">${player.def.multi ? `<span class="dish">${esc(t.recipe)}</span><br>` : ""}${esc(t.label)}</div>
       <b>${t.upcoming ? `<small>${esc(T.starts)}</small> ` : ""}${clk("t:" + t.id, mmss(t.remainingMs))}</b>
       ${t.upcoming ? "" : `<div class="prog"><i data-p="${esc(t.id)}"></i></div>`}</div>`;
@@ -214,11 +228,18 @@ function render() {
   }
   if (v.status === "finished") html += `<div class="card"><p class="step">${esc(T.finished)}</p></div>`;
   else if (cur) {
-    const over = cur.elapsedMs > cur.activeMs;
-    html += `<div class="card">${player.def.multi ? `<div class="dish">${esc(cur.recipe)}</div>` : ""}
+    // hands-on step: count-up stopwatch next to the estimate ("0:12 / ~1 min"), never a countdown
+    const la = v.launched;
+    html += `${la ? `<p class="launched">✓ ${player.def.multi ? esc(la.recipe) + " · " : ""}${esc(la.label)} — ${esc(la.text)}</p>` : ""}
+      <div class="card">${player.def.multi ? `<div class="dish">${esc(cur.recipe)}</div>` : ""}
       <p class="step" lang="${esc(cur.lang)}">${esc(player.def.multi ? cur.text.slice(cur.recipe.length + 2) : cur.text)}</p>
-      <p class="clock ${over ? "over" : ""}">${clk("cur", over ? "+" + mmss(cur.elapsedMs - cur.activeMs) + " " + T.over : mmss(cur.remainingMs) + " " + T.left)}</p></div>`;
-  } else html += `<div class="card"><p class="paused">⏳ ${esc(T.waiting)}</p></div>`;
+      ${cur.tag ? `<p class="tag">${esc(cur.tag)}</p>` : ""}
+      ${cur.note ? `<p class="note">${esc(cur.note)}</p>` : ""}
+      ${cur.buttons.length ? `<div class="tbtns" aria-label="${esc(T.timerHint)}">${cur.buttons.map((b) =>
+        `<button type="button" class="tbtn${b.running ? " run" : ""}" data-tb="${b.i}" ${b.running ? `title="${esc(T.stopT)}"` : ""}>⏱ ${esc(durLabel(b.sec, b.loSec))}${b.running
+          ? ` · ${clk("tb:" + b.i, mmss(b.remainingMs))}` : ""}</button>${b.chain ? `<span class="chain">→</span>` : ""}`).join("")}</div>` : ""}
+      <p class="clock sw">⏱ ${clk("cur", mmssUp(cur.elapsedMs))} <span>/ ~${cur.estimateMin} ${esc(T.min)}</span></p></div>`;
+  } else html += `<div class="card">${v.launched && v.launched.idle ? `<p class="launched">✓ ${player.def.multi ? esc(v.launched.recipe) + " · " : ""}${esc(v.launched.label)} — ${esc(v.launched.text)}</p>` : ""}<p class="paused">⏳ ${esc(T.waiting)}</p></div>`;
   if (v.timers.length) html += `<div class="timers">${v.timers.map(card).join("")}</div>`;
   if (v.evening.length) {
     html += `<div class="card"><h2>🌙 ${esc(T.tonight)}</h2><ul class="eve">${v.evening.map((e) =>
@@ -239,6 +260,7 @@ app.addEventListener("click", (e) => {
   else if (t.hasAttribute("data-quit")) { e.preventDefault(); location.hash = ""; }
   else if (t.dataset.ext) { const [id, n] = t.dataset.ext.split("|"); act("extend", [id, Number(n)]); }
   else if (t.dataset.dis) act("dismiss", t.dataset.dis);
+  else if (t.dataset.tb != null) act("timer", Number(t.dataset.tb));
 });
 
 // ------------------------------------------------------------------ settings page

@@ -35,16 +35,32 @@ export const PHRASES = {
     meanwhile: "Meanwhile, ", back_to: "Back to: {x}", left: "{x}: about {n} {min} left.",
     min1: "minute", minN: "minutes", more: "OK, {n} more {min}.", finished: "All done. Well cooked!",
     also: "Now: {x}", tonight: "Tonight", morning: "Next morning", done: "Done", next: "next",
+    // background part of a step (generic, built from the step's minutes; owner's wording)
+    tag_both: "{a} min to do, then {p} min without you", tag_bg: "{p} min without you",
+    carry_on: "It carries on by itself for {n} {min}.", approx: "about {n}",
+    launched: "It's started, I'll let you know.", next_label: "Next:",
+    launched_idle: "It's started. Nothing else to do for now, I'll let you know in {n} {min}.",
+    flip: "Turn it over.", time_up: "Time's up.",
   },
   fr: {
     meanwhile: "Pendant ce temps, ", back_to: "On reprend : {x}", left: "{x} : encore environ {n} {min}.",
     min1: "minute", minN: "minutes", more: "D'accord, {n} {min} de plus.", finished: "C'est terminé. Bon appétit !",
     also: "Maintenant : {x}", tonight: "Ce soir", morning: "Demain matin", done: "Fait", next: "suivant",
+    tag_both: "{a} min à faire, puis {p} min sans vous", tag_bg: "{p} min sans vous",
+    carry_on: "Ça continue tout seul pendant {n} {min}.", approx: "environ {n}",
+    launched: "C'est lancé, je vous préviens.", next_label: "Ensuite :",
+    launched_idle: "C'est lancé. Rien d'autre à faire pour l'instant, je vous préviens dans {n} {min}.",
+    flip: "Retournez.", time_up: "Temps écoulé.",
   },
   ar: {
     meanwhile: "في الأثناء، ", back_to: "نعود إلى: {x}", left: "{x}: بقي حوالي {n} {min}.",
     min1: "دقيقة", minN: "دقائق", more: "حسنًا، {n} {min} إضافية.", finished: "انتهينا. بالهناء!",
     also: "الآن: {x}", tonight: "الليلة", morning: "صباح الغد", done: "تم", next: "التالي",
+    tag_both: "{a} د من العمل، ثم {p} د بدونك", tag_bg: "{p} د بدونك",
+    carry_on: "يستمر ذلك وحده لمدة {n} {min}.", approx: "حوالي {n}",
+    launched: "انطلق، وسأنبّهك.", next_label: "التالي:",
+    launched_idle: "انطلق. لا شيء آخر الآن، سأنبّهك بعد {n} {min}.",
+    flip: "اقلبه.", time_up: "انتهى الوقت.",
   },
 };
 export function phrase(lang, key, vars = {}) {
@@ -86,6 +102,77 @@ export function waitSubject(endText) {
   if (!m) m = /^((?:the|your) [^:,.;]+?) (?:is|are|has|have|should|will|can|looks?)\b/i.exec(t);
   if (!m) return null;
   return m[1][0].toUpperCase() + m[1].slice(1);
+}
+
+// ------------------------------------------------------------------ timer buttons of a hands-on step
+// Durations written in the English step text ("sear 4 minutes, then 3 minutes on the other side",
+// "toast 30 seconds", "simmer 2-3 minutes", "1 minute per side") become timer buttons. Translations
+// show the same buttons because the English source is parsed. Not durations: "180 °C", "200 g", counts.
+const NUMW = { a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10,
+  fifteen: 15, twenty: 20, thirty: 30, forty: 40, half: 0.5 };
+const NUM = "(?:\\d+(?:\\.\\d+)?(?:\\s*½)?|½|" + Object.keys(NUMW).join("|") + ")";
+const DUR_RE = new RegExp(`\\b(?:(${NUM})\\s*(?:-|–|to|or)\\s*)?(${NUM})(?:\\s+and\\s+a\\s+half)?(?:\\s*-\\s*|\\s+)?`
+  + `(seconds?|secs?|s|minutes?|mins?|min|hours?|hrs?|h)\\b`, "gi");
+const H_MIN = /^\s*(\d{1,2})\b(?!\s*(?:°|%|g\b|kg\b|ml\b|cl\b|l\b|cm\b|mm\b|min|minutes?|s\b|sec))/;   // "1 h 30"
+const FLIP_AFTER = /^\s*(?:a|per|each|on each)\s+side\b/i;                         // "2 min per side"
+const FLIP_WORDS = /\b(?:other side|turn(?:ing)?\b|flip(?:ping)?\b|second side)/i;
+const num = (x) => {
+  const w = String(x).toLowerCase().trim();
+  if (w in NUMW) return NUMW[w];
+  const h = w.includes("½") ? 0.5 : 0;
+  return (parseFloat(w.replace("½", "")) || 0) + h;
+};
+const unitSec = (u) => (/^h/i.test(u) ? 3600 : /^m/i.test(u) ? 60 : 1);
+
+/** Timer buttons of a hands-on step from its English text (step = {active, passive} minutes).
+ *  Returns [{sec, loSec, chain, cue, side}]: sec = seconds timed (the upper bound of a range), loSec =
+ *  lower bound when the text gives a range, chain = when this one ends the next button starts by
+ *  itself (durations of one step are done one after the other, unless the text gives alternatives:
+ *  "or", a parenthesis, "meanwhile"), cue = what is said when it ends ("flip" = turn it over, "up" =
+ *  time's up), side = one side of an "N minutes a side" pair.
+ *  Skipped (they are the background countdown, not hands-on work): a duration equal to the step's
+ *  passive minutes, and, in a step with a background part, any duration longer than its hands-on
+ *  minutes ("boil the eggs for 10 minutes": 1 min hands-on + 14 min on its own). opts.all = no skipping. */
+export function stepTimers(text, step = {}, opts = {}) {
+  const t = String(text || "").replace(/\bhalf an hour\b/gi, "30 minutes");
+  const active = step.active || 0, passive = step.passive || 0;
+  const found = [];
+  DUR_RE.lastIndex = 0;
+  for (let m; (m = DUR_RE.exec(t));) {
+    const u = m[3];
+    if (/^(s|sec|secs|seconds?)$/i.test(u) && !/^\d|^½/.test(m[2])) continue;   // "a second tray"
+    if (/^h$/i.test(u) && !/^\d/.test(m[2])) continue;
+    const k = unitSec(u);
+    let hi = num(m[2]) * k + (/and\s+a\s+half/i.test(m[0]) ? 0.5 * k : 0);
+    let end = m.index + m[0].length;
+    if (k === 3600) {
+      const hm = H_MIN.exec(t.slice(end));
+      if (hm) { hi += Number(hm[1]) * 60; end += hm[0].length; DUR_RE.lastIndex = end; }
+    }
+    const lo = m[1] != null ? num(m[1]) * k : null;
+    if (!(hi > 0) || (lo != null && !(lo < hi))) continue;
+    if (k === 1 && hi > 600) continue;                                       // "900 s"? not a cooking timer
+    if (!opts.all && passive > 0 && (Math.abs(hi - passive * 60) < 1 || hi > active * 60 + 1)) continue;
+    found.push({ sec: hi, loSec: lo, at: m.index, end, perSide: FLIP_AFTER.test(t.slice(end)) });
+  }
+  const out = [];
+  found.forEach((f, i) => {
+    const b = { sec: f.sec, loSec: f.loSec, chain: false, cue: "up" };
+    let last = b;
+    if (f.perSide) {                                                         // one side, turn, the other side
+      out.push({ ...b, chain: true, cue: "flip", side: true });
+      last = { ...b, side: true };
+    }
+    out.push(last);
+    const nx = found[i + 1];
+    if (!nx) return;
+    const between = t.slice(f.end, nx.at);
+    if (/\bor\b|[()]|meanwhile|\bwhile\b|;|\.\s/i.test(between)) return;  // alternatives / another sentence
+    last.chain = true;
+    const tail = t.slice(nx.end, nx.end + 30);
+    if (FLIP_WORDS.test(between) || /^\s*(?:more\s+)?(?:on\s+)?the\s+(?:other|second)\s+side/i.test(tail)) last.cue = "flip";
+  });
+  return out;
 }
 
 // ------------------------------------------------------------------ session definitions
@@ -171,7 +258,7 @@ const mins = (m) => Math.round(m * MS);
 export function newState(def, t0) {
   const st = {};
   for (const s of def.steps) st[s.id] = { s: "pending" };
-  return { v: 1, t0, t: t0, st, cur: null, announced: [], offers: [], rem: {}, finishedAt: null, log: [] };
+  return { v: 1, t0, t: t0, st, cur: null, announced: [], offers: [], rem: {}, finishedAt: null, log: [], bt: [] };
 }
 
 /**
@@ -216,11 +303,28 @@ export function createPlayer(def, deps = {}) {
     if (t.lang === "en") { const x = waitSubject(s.end_text); if (x) return { text: x, lang: "en" }; }
     return recipeName(s);
   }
+  // --- background part of a step: "1 min to do, then 8 min without you" (tag), "It carries on by
+  // itself for 8 minutes." (after the reading), "It's started..." (on Done). Not for overnight steps
+  // (evening list) nor for a wait <= 2 min between two parts of a split step (the cook stays on it).
+  const rmin = (x) => Math.max(1, Math.round(x));
+  const bgNote = (s) => s.passive > 0 && !s.overnight && !(P.next[s.id] && s.passive <= E.WITH_PREV_HOLD);
+  function tagOf(s) {
+    if (!bgNote(s)) return null;
+    const p = (s.doneness ? "~" : "") + rmin(s.passive);
+    return s.active === 0 || P.cooling.has(s.id) ? phrase(lang, "tag_bg", { p }) : phrase(lang, "tag_both", { a: rmin(s.active), p });
+  }
+  const waitWords = (s) => ({ n: s.doneness ? phrase(lang, "approx", { n: rmin(s.passive) }) : rmin(s.passive),
+    min: minWord(lang, rmin(s.passive)) });
+  const dishLine = (s, text) => ({ text: def.multi ? recipeName(s).text + ": " + text : text, lang });
+  // --- timer buttons of hands-on steps (parsed once from the English text)
+  const btMemo = {};
+  const buttonsOf = (s) => (btMemo[s.id] ||= stepTimers(s.text, s));
 
   // --- emission (suppressed while simulating ahead)
-  let sim = false;
+  let sim = false, held = null, launch = null;
   function say(kind, s, u, at) {
     if (sim) return;
+    if (held) { held.push([kind, s, u, at]); return; }
     const msg = { kind, text: u.text, lang: u.lang, stepId: s ? s.id : null, at: at - S.t0 };
     S.log.push({ kind, stepId: msg.stepId, at: msg.at });
     speakCb(msg);
@@ -383,11 +487,23 @@ export function createPlayer(def, deps = {}) {
     x.meanwhile = bg.length > 0;
     S.announced.push(...bg);
     say("step", s, stepLine(s, x.meanwhile), t);
+    if (bgNote(s)) say("bgnote", s, dishLine(s, phrase(lang, "carry_on", waitWords(s))), t);
   }
   function choose(t) {
-    const before = S.cur;
-    choose1(t);
-    if (S.cur && S.cur !== before) presentCurrent(t);
+    const before = S.cur, L = launch;
+    launch = null;
+    let buf = null;
+    if (L) held = [];
+    try { choose1(t); } finally { buf = held; held = null; }
+    const started = S.cur && S.cur !== before;
+    if (L) {
+      // the cook finished the hands-on part of a step that now runs on its own: say so first
+      const txt = started ? phrase(lang, "launched") + " " + phrase(lang, "next_label") : phrase(lang, "launched_idle", waitWords(L));
+      say("launched", L, dishLine(L, txt), t);
+      S.lastLaunch = { id: L.id, at: t, idle: !started };
+      for (const a of buf) say(...a);
+    }
+    if (started) presentCurrent(t);
   }
   function choose1(t) {
     for (let guard = 0; guard < 10000; guard++) {
@@ -433,6 +549,8 @@ export function createPlayer(def, deps = {}) {
       Object.assign(x, { s: "bg", bgStart: t, end: t + mins(s.passive) });
       planReminders(s, t, x.end);
     } else Object.assign(x, { s: "done", end: t });
+    S.bt = (S.bt || []).filter((b) => b.step !== s.id);       // its timer buttons are over
+    if (!sim && bgNote(s)) launch = s;
     // a dependent step was carried out: its predecessor can no longer get +2/+5
     S.offers = S.offers.filter((o) => !s.after.includes(o.id));
   }
@@ -454,6 +572,7 @@ export function createPlayer(def, deps = {}) {
         for (const r of list) if (!r.fired && r.t < S.st[id].end) { m(r.t); break; }
       }
       for (const o of S.offers) m(o.until);
+      for (const b of S.bt || []) m(b.end);
     }
     return e;
   }
@@ -487,6 +606,7 @@ export function createPlayer(def, deps = {}) {
         x.start = x.at; x.deferred = true; startBg(s, x.at, "start");
       }
     }
+    if (!sim) fireButtons(t);
     if (S.cur && P.by[S.cur].active > 0 && (sim || settings().autoAdvance)
       && S.st[S.cur].start + mins(P.by[S.cur].active) <= t) { finishHands(t); noChoose = false; }
     if (!sim) {
@@ -504,6 +624,23 @@ export function createPlayer(def, deps = {}) {
       const s = P.by[S.cur];
       const u = tr(s.text);
       say("resume", s, { text: phrase(u.lang, "back_to", { x: shortText(u.text) }), lang: u.lang }, t);
+    }
+  }
+  /** Timer buttons that ran out: chime + "Turn it over." / "Time's up."; a chained one starts the next. */
+  function fireButtons(t) {
+    for (let guard = 0; guard < 100; guard++) {
+      const due = (S.bt || []).filter((b) => b.end <= t).sort((a, b) => a.end - b.end);
+      if (!due.length) return;
+      const b = due[0];
+      S.bt = S.bt.filter((y) => y !== b);
+      const s = P.by[b.step], list = s ? buttonsOf(s) : [], btn = list[b.i];
+      if (!btn) continue;
+      chimeCb({ kind: "timer", stepId: b.step, at: b.end - S.t0 });
+      say("timer", s, { text: phrase(lang, btn.cue === "flip" ? "flip" : "time_up"), lang }, b.end);
+      const nx = list[b.i + 1];
+      if (btn.chain && nx && S.cur === b.step && !S.bt.some((y) => y.step === b.step && y.i === b.i + 1)) {
+        S.bt.push({ step: b.step, i: b.i + 1, start: b.end, end: b.end + Math.round(nx.sec * 1000) });
+      }
     }
   }
   function runUntil(now, deferAtNow = false) {
@@ -550,6 +687,7 @@ export function createPlayer(def, deps = {}) {
       if (deps.some((y) => !(S.cur === y.id || (y.active === 0 && S.st[y.id].s !== "done")))) return false;
       for (const y of deps) {               // undo what started because the step had ended
         if (S.cur === y.id) S.cur = null;
+        S.bt = (S.bt || []).filter((b) => b.step !== y.id);
         S.st[y.id] = { s: "pending" };
         delete S.rem[y.id];
       }
@@ -573,6 +711,23 @@ export function createPlayer(def, deps = {}) {
       return run.length ? api.extend(run[0].id, minutes) : false;
     },
     dismissOffer(id) { if (S) S.offers = S.offers.filter((o) => o.id !== id); },
+    /** Start timer button i of the current hands-on step (again from zero if it is running). */
+    startTimer(i) {
+      if (!S) return false;
+      const now = clock();
+      runUntil(now);
+      const s = S.cur ? P.by[S.cur] : null, b = s && buttonsOf(s)[i];
+      if (!b) return false;
+      S.bt = (S.bt || []).filter((y) => !(y.step === s.id && y.i === i));
+      S.bt.push({ step: s.id, i, start: now, end: now + Math.round(b.sec * 1000) });
+      return true;
+    },
+    stopTimer(i) {
+      if (!S || !S.cur) return false;
+      const n = (S.bt || []).length;
+      S.bt = (S.bt || []).filter((y) => !(y.step === S.cur && y.i === i));
+      return S.bt.length < n;
+    },
     setLang(l) { lang = l; },
     nextEventAt() { return S ? nextEvent() : null; },
     /** Plain model for the UI. */
@@ -584,17 +739,33 @@ export function createPlayer(def, deps = {}) {
       for (const s of def.steps) {
         const x = S.st[s.id];
         if (x.s === "bg") timers.push({ id: s.id, label: shortText(tr(s.text).text), recipe: recipeName(s).text,
-          endsAt: x.end, remainingMs: Math.max(0, x.end - now), totalMs: x.end - x.bgStart, doneness: s.doneness });
+          endsAt: x.end, remainingMs: Math.max(0, x.end - now), totalMs: x.end - x.bgStart, doneness: s.doneness, own: true });
         else if (x.s === "sched") timers.push({ id: s.id, label: shortText(tr(s.text).text), recipe: recipeName(s).text,
           startsAt: x.at, remainingMs: Math.max(0, x.at - now), upcoming: true });
       }
       timers.sort((a, b) => a.remainingMs - b.remainingMs);
       return {
         status: S.finishedAt ? "finished" : cur ? "hands" : "paused",
+        // hands-on step: a count-up stopwatch next to the estimate ("0:12 / ~1 min"), not a countdown
         current: cur ? { id: cur.id, ...stepLine(cur, S.st[cur.id].meanwhile), recipe: recipeName(cur).text,
-          activeMs: mins(cur.active), elapsedMs: now - S.st[cur.id].start,
-          remainingMs: Math.max(0, S.st[cur.id].start + mins(cur.active) - now) } : null,
+          activeMs: mins(cur.active), elapsedMs: now - S.st[cur.id].start, estimateMin: rmin(cur.active), stopwatch: true,
+          remainingMs: Math.max(0, S.st[cur.id].start + mins(cur.active) - now), tag: tagOf(cur),
+          note: bgNote(cur) ? phrase(lang, "carry_on", waitWords(cur)) : null,
+          buttons: buttonsOf(cur).map((b, i) => {
+            const r = (S.bt || []).find((y) => y.step === cur.id && y.i === i);
+            return { i, sec: b.sec, loSec: b.loSec, chain: b.chain, cue: b.cue, running: !!r,
+              remainingMs: r ? Math.max(0, r.end - now) : Math.round(b.sec * 1000) };
+          }) } : null,
         timers,
+        // what the screen shows of the last "It's started" (above the next step, or in the pause)
+        launched: S.lastLaunch && (cur ? S.st[cur.id].start === S.lastLaunch.at && !S.lastLaunch.idle : S.lastLaunch.idle)
+          && S.st[S.lastLaunch.id] && S.st[S.lastLaunch.id].s === "bg" ? (() => {
+            const L = P.by[S.lastLaunch.id], x = S.st[L.id];
+            return { id: L.id, label: shortText(tr(L.text).text), recipe: recipeName(L).text, idle: S.lastLaunch.idle,
+              text: S.lastLaunch.idle ? phrase(lang, "launched_idle", { ...waitWords(L), n: L.doneness
+                ? phrase(lang, "approx", { n: rmin((x.end - now) / MS) }) : rmin((x.end - now) / MS), min: minWord(lang, rmin((x.end - now) / MS)) })
+                : phrase(lang, "launched") };
+          })() : null,
         offers: S.offers.map((o) => ({ id: o.id, label: shortText(tr(P.by[o.id].text).text), recipe: recipeName(P.by[o.id]).text })),
         evening: def.evening.map((s) => ({ id: s.id, recipe: recipeName(s).text, text: tr(s.text).text,
           end_text: s.end_text ? tr(s.end_text).text : null })),

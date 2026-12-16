@@ -16,12 +16,32 @@ fetches `data/recipes.json`.
 
 ## 1. How a session runs
 
-* The player **reads the current hands-on step** aloud and shows it with a countdown of its
-  hands-on minutes (it turns into "+0:40 over" if the cook is slower; nothing happens by itself).
-  The big **Done** button (or Space/Enter, or saying "next") moves on. **Auto-advance** (go on when
-  the minutes are up) is a setting, off by default.
+* The player **reads the current hands-on step** aloud and shows it with a grey count-up
+  **stopwatch** next to the estimate ("0:12 / ~1 min"), never a countdown: a hands-on countdown next
+  to a background countdown of the same length read like a timer that "jumped" (Cajun salmon report).
+  Nothing happens by itself. The big **Done** button (or Space/Enter, or saying "next") moves on.
+  **Auto-advance** (go on when the minutes are up) is a setting, off by default.
+* **Work vs. "runs on its own"** (generic sentences built from the step's minutes; no recipe text
+  changes). A step with a waiting part shows a tag under its text, "1 min à faire, puis 8 min sans
+  vous" ("{p} min sans vous" for 0-minute and cooling steps, "~8" for doneness steps), and after its
+  reading the player says (and shows) "Ça continue tout seul pendant 8 minutes." On Done: "C'est
+  lancé, je vous préviens. Ensuite : ..." + the next step, or, when nothing can start, "C'est lancé.
+  Rien d'autre à faire pour l'instant, je vous préviens dans 8 minutes." and the silent pause. Not for
+  waits <= 2 min between two parts of a split step (the cook stays) nor overnight steps. The end of a
+  wait is unchanged (chime + end_text). Speech kinds: `bgnote`, `launched`. 0-minute starts (preheat,
+  cooling) only get the card label; nothing extra is spoken for them.
 * When the cook taps Done on a step with a waiting part (simmer, bake, cool...), that part starts
-  as a **countdown card** — also for 1-minute waits.
+  as a **countdown card** labelled "Tourne tout seul" — also for 1-minute waits.
+* **Timer buttons.** Durations written in a hands-on step's English text become buttons (fr/ar get
+  the same ones): "4 minutes, then 3 minutes on the other side" -> [⏱ 4 min] → [⏱ 3 min]; "2-3
+  minutes" -> [⏱ 2–3 min] (times 3); "30 seconds", "a minute", "1 h 30"; "3 minutes a side" -> two
+  chained 3-min buttons. Tapping a button starts it (tap again = stop); at its end: chime + "Retournez."
+  (flip wording) or "Temps écoulé.", and a chained next button starts by itself. Durations in a row
+  are chained unless the text gives alternatives ("or", a parenthesis, another sentence). Not
+  buttons: temperatures, grams, counts, "a few seconds", the step's own passive minutes, and, in a
+  step with a waiting part, any duration longer than its hands-on minutes (it belongs to the
+  background countdown: "boil the eggs for 10 minutes"). Timers are timestamps in the session state
+  (`state.bt`), so they survive reload; Done clears them. Parser: `stepTimers(text, step)`.
 * **One hands-on step at a time.** The next step is chosen with exactly the engine's scheduler rule
   (ready steps, longest remaining chain first, 4 burners / 1 microwave / 1 oven at one temperature
   with 2 dishes, preheats just in time). Steps with 0 hands-on minutes (preheat, "let it cool") are
@@ -69,7 +89,10 @@ to the minute: test_ayoub's generated winter week = 57 steps from 10 dishes, 158
 the guide (summer 50 steps, 141 min). The merged guide is kept quieter than a single recipe: no "Back to"
 lines and no generic "about N minutes left" reminders; only the `end_text`s, the 0-minute starts
 (preheats, cooling) and the recipe-authored `checks` interrupt (winter week: 41 spoken interruptions
-= 26 ends + 10 starts + 5 checks, down from 66).
+= 26 ends + 10 starts + 5 checks, down from 66). The background sentences do apply there, with the
+dish name in front: winter 16 "carries on" + 16 "It's started... Next:" (121 utterances in all,
+was 89); summer 16 + 16 (110, was 78). They are said with a step reading or on Done, so they are
+not counted as interruptions.
 
 ## 3. How it stays equal to the engine
 
@@ -108,9 +131,13 @@ p.start(); p.tick(); p.done(); p.extend(stepId, 2); p.extendLatest(5); p.dismiss
 p.view();          // {status: hands|paused|finished, current, timers, offers, evening, done, total, elapsedMs, plannedMs}
 p.toJSON();        // saved as localStorage[C.storageKey(def)];  C.restorePlayer(saved, deps) resumes
 ```
-`speak(u)`: `u.kind` = `step` (new hands-on step), `end` (a wait ended: interrupts), `start` (a
-0-minute step starts by itself), `check` / `reminder`, `resume` ("Back to"), `more` (+N confirmed),
-`info` ("All done").
+`speak(u)`: `u.kind` = `step` (new hands-on step), `bgnote` ("It carries on by itself for N
+minutes", right after a step with a waiting part), `launched` ("It's started..." on Done, said
+before the next step), `end` (a wait ended: interrupts), `timer` (a timer button ran out:
+interrupts), `start` (a 0-minute step starts by itself), `check` / `reminder`, `resume` ("Back to"),
+`more` (+N confirmed), `info` ("All done"). `p.startTimer(i)` / `p.stopTimer(i)`: timer buttons of
+the current step; `view().current` has `stopwatch, estimateMin, tag, note, buttons`; `view().launched`
+the "It's started" line shown above the next step or in the pause.
 
 ## 5. Limits
 
@@ -123,5 +150,7 @@ p.toJSON();        // saved as localStorage[C.storageKey(def)];  C.restorePlayer
 * Wake Lock: Chrome/Edge/Safari 16.4+; Firefox recent only. Without it the screen may sleep: timers
   stay right (timestamps) but a sleeping phone may not speak until it wakes.
 * A background tab's timers are throttled: chimes may arrive a few seconds late; ends are never lost.
-* Hands-on steps have no timed sub-prompts: "2 minutes a side" or "turn once" inside a hands-on step
-  is read once, not timed.
+* Timer buttons only time what the text writes as a number ("turn once", "until golden", "a few
+  minutes" get none); 74 of the 1,643 distinct hands-on step texts have buttons
+  (`node tests/cooking.test.mjs -v` lists the 18 ambiguous ones: ranges, "a side" pairs, 30-second
+  bursts, optional durations in parentheses).

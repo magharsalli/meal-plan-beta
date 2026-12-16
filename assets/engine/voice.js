@@ -31,8 +31,9 @@ export function speechSupport(w = globalThis) {
 
 /**
  * createVoice({getSettings, onNext, onMore, win})
- *  speak(u)  u from cooking.js: {kind, text, lang}. Kinds: "end" interrupts what is being read (not
- *            another end); "step" drops stale queued step/resume/reminder lines; the rest queue.
+ *  speak(u)  u from cooking.js: {kind, text, lang}. Kinds: "end" and "timer" interrupt what is being
+ *            read (not another end); "step" drops stale queued step/resume/reminder/bgnote lines and
+ *            interrupts the reading, except a "launched" line ("It's started... Next:"); the rest queue.
  *  chime(c)  two-tone chime at the settings volume; the next utterance waits for it.
  *  listen(lang) / stopListening()
  */
@@ -72,9 +73,14 @@ export function createVoice(opts = {}) {
   function speak(u) {
     if (!getSettings().voice || !sup.tts || !u || !u.text) return;
     if (u.kind === "step") {
-      for (let i = queue.length - 1; i >= 0; i--) if (["step", "resume", "reminder"].includes(queue[i].kind)) queue.splice(i, 1);
+      // stale lines of the previous step go; "It's started... Next:" (launched) was said for this one
+      for (let i = queue.length - 1; i >= 0; i--) if (["step", "resume", "reminder", "bgnote"].includes(queue[i].kind)) queue.splice(i, 1);
     }
-    if ((u.kind === "end" || u.kind === "step") && speaking && speaking.kind !== "end") {
+    // an end of wait / timer-button end interrupts what is being read (not another end); a new step
+    // interrupts too, except the "It's started... Next:" line that introduces it
+    const urgent = (k) => k === "end" || k === "timer";
+    if ((urgent(u.kind) || u.kind === "step") && speaking && !urgent(speaking.kind)
+      && !(u.kind === "step" && speaking.kind === "launched")) {
       speaking = null;
       w.speechSynthesis.cancel();                 // interrupt the current reading
     }
