@@ -38,6 +38,9 @@ export const PHRASES = {
     // background part of a step (generic, built from the step's minutes; owner's wording)
     tag_both: "{a} min to do, then {p} min without you", tag_bg: "{p} min without you",
     carry_on: "It carries on by itself for {n} {min}.", approx: "about {n}",
+    tag_both_mostly: "{a} min to do, then {p} min almost without you", tag_bg_mostly: "{p} min almost without you",
+    carry_on_stir: "It carries on almost by itself for {n} {min}, stirring now and then.",
+    carry_on_check: "It carries on almost by itself for {n} {min}; I'll tell you when to step in.",
     launched: "It's started, I'll let you know.", next_label: "Next:",
     launched_idle: "It's started. Nothing else to do for now, I'll let you know in {n} {min}.",
     flip: "Turn it over.", time_up: "Time's up.",
@@ -48,6 +51,9 @@ export const PHRASES = {
     also: "Maintenant : {x}", tonight: "Ce soir", morning: "Demain matin", done: "Fait", next: "suivant",
     tag_both: "{a} min à faire, puis {p} min sans vous", tag_bg: "{p} min sans vous",
     carry_on: "Ça continue tout seul pendant {n} {min}.", approx: "environ {n}",
+    tag_both_mostly: "{a} min à faire, puis {p} min presque sans vous", tag_bg_mostly: "{p} min presque sans vous",
+    carry_on_stir: "Ça continue presque tout seul pendant {n} {min}, en remuant de temps en temps.",
+    carry_on_check: "Ça continue presque tout seul pendant {n} {min} ; je vous dirai quand intervenir.",
     launched: "C'est lancé, je vous préviens.", next_label: "Ensuite :",
     launched_idle: "C'est lancé. Rien d'autre à faire pour l'instant, je vous préviens dans {n} {min}.",
     flip: "Retournez.", time_up: "Temps écoulé.",
@@ -58,6 +64,9 @@ export const PHRASES = {
     also: "الآن: {x}", tonight: "الليلة", morning: "صباح الغد", done: "تم", next: "التالي",
     tag_both: "{a} د من العمل، ثم {p} د بدونك", tag_bg: "{p} د بدونك",
     carry_on: "يستمر ذلك وحده لمدة {n} {min}.", approx: "حوالي {n}",
+    tag_both_mostly: "{a} د من العمل، ثم {p} د تقريبًا بدونك", tag_bg_mostly: "{p} د تقريبًا بدونك",
+    carry_on_stir: "يستمر ذلك تقريبًا وحده لمدة {n} {min}، مع التحريك من حين لآخر.",
+    carry_on_check: "يستمر ذلك تقريبًا وحده لمدة {n} {min}، وسأخبرك متى تتدخل.",
     launched: "انطلق، وسأنبّهك.", next_label: "التالي:",
     launched_idle: "انطلق. لا شيء آخر الآن، سأنبّهك بعد {n} {min}.",
     flip: "اقلبه.", time_up: "انتهى الوقت.",
@@ -311,8 +320,15 @@ export function createPlayer(def, deps = {}) {
   function tagOf(s) {
     if (!bgNote(s)) return null;
     const p = (s.doneness ? "~" : "") + rmin(s.passive);
-    return s.active === 0 || P.cooling.has(s.id) ? phrase(lang, "tag_bg", { p }) : phrase(lang, "tag_both", { a: rmin(s.active), p });
+    const m = s.checks && s.checks.length ? "_mostly" : "";
+    return s.active === 0 || P.cooling.has(s.id) ? phrase(lang, "tag_bg" + m, { p }) : phrase(lang, "tag_both" + m, { a: rmin(s.active), p });
   }
+  // after-reading sentence: "carries on by itself", or "almost by itself" when the step has reminders
+  // (stirring now and then for 'every' checks, otherwise "I'll tell you when to step in")
+  const carryKey = (s) => !(s.checks && s.checks.length) ? "carry_on" : s.checks.some((c) => c.every) ? "carry_on_stir" : "carry_on_check";
+  // would the step presented at t start with "Meanwhile," (same rule as presentCurrent, without side effects)
+  const meanwhileAt = (s, t) => /^(meanwhile|while|pendant|في الأثناء)/i.test(tr(s.text).text)
+    || def.steps.some((y) => S.st[y.id].s === "bg" && y.passive > 0 && !S.announced.includes(y.id) && S.st[y.id].bgStart <= t && t < S.st[y.id].end);
   const waitWords = (s) => ({ n: s.doneness ? phrase(lang, "approx", { n: rmin(s.passive) }) : rmin(s.passive),
     min: minWord(lang, rmin(s.passive)) });
   const dishLine = (s, text) => ({ text: def.multi ? recipeName(s).text + ": " + text : text, lang });
@@ -487,7 +503,7 @@ export function createPlayer(def, deps = {}) {
     x.meanwhile = bg.length > 0;
     S.announced.push(...bg);
     say("step", s, stepLine(s, x.meanwhile), t);
-    if (bgNote(s)) say("bgnote", s, dishLine(s, phrase(lang, "carry_on", waitWords(s))), t);
+    if (bgNote(s)) say("bgnote", s, { text: phrase(lang, carryKey(s), waitWords(s)), lang }, t);   // dish named on the "launched" line only
   }
   function choose(t) {
     const before = S.cur, L = launch;
@@ -498,7 +514,9 @@ export function createPlayer(def, deps = {}) {
     const started = S.cur && S.cur !== before;
     if (L) {
       // the cook finished the hands-on part of a step that now runs on its own: say so first
-      const txt = started ? phrase(lang, "launched") + " " + phrase(lang, "next_label") : phrase(lang, "launched_idle", waitWords(L));
+      // "Next:" is dropped when the next step itself starts with "Meanwhile," (owner's rule)
+      const txt = !started ? phrase(lang, "launched_idle", waitWords(L))
+        : meanwhileAt(P.by[S.cur], t) ? phrase(lang, "launched") : phrase(lang, "launched") + " " + phrase(lang, "next_label");
       say("launched", L, dishLine(L, txt), t);
       S.lastLaunch = { id: L.id, at: t, idle: !started };
       for (const a of buf) say(...a);
@@ -750,7 +768,7 @@ export function createPlayer(def, deps = {}) {
         current: cur ? { id: cur.id, ...stepLine(cur, S.st[cur.id].meanwhile), recipe: recipeName(cur).text,
           activeMs: mins(cur.active), elapsedMs: now - S.st[cur.id].start, estimateMin: rmin(cur.active), stopwatch: true,
           remainingMs: Math.max(0, S.st[cur.id].start + mins(cur.active) - now), tag: tagOf(cur),
-          note: bgNote(cur) ? phrase(lang, "carry_on", waitWords(cur)) : null,
+          note: bgNote(cur) ? phrase(lang, carryKey(cur), waitWords(cur)) : null,
           buttons: buttonsOf(cur).map((b, i) => {
             const r = (S.bt || []).find((y) => y.step === cur.id && y.i === i);
             return { i, sec: b.sec, loSec: b.loSec, chain: b.chain, cue: b.cue, running: !!r,

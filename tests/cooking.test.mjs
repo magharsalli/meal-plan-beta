@@ -171,12 +171,19 @@ function checkBgSentences(def, r, label) {
     assert(notes.length === 1 && la.length === 1, `${label} ${s.id}: ${notes.length} notes, ${la.length} launched`);
     const i = r.spoken.indexOf(notes[0]);
     assert(r.spoken[i - 1].kind === "step" && r.spoken[i - 1].stepId === s.id, `${label} ${s.id}: note not right after the reading`);
-    assert(notes[0].text.includes(String(Math.max(1, Math.round(s.passive)))) && isDish(notes[0], s), `${label} ${s.id}: note "${notes[0].text}"`);
+    assert(notes[0].text.includes(String(Math.max(1, Math.round(s.passive)))) && !(def.multi && notes[0].text.startsWith(s.recipeName + ": ")), `${label} ${s.id}: note "${notes[0].text}"`);
+    const wantKey = !(s.checks && s.checks.length) ? /carries on by itself/ : s.checks.some((c) => c.every) ? /almost by itself .*stirring now and then/ : /almost by itself .*when to step in/;
+    assert(wantKey.test(notes[0].text), `${label} ${s.id}: note wording "${notes[0].text}"`);
     const x = r.p.state.st[s.id];
     assert(eq(la[0].at, (x.handsEnd ?? x.start) - r.p.state.t0), `${label} ${s.id}: launched at ${la[0].at / MS}`);
     const readNow = r.spoken.some((u) => u.kind === "step" && u.at === la[0].at && r.spoken.indexOf(u) > r.spoken.indexOf(la[0]));
     assert(isDish(la[0], s), `${label} ${s.id}: no dish name`);
-    if (readNow) { assert(/Next:$/.test(la[0].text), `${label} ${s.id}: "${la[0].text}"`); bgSeen.next++; }
+    if (readNow) {
+      const nxt = r.spoken.find((u) => u.kind === "step" && u.at === la[0].at && r.spoken.indexOf(u) > r.spoken.indexOf(la[0]));
+      const mw = /^(.*: )?(Meanwhile|While)\b/.test(nxt.text);
+      assert(mw ? /I'll let you know\.$/.test(la[0].text) : /Next:$/.test(la[0].text), `${label} ${s.id}: "${la[0].text}" before "${nxt.text.slice(0, 40)}"`);
+      bgSeen.next++;
+    }
     else { assert(/Nothing else to do for now, I'll let you know in (about )?\d+ minutes?\.$/.test(la[0].text), `${label} ${s.id}: "${la[0].text}"`); bgSeen.idle++; }
     bgSeen.note++;
   }
@@ -280,7 +287,7 @@ for (const season of ["winter", "summer"]) {
     // spoken interruptions = everything said outside the reading of a new hands-on step
     const interruptions = r.spoken.filter((u) => ["end", "start", "check", "reminder", "resume"].includes(u.kind)).length;
     const nNote = r.spoken.filter((u) => u.kind === "bgnote").length, nLaunch = r.spoken.filter((u) => u.kind === "launched").length;
-    const nIdle = r.spoken.filter((u) => u.kind === "launched" && !/Next:$/.test(u.text)).length;
+    const nIdle = r.spoken.filter((u) => u.kind === "launched" && /Nothing else/.test(u.text)).length;
     assert(nNote > 0 && nLaunch > 0, "background sentences missing in the Sunday guide");
     console.log(`Sunday guide test_ayoub ${season}: ${def.steps.length} steps from ${new Set(def.steps.map((s) => s.recipe)).size} dishes, ` +
       `${r.elapsed / MS} min (engine ${g.total}), ${r.pauses.length} pauses, ${nEnd} end texts, ${nCheck} checks, ` +
@@ -517,7 +524,7 @@ test("background part: tag, \"carries on\" after the reading, \"It's started\" o
   assert(v.current.note === spoken[1].text, "note shown");
   clk.set(T0 + MS); p.done();
   const k = spoken.slice(2).map((u) => `${u.kind}:${u.text}`);
-  assert(k[0] === "launched:C'est lancé, je vous préviens. Ensuite :" && /^step:(Meanwhile, r|R)ub the salmon/.test(k[1]), k.join(" | "));
+  assert(k[0] === "launched:C'est lancé, je vous préviens." && /^step:Meanwhile, rub the salmon/.test(k[1]), k.join(" | "));   // no "Ensuite :" before "Meanwhile,"
   const w = p.view();
   assert(w.current.id === "s2" && w.current.tag === null && w.current.note === null, "salmon step: no background tag");
   assert(w.launched && w.launched.id === "s1" && w.launched.text === "C'est lancé, je vous préviens." && !w.launched.idle, "launched shown");
