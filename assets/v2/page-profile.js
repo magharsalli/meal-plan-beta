@@ -22,7 +22,7 @@ function render(main, redraw) {
   const extraList = (sel) => {
     const list = others(sel);
     if (!sel.length) return `<p class="muted">${esc(T("v2.prof.extra_all"))}</p>`;
-    return CUISINES.filter((c) => !sel.includes(c)).map((c) => `<details class="xgroup"><summary>${esc(cuisineName(c))} (${list.filter((r) => r.cuisine === c && F.extra_recipes.includes(r.id)).length})</summary>
+    return CUISINES.filter((c) => !sel.includes(c)).map((c) => `<details class="xgroup"><summary>${esc(cuisineName(c))} (<span data-xcount="${c}">${list.filter((r) => r.cuisine === c && F.extra_recipes.includes(r.id)).length}</span>)</summary>
       <div class="xlist">${list.filter((r) => r.cuisine === c).map((r) => `<label><input type="checkbox" name="extra" value="${r.id}" ${F.extra_recipes.includes(r.id) ? "checked" : ""}> ${esc(recipeName(r.id))} <span class="muted small">· ${esc(slotName(r.slot))}${r.season !== "all" ? " · " + esc(T("season." + r.season)) : ""}</span></label>`).join("")}</div></details>`).join("");
   };
   const tg = effectiveTargets(app.st.profile);
@@ -62,6 +62,14 @@ function render(main, redraw) {
     F.extra_recipes = keep;
     $("#extras").innerHTML = extraList(new FormData(f).getAll("cuisines"));
   }));
+  // live count of ticked dishes per cuisine group
+  $("#extras").addEventListener("change", (e) => {
+    const g = e.target.closest && e.target.closest("details.xgroup");
+    if (!g || e.target.name !== "extra") return;
+    const n = g.querySelectorAll('input[name="extra"]:checked').length;
+    const span = g.querySelector("[data-xcount]");
+    if (span) span.textContent = String(n);
+  });
   $$("[data-unfav]", f).forEach((b) => b.addEventListener("click", () => { app.st.profile = toggleFavourite(app.st.profile, b.dataset.unfav); save(); redraw(); }));
   f.addEventListener("submit", (e) => {
     e.preventDefault();
