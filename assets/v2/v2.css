@@ -1,0 +1,53 @@
+/* v2 additions on top of assets/style.css (colours only through its CSS variables, so both season
+   palettes and dark mode keep working). */
+.acct{margin-inline-start:auto}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chipsel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);padding:5px 11px;border-radius:999px;cursor:pointer}
+.chipsel:has(input:checked){border-color:var(--btn);background:var(--chip)}
+.chipsel input{accent-color:var(--btn)}
+.pform fieldset.card{margin:12px 0}
+.pform legend{font-weight:700;padding:0 4px}
+.pform .switch{margin:8px 8px 0 0}
+.pform .switch + p{margin:2px 0 6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.nums{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.nums label{display:flex;flex-direction:column;font-size:.9rem}
+.nums input,.row input,.row select,.filters select,.filters input{font:inherit;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);max-width:12em}
+.xgroup{margin:4px 0}
+.xgroup summary{cursor:pointer;font-weight:600}
+.xlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 12px;padding:6px 0 6px 12px}
+.favs{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.favs li{background:var(--chip);border-radius:999px;padding:2px 4px 2px 10px}
+.actions{position:sticky;bottom:0;background:var(--bg);padding:10px 0}
+.tg.big{font-size:1.05rem;padding:8px 18px}
+.tg.mini{padding:1px 8px;font-size:.85rem}
+a.tg{text-decoration:none;display:inline-block}
+.bad{color:#d9534f}
+
+/* plan */
+.v2plan td.cell{min-width:170px;position:relative}
+.dish{user-select:none;-webkit-user-select:none;border-radius:8px;padding:2px;outline-offset:2px}
+.dish:focus-visible{outline:2px solid var(--accent2)}
+.handle{cursor:grab;touch-action:none;display:inline-block;padding:2px 6px;margin-inline-end:2px;border-radius:6px;color:var(--muted);background:var(--chip);font-size:.9rem;line-height:1.2}
+.ver{margin-top:2px}
+.cellctl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px}
+.cellctl .wsel{margin-top:0;max-width:150px;flex:1 1 110px}
+td.drag-src{opacity:.55}
+td.drop-swap{box-shadow:inset 0 0 0 2px var(--ok)}
+td.drop-place{box-shadow:inset 0 0 0 2px var(--accent2)}
+td.drop-over{background:var(--chip)}
+.ghost{position:fixed;z-index:50;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--btn);border-radius:8px;padding:4px 10px;box-shadow:0 6px 18px rgba(0,0,0,.25);font-size:.9rem}
+.mvbox{margin:10px 0}
+.mvbox select{font:inherit;max-width:100%;margin:6px 6px 6px 0}
+
+/* recipes */
+.filters{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin:10px 0}
+.filters label{display:flex;flex-direction:column;font-size:.85rem}
+.filters .switch{flex-direction:row}
+.rcard.incompat{opacity:.6}
+.vpick h2{margin-top:.1em}
+.sched li{display:flex;gap:10px;align-items:flex-start}
+.sched .clock{min-width:38px}
+.noprice td{background:transparent}
+tr.noprice b{font-weight:600}
+@media print{.cellctl,.handle,.vpick,.filters{display:none!important}}

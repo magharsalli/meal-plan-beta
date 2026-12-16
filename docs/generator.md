@@ -14,6 +14,8 @@ batch and meal-time minutes, and the full step-by-step schedule.
 | field | meaning | default |
 |---|---|---|
 | `cuisines` | cuisines to cook from (empty = all) | all |
+| `extra_recipes` | recipe ids of OTHER cuisines the user also wants: treated as if their cuisine were chosen, but only those dishes (generation, `checkWeek`, dish selector) | none |
+| `low_calorie` | lower calorie target and lighter versions (section 1b) | false |
 | `diet` | `omnivore`, `pescatarian`, `vegetarian` or `vegan` | omnivore |
 | `gluten_free` | every gluten ingredient is swapped for its gluten-free alternative (`gf_alt`) | false |
 | `pork`, `alcohol` | allow the pork / wine add-on versions | false |
@@ -32,6 +34,26 @@ batch and meal-time minutes, and the full step-by-step schedule.
 | `liked`, `disliked` | recipe ids to favour / never suggest | none |
 | `max_repeats` | most times one dish may appear in a meal slot per week | 2 per slot |
 | `pins` | weekday pins, e.g. "Tuesday dinner = my tofu dish" (section 3) | none |
+
+### 1b. Low calorie and extra dishes
+
+* **`low_calorie`** (a dietary preference, no health data): the daily target becomes
+  `kcal_target x 0.85` (the user's own target, or the 1,800 default), never below **1,500 kcal** and never
+  above the user's own target (1,800 -> 1,530; 1,780 -> 1,513; 1,600 -> 1,500; 1,400 stays 1,400).
+  `normalizePrefs` keeps the user's own target in `kcal_base`, so normalizing twice changes nothing.
+  `pickVersion` then takes the **lightest** version of the diet tier (with `high_protein`: the most
+  protein per kcal), and the score weighs the distance to the target 6x more (`W.kcal_low_calorie` = 3
+  points per %). When no week fits the lowered target (few dishes, a high protein floor, an egg cap), the
+  generator retries at 0.90, 0.95 and finally the user's own target, and reports the target it used
+  (`generateWeekDetailed().kcal_target`, `.low_calorie_factor`; pass `low_calorie_factor` to `checkWeek`).
+  Example: all cuisines, no restriction: 1,530 kcal target, weekly average about 1,630 (it was about
+  1,800). Ayoub's Tunisian vegetarian profile (130 g protein, 14 eggs) only fits at 0.95 (1,691 kcal), and
+  the week found there is still his usual one (the Tunisian dishes can't go lower with that protein floor).
+* **`extra_recipes`**: e.g. `{"cuisines": ["tunisian"], "extra_recipes": ["it_minestrone", "cn_mapo_tofu"]}`
+  lets the generator plan minestrone and mapo tofu (and the selector offer them) but no other Italian or
+  Chinese dish. They do not count in the cuisine balance.
+* **Favourites of any cuisine** (`favourite_dishes`) are offered first in the dish selector even when
+  their cuisine is not chosen; as before, favourites never change generation.
 
 ## 2. Which version of a dish a user gets
 
@@ -225,6 +247,17 @@ The generated week is the starting point; the user can then change **any meal**.
   enough to rebuild what the user sees.
 * `weekNutrition(snapshot, prefs, week)` gives daily and average kcal/protein/carbs/fat/fibre of any
   week (generated or edited).
+* **Moves (drag-and-drop on the site).** `cellAccepts(snapshot, prefs, season, recipe, slot)` is the
+  selector rule for one dish (same answer and version as `swapCandidates`, cheap enough to highlight drop
+  targets). `moveMode(snapshot, prefs, season, week, from, to)` with `from`/`to` = `{day, slot}`:
+  `"swap"` when each cell accepts the other's dish (lunch <-> lunch, dinner <-> dinner, breakfast <->
+  breakfast, snack <-> snack, and lunch <-> dinner only for dishes listing that slot in `also_slots`);
+  `"place"` when only the target accepts (a breakfast dropped on a snack: the snack can't go to breakfast,
+  so the source keeps its dish and the breakfast is copied); `null` otherwise (a snack onto a breakfast, a
+  spicy lunch-only dish onto a mild dinner). `moveEdit(snapshot, prefs, season, edits, weekKey, plan, from,
+  to)` returns `{edits, mode}`: a swap is **two edits** (one per cell), versions re-picked for the target
+  slot (mild at dinner), and `setCell` drops an edit whose dish equals the generated one, so moving back
+  leaves no edit.
 
 ## 6. The test user (test_ayoub)
 

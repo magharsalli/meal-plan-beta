@@ -81,24 +81,52 @@ export function createVoice(opts = {}) {
     queue.push(u);
     pump();
   }
+  // Audio unlock: Firefox (and Safari) keep an AudioContext created outside a user gesture suspended,
+  // and resume() called from a timer is refused, so the end-of-wait chime was silent there. The context
+  // is created and resumed on the first tap / key press (and every later one, in case the browser
+  // suspended it again in a background tab); the chime then plays once the context is running.
+  function audioCtx() {
+    const AC = w.AudioContext || w.webkitAudioContext;
+    if (!AC) return null;
+    audio = audio || new AC();
+    return audio;
+  }
+  function unlock() {
+    try {
+      const a = audioCtx();
+      if (!a) return;
+      if (a.state !== "running") a.resume();
+      // a silent one-sample buffer marks the context as user-started in older Safari/Firefox builds
+      const b = a.createBuffer(1, 1, 22050), src = a.createBufferSource();
+      src.buffer = b; src.connect(a.destination); src.start(0);
+    } catch (e) { /* ignore */ }
+  }
+  if (w && typeof w.addEventListener === "function") {
+    for (const ev of ["pointerdown", "keydown", "touchend"]) w.addEventListener(ev, unlock, { capture: true, passive: true });
+  }
+  function playChime(a, vol) {
+    const t0 = a.currentTime + 0.02;
+    [[880, 0], [1320, 0.22]].forEach(([f, d]) => {
+      const o = a.createOscillator(), g = a.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + d);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.5), t0 + d + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.5);
+      o.connect(g).connect(a.destination);
+      o.start(t0 + d); o.stop(t0 + d + 0.55);
+    });
+  }
   function chime() {
     const vol = getSettings().chimeVolume;
     if (!(vol > 0)) return;
     try {
-      const AC = w.AudioContext || w.webkitAudioContext;
-      if (!AC) return;
-      audio = audio || new AC();
-      if (audio.state === "suspended") audio.resume();
-      const t0 = audio.currentTime;
-      [[880, 0], [1320, 0.22]].forEach(([f, d]) => {
-        const o = audio.createOscillator(), g = audio.createGain();
-        o.type = "sine"; o.frequency.value = f;
-        g.gain.setValueAtTime(0.0001, t0 + d);
-        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * 0.5), t0 + d + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + 0.5);
-        o.connect(g).connect(audio.destination);
-        o.start(t0 + d); o.stop(t0 + d + 0.55);
-      });
+      const a = audioCtx();
+      if (!a) return;
+      if (a.state === "running") playChime(a, vol);
+      else {
+        const p = a.resume();
+        if (p && typeof p.then === "function") p.then(() => playChime(a, vol)).catch(() => {});
+      }
       holdUntil = Date.now() + 700;
     } catch (e) { /* no audio: the spoken end text still follows */ }
   }
@@ -126,7 +154,7 @@ export function createVoice(opts = {}) {
   }
   function stopListening() { wantListen = false; if (rec) try { rec.stop(); } catch (e) {} }
   function cancel() { queue.length = 0; speaking = null; if (sup.tts) w.speechSynthesis.cancel(); }
-  return { speak, chime, listen, stopListening, cancel, support: sup,
+  return { speak, chime, unlock, listen, stopListening, cancel, support: sup,
     voices: () => (sup.tts ? w.speechSynthesis.getVoices() : []) };
 }
 

@@ -3,22 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cooking mode (demo)</title>
+<title>Cooking mode</title>
 <meta name="robots" content="noindex">
-<script data-season-boot>try{var s=new URLSearchParams(location.search).get("season")||JSON.parse(localStorage.getItem("mp.season")||"null");if(!s){var m=new Date().getMonth()+1;s=(m>=5&&m<=9)?"summer":"winter"}document.documentElement.dataset.season=s}catch(e){}</script>
-<link rel="stylesheet" href="assets/style.css?v=19">
+<link rel="stylesheet" href="assets/style.css?v=20">
 <link rel="stylesheet" href="assets/cook.css?v=1">
 </head>
 <body data-page="cook">
 <main class="ck" id="app"><p>…</p></main>
 <script type="module">
-// Voice cooking mode demo. Unpublished page: not linked from the site. Needs an http server
-// (fetch of data/recipes.json), e.g. `python -m http.server` in the repo, then /cook.html.
+// Voice cooking mode, linked from the site nav, recipe pages (#recipe=<id>|<variants>|<phase>[|gf])
+// and the Sunday guide (#week = the user's edited week). Needs an http server (fetch of
+// data/recipes.json), e.g. `python -m http.server` in the repo, then /cook.html.
+// localStorage keys: PREFIX + "cook.<id>" (sessions), PREFIX + "settings" (assets/v2/store.js).
 import * as E from "./assets/engine/engine.js";
 import * as G from "./assets/engine/generator.js";
 import * as C from "./assets/engine/cooking.js";
 import { createVoice, createWakeLock, speechSupport } from "./assets/engine/voice.js";
 import { loadSettings, renderSettings, effectiveLang } from "./assets/engine/settings.js";
+import { PREFIX, store } from "./assets/v2/store.js";
+import { loadState, weekKeyFor } from "./assets/v2/profile.js";
+import { generatedWeek } from "./assets/v2/plan.js";
+const season0 = new URLSearchParams(location.search).get("season") || store.get("season", null) || ((m) => (m >= 5 && m <= 9 ? "summer" : "winter"))(new Date().getMonth() + 1);
+document.documentElement.dataset.season = season0;
 
 const app = document.getElementById("app");
 const UI = {
@@ -27,19 +33,19 @@ const UI = {
     saved: "Sessions in progress", settings: "Settings", back: "Back", done: "Done", waiting: "Nothing to do right now: waiting.",
     left: "left", over: "over", starts: "starts in", tonight: "Tonight", morning: "next morning", finished: "All done!",
     more2: "+2 min", more5: "+5 min", ok: "It's ready", check: "Check:", progress: "steps", planned: "planned", quit: "Stop",
-    mic: "Say “next”", noSteps: "No steps in this part.", demoPrefs: "(demo preferences: test_ayoub)" },
+    mic: "Say “next”", noSteps: "No steps in this part.", demoPrefs: "Your edited week (profile and edits from the meal plan).", site: "Meal plan" },
   fr: { title: "Mode cuisine", recipe: "Recette", version: "Version", phase: "Partie", batch: "Jour de batch", serve: "Au moment du repas",
     def: "Par défaut", start: "Commencer", week: "Guide du dimanche de la semaine", weekBtn: "Lancer le guide du dimanche", resume: "Reprendre",
     discard: "Abandonner", saved: "Sessions en cours", settings: "Réglages", back: "Retour", done: "Fait", waiting: "Rien à faire pour l'instant : on attend.",
     left: "restant", over: "de plus", starts: "dans", tonight: "Ce soir", morning: "demain matin", finished: "Terminé !",
     more2: "+2 min", more5: "+5 min", ok: "C'est prêt", check: "Vérifier :", progress: "étapes", planned: "prévu", quit: "Arrêter",
-    mic: "Dites « suivant »", noSteps: "Aucune étape dans cette partie.", demoPrefs: "(préférences de démo : test_ayoub)" },
+    mic: "Dites « suivant »", noSteps: "Aucune étape dans cette partie.", demoPrefs: "Votre semaine modifiée (profil et modifications du menu).", site: "Menu" },
   ar: { title: "وضع الطبخ", recipe: "الوصفة", version: "النسخة", phase: "الجزء", batch: "يوم الطبخ المسبق", serve: "وقت الوجبة",
     def: "الأصلية", start: "ابدأ", week: "دليل يوم الأحد لهذا الأسبوع", weekBtn: "ابدأ دليل الأحد", resume: "متابعة", discard: "حذف",
     saved: "جلسات جارية", settings: "الإعدادات", back: "رجوع", done: "تم", waiting: "لا شيء الآن: ننتظر.",
     left: "متبقية", over: "إضافية", starts: "تبدأ بعد", tonight: "الليلة", morning: "صباح الغد", finished: "انتهينا!",
     more2: "+2 د", more5: "+5 د", ok: "جاهز", check: "تحقق:", progress: "خطوات", planned: "المتوقع", quit: "إيقاف",
-    mic: "قل «التالي»", noSteps: "لا خطوات في هذا الجزء.", demoPrefs: "(تفضيلات تجريبية: test_ayoub)" },
+    mic: "قل «التالي»", noSteps: "لا خطوات في هذا الجزء.", demoPrefs: "أسبوعك المعدَّل (الملف الشخصي والتعديلات من قائمة الوجبات).", site: "قائمة الوجبات" },
 };
 let settings = loadSettings();
 let lang = effectiveLang(settings);
@@ -69,6 +75,15 @@ function route() {
   const h = location.hash.slice(1);
   if (h === "settings") return showSettings();
   if (h.startsWith("cook=")) return resume(decodeURIComponent(h.slice(5)));
+  if (h === "week") { history.replaceState(null, "", "#"); return startWeek(); }
+  if (h.startsWith("recipe=")) {
+    const [id, vs, phase, gf] = decodeURIComponent(h.slice(7)).split("|");
+    history.replaceState(null, "", "#");
+    if (db.recipes[id]) {
+      const vars = (vs || "").split("+").filter((x) => x && x !== "-");
+      try { return begin(C.recipeSession(id, vars, phase === "serve" ? "serve" : "batch", { db, glutenFree: gf === "gf" })); } catch (e) { /* fall through to the picker */ }
+    }
+  }
   showPicker();
 }
 
@@ -77,7 +92,7 @@ function savedSessions() {
   const out = [];
   for (let i = 0; i < localStorage.length; i++) {
     const k = localStorage.key(i);
-    if (!k || !k.startsWith("mp.cook.")) continue;
+    if (!k || !k.startsWith(PREFIX + "cook.")) continue;
     try { const s = JSON.parse(localStorage.getItem(k)); if (s && s.def && !s.state.finishedAt) out.push({ k, title: s.def.title, id: s.def.id }); } catch (e) {}
   }
   return out;
@@ -86,7 +101,7 @@ function showPicker() {
   const recipes = db.list.slice().sort((a, b) => a.cuisine.localeCompare(b.cuisine) || a.name.localeCompare(b.name));
   const cuisines = [...new Set(recipes.map((r) => r.cuisine))];
   const saved = savedSessions();
-  app.innerHTML = `<div class="bar"><h1>${esc(T.title)}</h1><a class="btn ghost" href="#settings">⚙ ${esc(T.settings)}</a></div>
+  app.innerHTML = `<div class="bar"><a class="btn ghost" href="plan.html">← ${esc(T.site)}</a><h1>${esc(T.title)}</h1><a class="btn ghost" href="#settings">⚙ ${esc(T.settings)}</a></div>
     ${saved.length ? `<div class="card"><h2>${esc(T.saved)}</h2>${saved.map((s) => `<p class="bar"><span>${esc(s.title)}</span>
       <span><a class="btn" href="#cook=${encodeURIComponent(s.id)}">${esc(T.resume)}</a>
       <button class="btn ghost" data-discard="${esc(s.k)}">${esc(T.discard)}</button></span></p>`).join("")}</div>` : ""}
@@ -116,15 +131,19 @@ function showPicker() {
   });
   app.querySelectorAll("[data-discard]").forEach((b) => b.addEventListener("click", () => { localStorage.removeItem(b.dataset.discard); showPicker(); }));
   app.querySelector("#wk").addEventListener("click", startWeek);
-  app.querySelector("#wkinfo").textContent = localStorage.getItem("mp.prefs") ? "" : T.demoPrefs;
+  app.querySelector("#wkinfo").textContent = T.demoPrefs;
 }
 
 async function startWeek() {
-  let prefs = null;
-  try { prefs = JSON.parse(localStorage.getItem("mp.prefs") || "null"); } catch (e) {}
-  if (!prefs) prefs = (await (await fetch("tools/recipes/test_users/test_ayoub.json")).json()).preferences;
+  // the same week as the site's plan and Sunday guide: profile + seed + edits of the season
+  const defaults = await (await fetch("data/default_profile.json")).json().catch(() => ({}));
+  const st = loadState(store, defaults);
   const season = document.documentElement.dataset.season === "summer" ? "summer" : "winter";
-  const plan = G.generateWeek(db, prefs, season, 1);
+  const builtAt = ((raw.meta || []).find((m) => m.key === "built_at") || {}).value || "";
+  const gen = generatedWeek(db, st.profile, season, (st.seeds || {})[season] || 1, { store, builtAt });
+  if (!gen.days) { app.innerHTML = `<p>${esc(gen.error || "no week")}</p>`; return; }
+  const prefs = gen.low_calorie_factor != null ? { ...st.profile, low_calorie_factor: gen.low_calorie_factor } : st.profile;
+  const plan = G.applyEdits(gen.days, st.edits, weekKeyFor(season));
   begin(C.weekSession(plan, prefs, { db, weekKey: season, title: `${T.week} (${season})` }));
 }
 
@@ -140,7 +159,7 @@ function begin(def) {
   play();
 }
 function resume(id) {
-  const s = localStorage.getItem("mp.cook." + id);
+  const s = localStorage.getItem(PREFIX + "cook." + id);
   if (!s) { location.hash = ""; return; }
   player = C.restorePlayer(JSON.parse(s), deps());
   play();

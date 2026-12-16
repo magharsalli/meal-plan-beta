@@ -24,11 +24,14 @@
 //   slow_carbs (preference): breakfasts above breakfast_carbs_max_g net carbs are not candidates;
 //      pasta/brick/filo-based dishes cost W.slow_refined per meal, legume-based ones earn W.slow_legume.
 //
-// User edits (the dish selector, lunch and dinner only), applied on top of the generated week:
-//   swapCandidates(snapshot, prefs, plan, day, slot[, season]) -> favourites first, then the other
-//     compatible dishes, each with the version pickVersion picks for that slot (mild at dinner...).
-//   setEdit / applyEdits / resetEdit / resetWeek: edits = {weekKey: {"<day>.<slot>": {recipe, variants}}}.
+// User edits (the dish selector, all four slots), applied on top of the generated week:
+//   swapCandidates(snapshot, prefs, plan, day, slot[, season]) -> favourites first (any cuisine), then the other
+//     compatible dishes (user's cuisines + extra_recipes), each with the version pickVersion picks for that slot.
+//   setEdit / setCell / applyEdits / resetEdit / resetWeek: edits = {weekKey: {"<day>.<slot>": {recipe, variants}}}.
+//   cellAccepts / moveMode / moveEdit: drag-and-drop moves (swap, or "place" for a breakfast dropped on a snack).
 //   prefs.favourite_dishes only orders the selector: generation never reads it.
+// low_calorie: kcal_target x 0.85 (floor 1500), the lightest version of each dish, retried at 0.90 / 0.95 / 1.0
+//   when no week fits. extra_recipes: dishes of other cuisines treated as if their cuisine were chosen.
 import {
   loadSnapshot, pickVersion, eggsOf, weekBatchGuide, keepsOk, dayOffset, resolve, macros, DAYS, SLOTS,
 } from "./engine.js";
@@ -40,6 +43,10 @@ export const DEFAULTS = {
 // Per-serving protein minimum every recipe version meets (tools/recipes_build.py TARGET): the default
 // daily protein floor is their sum over the user's meals, so it is always reachable.
 export const SLOT_PROTEIN_MIN = { breakfast: 22, lunch: 33, dinner: 33, snack: 8 };
+// low_calorie preference: kcal_target x factor (floor 1500 kcal). When no week fits that target the
+// generator retries with the steps of `relax` (0.90, 0.95, then the user's own target) and reports
+// the target it used (generateWeekDetailed().kcal_target).
+export const LOW_CALORIE = { factor: 0.85, floor: 1500, relax: [0.9, 0.95, 1] };
 
 /** Effective per-slot cap: prefs.max_repeats (default 2), raised to ceil(7 / candidates) when the
  *  slot has too few candidates to fill 7 days otherwise (e.g. 2 breakfasts -> 4 each). */
@@ -59,6 +66,7 @@ export const W = {
   consecutive: 12,          // same dish on two consecutive days in the same slot
   liked: 8,                 // bonus per meal of a liked dish
   kcal: 0.5,                // per % of distance between a day and kcal_target
+  kcal_low_calorie: 3,      // ... for a low_calorie user (stays close to the lowered target)
   cuisine: 6,               // cuisine balance (variance of meals per cuisine)
   jitter: 0.5,              // seeded tie breaker
   fridge_day: 2,            // per day a batch portion waits in the fridge (frozen portions count 1)
@@ -109,9 +117,18 @@ function hash01(str) {
 /** Preferences with defaults filled in (the generator never mutates the caller's object). */
 export function normalizePrefs(p = {}) {
   const meals = (p.meals && p.meals.length ? p.meals : ["breakfast", "lunch", "snack", "dinner"]).filter((s) => SLOTS.includes(s));
-  const kcal = p.kcal_target || 1800;
+  // low_calorie: the target is LOW_CALORIE.factor x the user's target (or the default), never below
+  // LOW_CALORIE.floor (and never above the user's own target). kcal_base keeps the user's own target so
+  // normalizing twice gives the same result.
+  const base = p.kcal_base || p.kcal_target || 1800;
+  const factor = p.low_calorie ? (p.low_calorie_factor ?? LOW_CALORIE.factor) : 1;
+  const kcal = p.low_calorie ? Math.min(base, Math.max(LOW_CALORIE.floor, Math.round(base * factor))) : base;
   return {
     cuisines: p.cuisines || [],
+    extra_recipes: p.extra_recipes || [],            // dishes of other cuisines the user also wants
+    low_calorie: !!p.low_calorie,
+    ...(p.low_calorie ? { low_calorie_factor: factor } : {}),
+    kcal_base: base,
     diet: p.diet || "omnivore",
     gluten_free: !!p.gluten_free,
     pork: !!p.pork,
@@ -135,6 +152,11 @@ export function normalizePrefs(p = {}) {
     breakfast_carbs_max_g: p.breakfast_carbs_max_g ?? SLOW_CARBS.breakfast_carbs_max_g,
     favourite_dishes: p.favourite_dishes || [],      // dish selector only, never read by generation
   };
+}
+
+/** Is a recipe of the user's cuisines? Empty cuisines = all; extra_recipes count as chosen (only those dishes). */
+export function cuisineOk(P, r) {
+  return !P.cuisines.length || P.cuisines.includes(r.cuisine) || (P.extra_recipes || []).includes(r.id);
 }
 
 /** Breakfast net-carb cap of a slow_carbs user (Infinity otherwise / for other slots). */
@@ -165,7 +187,7 @@ export function candidates(db, prefs, season) {
     for (const r of db.list) {
       if (r.slot !== slot && !r.also_slots.includes(slot)) continue;
       if (!(r.season === "all" || r.season === season)) continue;
-      if (P.cuisines.length && !P.cuisines.includes(r.cuisine)) continue;
+      if (!cuisineOk(P, r)) continue;
       if (disliked.has(r.id)) continue;
       const v = pickVersion(r, P, slot, season, { db });
       if (!v) continue;
@@ -256,7 +278,7 @@ export function scoreWeek(ctx, cells, parts = null) {
   cells.forEach((row) => {
     if (row.some((c) => !c)) return;
     const k = row.reduce((x, c) => x + c.macros.kcal, 0);
-    t.kcal += W.kcal * Math.abs(k - P.kcal_target) / P.kcal_target * 100;
+    t.kcal += (P.low_calorie ? W.kcal_low_calorie : W.kcal) * Math.abs(k - P.kcal_target) / P.kcal_target * 100;
   });
   if (parts) Object.assign(parts, t);
   return Object.values(t).reduce((a, b) => a + b, 0);
@@ -305,7 +327,7 @@ export function checkWeek(db, prefs, season, days) {
       if (!m) { errs.push(`${DAYS[d]} ${slot}: empty`); continue; }
       const r = db.recipes[m.recipe];
       if (!(r.season === "all" || r.season === season)) errs.push(`${DAYS[d]} ${slot}: ${r.id} out of season`);
-      if (P.cuisines.length && !P.cuisines.includes(r.cuisine)) errs.push(`${DAYS[d]} ${slot}: cuisine ${r.cuisine}`);
+      if (!cuisineOk(P, r)) errs.push(`${DAYS[d]} ${slot}: cuisine ${r.cuisine}`);
       if (r.slot !== slot && !r.also_slots.includes(slot)) errs.push(`${DAYS[d]} ${slot}: ${r.id} is not a ${slot}`);
       const v = pickVersion(r, P, slot, season, { db });
       if (!v || v.variants.join("+") !== (m.variants || []).join("+")) errs.push(`${DAYS[d]} ${slot}: ${r.id} version ${m.variants} is not the user's version`);
@@ -340,8 +362,20 @@ export function checkWeek(db, prefs, season, days) {
 // ------------------------------------------------------------------ search
 const NODE_BUDGET = 20000;
 
-/** Generate a week and return {days, score, sunday_minutes, nodes}. */
+/** Generate a week and return {days, score, sunday_minutes, nodes, kcal_target}. low_calorie users:
+ *  when no week fits the lowered target, retry with LOW_CALORIE.relax factors (kcal_target = the one used). */
 export function generateWeekDetailed(snapshot, prefs, season, seed = 1, opts = {}) {
+  const P0 = normalizePrefs(prefs);
+  if (!P0.low_calorie || prefs.low_calorie_factor != null) return generateOnce(snapshot, P0, season, seed, opts);
+  let err = null;
+  for (const f of [LOW_CALORIE.factor, ...LOW_CALORIE.relax]) {
+    try { return generateOnce(snapshot, normalizePrefs({ ...P0, low_calorie_factor: f }), season, seed, opts); }
+    catch (e) { err = e; }
+  }
+  throw err;
+}
+
+function generateOnce(snapshot, prefs, season, seed = 1, opts = {}) {
   const db = snapshot && snapshot.__indexed ? snapshot : loadSnapshot(snapshot);
   const P = normalizePrefs(prefs);
   const cand = candidates(db, P, season);
@@ -471,7 +505,8 @@ export function generateWeekDetailed(snapshot, prefs, season, seed = 1, opts = {
     if (!improved) break;
   }
   const days = toDays(cells, P);
-  return { days, score: best, sunday_minutes: sundayMinutes(ctx, cells), nodes };
+  return { days, score: best, sunday_minutes: sundayMinutes(ctx, cells), nodes, kcal_target: P.kcal_target,
+    low_calorie_factor: P.low_calorie_factor ?? null };
 }
 
 function validAt(ctx, cells, d, si) { return cellOk(ctx, cells, d, si, cells[d][si]); }
@@ -533,16 +568,10 @@ export function swapCandidates(snapshot, prefs, plan, day, slot, season = null) 
   const cur = days[d] && days[d][slot] ? days[d][slot].recipe : null;
   const inWeek = new Set();
   for (const x of days) for (const s of SWAP_SLOTS) if (x && x[s]) inWeek.add(x[s].recipe);
-  const disliked = new Set(P.disliked), fav = P.favourite_dishes;
-  const fits = (r) => r.slot === slot || r.also_slots.includes(slot);
-  // the slot the dish is versioned for: the target slot when written for it, else its own slot
-  // (a breakfast dish in a snack slot keeps its breakfast version)
-  const asSlot = (r) => (fits(r) ? slot : r.slot);
-  const ok = (r) => r && (fits(r) || (SWAP_FROM[slot] || []).includes(r.slot)) && (r.season === "all" || r.season === season)
-    && (!P.cuisines.length || P.cuisines.includes(r.cuisine)) && !disliked.has(r.id);
+  const fav = P.favourite_dishes;
   const out = [];
   const push = (r, favourite) => {
-    const v = pickVersion(r, P, asSlot(r), season, { db });
+    const v = cellVersion(db, P, season, r, slot);
     if (!v) return;
     // past its fridge life on that day: still offered (the user decides), flagged for a warning
     const keeps = keepsOk(r, dayOffset(d, P), P);
@@ -550,11 +579,77 @@ export function swapCandidates(snapshot, prefs, plan, day, slot, season = null) 
       fridge_warning: !keeps });
   };
   const seen = new Set();
-  for (const id of fav) { const r = db.recipes[id]; if (!seen.has(id) && ok(r)) { seen.add(id); push(r, true); } }
-  for (const r of db.list) if (!seen.has(r.id) && ok(r)) push(r, false);
+  for (const id of fav) { const r = db.recipes[id]; if (!seen.has(id) && cellDishOk(P, season, r, slot)) { seen.add(id); push(r, true); } }
+  for (const r of db.list) if (!seen.has(r.id) && cellDishOk(P, season, r, slot)) push(r, false);
   // dishes that keep come first within each group (favourites, then the rest)
   const rank = (c) => (c.favourite ? 0 : 2) + (c.fridge_warning ? 1 : 0);
   return out.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
+}
+
+/** Slot rule of the selector (no version check): written for the slot (or also_slots), or a dish of
+ *  a slot listed in SWAP_FROM[slot] (a breakfast in a snack slot); in season; not disliked; of the
+ *  user's cuisines, an extra_recipes dish or a favourite (favourites of any cuisine are offered). */
+export function cellDishOk(P, season, r, slot) {
+  if (!r || !SWAP_SLOTS.includes(slot)) return false;
+  const fits = r.slot === slot || r.also_slots.includes(slot);
+  return (fits || (SWAP_FROM[slot] || []).includes(r.slot)) && (r.season === "all" || r.season === season)
+    && (cuisineOk(P, r) || P.favourite_dishes.includes(r.id)) && !P.disliked.includes(r.id);
+}
+
+/** The version a dish takes in a slot (pickVersion for the target slot when written for it, else for its
+ *  own slot: a breakfast dish in a snack slot keeps its breakfast version), or null. */
+function cellVersion(db, P, season, r, slot) {
+  const fits = r.slot === slot || r.also_slots.includes(slot);
+  return pickVersion(r, P, fits ? slot : r.slot, season, { db });
+}
+
+/** {recipe, variants} when `recipe` may be put in a cell of `slot` (exactly the swapCandidates rule,
+ *  computed for one dish: cheap enough for drag-and-drop highlighting), else null. */
+export function cellAccepts(snapshot, prefs, season, recipe, slot) {
+  const db = dbOf(snapshot);
+  const P = normalizePrefs(prefs);
+  const r = db.recipes[recipe];
+  if (!cellDishOk(P, season, r, slot)) return null;
+  const v = cellVersion(db, P, season, r, slot);
+  return v ? { recipe: r.id, variants: v.variants } : null;
+}
+
+/** Can the dish of cell `from` be moved onto cell `to` of the (edited) week? Returns
+ *  "swap" (both dishes change place: the target accepts the source dish and the source accepts the
+ *  target dish, e.g. lunch <-> lunch), "place" (only the target accepts: a breakfast dropped on a snack
+ *  slot; the snack can't go to breakfast, so the source cell keeps its dish) or null (not allowed:
+ *  e.g. a snack onto a breakfast, a spicy lunch-only dish onto a mild dinner). from/to = {day, slot}. */
+export function moveMode(snapshot, prefs, season, week, from, to) {
+  const fd = dayIndex(from.day), td = dayIndex(to.day);
+  if (fd === td && from.slot === to.slot) return null;
+  const a = week[fd] && week[fd][from.slot], b = week[td] && week[td][to.slot];
+  if (!a || !b) return null;
+  if (!cellAccepts(snapshot, prefs, season, a.recipe, to.slot)) return null;
+  return cellAccepts(snapshot, prefs, season, b.recipe, from.slot) ? "swap" : "place";
+}
+
+/** Move (drag-and-drop) = edits on the two cells. `plan` is the GENERATED week (edits are kept minimal:
+ *  a cell that gets its generated dish back loses its edit). Returns {edits, mode} (mode as moveMode),
+ *  throws when the move is not allowed. Versions are re-picked for the target slot (mild at dinner). */
+export function moveEdit(snapshot, prefs, season, edits, weekKey, plan, from, to) {
+  const week = applyEdits(plan, edits, weekKey);
+  const mode = moveMode(snapshot, prefs, season, week, from, to);
+  if (!mode) throw new Error(`can't move ${editKey(from.day, from.slot)} to ${editKey(to.day, to.slot)}`);
+  const a = week[dayIndex(from.day)][from.slot], b = week[dayIndex(to.day)][to.slot];
+  let out = setCell(snapshot, prefs, season, edits, weekKey, plan, to, a.recipe);
+  if (mode === "swap") out = setCell(snapshot, prefs, season, out, weekKey, plan, from, b.recipe);
+  return { edits: out, mode };
+}
+
+/** One cell set to a dish (version from cellAccepts); the edit is dropped when it equals the generated cell. */
+export function setCell(snapshot, prefs, season, edits, weekKey, plan, cell, recipe) {
+  const v = cellAccepts(snapshot, prefs, season, recipe, cell.slot);
+  if (!v) throw new Error(`${recipe} is not available for ${editKey(cell.day, cell.slot)} in ${season}`);
+  const g = plan[dayIndex(cell.day)] && plan[dayIndex(cell.day)][cell.slot];
+  if (g && g.recipe === v.recipe && (g.variants || []).join("+") === v.variants.join("+")) return resetEdit(edits, weekKey, cell.day, cell.slot);
+  const out = JSON.parse(JSON.stringify(edits || {}));
+  out[weekKey] = { ...(out[weekKey] || {}), [editKey(cell.day, cell.slot)]: { recipe: v.recipe, variants: [...v.variants] } };
+  return out;
 }
 
 /** Returns a new edits object with one cell set to `recipe` (its version is chosen by pickVersion for

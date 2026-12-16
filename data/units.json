@@ -1,0 +1,352 @@
+{
+ "_doc": "pieces: [grams per piece, allowed fractions]; measures: [grams per cup, grams per tbsp] (from data/site.json).",
+ "pieces": {
+  "walnut": [
+   4,
+   [
+    2
+   ]
+  ],
+  "carrot": [
+   90,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "onion": [
+   110,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "garlic": [
+   3.5,
+   [
+    2
+   ]
+  ],
+  "lemon": [
+   30,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "clementine": [
+   70,
+   [
+    2
+   ]
+  ],
+  "orange": [
+   150,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "pear": [
+   170,
+   [
+    2
+   ]
+  ],
+  "fennel": [
+   250,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "radish": [
+   12,
+   [
+    1
+   ]
+  ],
+  "celery": [
+   40,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "tomato": [
+   120,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "pepper": [
+   150,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "courgette": [
+   250,
+   [
+    2,
+    3,
+    4,
+    6
+   ]
+  ],
+  "aubergine": [
+   350,
+   [
+    2,
+    3,
+    4,
+    6
+   ]
+  ],
+  "cucumber": [
+   300,
+   [
+    2,
+    3,
+    4,
+    6
+   ]
+  ],
+  "cherry_tomato": [
+   12,
+   [
+    1
+   ]
+  ],
+  "nectarine": [
+   140,
+   [
+    2
+   ]
+  ],
+  "apricot": [
+   40,
+   [
+    2
+   ]
+  ],
+  "watermelon": [
+   250,
+   [
+    2
+   ]
+  ],
+  "butternut": [
+   1200,
+   [
+    2,
+    3,
+    4,
+    6,
+    8
+   ]
+  ],
+  "shallot": [
+   30,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "apple": [
+   150,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "turnip": [
+   150,
+   [
+    2,
+    3,
+    4
+   ]
+  ],
+  "strawberry_frozen": [
+   12,
+   [
+    1
+   ]
+  ]
+ },
+ "measures": {
+  "oats": [
+   90,
+   5.5
+  ],
+  "bulgur": [
+   150,
+   9.5
+  ],
+  "quinoa": [
+   170,
+   10.5
+  ],
+  "couscous": [
+   175,
+   11
+  ],
+  "pasta": [
+   100,
+   null
+  ],
+  "lentil": [
+   190,
+   12
+  ],
+  "red_lentil": [
+   190,
+   12
+  ],
+  "tvp": [
+   95,
+   6
+  ],
+  "chickpea": [
+   165,
+   null
+  ],
+  "kidney_bean": [
+   175,
+   null
+  ],
+  "white_bean": [
+   175,
+   null
+  ],
+  "tomato_pulp": [
+   240,
+   15
+  ],
+  "tomato_paste": [
+   null,
+   16
+  ],
+  "harissa": [
+   null,
+   15
+  ],
+  "mustard": [
+   null,
+   15
+  ],
+  "vinegar": [
+   240,
+   15
+  ],
+  "soy_sauce": [
+   255,
+   16
+  ],
+  "oil": [
+   216,
+   13.5
+  ],
+  "peanut_butter": [
+   null,
+   16
+  ],
+  "capers": [
+   null,
+   9
+  ],
+  "pepitas": [
+   130,
+   8
+  ],
+  "flax": [
+   112,
+   7
+  ],
+  "rapeseed_oil": [
+   216,
+   13.5
+  ],
+  "salt": [
+   null,
+   18
+  ],
+  "walnut": [
+   100,
+   6.5
+  ],
+  "emmental": [
+   100,
+   6.5
+  ],
+  "grana": [
+   90,
+   5.5
+  ],
+  "lemon": [
+   null,
+   15
+  ],
+  "parsley": [
+   60,
+   3.8
+  ],
+  "mint_fresh": [
+   45,
+   2.8
+  ],
+  "cumin": [
+   null,
+   6.3
+  ],
+  "carvi": [
+   null,
+   6.3
+  ],
+  "coriander": [
+   null,
+   5.4
+  ],
+  "paprika": [
+   null,
+   6.9
+  ],
+  "ras": [
+   null,
+   6
+  ],
+  "mint_dried": [
+   null,
+   1.5
+  ],
+  "cinnamon": [
+   null,
+   7.8
+  ],
+  "oregano": [
+   null,
+   3
+  ],
+  "curry": [
+   null,
+   6.3
+  ],
+  "ginger": [
+   null,
+   5.4
+  ]
+ }
+}

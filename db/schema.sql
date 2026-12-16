@@ -100,3 +100,30 @@ begin
     execute format('create policy "public read" on %I for select to anon, authenticated using (true)', t);
   end loop;
 end $$;
+
+-- ---------------------------------------------------------------- user data (accounts, docs/accounts.md)
+-- One row per signed-in user: the site's preferences (dietary preferences and restrictions, favourites,
+-- extra dishes) plus the generator seeds, as jsonb. No health data.
+create table if not exists profile (
+  user_id    uuid primary key references auth.users on delete cascade,
+  prefs      jsonb not null default '{}',
+  updated_at timestamptz not null default now()
+);
+
+-- The user's changes to the generated week: week_key = season ("winter" / "summer"), cell = "<day>.<slot>".
+create table if not exists plan_edit (
+  user_id  uuid not null references auth.users on delete cascade,
+  week_key text not null,
+  cell     text not null,
+  recipe   text not null,
+  variants text[] not null default '{}',
+  primary key (user_id, week_key, cell)
+);
+
+-- own rows only: a signed-in user reads and writes only the rows with their user_id
+alter table profile enable row level security;
+alter table plan_edit enable row level security;
+drop policy if exists "own rows" on profile;
+create policy "own rows" on profile for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+drop policy if exists "own rows" on plan_edit;
+create policy "own rows" on plan_edit for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);

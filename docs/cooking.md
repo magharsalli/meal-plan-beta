@@ -7,8 +7,8 @@ load any of it.
 |---|---|
 | `assets/engine/cooking.js` | the step player: a pure state machine (no DOM, no timers), clock / speech / chime injected |
 | `assets/engine/voice.js` | Web Speech wrapper: reads aloud, chime (Web Audio), "next" / "two more minutes" (SpeechRecognition), screen Wake Lock |
-| `assets/engine/settings.js` | settings in `localStorage["mp.settings"]` + the settings form |
-| `cook.html` + `assets/cook.css` | demo page: recipe / version / part picker, this week's Sunday guide, big Done button, countdown cards, settings (`cook.html#settings`) |
+| `assets/engine/settings.js` | settings in `localStorage[PREFIX + "settings"]` (`mp.settings`; `PREFIX` is the one constant in `assets/v2/store.js`, rewritten to `mpb.` on the beta) + the settings form |
+| `cook.html` + `assets/cook.css` | cooking page, linked from the site nav, recipe pages (`#recipe=<id>\|<variants>\|<batch\|serve>[\|gf]`) and the Sunday guide (`#week` = the user's edited week: profile + seed + edits from the meal plan): recipe / version / part picker, big Done button, countdown cards, settings (`cook.html#settings`) |
 | `tests/cooking.test.mjs` | `node tests/cooking.test.mjs` (fake clock; `-v` prints the Sunday session line by line) |
 
 The demo needs an http server (`python -m http.server` in the repo, then `/cook.html`) because it

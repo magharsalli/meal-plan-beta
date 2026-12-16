@@ -1,7 +1,9 @@
-// Voice cooking settings, stored in localStorage "mp.settings" (same "mp." prefix as the site).
+// Voice cooking settings, stored in localStorage PREFIX + "settings" ("mp.settings"; PREFIX lives in
+// assets/v2/store.js, the one constant the beta deployment rewrites).
 // loadSettings/saveSettings work without a DOM; renderSettings(el) draws the settings form.
+import { PREFIX } from "../v2/store.js";
 
-export const SETTINGS_KEY = "mp.settings";
+export const SETTINGS_KEY = PREFIX + "settings";
 export const DEFAULTS = Object.freeze({
   voice: true,          // read steps aloud (speechSynthesis)
   voiceName: "",        // a speechSynthesis voice name; "" = best voice for the language
@@ -39,7 +41,7 @@ export function saveSettings(s, storage = store()) {
 export function siteLang(storage = store(), search = (globalThis.location && globalThis.location.search) || "") {
   const q = new URLSearchParams(search).get("lang");
   let v = q;
-  if (!v) { try { v = JSON.parse((storage && storage.getItem("mp.lang")) || "null"); } catch (e) { v = null; } }
+  if (!v) { try { v = JSON.parse((storage && storage.getItem(PREFIX + "lang")) || "null"); } catch (e) { v = null; } }
   if (!v && globalThis.navigator) v = (navigator.language || "fr").slice(0, 2);
   return LANGS.includes(v) ? v : "fr";
 }

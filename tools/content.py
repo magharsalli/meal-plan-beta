@@ -1363,7 +1363,12 @@ site = {
     "ingredient_switches": ISW,
 }
 json.dump(site, open(os.path.join(ROOT, "data", "site.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-json.dump(S, open(os.path.join(ROOT, "data", "i18n", "en.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+_en_path = os.path.join(ROOT, "data", "i18n", "en.json")
+if os.path.exists(_en_path):  # keep the v2 site's UI strings (added by hand, not generated here)
+    for _k, _v in json.load(open(_en_path, encoding="utf-8")).items():
+        if _k.startswith(("v2.", "cuisine.", "slot.")) and _k not in S:
+            S[_k] = _v
+json.dump(S, open(_en_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 for lang, extra in EXTRA.items():  # hand-written piece names merged into the translated files
     p = os.path.join(ROOT, "data", "i18n", lang + ".json")
     d = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}

@@ -19,6 +19,7 @@
 // and then comes first.
 // Docs: docs/cooking.md.
 import * as E from "./engine.js";
+import { PREFIX } from "../v2/store.js";   // localStorage prefix (sessions: PREFIX + "cook.<id>")
 
 export const MS = 60000;
 export const REMINDER = {
@@ -610,4 +611,4 @@ export function createPlayer(def, deps = {}) {
 export function restorePlayer(saved, deps = {}) {
   return createPlayer(saved.def, { ...deps, state: saved.state });
 }
-export const storageKey = (def) => "mp.cook." + def.id;
+export const storageKey = (def) => PREFIX + "cook." + def.id;
