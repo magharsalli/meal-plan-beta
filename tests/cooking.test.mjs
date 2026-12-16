@@ -9,6 +9,7 @@
 // (c) reload/resume, tab sleep, +2/+5 extension, auto-advance, i18n fallback
 // (d) one-step presentation of background parts (step text + its time, "Nothing to do for now: waiting
 //     for X"), timer buttons parsed from step texts (coverage over every recipe, chaining, reload)
+import { createVoice } from "../assets/engine/voice.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -688,6 +689,31 @@ test("timer buttons: chain, cue, reload, cleared on Done", () => {
 
 const V = await import(pathToFileURL(path.join(ROOT, "assets/engine/voice.js")).href);
 const ST = await import(pathToFileURL(path.join(ROOT, "assets/engine/settings.js")).href);
+test("voice queue: a preheat/start line is never cut; a step cut by an end of wait is read again", () => {
+  const said = [];
+  let cur = null;
+  const w = {
+    SpeechSynthesisUtterance: function (t) { this.text = t; },
+    speechSynthesis: {
+      getVoices: () => [], speak(ut) { cur = ut; said.push(ut.text); },
+      cancel() { said.push("<cut>"); cur = null; },
+    },
+  };
+  const finish = () => { const u = cur; cur = null; if (u && u.onend) u.onend(); };
+  const V = createVoice({ win: w, getSettings: () => ({ voice: true, rate: 1, chimeVolume: 0 }) });
+  V.speak({ kind: "start", text: "Preheat the oven", lang: "en" });
+  V.speak({ kind: "step", text: "Dice the onion", lang: "en" });
+  V.speak({ kind: "end", text: "The potato is tender", lang: "en" });
+  assert(!said.includes("<cut>"), "start line cut: " + said.join(" | "));
+  finish(); finish(); finish();
+  assert(said.join(" | ") === "Preheat the oven | The potato is tender | Dice the onion", said.join(" | "));
+  said.length = 0;
+  V.speak({ kind: "step", text: "Spread the filling", lang: "en" });
+  V.speak({ kind: "end", text: "The oven is ready", lang: "en" });
+  finish(); finish();
+  assert(said.join(" | ") === "Spread the filling | <cut> | The oven is ready | Spread the filling", said.join(" | "));
+});
+
 test("voice command parsing", () => {
   assert(V.parseCommand("Next", "en") === "next", "next");
   assert(V.parseCommand("ok suivant", "fr") === "next", "suivant");

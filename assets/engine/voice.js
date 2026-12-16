@@ -79,12 +79,22 @@ export function createVoice(opts = {}) {
     // an end of wait / timer-button end interrupts what is being read (not another end); a new step
     // interrupts too, except the "It's started... Next:" line that introduces it
     const urgent = (k) => k === "end" || k === "timer";
-    if ((urgent(u.kind) || u.kind === "step") && speaking && !urgent(speaking.kind)
-      && !(u.kind === "step" && speaking.kind === "launched")) {
+    // short announcements that must be heard whole (a preheat / auto-started step, the waiting line)
+    // are never cut: the new line queues right after them
+    const protectedKind = (k) => urgent(k) || k === "start" || k === "wait" || k === "launched";
+    if ((urgent(u.kind) || u.kind === "step") && speaking && !protectedKind(speaking.kind)) {
+      const cut = speaking;
       speaking = null;
       w.speechSynthesis.cancel();                 // interrupt the current reading
+      // a step cut by an end of wait is read again after it (it would be lost otherwise)
+      if (urgent(u.kind) && cut.kind === "step") { queue.unshift(u, cut); pump(); return; }
     }
-    queue.push(u);
+    if (urgent(u.kind)) {
+      // an end of wait goes before queued step lines, after other urgent / protected lines
+      let i = 0;
+      while (i < queue.length && protectedKind(queue[i].kind)) i++;
+      queue.splice(i, 0, u);
+    } else queue.push(u);
     pump();
   }
   // Audio unlock: Firefox (and Safari) keep an AudioContext created outside a user gesture suspended,
