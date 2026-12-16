@@ -127,3 +127,8 @@ drop policy if exists "own rows" on profile;
 create policy "own rows" on profile for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
 drop policy if exists "own rows" on plan_edit;
 create policy "own rows" on plan_edit for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- explicit grants (newer Supabase projects no longer expose new tables to the Data API by default)
+grant usage on schema public to anon, authenticated;
+grant select on cuisine, ingredient, recipe, recipe_ingredient, step, variant, recipe_macro, text_i18n, meta to anon, authenticated;
+grant select, insert, update, delete on profile, plan_edit to authenticated;
