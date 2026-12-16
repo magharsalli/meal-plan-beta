@@ -46,6 +46,9 @@ td.drop-over{background:var(--chip)}
 .filters .switch{flex-direction:row}
 .rcard.incompat{opacity:.6}
 .vpick h2{margin-top:.1em}
+.vpick>summary{cursor:pointer;list-style:revert}
+.vpick>summary h2{display:inline;margin:0;font-size:1.1em}
+.vpick:not([open]){padding-top:.6em;padding-bottom:.6em}
 .sched li{display:flex;gap:10px;align-items:flex-start}
 .sched .clock{min-width:38px}
 .noprice td{background:transparent}
