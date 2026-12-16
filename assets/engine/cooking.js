@@ -208,9 +208,38 @@ export function recipeSession(recipeId, variants = [], phase = "batch", opts = {
   const r = db.recipes[recipeId];
   if (!r) throw new Error(`unknown recipe ${recipeId}`);
   const res = E.resolve(recipeId, variants, { db, glutenFree: !!opts.glutenFree });
-  const { evening, main } = E.splitPhase(res.steps, phase);
+  const { evening, main } = E.splitPhase(phase === "scratch" ? scratchSteps(res.steps) : res.steps, phase);
   return finishDef({ id: `${recipeId}|${(variants || []).join("+") || "default"}|${phase}`, kind: "recipe",
     recipe: recipeId, variants: [...(variants || [])], phase, title: r.name, multi: false }, main, evening, db);
+}
+
+/** "From scratch" version of a recipe (the cook did NOT batch-cook on Sunday): the batch steps and then the
+ *  meal-time steps as one session, for this meal. The batch-only storage steps are dropped: every
+ *  "<id>_box" boxing step, and its cooling wait when that is a pure wait (dependents inherit the dropped
+ *  steps' dependencies).
+ *  Meal-time steps with no dependency start after the last batch steps (the food they use is cooked there).
+ *  Every step gets phase "scratch"; overnight steps stay overnight (evening before). */
+export function scratchSteps(steps) {
+  const ids = new Set(steps.map((s) => s.id));
+  const drop = new Map();   // dropped id -> the deps that replace it
+  // every boxing step goes; its cooling wait too when it is only a wait (no hands-on part: a cooling
+  // step with an action, e.g. "toss with the za'atar while hot and leave to cool", is kept)
+  for (const s of steps) if (s.phase === "batch" && /_box$/.test(s.id)) drop.set(s.id, [...(s.after || [])]);
+  for (const s of steps) if (s.phase === "batch" && ids.has(s.id + "_box") && !(s.active > 0)) drop.set(s.id, [...(s.after || [])]);
+  const resolveDeps = (deps) => {
+    const out = [];
+    for (const d of deps || []) { if (drop.has(d)) out.push(...resolveDeps(drop.get(d))); else out.push(d); }
+    return [...new Set(out)];
+  };
+  const batch = steps.filter((s) => s.phase === "batch" && !drop.has(s.id)).map((s) => ({ ...s, after: resolveDeps(s.after) }));
+  const mainBatch = batch.filter((s) => !s.overnight);
+  const used = new Set(mainBatch.flatMap((s) => s.after));
+  const sinks = mainBatch.filter((s) => !used.has(s.id)).map((s) => s.id);
+  const serve = steps.filter((s) => s.phase === "serve").map((s) => {
+    const after = resolveDeps(s.after);
+    return { ...s, after: after.length ? after : [...sinks] };
+  });
+  return [...batch, ...serve].map((s) => ({ ...s, phase: "scratch" }));
 }
 
 /** The merged Sunday guide of a week: engine.weekBatchGuide's merged, namespaced batch steps

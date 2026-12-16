@@ -410,6 +410,26 @@ export function tasteFlags(r, variants, opts = {}) {
   return fl;
 }
 
+/** Daily calorie maximum of a preference object (null = none). `kcal_max` wins when present (null =
+ *  no maximum); else the legacy `kcal_target` (older saved profiles) is read as the maximum; else
+ *  `low_calorie` alone means CALORIE_DEFAULTS.kcal_max (1800). */
+export const CALORIE_DEFAULTS = { kcal_max: 1800, protein_target_g: 100 };
+/** Lowest daily calorie maximum a user may set, from the meals eaten (per-meal allowances, not a dish
+ *  filter): breakfast 300 + lunch 500 + dinner 500 + snack 150 (all four = 1450, no snack = 1300). */
+export const KCAL_FLOOR_PER_MEAL = { breakfast: 300, lunch: 500, dinner: 500, snack: 150 };
+export const kcalFloor = (meals = SLOTS) => [...new Set(meals || [])].reduce((t, s) => t + (KCAL_FLOOR_PER_MEAL[s] || 0), 0);
+const numOrNull = (v) => (v == null || v === "" || !Number.isFinite(Number(v)) ? null : Number(v));
+export function calorieMax(p = {}) {
+  const k = p.kcal_max !== undefined ? numOrNull(p.kcal_max) : numOrNull(p.kcal_target);
+  return k == null && p.low_calorie ? CALORIE_DEFAULTS.kcal_max : k;
+}
+/** Daily protein target (g) of a preference object (null = none): `protein_target_g`, else the legacy
+ *  `protein_min_g`, else `high_protein` alone = CALORIE_DEFAULTS.protein_target_g (100 g). */
+export function proteinTarget(p = {}) {
+  const t = p.protein_target_g !== undefined ? numOrNull(p.protein_target_g) : numOrNull(p.protein_min_g);
+  return t == null && p.high_protein ? CALORIE_DEFAULTS.protein_target_g : t;
+}
+
 /** Choose the version of a recipe for this user, slot and season. Returns
  *  {variants, diet, ingredients, steps, macros, flags} or null when no version fits.
  *
@@ -421,8 +441,9 @@ export function tasteFlags(r, variants, opts = {}) {
  *     omnivore ("no restriction") also counts the default as own tier. Inside the tier:
  *     protein_style "high_protein" -> most protein (ties: default, then data order);
  *     otherwise ("classic") -> the default if present, else the first variant in data order.
- *     low_calorie overrides both: the lowest-kcal version of the tier (with high_protein: the
- *     highest protein per kcal).
+ *     A daily calorie maximum (calorieMax(prefs) != null: the 'Low calorie' preference) with the
+ *     classic style takes the lowest-kcal version of the tier instead (high_protein keeps the
+ *     richest-in-protein version: the protein style the user chose wins).
  *  2. Add-ons on top, in data order: spice variant at dinner when mild_dinners and the dish is
  *     spicy (no spice variant -> not allowed at dinner); a variant whose id is the season name
  *     ("summer") in that season; alcohol variant when alcohol allowed; pork variant when pork
@@ -448,15 +469,13 @@ export function pickVersion(recipe, prefs, slot, season = prefs.season, opts = {
   }
   if (!tier.length) return null;
   let pick;
-  if (prefs.low_calorie) {
-    // low_calorie: the lightest version of the tier; with high_protein the most protein per kcal
-    // (ties keep data order, default first)
-    const val = (x) => (prefs.protein_style === "high_protein" ? x.info.macros.p / Math.max(1, x.info.macros.kcal) : -x.info.macros.kcal);
-    pick = tier[0];
-    for (const x of tier) if (val(x) > val(pick) + 1e-12) pick = x;
-  } else if (prefs.protein_style === "high_protein") {
+  if (prefs.protein_style === "high_protein") {
     pick = tier[0];
     for (const x of tier) if (x.info.macros.p > pick.info.macros.p) pick = x;
+  } else if (calorieMax(prefs) != null) {
+    // a calorie maximum ('Low calorie'): the lightest version of the tier (ties keep data order, default first)
+    pick = tier[0];
+    for (const x of tier) if (x.info.macros.kcal < pick.info.macros.kcal - 1e-12) pick = x;
   } else {
     pick = tier.find((x) => x.vid === null) || tier[0];
   }

@@ -549,6 +549,71 @@ function rng(seed) {
 const CUISINES = snap.cuisine.map((c) => c.id);
 const MEALSETS = [["breakfast", "lunch", "snack", "dinner"], ["breakfast", "lunch", "dinner"], ["lunch", "dinner"],
   ["breakfast", "lunch", "snack", "dinner"], ["lunch", "snack", "dinner"]];
+// Exhaustive check that NO week keeps every day under the calorie maximum (the rules of checkWeek:
+// per-slot caps, eggs, storage, never one dish twice a day; no pins). Day combos under the maximum,
+// then a depth-first search over the 7 days. {decided, found, nodes}.
+function noWeekUnder(prefs, season, budget = 3e6) {
+  const P = G.normalizePrefs(prefs);
+  const cand = G.candidates(db, P, season);
+  const caps = Object.fromEntries(P.meals.map((s) => [s, G.slotCap(P, s, cand[s].length)]));
+  const combos = [];
+  const rec = (si, cur, k) => {
+    if (si === P.meals.length) { combos.push([...cur]); return; }
+    for (const c of cand[P.meals[si]]) {
+      if (cur.some((x) => x.id === c.id) || k + c.macros.kcal > P.kcal_max + 1e-9) continue;
+      cur.push(c); rec(si + 1, cur, k + c.macros.kcal); cur.pop();
+    }
+  };
+  rec(0, [], 0);
+  const uses = new Map();
+  let nodes = 0, found = null;
+  const dfs = (d, eggs, acc) => {
+    if (++nodes > budget) return false;
+    if (d === 7) { found = acc.map((cb) => cb.map((c) => c.id).join("+")).join(" / "); return true; }
+    for (const cb of combos) {
+      let e = eggs, ok = true;
+      for (let si = 0; si < cb.length && ok; si++) {
+        const c = cb[si];
+        ok = (uses.get(si + c.id) || 0) < caps[P.meals[si]] && E.keepsOk(c.r, E.dayOffset(d, P), P);
+        e += c.eggs;
+      }
+      if (!ok || e > P.eggs_per_week_max + 1e-9) continue;
+      cb.forEach((c, si) => uses.set(si + c.id, (uses.get(si + c.id) || 0) + 1));
+      acc.push(cb);
+      if (dfs(d + 1, e, acc)) return true;
+      acc.pop();
+      cb.forEach((c, si) => uses.set(si + c.id, uses.get(si + c.id) - 1));
+      if (nodes > budget) return false;
+    }
+    return false;
+  };
+  dfs(0, 0, []);
+  return { decided: !!found || nodes <= budget, found, nodes };
+}
+
+test("calorie floor: kcalFloor(meals) bounds the daily maximum (normalizePrefs raises lower values)", () => {
+  const F = G.kcalFloor;
+  assert(F(["breakfast", "lunch", "snack", "dinner"]) === 1450, "all four");
+  assert(F(["breakfast", "lunch", "dinner"]) === 1300, "no snack");
+  assert(F(["lunch", "dinner"]) === 1000, "lunch + dinner");
+  assert(F(["lunch", "snack", "dinner"]) === 1150, "no breakfast");
+  assert(G.CALORIE_DEFAULTS.kcal_max >= F(E.SLOTS), "1800 default above every floor");
+  assert(G.normalizePrefs({ kcal_max: 1200 }).kcal_max === 1450, "stored 1200 not raised to 1450");
+  assert(G.normalizePrefs({ kcal_target: 1100, meals: ["lunch", "dinner"] }).kcal_max === 1100, "legacy 1100 above the 1000 floor changed");
+  assert(G.normalizePrefs({ kcal_max: 900, meals: ["lunch", "dinner"] }).kcal_max === 1000, "lunch+dinner floor");
+  assert(G.normalizePrefs({ kcal_max: null }).kcal_max === null && G.normalizePrefs({}).kcal_max === null, "no maximum stays none");
+  assert(G.normalizePrefs({ low_calorie: true }).kcal_max === 1800, "low_calorie default");
+});
+test("random preference set #2 (1577 kcal, 3 meals) is above its floor and has no week under it (exhaustive)", () => {
+  const p = { cuisines: ["arabic"], diet: "vegetarian", gluten_free: true, pork: true, alcohol: true, mild_dinners: true,
+    meals: ["breakfast", "lunch", "dinner"], batch_day: "sunday", eggs_per_week_max: 7, protein_style: "classic", slow_carbs: false, kcal_target: 1577 };
+  assert(G.normalizePrefs(p).kcal_max === 1577 && G.kcalFloor(p.meals) === 1300, "floor");
+  const ex = noWeekUnder(p, "winter");
+  assert(ex.decided && !ex.found, `exhaustive: ${JSON.stringify(ex)}`);
+  const r = G.generateWeekDetailed(snap, p, "winter", 1);
+  assert(r.over_max && r.report.days_over > 0 && r.report.max_over > 0, "least-over week not reported");
+});
+
 for (let k = 0; k < 12; k++) {
   const R = rng(1000 + k);
   const pick = (a) => a[Math.floor(R() * a.length)];
@@ -571,12 +636,26 @@ for (let k = 0; k < 12; k++) {
   prefs.kcal_target = Math.round(kc * (0.97 + 0.06 * R()));
   const seed = 1 + Math.floor(R() * 1000);
   test(`random #${k + 1} ${season} ${JSON.stringify(prefs)}`, () => {
-    const a = G.generateWeek(snap, prefs, season, seed);
+    const det = G.generateWeekDetailed(snap, prefs, season, seed);
+    const a = det.days;
     const b = G.generateWeek(snap, prefs, season, seed);
     assert(JSON.stringify(a) === JSON.stringify(b), "not deterministic for a seed");
     assert(a.length === 7, "7 days");
     const errs = G.checkWeek(db, prefs, season, a);
-    assert(!errs.length, errs.join("; "));
+    // the calorie maximum: when no week keeps every day under it, the least-over week is returned and
+    // reported (never an error); the other rules must all hold
+    const over = errs.filter((e) => / kcal over the \d+ kcal maximum$/.test(e));
+    const other = errs.filter((e) => !over.includes(e));
+    assert(!other.length, other.join("; "));
+    const rep = det.report;
+    assert(det.over_max === over.length > 0 && rep.days_over === over.length, `overshoot not reported: ${over.length} days over, report ${rep.days_over}`);
+    if (over.length) {
+      assert(rep.max_over > 0 && rep.max_over <= G.OVER_STEPS[G.OVER_STEPS.length - 2], `max_over ${rep.max_over}`);
+      const ex = noWeekUnder(prefs, season);
+      assert(ex.decided, `could not decide in ${ex.nodes} nodes whether a week under ${rep.kcal_max} kcal exists`);
+      assert(!ex.found, `a week with every day under ${rep.kcal_max} kcal exists: ${ex.found}`);
+      console.log(`  random #${k + 1}: no week fits ${rep.kcal_max} kcal (exhaustive, ${ex.nodes} nodes); least-over week: ${rep.days_over} days over, max +${rep.max_over} kcal`);
+    }
     const g = E.weekBatchGuide(a, prefs);
     assert(!E.handsOnOverlaps(g.timeline).length && !E.handsOnOverlaps(g.evening).length, "hands-on overlap");
     assert(!ovenClashes(g.timeline).length, `oven at two temperatures: ${ovenClashes(g.timeline).join("; ")}`);

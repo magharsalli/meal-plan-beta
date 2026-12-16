@@ -19,7 +19,7 @@ export function genKey(prefs, season, seed, builtAt = "") {
   return hashStr(`${generationKey(prefs)}|${season}|${seed}|${builtAt}`);
 }
 
-/** Generate (or read from cache) {days, kcal_target, low_calorie_factor, error}. */
+/** Generate (or read from cache) {days, kcal_max, protein_target_g, over_max, error}. */
 export function generatedWeek(db, prefs, season, seed, { store = null, builtAt = "" } = {}) {
   const key = genKey(prefs, season, seed, builtAt);
   const cache = (store && store.get("gen", null)) || {};
@@ -27,11 +27,14 @@ export function generatedWeek(db, prefs, season, seed, { store = null, builtAt =
   let v;
   try {
     const r = G.generateWeekDetailed(db, prefs, season, seed);
-    v = { days: r.days, kcal_target: r.kcal_target, low_calorie_factor: r.low_calorie_factor, error: null };
+    v = genResult(r);
   } catch (e) { v = { days: null, error: e.message }; }
   putCache(store, key, v);
   return v;
 }
+/** The cached / posted part of generateWeekDetailed's result. */
+export const genResult = (r) => ({ days: r.days, kcal_max: r.kcal_max, protein_target_g: r.protein_target_g, over_max: !!r.over_max, error: null });
+
 export function putCache(store, key, v) {
   if (!store) return;
   const cache = store.get("gen", null) || {};

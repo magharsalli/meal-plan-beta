@@ -1,0 +1,47 @@
+"""Beta-only transforms, applied on the deploy worktree (branch `beta`), never on recipes-db.
+
+    python tools/beta_transform.py <version>
+
+- storage prefix 'mp.' -> 'mpb.' (same origin as the live site: the beta must not touch live data)
+- noindex meta + 'BETA ·' title in every root/legacy HTML page, robots.txt Disallow
+- then deploy-time cache busting (tools/cache_bust.mjs <version>)
+"""
+import glob
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+V = sys.argv[1] if len(sys.argv) > 1 else "beta"
+
+
+def rw(path, fn):
+    with open(path, encoding="utf-8") as f:
+        s = f.read()
+    t = fn(s)
+    if t != s:
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(t)
+        return 1
+    return 0
+
+
+js = glob.glob(os.path.join(ROOT, "assets", "**", "*.js"), recursive=True) + glob.glob(os.path.join(ROOT, "legacy", "*.js"))
+html = glob.glob(os.path.join(ROOT, "*.html")) + glob.glob(os.path.join(ROOT, "legacy", "*.html"))
+n = sum(rw(p, lambda s: re.sub(r'(["\'`])mp\.', r"\1mpb.", s)) for p in js + html)
+
+
+def page(s):
+    if 'name="robots"' not in s:
+        s = s.replace("<head>", '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+    return re.sub(r"<title>(?!BETA)", "<title>BETA · ", s, count=1)
+
+
+m = sum(rw(p, page) for p in html)
+with open(os.path.join(ROOT, "robots.txt"), "w") as f:
+    f.write("User-agent: *\nDisallow: /\n")
+store = open(os.path.join(ROOT, "assets", "v2", "store.js"), encoding="utf-8").read()
+assert 'PREFIX = "mpb."' in store, "storage prefix not rewritten"
+print(f"beta_transform: prefix in {n} files, {m} pages marked")
+subprocess.run(["node", os.path.join(ROOT, "tools", "cache_bust.mjs"), V], check=True)

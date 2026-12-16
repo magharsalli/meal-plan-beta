@@ -1,26 +1,43 @@
 // User profile: onboarding form <-> generator preferences, and the saved state (profile, favourites,
 // edits, seeds) in localStorage. Pure functions except loadState/save* (which take a store).
 // No health data: everything is phrased as dietary preferences and restrictions.
-import { normalizePrefs, DEFAULTS as GEN_DEFAULTS, SLOT_PROTEIN_MIN } from "../engine/generator.js";
+import { normalizePrefs, CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL } from "../engine/generator.js";
 
+export { kcalFloor, KCAL_FLOOR_PER_MEAL };
 export const CUISINES = ["tunisian", "italian", "chinese", "french", "american", "indian", "arabic"];
 /** Diet restriction radio: "none" = no restriction (meat dishes allowed) = generator "omnivore". */
 export const DIET_CHOICES = ["none", "vegetarian", "vegan", "pescatarian"];
 export const MEALS = ["breakfast", "lunch", "snack", "dinner"];
-export const KCAL_DEFAULT = 1800;           // generator default target (normalizePrefs)
-export const KCAL_RANGE = [1200, 3500];
-export const PROTEIN_RANGE = [0, 250];
+export const KCAL_DEFAULT = CALORIE_DEFAULTS.kcal_max;              // 'Low calorie' = at most 1800 kcal a day
+export const PROTEIN_DEFAULT = CALORIE_DEFAULTS.protein_target_g;    // 'High protein' = 100 g protein a day
+/** Upper bound of the daily calorie maximum; the lower bound is kcalFloor(meals) (kcalRange). */
+export const KCAL_MAX_LIMIT = 3500;
+export const kcalRange = (meals = MEALS) => [kcalFloor(meals), KCAL_MAX_LIMIT];
+/** The advanced 'Daily calorie maximum' field: {value, floor, below}. value = the typed number raised
+ *  to the floor of the ticked meals (and capped at KCAL_MAX_LIMIT), "" stays "" (= the 1800 default);
+ *  below = the typed number was under the floor (the page blocks saving while it is). */
+export function clampKcalInput(raw, meals = MEALS) {
+  const floor = kcalFloor(meals);
+  const x = num(raw);
+  if (x == null) return { value: "", floor, below: false };
+  return { value: Math.round(Math.min(KCAL_MAX_LIMIT, Math.max(floor, x))), floor, below: x < floor };
+}
+/** [[meal, kcal], ...] of the floor, in breakfast, lunch, dinner, snack order (meals eaten only). */
+export const kcalFloorParts = (meals = MEALS) =>
+  ["breakfast", "lunch", "dinner", "snack"].filter((m) => meals.includes(m)).map((m) => [m, KCAL_FLOOR_PER_MEAL[m]]);
+export const PROTEIN_RANGE = [20, 250];
 export const SEASONS = ["winter", "summer"];
 
 const bool = (v) => v === true || v === "on" || v === "true" || v === 1 || v === "1";
 const num = (v) => (v === "" || v == null || Number.isNaN(Number(v)) ? null : Number(v));
 const clamp = (x, [a, b]) => Math.min(b, Math.max(a, x));
 
-/** Default protein floor for a meal list (generator rule: sum of the per-slot minimum). */
-export const defaultProteinFloor = (meals = MEALS) => meals.reduce((t, s) => t + (SLOT_PROTEIN_MIN[s] || 0), 0);
-
 /** Onboarding form values -> stored preferences (generator fields). `db` (optional, indexed snapshot)
- *  drops unknown extra dishes and extras whose cuisine is already selected. Throws on two diets. */
+ *  drops unknown extra dishes and extras whose cuisine is already selected. Throws on two diets.
+ *  Calories / protein: the 'Low calorie' box sets kcal_max (the advanced 'Daily calorie maximum' when
+ *  filled, else 1800); the 'High protein' box sets protein_target_g (the advanced 'Daily protein
+ *  target' when filled, else 100). An unticked box = no maximum / no target (its advanced number is
+ *  ignored; the page ticks the box when a number is typed). */
 export function prefsFromForm(form = {}, db = null, keep = {}) {
   let diet = form.diet ?? "none";
   if (Array.isArray(diet)) {
@@ -33,15 +50,19 @@ export function prefsFromForm(form = {}, db = null, keep = {}) {
   let extras = [...new Set(form.extra_recipes || [])];
   if (db) extras = extras.filter((id) => db.recipes[id] && !(cuisines.length && cuisines.includes(db.recipes[id].cuisine)));
   const meals = MEALS.filter((m) => (form.meals && form.meals.length ? form.meals : MEALS).includes(m));
-  const kcal = num(form.kcal_target);
-  const prot = num(form.protein_min_g);
+  const kcal = num(form.kcal_max);
+  const prot = num(form.protein_target_g);
+  const lowCal = bool(form.low_calorie), highProt = bool(form.high_protein);
   const eggs = num(form.eggs_per_week_max);
   const p = {
     cuisines,
     extra_recipes: extras,
     diet: diet === "none" ? "omnivore" : diet,
     gluten_free: bool(form.gluten_free),
-    low_calorie: bool(form.low_calorie),
+    low_calorie: lowCal,
+    kcal_max: lowCal ? Math.round(clamp(kcal ?? KCAL_DEFAULT, kcalRange(meals))) : null,
+    high_protein: highProt,
+    protein_target_g: highProt ? Math.round(clamp(prot ?? PROTEIN_DEFAULT, PROTEIN_RANGE)) : null,
     pork: bool(form.pork),
     alcohol: bool(form.alcohol),
     mild_dinners: bool(form.mild_dinners),
@@ -49,37 +70,37 @@ export function prefsFromForm(form = {}, db = null, keep = {}) {
     protein_style: form.protein_style === "high_protein" ? "high_protein" : "classic",
     meals,
     batch_day: "sunday",
-    kcal_target: kcal == null ? KCAL_DEFAULT : Math.round(clamp(kcal, KCAL_RANGE)),
     favourite_dishes: [...(keep.favourite_dishes || form.favourite_dishes || [])],
   };
-  if (prot != null) p.protein_min_g = Math.round(clamp(prot, PROTEIN_RANGE));
   if (eggs != null && eggs >= 0) p.eggs_per_week_max = Math.round(eggs);
   // vegan users: dairy/egg-free anyway; pork/alcohol stay as chosen (they only add add-on versions)
   return p;
 }
 
-/** Stored preferences -> form values (for the onboarding page). */
+/** Stored preferences -> form values (for the onboarding page). Legacy profiles (kcal_target,
+ *  protein_min_g) come through normalizePrefs: kcal_target -> the maximum, protein_min_g -> the target.
+ *  The advanced fields stay empty when the number is the default (1800 kcal / 100 g). */
 export function formFromPrefs(prefs = {}) {
   const P = normalizePrefs(prefs);
   return {
     cuisines: [...P.cuisines],
     extra_recipes: [...P.extra_recipes],
     diet: P.diet === "omnivore" ? "none" : P.diet,
-    gluten_free: P.gluten_free, low_calorie: P.low_calorie, pork: P.pork, alcohol: P.alcohol,
+    gluten_free: P.gluten_free, low_calorie: P.kcal_max != null, high_protein: P.protein_target_g != null,
+    pork: P.pork, alcohol: P.alcohol,
     mild_dinners: P.mild_dinners, slow_carbs: P.slow_carbs, protein_style: P.protein_style,
     meals: [...P.meals],
-    kcal_target: P.kcal_base,
-    protein_min_g: prefs.protein_min_g ?? "",
+    kcal_max: P.kcal_max != null && P.kcal_max !== KCAL_DEFAULT ? P.kcal_max : "",
+    protein_target_g: P.protein_target_g != null && P.protein_target_g !== PROTEIN_DEFAULT ? P.protein_target_g : "",
     eggs_per_week_max: prefs.eggs_per_week_max ?? "",
     favourite_dishes: [...P.favourite_dishes],
   };
 }
 
-/** The generator's effective numbers for display (kcal after low_calorie, protein floor). */
+/** The generator's numbers for display: {kcal_max, protein_target_g, eggs} (null = not set). */
 export function effectiveTargets(prefs) {
   const P = normalizePrefs(prefs);
-  return { kcal: P.kcal_target, kcal_base: P.kcal_base, tolerance: P.kcal_tolerance ?? GEN_DEFAULTS.kcal_tolerance,
-    protein: P.protein_min_g, eggs: P.eggs_per_week_max >= 99 ? null : P.eggs_per_week_max };
+  return { kcal_max: P.kcal_max, protein_target_g: P.protein_target_g, eggs: P.eggs_per_week_max >= 99 ? null : P.eggs_per_week_max };
 }
 
 /** Add/remove a favourite (returns new prefs). */

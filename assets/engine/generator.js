@@ -9,20 +9,25 @@
 //      avoided ingredients, mild dinners).
 //   2. Hard rules (never broken): season, diet, gluten, mild dinners, storage (a batch dish eaten
 //      after its keeps_days must freeze, or be re-made on the mid-week top-up), eggs per week,
-//      daily kcal within +-kcal_tolerance of kcal_target, daily protein >= protein floor, a dish at
-//      most max_repeats[slot] times per slot (default 2), never the same dish twice in one day,
-//      weekday pins.
+//      daily kcal <= kcal_max (when set), a dish at most max_repeats[slot] times per slot (default 2),
+//      never the same dish twice in one day, weekday pins. When no week keeps every day under
+//      kcal_max, the search is re-run with the maximum as a heavy penalty (W.kcal_over per kcal over):
+//      the week that goes over the least is returned and reported (never an error for calories).
 //   3. Soft score (lower = better), for the whole week: merged Sunday batch minutes, Sunday work
 //      shared between dishes (same grain/legume/tofu cooked once), distinct fresh produce to buy,
 //      meal-time cooking minutes on weekdays, repeats, the same dish on consecutive days, liked
-//      dishes, daily kcal distance to target, cuisine balance, and a tiny seeded jitter that only
-//      breaks ties (deterministic per seed).
+//      dishes, the gap between each day and kcal_max (as close below it as possible), the protein
+//      shortfall of each day below protein_target_g (strong), cuisine balance, and a tiny seeded
+//      jitter that only breaks ties (deterministic per seed).
 //   4. Search: build the week cell by cell (day by day, slots in prefs.meals order), each cell
 //      taking the candidate that gives the lowest score so far (with backtracking when a day can no
-//      longer meet its kcal/protein window), then improve the whole week by hill climbing (replace
-//      one meal, swap two days of one slot) until no move lowers the score.
+//      longer stay under kcal_max), then improve the whole week by hill climbing (replace
+//      one meal, swap two days of one slot) until no move lowers the score. Run twice (days filled from
+//      Sunday, and from Saturday back: opts.lateFirst); the lower score wins.
 //   slow_carbs (preference): breakfasts above breakfast_carbs_max_g net carbs are not candidates;
 //      pasta/brick/filo-based dishes cost W.slow_refined per meal, legume-based ones earn W.slow_legume.
+//      Under a hard calorie maximum the construction can be forced into a refined dish whatever its
+//      cost, so a week with one is re-searched without them (generateWeekDetailed keeps the better).
 //
 // User edits (the dish selector, all four slots), applied on top of the generated week:
 //   swapCandidates(snapshot, prefs, plan, day, slot[, season]) -> favourites first (any cuisine), then the other
@@ -30,23 +35,24 @@
 //   setEdit / setCell / applyEdits / resetEdit / resetWeek: edits = {weekKey: {"<day>.<slot>": {recipe, variants}}}.
 //   cellAccepts / moveMode / moveEdit: drag-and-drop moves (swap, or "place" for a breakfast dropped on a snack).
 //   prefs.favourite_dishes only orders the selector: generation never reads it.
-// low_calorie: kcal_target x 0.85 (floor 1500), the lightest version of each dish, retried at 0.90 / 0.95 / 1.0
-//   when no week fits. extra_recipes: dishes of other cuisines treated as if their cuisine were chosen.
+// Calories and protein: kcal_max = daily MAXIMUM (hard; 'Low calorie' = 1800 unless overridden),
+//   protein_target_g = daily TARGET (soft, strong; 'High protein' = 100 g unless overridden). Legacy
+//   kcal_target / protein_min_g are read as kcal_max / protein_target_g (kcal_tolerance is ignored).
+//   kcal_max is never below kcalFloor(meals) (breakfast 300 + lunch 500 + dinner 500 + snack 150):
+//   normalizePrefs raises lower stored values; it bounds the setting only, not the dishes.
+//   weekReport() gives the per-day overshoot, gap and protein shortfall.
+// extra_recipes: dishes of other cuisines treated as if their cuisine were chosen.
 import {
   loadSnapshot, pickVersion, eggsOf, weekBatchGuide, keepsOk, dayOffset, resolve, macros, DAYS, SLOTS,
+  calorieMax, proteinTarget, CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL,
 } from "./engine.js";
 
+export { CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL };
 export const DEFAULTS = {
-  kcal_tolerance: 0.07,
   max_repeats: { breakfast: 2, lunch: 2, dinner: 2, snack: 2 },
 };
-// Per-serving protein minimum every recipe version meets (tools/recipes_build.py TARGET): the default
-// daily protein floor is their sum over the user's meals, so it is always reachable.
+// Per-serving protein minimum every recipe version meets (tools/recipes_build.py TARGET).
 export const SLOT_PROTEIN_MIN = { breakfast: 22, lunch: 33, dinner: 33, snack: 8 };
-// low_calorie preference: kcal_target x factor (floor 1500 kcal). When no week fits that target the
-// generator retries with the steps of `relax` (0.90, 0.95, then the user's own target) and reports
-// the target it used (generateWeekDetailed().kcal_target).
-export const LOW_CALORIE = { factor: 0.85, floor: 1500, relax: [0.9, 0.95, 1] };
 
 /** Effective per-slot cap: prefs.max_repeats (default 2), raised to ceil(7 / candidates) when the
  *  slot has too few candidates to fill 7 days otherwise (e.g. 2 breakfasts -> 4 each). */
@@ -65,8 +71,9 @@ export const W = {
   repeat_any: 4,            // per extra serving of a dish across slots (lunch + dinner)
   consecutive: 12,          // same dish on two consecutive days in the same slot
   liked: 8,                 // bonus per meal of a liked dish
-  kcal: 0.5,                // per % of distance between a day and kcal_target
-  kcal_low_calorie: 3,      // ... for a low_calorie user (stays close to the lowered target)
+  kcal_gap: 1.5,            // per % of kcal_max a day stays below kcal_max (as close below it as possible)
+  kcal_over: 20,            // per kcal a day goes over kcal_max (only when no week stays under it)
+  protein_short: 10,        // per g a day is below protein_target_g (no bonus above it)
   cuisine: 6,               // cuisine balance (variance of meals per cuisine)
   jitter: 0.5,              // seeded tie breaker
   fridge_day: 2,            // per day a batch portion waits in the fridge (frozen portions count 1)
@@ -117,18 +124,18 @@ function hash01(str) {
 /** Preferences with defaults filled in (the generator never mutates the caller's object). */
 export function normalizePrefs(p = {}) {
   const meals = (p.meals && p.meals.length ? p.meals : ["breakfast", "lunch", "snack", "dinner"]).filter((s) => SLOTS.includes(s));
-  // low_calorie: the target is LOW_CALORIE.factor x the user's target (or the default), never below
-  // LOW_CALORIE.floor (and never above the user's own target). kcal_base keeps the user's own target so
-  // normalizing twice gives the same result.
-  const base = p.kcal_base || p.kcal_target || 1800;
-  const factor = p.low_calorie ? (p.low_calorie_factor ?? LOW_CALORIE.factor) : 1;
-  const kcal = p.low_calorie ? Math.min(base, Math.max(LOW_CALORIE.floor, Math.round(base * factor))) : base;
+  // calories: a daily maximum (null = no calorie term); protein: a daily target (null = none).
+  // Legacy fields: kcal_target -> kcal_max, protein_min_g -> protein_target_g, kcal_tolerance ignored.
+  const kcalMax0 = calorieMax(p), protT = proteinTarget(p);
+  // a stored maximum below the meals' floor (legacy / remote data) is raised to the floor
+  const kcalMax = kcalMax0 == null ? null : Math.max(kcalMax0, kcalFloor(meals));
   return {
     cuisines: p.cuisines || [],
     extra_recipes: p.extra_recipes || [],            // dishes of other cuisines the user also wants
-    low_calorie: !!p.low_calorie,
-    ...(p.low_calorie ? { low_calorie_factor: factor } : {}),
-    kcal_base: base,
+    low_calorie: kcalMax != null,                    // 'Low calorie' box = a calorie maximum is set
+    kcal_max: kcalMax,
+    high_protein: protT != null,                     // 'High protein' box = a protein target is set
+    protein_target_g: protT,
     diet: p.diet || "omnivore",
     gluten_free: !!p.gluten_free,
     pork: !!p.pork,
@@ -139,9 +146,6 @@ export function normalizePrefs(p = {}) {
     meals,
     batch_day: p.batch_day || "sunday",
     midweek_top_up: p.midweek_top_up || null,
-    kcal_target: kcal,
-    kcal_tolerance: p.kcal_tolerance ?? DEFAULTS.kcal_tolerance,
-    protein_min_g: p.protein_min_g ?? meals.reduce((t, s) => t + SLOT_PROTEIN_MIN[s], 0),
     eggs_per_week_max: p.eggs_per_week_max ?? 99,
     protein_style: p.protein_style || "classic",
     liked: p.liked || [],
@@ -234,7 +238,7 @@ function sundayMinutes(ctx, cells) {
 export function scoreWeek(ctx, cells, parts = null) {
   const { P, seed } = ctx;
   const t = { sunday: sundayMinutes(ctx, cells) * W.sunday_min, shared: 0, produce: 0, serve: 0, liked: 0,
-    consecutive: 0, repeat: 0, cuisine: 0, kcal: 0, jitter: 0, fridge: 0, spacing: 0, slow: 0 };
+    consecutive: 0, repeat: 0, cuisine: 0, kcal: 0, protein: 0, jitter: 0, fridge: 0, spacing: 0, slow: 0 };
   const lastSeen = new Map();
   const baseUse = new Map(), produce = new Set(), perSlot = new Map(), perAny = new Map(), cui = new Map();
   const distinct = new Set();
@@ -277,8 +281,11 @@ export function scoreWeek(ctx, cells, parts = null) {
   }
   cells.forEach((row) => {
     if (row.some((c) => !c)) return;
-    const k = row.reduce((x, c) => x + c.macros.kcal, 0);
-    t.kcal += (P.low_calorie ? W.kcal_low_calorie : W.kcal) * Math.abs(k - P.kcal_target) / P.kcal_target * 100;
+    const k = row.reduce((x, c) => x + c.macros.kcal, 0), p = row.reduce((x, c) => x + c.macros.p, 0);
+    if (P.kcal_max != null) {
+      t.kcal += k <= P.kcal_max ? W.kcal_gap * (P.kcal_max - k) / P.kcal_max * 100 : W.kcal_over * (k - P.kcal_max);
+    }
+    if (P.protein_target_g != null) t.protein += W.protein_short * Math.max(0, P.protein_target_g - p);
   });
   if (parts) Object.assign(parts, t);
   return Object.values(t).reduce((a, b) => a + b, 0);
@@ -290,24 +297,27 @@ function cellOk(ctx, cells, d, si, c) {
   const slot = P.meals[si];
   const row = cells[d];
   for (let j = 0; j < row.length; j++) if (j !== si && row[j] && row[j].id === c.id) return false;   // twice a day
+  // eggs: the cells still empty need at least their slot's least-egg dish (keeps the search out of
+  // branches that can't finish under the weekly cap)
   let cnt = 0, eggs = c.eggs;
   cells.forEach((rw, dd) => rw.forEach((x, sj) => {
-    if (!x || (dd === d && sj === si)) return;
+    if (dd === d && sj === si) return;
+    if (!x) { eggs += ctx.bounds[P.meals[sj]] ? ctx.bounds[P.meals[sj]].emin : 0; return; }
     if (sj === si && x.id === c.id) cnt++;
     eggs += x.eggs;
   }));
   if (cnt + 1 > ctx.cap[slot]) return false;
   if (eggs > P.eggs_per_week_max + 1e-9) return false;
   if (!keepsOk(c.r, dayOffset(d, P), P)) return false;
-  // day window reachable with the remaining empty slots
-  let k = c.macros.kcal, p = c.macros.p, kmin = k, kmax = k, pmax = p;
-  for (let j = 0; j < row.length; j++) {
-    if (j === si) continue;
-    if (row[j]) { kmin += row[j].macros.kcal; kmax += row[j].macros.kcal; pmax += row[j].macros.p; }
-    else { const b = ctx.bounds[P.meals[j]]; kmin += b.kmin; kmax += b.kmax; pmax += b.pmax; }
+  // the day can still stay under the limit (kcal_max) with the lightest dishes in its empty slots
+  if (ctx.limit !== Infinity) {
+    let kmin = c.macros.kcal;
+    for (let j = 0; j < row.length; j++) {
+      if (j === si) continue;
+      kmin += row[j] ? row[j].macros.kcal : ctx.bounds[P.meals[j]].kmin;
+    }
+    if (kmin > ctx.limit + 1e-9) return false;
   }
-  const lo = P.kcal_target * (1 - P.kcal_tolerance), hi = P.kcal_target * (1 + P.kcal_tolerance);
-  if (kmin > hi + 1e-9 || kmax < lo - 1e-9 || pmax < P.protein_min_g - 1e-9) return false;
   return true;
 }
 
@@ -318,7 +328,6 @@ export function checkWeek(db, prefs, season, days) {
   if (days.length !== 7) errs.push(`expected 7 days, got ${days.length}`);
   let eggs = 0;
   const perSlot = new Map();
-  const lo = P.kcal_target * (1 - P.kcal_tolerance), hi = P.kcal_target * (1 + P.kcal_tolerance);
   days.forEach((day, d) => {
     let k = 0, p = 0;
     const seen = new Set();
@@ -342,8 +351,8 @@ export function checkWeek(db, prefs, season, days) {
       const ks = slot + "|" + r.id;
       perSlot.set(ks, (perSlot.get(ks) || 0) + 1);
     }
-    if (k < lo - 1e-9 || k > hi + 1e-9) errs.push(`${DAYS[d]}: ${k.toFixed(1)} kcal outside ${lo.toFixed(0)}-${hi.toFixed(0)}`);
-    if (p < P.protein_min_g - 1e-9) errs.push(`${DAYS[d]}: protein ${p.toFixed(1)} < ${P.protein_min_g}`);
+    // the calorie maximum is a rule; the protein target is not (weekReport lists the shortfalls)
+    if (P.kcal_max != null && k > P.kcal_max + 1e-9) errs.push(`${DAYS[d]}: ${k.toFixed(1)} kcal over the ${P.kcal_max} kcal maximum`);
   });
   if (eggs > P.eggs_per_week_max + 1e-9) errs.push(`eggs ${eggs.toFixed(1)} > ${P.eggs_per_week_max}`);
   const cand = candidates(db, P, season);
@@ -362,30 +371,65 @@ export function checkWeek(db, prefs, season, days) {
 // ------------------------------------------------------------------ search
 const NODE_BUDGET = 20000;
 
-/** Generate a week and return {days, score, sunday_minutes, nodes, kcal_target}. low_calorie users:
- *  when no week fits the lowered target, retry with LOW_CALORIE.relax factors (kcal_target = the one used). */
-export function generateWeekDetailed(snapshot, prefs, season, seed = 1, opts = {}) {
-  const P0 = normalizePrefs(prefs);
-  if (!P0.low_calorie || prefs.low_calorie_factor != null) return generateOnce(snapshot, P0, season, seed, opts);
-  let err = null;
-  for (const f of [LOW_CALORIE.factor, ...LOW_CALORIE.relax]) {
-    try { return generateOnce(snapshot, normalizePrefs({ ...P0, low_calorie_factor: f }), season, seed, opts); }
-    catch (e) { err = e; }
-  }
-  throw err;
-}
+/** kcal above the maximum tried in turn when no week keeps every day under it (Infinity = no limit). */
+export const OVER_STEPS = [25, 75, 200, Infinity];
 
-function generateOnce(snapshot, prefs, season, seed = 1, opts = {}) {
+/** Generate a week and return {days, score, sunday_minutes, nodes, kcal_max, protein_target_g,
+ *  over_max, report}. The calorie maximum is hard; when no week keeps every day under it, the search
+ *  is re-run with the limit raised by OVER_STEPS (25, 75, 200 kcal, then none) and the overshoot
+ *  scored at W.kcal_over per kcal: the first limit that fits gives the week that goes over the least
+ *  (over_max = true; report.days_over / max_over say by how much). Never throws for calories or
+ *  protein (only for rules: no recipe for a slot, pins, eggs, storage). */
+export function generateWeekDetailed(snapshot, prefs, season, seed = 1, opts = {}) {
   const db = snapshot && snapshot.__indexed ? snapshot : loadSnapshot(snapshot);
   const P = normalizePrefs(prefs);
+  // hard limit = the maximum; when no week fits, the smallest of OVER_STEPS above it that fits (so the
+  // worst day goes over as little as possible), the score still pushing every day under the maximum
+  const steps = P.kcal_max == null ? [Infinity] : [0, ...OVER_STEPS];
+  // two construction orders (Sunday first, Saturday first: the late days have the fewest dishes that
+  // keep and fit, so filling them first often finds a better week); the lower score wins (ties: Sunday first)
+  const orders = opts.start ? [false] : [false, true];
+  const run = (o) => {
+    for (let i = 0; i < steps.length; i++) {
+      const limit = P.kcal_max == null ? Infinity : P.kcal_max + steps[i];
+      let got = null, err = null;
+      for (const lateFirst of orders) {
+        try {
+          const r = generateOnce(db, P, season, seed, { ...o, lateFirst }, limit);
+          if (!got || r.score < got.score - 1e-9) got = r;
+        } catch (e) { if (!e.noWeek) throw e; err = e; }
+      }
+      if (got) return { step: i, r: got };
+      if (steps[i] === Infinity) throw err;
+    }
+    return null;
+  };
+  let best = run(opts);
+  // slow_carbs: the search builds the week cell by cell under a hard calorie maximum, so the soft cost
+  // W.slow_refined alone cannot keep a pasta/brick/filo dish out when the construction is forced into
+  // one. When the week has one, the search is re-run without them; that week wins when it is at least
+  // as close to the maximum (same OVER_STEPS level) and scores lower (the first score includes
+  // W.slow_refined per refined meal).
+  if (P.slow_carbs && !opts.start && best.r.refined_meals > 0) {
+    let alt = null;
+    try { alt = run({ ...opts, noRefined: true }); } catch { alt = null; }
+    if (alt && (alt.step < best.step || (alt.step === best.step && alt.r.score < best.r.score - 1e-9))) best = alt;
+  }
+  const r = best.r;
+  r.report = weekReport(db, P, r.days);
+  r.over_max = r.report.days_over > 0;
+  return r;
+}
+
+function generateOnce(db, P, season, seed, opts, limit) {
   const cand = candidates(db, P, season);
-  const ctx = { db, P, seed, sunCache: new Map(), resCache: new Map(), bounds: {}, cap: {} };
+  if (opts.noRefined) for (const slot of P.meals) cand[slot] = cand[slot].filter((c) => !c.carb.refined);
+  const ctx = { db, P, seed, limit, sunCache: new Map(), resCache: new Map(), bounds: {}, cap: {} };
   for (const slot of P.meals) {
     const cs = cand[slot];
     if (!cs.length) throw new Error(`no ${slot} recipe fits these preferences in ${season}`);
     ctx.cap[slot] = slotCap(P, slot, cs.length);
-    ctx.bounds[slot] = { kmin: Math.min(...cs.map((c) => c.macros.kcal)), kmax: Math.max(...cs.map((c) => c.macros.kcal)),
-      pmax: Math.max(...cs.map((c) => c.macros.p)) };
+    ctx.bounds[slot] = { kmin: Math.min(...cs.map((c) => c.macros.kcal)), emin: Math.min(...cs.map((c) => c.eggs)) };
   }
   const nS = P.meals.length;
   const cells = Array.from({ length: 7 }, () => Array(nS).fill(null));
@@ -401,11 +445,13 @@ function generateOnce(snapshot, prefs, season, seed = 1, opts = {}) {
     if (pinned[d][si]) throw new Error(`two pins on ${pin.day} ${pin.slot}`);
     cells[d][si] = c; pinned[d][si] = true;
   }
-  // 1. constructive depth-first search, best-scoring candidate first
+  // 1. constructive depth-first search, best-scoring candidate first (day by day from Sunday, or from
+  //    Saturday back with opts.lateFirst; slots in prefs.meals order)
   const order = [];
   for (let d = 0; d < 7; d++) for (let si = 0; si < nS; si++) if (!pinned[d][si]) order.push([d, si]);
+  if (opts.lateFirst) order.sort((x, y) => y[0] - x[0] || x[1] - y[1]);
   let nodes = 0;
-  // forward check: (1) every still-empty cell of the same day keeps >= 1 possible meal (kcal window);
+  // forward check: (1) every still-empty cell of the same day keeps >= 1 possible meal (kcal maximum);
   // (2) the empty days of the same slot can still all be filled at once, respecting per-dish caps and
   // storage (a small bipartite matching: days -> dishes with capacity cap - uses).
   const slotFillable = (si) => {
@@ -471,7 +517,16 @@ function generateOnce(snapshot, prefs, season, seed = 1, opts = {}) {
     opts.start.forEach((day, d) => P.meals.forEach((slot, si) => {
       if (!pinned[d][si]) cells[d][si] = cand[slot].find((x) => x.id === day[slot].recipe);
     }));
-  } else if (!dfs(0)) throw new Error(`no week satisfies the constraints (searched ${nodes} nodes)`);
+  } else {
+    // a day whose lightest dishes are already over the maximum: skip the (hopeless) hard search
+    const floorKcal = P.meals.reduce((t, s) => t + ctx.bounds[s].kmin, 0);
+    const hopeless = floorKcal > ctx.limit + 1e-9;
+    if (hopeless || !dfs(0)) {
+      const e = new Error(`no week satisfies the constraints (searched ${nodes} nodes)`);
+      e.noWeek = true;
+      throw e;
+    }
+  }
   // 2. hill climbing on the whole-week score
   let best = scoreWeek(ctx, cells);
   const free = order;
@@ -505,18 +560,42 @@ function generateOnce(snapshot, prefs, season, seed = 1, opts = {}) {
     if (!improved) break;
   }
   const days = toDays(cells, P);
-  return { days, score: best, sunday_minutes: sundayMinutes(ctx, cells), nodes, kcal_target: P.kcal_target,
-    low_calorie_factor: P.low_calorie_factor ?? null };
+  return { days, score: best, sunday_minutes: sundayMinutes(ctx, cells), nodes, kcal_max: P.kcal_max,
+    protein_target_g: P.protein_target_g, refined_meals: cells.flat().filter((c) => c && c.carb.refined).length };
 }
 
 function validAt(ctx, cells, d, si) { return cellOk(ctx, cells, d, si, cells[d][si]); }
 
 function dayValid(ctx, cells, d) {
   const { P } = ctx;
-  const row = cells[d];
-  const k = row.reduce((t, c) => t + c.macros.kcal, 0), p = row.reduce((t, c) => t + c.macros.p, 0);
-  return k >= P.kcal_target * (1 - P.kcal_tolerance) - 1e-9 && k <= P.kcal_target * (1 + P.kcal_tolerance) + 1e-9
-    && p >= P.protein_min_g - 1e-9;
+  return ctx.limit === Infinity || cells[d].reduce((t, c) => t + c.macros.kcal, 0) <= ctx.limit + 1e-9;
+}
+
+/** Calories and protein of a (generated or edited) week against the user's maximum and target:
+ *  {kcal_max, protein_target_g, days: [{kcal, p, over, gap, short}], days_over, max_over, total_over,
+ *  mean_gap (mean kcal below the maximum, days under it), protein_short_days, protein_short_total}.
+ *  over = kcal above the maximum, gap = kcal below it, short = g below the protein target (0 when
+ *  unset). */
+export function weekReport(snapshot, prefs, week) {
+  const P = normalizePrefs(prefs);
+  const nut = weekNutrition(snapshot, prefs, week).days;
+  const r1 = (x) => Math.round(x * 10) / 10;
+  const days = nut.map((n) => {
+    const over = P.kcal_max != null ? Math.max(0, n.kcal - P.kcal_max) : 0;
+    const gap = P.kcal_max != null ? Math.max(0, P.kcal_max - n.kcal) : 0;
+    const short = P.protein_target_g != null ? Math.max(0, P.protein_target_g - n.p) : 0;
+    return { kcal: r1(n.kcal), p: r1(n.p), over: r1(over), gap: r1(gap), short: r1(short) };
+  });
+  const under = days.filter((x) => x.over <= 0);
+  return {
+    kcal_max: P.kcal_max, protein_target_g: P.protein_target_g, days,
+    days_over: days.filter((x) => x.over > 0).length,
+    max_over: Math.max(0, ...days.map((x) => x.over)),
+    total_over: r1(days.reduce((t, x) => t + x.over, 0)),
+    mean_gap: P.kcal_max != null && under.length ? r1(under.reduce((t, x) => t + x.gap, 0) / under.length) : null,
+    protein_short_days: days.filter((x) => x.short > 0).length,
+    protein_short_total: r1(days.reduce((t, x) => t + x.short, 0)),
+  };
 }
 
 /** Soft score of a given week (days as returned by generateWeek); `parts` receives the breakdown. */
@@ -524,7 +603,7 @@ export function scoreDays(snapshot, prefs, season, days, seed = 1, parts = null)
   const db = snapshot && snapshot.__indexed ? snapshot : loadSnapshot(snapshot);
   const P = normalizePrefs(prefs);
   const cand = candidates(db, P, season);
-  const ctx = { db, P, seed, sunCache: new Map(), resCache: new Map(), bounds: {}, cap: {} };
+  const ctx = { db, P, seed, limit: P.kcal_max ?? Infinity, sunCache: new Map(), resCache: new Map(), bounds: {}, cap: {} };
   for (const slot of P.meals) ctx.cap[slot] = slotCap(P, slot, cand[slot].length);
   const cells = days.map((day) => P.meals.map((slot) => {
     const c = cand[slot].find((x) => x.id === day[slot].recipe);

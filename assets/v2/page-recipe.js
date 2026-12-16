@@ -1,10 +1,11 @@
 // Recipe page from the database: version picker (diet variants + add-ons + gluten-free), servings,
 // scaled ingredients, scheduled batch / meal-time steps ("Meanwhile"), macros, favourite, voice cooking.
 import * as E from "../engine/engine.js";
-import { app, boot, T, esc, $, $$, qs, save, recipeName, recipeDesc, variantLabel, ingName, stepText, cuisineName, slotName,
+import { app, boot, T, esc, $, $$, save, recipeName, recipeDesc, variantLabel, ingName, stepText, cuisineName, slotName,
   fmtN, fmtQty, pcBadge, nutrRow, FLAG_IC, link } from "./core.js";
 import { phrase } from "../engine/cooking.js";
 import { toggleFavourite } from "./profile.js";
+import { store } from "./store.js";
 import { versionChoices, parseVersion, recipeView } from "./recipe-logic.js";
 
 // version box: collapsed unless the user opens it or changes the version on this page (kept across redraws)
@@ -12,6 +13,7 @@ let pickOpen = null;
 
 function render(main, redraw) {
   const db = app.db;
+  const qs = new URLSearchParams(location.search);   // fresh each redraw (setQ rewrites the URL)
   const r = db.recipes[qs.get("id")];
   if (!r) { main.innerHTML = `<p><a href="recipes.html">← ${esc(T("v2.rec.back"))}</a></p><p class="warn">${esc(T("v2.rec.unknown"))}</p>`; return; }
   const prefs = app.st.profile;
@@ -28,8 +30,13 @@ function render(main, redraw) {
     history.replaceState(null, "", u); redraw();
   };
   const vstr = sel.variants.join("+");
+  // "I batch-cooked on Sunday" (stored, default on, as on the old site): on = meal-time steps only,
+  // off = from scratch (Sunday steps + meal-time steps as one schedule, storage steps dropped)
+  const hasBatch = !!view.phases.batch;
+  const batched = hasBatch ? store.get("batch", true) !== false : false;
+  const shownPhase = !hasBatch ? "serve" : batched ? "serve" : "scratch";
   const ing = view.ingredients.map(([i, g]) => `<li><span class="q">${fmtQty(i, g * servings)}</span> ${esc(ingName(i))}${pcBadge(i, g * servings)}</li>`).join("");
-  const phaseHtml = (ph) => {
+  const phaseHtml = (ph, withVoice = true) => {
     const p = view.phases[ph];
     if (!p) return "";
     const line = (o) => {
@@ -37,10 +44,12 @@ function render(main, redraw) {
       if (o.meanwhile && !/^(meanwhile|while)/i.test(o.text)) txt = txt === o.text ? E.renderLine(o) : phrase(app.lang, "meanwhile") + txt;
       return `<li><span class="clock">${fmtN(o.start)}′</span> <span>${esc(txt)}</span>${o.passive ? ` <span class="muted small">(${esc(T("v2.rec.wait", { n: fmtN(o.passive) }))})</span>` : ""}</li>`;
     };
-    return `<h3>${esc(T("v2.rec.phase." + ph))} · ${esc(T("v2.rec.minutes", { n: fmtN(p.total) }))}</h3>
+    const title = T("v2.rec.phase." + ph);
+    const head = withVoice ? `<h3>${esc(title)} · ${esc(T("v2.rec.minutes", { n: fmtN(p.total) }))}</h3>` : "";
+    return `${head}
       ${p.evening.length ? `<p class="muted">🌙 ${esc(T("v2.rec.evening"))}</p><ol class="steps">${p.evening.map((o) => `<li>${esc(stepText(o.text))}</li>`).join("")}</ol>` : ""}
       <ol class="guide sched">${p.items.map(line).join("")}</ol>
-      <p><a class="cta" href="${link("cook.html", {})}#recipe=${encodeURIComponent(r.id)}|${encodeURIComponent(vstr)}|${ph}${sel.gluten_free ? "|gf" : ""}">🎙️ ${esc(T("v2.rec.cook_voice"))} (${esc(T("v2.rec.phase." + ph))})</a></p>`;
+      ${!withVoice ? "" : `<p><a class="cta" href="${link("cook.html", {})}#recipe=${encodeURIComponent(r.id)}|${encodeURIComponent(vstr)}|${ph}${sel.gluten_free ? "|gf" : ""}">🎙️ ${esc(T("v2.rec.cook_voice"))}</a></p>`}`;
   };
   const flags = [...view.flags].map((f) => `${FLAG_IC[f] || ""} ${esc(T("flag." + f))}`).join(" · ");
   // version box collapsed by default (it already follows the profile); open when the user picked a version
@@ -64,7 +73,13 @@ function render(main, redraw) {
     <div class="cols"><div><h2>${esc(T("v2.rec.ingredients"))}</h2>
       <label class="row noprint">${esc(T("v2.rec.servings"))} <input type="number" id="srv" min="1" max="24" value="${servings}"></label>
       <ul class="ings">${ing}</ul></div>
-      <div><h2>${esc(T("v2.rec.steps"))}</h2>${phaseHtml("batch")}${phaseHtml("serve")}</div></div>`;
+      <div><h2>${esc(T("v2.rec.steps"))}</h2>
+        ${hasBatch ? `<label class="switch noprint"><input type="checkbox" id="batchT" ${batched ? "checked" : ""}> <span>${esc(T("batch.toggle"))}</span></label>
+          <p class="muted">${esc(T(batched ? "batch.on" : "batch.off"))}</p>` : `<p class="muted">⚡ ${esc(T("batch.fresh_only"))}</p>`}
+        ${phaseHtml(shownPhase)}
+        ${hasBatch && batched ? `<details class="sunday-steps"><summary>${esc(T("v2.rec.phase.batch"))} · ${esc(T("v2.rec.minutes", { n: fmtN(view.phases.batch.total) }))}</summary>${phaseHtml("batch", false)}</details>` : ""}</div></div>`;
+  const bt = $("#batchT", main);
+  if (bt) bt.addEventListener("change", () => { store.set("batch", bt.checked); redraw(); });
   const vp = $("details.vpick", main);
   if (vp) vp.addEventListener("toggle", () => { pickOpen = vp.open; });
   $$('input[name="dv"]', main).forEach((x) => x.addEventListener("change", () => setQ({ v: [x.value, ...sel.addons].filter(Boolean).join("+") || "-" })));

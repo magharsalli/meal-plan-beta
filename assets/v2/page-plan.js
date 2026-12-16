@@ -57,24 +57,31 @@ async function render(main, redraw) {
   const nut = G.weekNutrition(app.db, prefs, week);
   const meals = SLOT_ORDER.filter((s) => P.meals.includes(s));
   const tg = effectiveTargets(prefs);
-  const lo = gen.kcal_target * (1 - tg.tolerance), hi = gen.kcal_target * (1 + tg.tolerance);
+  const rep = G.weekReport(app.db, prefs, week);   // the week shown (with edits) against the max / target
   const nEd = editCount(app.st.edits, season);
   const rows = week.map((day, d) => {
-    const n = nut.days[d];
-    const off = n.kcal < lo - 0.5 || n.kcal > hi + 0.5, lowP = n.p < P.protein_min_g - 0.05;
+    const n = nut.days[d], x = rep.days[d];
+    const over = x.over > 0.05, short = x.short > 0.05;
     return `<tr><th scope="row">${esc(dayName(d))}${d === 0 ? ` <span class="pill">🍲 ${esc(T("v2.nav.batch"))}</span>` : ""}</th>
       ${meals.map((s) => cellHtml(d, s)).join("")}
-      <td class="num"><b class="${off ? "bad" : ""}">${fmtN(n.kcal)}</b><br><span class="muted ${lowP ? "bad" : ""}">${fmtN(n.p)} g P</span></td></tr>`;
+      <td class="num"><b class="${over ? "bad" : ""}"${over ? ` title="${esc(T("v2.plan.day_over", { kcal: fmtN(x.over) }))}"` : ""}>${fmtN(n.kcal)}${over ? " ▲" : ""}</b><br><span class="muted ${short ? "bad" : ""}"${short ? ` title="${esc(T("v2.plan.day_short", { g: fmtN(x.short) }))}"` : ""}>${fmtN(n.p)} g P${short ? " ▼" : ""}</span></td></tr>`;
   }).join("");
+  const limits = [tg.kcal_max != null ? T("v2.plan.max", { kcal: fmtN(tg.kcal_max) }) : "", tg.protein_target_g != null ? T("v2.plan.ptarget", { p: fmtN(tg.protein_target_g) }) : ""].filter(Boolean).join(" · ");
+  const summary = [
+    tg.kcal_max == null ? "" : rep.days_over ? T("v2.plan.sum_over", { n: rep.days_over, kcal: fmtN(rep.max_over) })
+      : T("v2.plan.sum_under", { kcal: fmtN(rep.mean_gap ?? 0) }),
+    tg.protein_target_g == null ? "" : rep.protein_short_days ? T("v2.plan.sum_short", { n: rep.protein_short_days, g: fmtN(rep.protein_short_total) })
+      : T("v2.plan.sum_p_ok"),
+  ].filter(Boolean);
   const chips = [...P.cuisines.map(cuisineName), T("v2.diet." + (P.diet === "omnivore" ? "none" : P.diet)),
-    ...["gluten_free", "low_calorie", "mild_dinners", "slow_carbs"].filter((k) => P[k]).map((k) => T("v2.prof." + k))];
+    ...["gluten_free", "low_calorie", "high_protein", "mild_dinners", "slow_carbs"].filter((k) => P[k]).map((k) => T("v2.prof." + k))];
   main.innerHTML = `<h1>${esc(T("v2.plan.title"))} ${seasonIcon()}</h1>
     <p>${esc(T("v2.plan.intro"))}</p>
     <p class="muted small">${chips.map((c) => `<span class="chip">${esc(c)}</span>`).join(" ")} <a href="profile.html">${esc(T("v2.plan.edit_profile"))}</a></p>
     ${app.st.onboarded ? "" : `<p class="note">${esc(T("v2.prof.sample"))} <a href="profile.html">${esc(T("v2.home.start"))} →</a></p>`}
-    ${gen.low_calorie_factor != null && gen.low_calorie_factor > 0.85 ? `<p class="note">${esc(T("v2.plan.lowcal_relaxed", { kcal: fmtN(gen.kcal_target) }))}</p>` : ""}
+    ${gen.over_max ? `<p class="note">${esc(T("v2.plan.gen_over", { kcal: fmtN(tg.kcal_max) }))}</p>` : ""}
     <div class="weeknav noprint">
-      <span class="muted">${esc(T("v2.plan.target", { kcal: fmtN(gen.kcal_target), p: fmtN(P.protein_min_g) }))}</span>
+      ${limits ? `<span class="muted">${esc(limits)}</span>` : ""}
       ${nEd ? `<button type="button" class="tg" id="resetWeek">↩ ${esc(T("v2.plan.reset_week"))} (${nEd})</button>` : ""}
       <button type="button" class="tg" id="regen">🎲 ${esc(T("v2.plan.regen"))}</button>
       <a class="tg" href="batch.html">🍲 ${esc(T("v2.nav.batch"))}</a> <a class="tg" href="shopping.html">🛒 ${esc(T("v2.nav.shopping"))}</a></div>
@@ -85,6 +92,7 @@ async function render(main, redraw) {
     <div id="mvbox" class="card mvbox" hidden></div>
     <p id="pmsg" role="status" class="muted"></p>
     ${ctx.warns.length ? `<h2>⚠️ ${esc(T("v2.plan.warnings"))}</h2><ul>${ctx.warns.map((w) => `<li>${esc(dayName(w.d))}, ${esc(slotName(w.slot))}: ${esc(recipeName(w.recipe))} — ${esc(w.kind === "fridge" ? T("v2.warn.fridge", { days: w.days, keeps: w.keeps_days }) : T("v2.warn.spicy"))}</li>`).join("")}</ul>` : ""}
+    ${summary.length ? `<p class="muted small" id="wsum">${summary.map(esc).join("<br>")}</p>` : ""}
     <h2>${esc(T("plan.avg"))}</h2>${nutrRow(nut.avg)}`;
   bind(main, redraw);
 }

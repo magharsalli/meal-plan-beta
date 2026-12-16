@@ -56,25 +56,59 @@ await test("one localStorage prefix for the site, settings and cooking sessions"
 // ------------------------------------------------------------------ onboarding -> prefs
 await test("onboarding form -> prefs normalisation", () => {
   const p = PR.prefsFromForm({ cuisines: ["italian", "klingon", "tunisian"], diet: "none", gluten_free: "on", low_calorie: "on", pork: "on",
-    mild_dinners: "on", kcal_target: "5000", protein_min_g: "", eggs_per_week_max: "", extra_recipes: ["cn_mapo_tofu", "it_minestrone", "nope"] }, db);
+    mild_dinners: "on", kcal_max: "5000", protein_target_g: "", eggs_per_week_max: "", extra_recipes: ["cn_mapo_tofu", "it_minestrone", "nope"] }, db);
   assert(eq(p.cuisines, ["tunisian", "italian"]), "cuisines filtered and ordered: " + p.cuisines);
   assert(p.diet === "omnivore" && p.gluten_free && p.low_calorie && p.pork && !p.alcohol && p.mild_dinners && !p.slow_carbs, "flags");
-  assert(p.kcal_target === 3500 && !("protein_min_g" in p) && !("eggs_per_week_max" in p), "numbers: " + JSON.stringify(p));
+  assert(p.kcal_max === 3500 && p.protein_target_g === null && !p.high_protein && !("eggs_per_week_max" in p), "numbers: " + JSON.stringify(p));
+  assert(!("kcal_target" in p) && !("protein_min_g" in p), "legacy fields written");
   assert(eq(p.extra_recipes, ["cn_mapo_tofu"]), "extras: unknown and selected-cuisine dishes dropped: " + p.extra_recipes);
   assert(eq(p.meals, ["breakfast", "lunch", "snack", "dinner"]), "meals default");
-  const v = PR.prefsFromForm({ diet: ["vegan"], eggs_per_week_max: "10", protein_min_g: "120", kcal_target: "" });
-  assert(v.diet === "vegan" && v.eggs_per_week_max === 10 && v.protein_min_g === 120 && v.kcal_target === 1800 && eq(v.cuisines, []), "vegan form");
+  // boxes ticked without numbers = the defaults (1800 kcal max, 100 g target); numbers clamp
+  const v = PR.prefsFromForm({ diet: ["vegan"], eggs_per_week_max: "10", low_calorie: "on", high_protein: "on", kcal_max: "", protein_target_g: "" });
+  assert(v.diet === "vegan" && v.eggs_per_week_max === 10 && v.kcal_max === 1800 && v.protein_target_g === 100 && eq(v.cuisines, []), "vegan form " + JSON.stringify(v));
+  const h = PR.prefsFromForm({ high_protein: "on", protein_target_g: "400", low_calorie: "", kcal_max: "1600" });
+  assert(h.protein_target_g === 250 && h.kcal_max === null && !h.low_calorie, "unticked box ignores its number; protein clamp " + JSON.stringify(h));
   let threw = false;
   try { PR.prefsFromForm({ diet: ["vegan", "pescatarian"] }); } catch (e) { threw = true; }
   assert(threw, "two diets must be refused");
   assert(PR.prefsFromForm({ diet: "keto" }).diet === "omnivore", "unknown diet -> no restriction");
 });
 
+await test("calorie floor from the meals: kcalFloor, form clamp, UI clamp helper, legacy profiles raised", () => {
+  const all = ["breakfast", "lunch", "snack", "dinner"];
+  assert(PR.kcalFloor(all) === 1450 && PR.kcalFloor(["breakfast", "lunch", "dinner"]) === 1300, "1450 / 1300");
+  assert(PR.kcalFloor(["lunch", "dinner"]) === 1000 && PR.kcalFloor(["lunch", "snack", "dinner"]) === 1150, "1000 / 1150");
+  assert(eq(PR.kcalFloorParts(all), [["breakfast", 300], ["lunch", 500], ["dinner", 500], ["snack", 150]]), "parts order");
+  assert(PR.KCAL_DEFAULT >= PR.kcalFloor(all), "1800 default above every floor");
+  // the form never stores a maximum below the floor of its meals
+  assert(PR.prefsFromForm({ low_calorie: "on", kcal_max: "1200" }).kcal_max === 1450, "form clamp 4 meals");
+  assert(PR.prefsFromForm({ low_calorie: "on", kcal_max: "1200", meals: ["breakfast", "lunch", "dinner"] }).kcal_max === 1300, "form clamp 3 meals");
+  assert(PR.prefsFromForm({ low_calorie: "on", kcal_max: "1100", meals: ["lunch", "dinner"] }).kcal_max === 1100, "1100 ok with lunch+dinner");
+  // the page's field: raised to the floor, `below` blocks saving, empty stays empty, capped at 3500
+  assert(eq(PR.clampKcalInput("1200", all), { value: 1450, floor: 1450, below: true }), "below");
+  assert(eq(PR.clampKcalInput("1450", all), { value: 1450, floor: 1450, below: false }), "at floor");
+  assert(eq(PR.clampKcalInput("1320", ["breakfast", "lunch", "dinner"]), { value: 1320, floor: 1300, below: false }), "3 meals");
+  assert(eq(PR.clampKcalInput("", all), { value: "", floor: 1450, below: false }), "empty");
+  assert(PR.clampKcalInput("9000", all).value === 3500, "upper cap");
+  // unticking the snack lowers the floor; ticking it back raises a 1300 value to 1450
+  assert(!PR.clampKcalInput("1300", ["breakfast", "lunch", "dinner"]).below && PR.clampKcalInput("1300", all).value === 1450, "meal change");
+  // stored (legacy / remote) values below the floor are raised by normalizePrefs; formFromPrefs shows it
+  assert(G.normalizePrefs({ kcal_target: 1200 }).kcal_max === 1450 && G.normalizePrefs({ kcal_max: 1250, meals: ["breakfast", "lunch", "dinner"] }).kcal_max === 1300, "normalize floor");
+  assert(PR.formFromPrefs({ kcal_max: 1200 }).kcal_max === 1450, "form shows the raised value");
+  // the profile page wires it: min attribute from the floor, live update on meal change, submit blocked
+  const page = fs.readFileSync(path.join(ROOT, "assets/v2/page-profile.js"), "utf8");
+  assert(/name="kcal_max" min="\$\{kcalFloor\(F\.meals\)\}"/.test(page) && page.includes("kIn.min = String(kcalFloor(meals()))") && page.includes("if (kc.below)"), "page wiring");
+});
+
 await test("owner profile survives form round trip (same generated week key)", () => {
   const f = PR.formFromPrefs(AYP);
-  assert(f.diet === "vegetarian" && f.kcal_target === 1780 && f.protein_min_g === 130 && f.eggs_per_week_max === 14, "form values");
+  assert(f.diet === "vegetarian" && f.low_calorie && f.kcal_max === 1780 && f.high_protein && f.protein_target_g === 130 && f.eggs_per_week_max === 14, "form values " + JSON.stringify(f));
   const back = PR.prefsFromForm(f, db, { favourite_dishes: AYP.favourite_dishes });
+  assert(back.kcal_max === 1780 && back.protein_target_g === 130, "numbers back");
   assert(PR.generationKey(back) === PR.generationKey(AYP), "generation key changed by the round trip");
+  // defaults stay out of the advanced fields
+  const d = PR.formFromPrefs({ low_calorie: true, high_protein: true });
+  assert(d.low_calorie && d.high_protein && d.kcal_max === "" && d.protein_target_g === "", "defaults shown as empty fields");
 });
 
 await test("default profile file = test_ayoub (preferences + edits)", () => {
@@ -95,19 +129,21 @@ await test("favourites toggle; favourites never change the generation key", () =
   assert(!PR.toggleFavourite(a, "it_minestrone").favourite_dishes.includes("it_minestrone"), "remove");
 });
 
-// ------------------------------------------------------------------ low_calorie
-await test("low_calorie: target -15 %, floor 1500, never above the user's target, idempotent", () => {
-  const n = (p) => G.normalizePrefs(p).kcal_target;
-  assert(n({ low_calorie: true }) === 1530, "default 1800 -> 1530");
-  assert(n({ low_calorie: true, kcal_target: 1780 }) === 1513, "1780 -> 1513");
-  assert(n({ low_calorie: true, kcal_target: 1600 }) === 1500, "floor");
-  assert(n({ low_calorie: true, kcal_target: 1400 }) === 1400, "never above own target");
-  assert(n({ kcal_target: 1780 }) === 1780, "off");
-  const P = G.normalizePrefs({ low_calorie: true, kcal_target: 2000 });
-  assert(G.normalizePrefs(P).kcal_target === 1700 && G.normalizePrefs(G.normalizePrefs(P)).kcal_base === 2000, "idempotent");
+// ------------------------------------------------------------------ calorie maximum / protein target
+await test("calorie maximum and protein target: boxes, overrides, legacy fields", () => {
+  const n = (p) => G.normalizePrefs(p);
+  assert(n({ low_calorie: true }).kcal_max === 1800 && n({}).kcal_max === null, "'Low calorie' = 1800 kcal max; none otherwise");
+  assert(n({ low_calorie: true, kcal_max: 1650 }).kcal_max === 1650, "override");
+  assert(n({ kcal_target: 1780 }).kcal_max === 1780 && n({ kcal_target: 1780 }).low_calorie, "legacy kcal_target = the maximum");
+  assert(n({ kcal_max: null, kcal_target: 1780 }).kcal_max === null, "kcal_max null wins over legacy");
+  assert(n({ high_protein: true }).protein_target_g === 100 && n({}).protein_target_g === null, "'High protein' = 100 g target");
+  assert(n({ protein_min_g: 130 }).protein_target_g === 130, "legacy protein_min_g = the target");
+  const P = n({ low_calorie: true, kcal_max: 2000, high_protein: true, protein_target_g: 120 });
+  assert(eq(n(P), P), "idempotent");
+  assert(!("kcal_target" in P) && !("kcal_tolerance" in P) && !("protein_min_g" in P), "old fields gone");
 });
 
-await test("low_calorie: the lightest version of the diet tier (every recipe, every slot)", () => {
+await test("calorie maximum: the lightest version of the diet tier (classic style; every recipe, every slot)", () => {
   let lighter = 0;
   for (const diet of ["vegetarian", "omnivore", "pescatarian"]) for (const r of db.list) {
     const a = E.pickVersion(r, { diet }, r.slot, "winter", { db }), b = E.pickVersion(r, { diet, low_calorie: true }, r.slot, "winter", { db });
@@ -115,27 +151,48 @@ await test("low_calorie: the lightest version of the diet tier (every recipe, ev
     if (!a) continue;
     assert(b.macros.kcal <= a.macros.kcal + 1e-9, `${r.id} ${diet}: low_calorie version heavier`);
     if (b.macros.kcal < a.macros.kcal) lighter++;
+    // the high_protein style keeps the richest-in-protein version even with a maximum
+    const hp = E.pickVersion(r, { diet, protein_style: "high_protein" }, r.slot, "winter", { db });
+    const hpl = E.pickVersion(r, { diet, protein_style: "high_protein", low_calorie: true }, r.slot, "winter", { db });
+    assert(hp.variants.join("+") === hpl.variants.join("+"), `${r.id}: high_protein version changed by the maximum`);
   }
   assert(lighter > 0, "no recipe got a lighter version");
 });
 
-await test("low_calorie week: days in the lowered window (omnivore all cuisines)", () => {
+await test("'Low calorie' week: every day at or under 1800 kcal, close below it (omnivore all cuisines)", () => {
   const p = { low_calorie: true };
   const r = G.generateWeekDetailed(db, p, "winter", 1);
-  assert(r.kcal_target === 1530 && r.low_calorie_factor === 0.85, "target " + r.kcal_target);
-  const errs = G.checkWeek(db, { ...p, low_calorie_factor: r.low_calorie_factor }, "winter", r.days);
+  assert(r.kcal_max === 1800 && !r.over_max, "max " + r.kcal_max + " over " + r.over_max);
+  const errs = G.checkWeek(db, p, "winter", r.days);
   assert(!errs.length, errs.join("; "));
+  assert(r.report.days.every((d) => d.kcal <= 1800 + 1e-9) && r.report.mean_gap < 100, "gap " + r.report.mean_gap);
+  // a maximum over a heavy normal week makes it lighter
   const plain = G.weekNutrition(db, {}, G.generateWeek(db, {}, "winter", 1)).avg.kcal;
-  const low = G.weekNutrition(db, p, r.days).avg.kcal;
-  assert(low < plain - 50, `low-calorie week ${low} not lighter than ${plain}`);
+  const low = G.generateWeekDetailed(db, { kcal_max: 1500 }, "winter", 1);
+  assert(low.report.days.every((d) => d.kcal <= 1500 + 1e-9) || low.over_max, "1500 max");
+  assert(G.weekNutrition(db, {}, low.days).avg.kcal < plain - 50, "1500 kcal week not lighter than the unconstrained one");
 });
 
-await test("low_calorie relaxes when no week fits (owner profile) and reports the target used", () => {
-  const p = { ...AYP, low_calorie: true };
+await test("calorie maximum no week can meet: the least-over week is returned and reported, never an error", () => {
+  // two meals floor 1000: a vegan Tunisian lunch + dinner under 1000 kcal does not exist
+  const p = { cuisines: ["tunisian"], diet: "vegan", meals: ["lunch", "dinner"], kcal_max: 1000, high_protein: true, protein_target_g: 250 };
+  const cand = G.candidates(db, p, "winter");
+  const floor = Math.min(...cand.lunch.map((c) => c.macros.kcal)) + Math.min(...cand.dinner.map((c) => c.macros.kcal));
+  assert(floor > 1000, `fixture: lightest day ${floor} kcal fits 1000`);
   const r = G.generateWeekDetailed(db, p, "winter", 1);
-  assert(r.kcal_target < 1780 && r.low_calorie_factor >= 0.85, `target ${r.kcal_target} factor ${r.low_calorie_factor}`);
-  const errs = G.checkWeek(db, { ...p, low_calorie_factor: r.low_calorie_factor }, "winter", r.days);
-  assert(!errs.length, errs.join("; "));
+  assert(r.over_max && r.report.days_over === 7 && r.report.max_over > 0, "overshoot not reported " + JSON.stringify(r.report));
+  assert(r.report.protein_short_days === 7 && r.report.protein_short_total > 0, "protein shortfall not reported");
+  const errs = G.checkWeek(db, p, "winter", r.days);
+  assert(errs.every((e) => / kcal over the 1000 kcal maximum$/.test(e)), "other rule broken: " + errs.join("; "));
+});
+
+await test("owner profile: hard 1780 kcal maximum, 130 g protein target met", () => {
+  for (const s of ["winter", "summer"]) {
+    const r = G.generateWeekDetailed(db, AYP, s, 1);
+    assert(!r.over_max && r.report.days.every((d) => d.kcal <= 1780 + 1e-9), `${s}: over the maximum`);
+    assert(r.report.protein_short_days === 0, `${s}: protein short on ${r.report.protein_short_days} days`);
+    assert(!G.checkWeek(db, AYP, s, r.days).length, `${s}: rules`);
+  }
 });
 
 // ------------------------------------------------------------------ extra_recipes and favourites of other cuisines
@@ -243,7 +300,10 @@ await test("owner's edited week: warnings after edits (fridge life) and daily nu
   assert(eq(got, ["friday.snack", "saturday.breakfast", "saturday.snack"]), "warnings " + got);
   assert(PL.cellStorage(db, AYP, 6, "snack", W[6].snack) === "warn" && PL.cellStorage(db, AYP, 1, "lunch", W[1].lunch) !== "warn", "cell storage");
   const n = G.weekNutrition(db, AYP, W);
-  assert(Math.abs(n.avg.kcal - 1777.1) < 0.2, "edited avg kcal " + n.avg.kcal);
+  // the edited week is his plan exactly, so its nutrition is the plan's (1777.1 kcal before the
+  // calorie-maximum change, which did not touch his dishes)
+  const want = G.weekNutrition(db, AYP, AY.expected_plan.winter).avg.kcal;
+  assert(Math.abs(n.avg.kcal - want) < 0.05 && Math.abs(n.avg.kcal - 1777.1) < 0.2, `edited avg kcal ${n.avg.kcal} (plan ${want})`);
   assert(PL.editCount(AY.edits, "winter") === Object.keys(AY.edits.winter).length, "edit count");
 });
 
@@ -261,7 +321,11 @@ await test("generated week cache (store) and genKey", () => {
   const k = PL.genKey(AYP, "winter", 1, "x");
   assert(PL.getCache(s, k) && PL.genKey({ ...AYP, favourite_dishes: ["x"] }, "winter", 1, "x") === k, "cache key ignores favourites");
   assert(PL.genKey(AYP, "winter", 2, "x") !== k && PL.genKey(AYP, "summer", 1, "x") !== k, "seed/season in key");
-  const bad = PL.generatedWeek(db, { cuisines: ["tunisian"], diet: "vegan", eggs_per_week_max: 0, kcal_target: 1200 }, "winter", 1, { store: s });
+  // calories never make an error: an impossible maximum gives the least-over week (cached as such)
+  const over = PL.generatedWeek(db, { cuisines: ["tunisian"], diet: "vegan", eggs_per_week_max: 0, kcal_max: 1200 }, "winter", 1, { store: s });
+  assert(over.days && over.over_max && !over.error && over.kcal_max === 1450, "impossible maximum: " + JSON.stringify({ ...over, days: !!over.days }));
+  // a real rule error (a pinned dish that does not exist) is reported and cached
+  const bad = PL.generatedWeek(db, { cuisines: ["tunisian"], pins: [{ day: "monday", slot: "lunch", recipe: "no_such_dish" }] }, "winter", 1, { store: s });
   assert(!bad.days && bad.error, "error reported");
 });
 
@@ -386,6 +450,33 @@ await test("schema: profile + plan_edit tables with own-rows RLS", () => {
 });
 
 // ------------------------------------------------------------------ recipe page logic + browser
+await test("recipe page: phases.scratch iff the version has batch steps (= cooking.scratchSteps scheduled)", () => {
+  let withB = 0, without = 0;
+  for (const r of db.list) {
+    const sel = { variants: [], addons: [], diet: null, gluten_free: false };
+    const v = RL.recipeView(db, r, sel), steps = E.resolve(r.id, []).steps;
+    const hasB = steps.some((s) => s.phase === "batch");
+    assert(!!v.phases.scratch === hasB && !!v.phases.batch === hasB, `${r.id}: scratch ${!!v.phases.scratch} batch steps ${hasB}`);
+    if (hasB) {
+      withB++;
+      const { main } = E.splitPhase(C.scratchSteps(steps), "scratch");
+      assert(Math.abs(v.phases.scratch.total - E.schedule(main).total) < 1e-9, `${r.id}: scratch minutes`);
+    } else { without++; assert(v.phases.serve, `${r.id}: fresh-only recipe without meal-time steps`); }
+  }
+  assert(withB > 0 && without > 0, `fixture: ${withB} with batch steps, ${without} fresh-only`);
+  // the page: one voice button per shown schedule, the Sunday steps folded without one, fresh URL params
+  const page = fs.readFileSync(path.join(ROOT, "assets/v2/page-recipe.js"), "utf8");
+  assert(page.includes('phaseHtml("batch", false)') && page.includes("phaseHtml(shownPhase)") && page.includes('store.get("batch", true)'), "batch toggle wiring");
+  assert(page.includes("new URLSearchParams(location.search)") && !/import \{[^}]*\bqs\b[^}]*\} from "\.\/core\.js"/.test(page), "recipe page must read fresh URL params");
+  // no other page reads the module-load `qs` of core.js (stale after history.replaceState)
+  for (const f of fs.readdirSync(path.join(ROOT, "assets/v2")).filter((x) => /^page-.*\.js$/.test(x))) {
+    const src = fs.readFileSync(path.join(ROOT, "assets/v2", f), "utf8");
+    assert(!/import \{[^}]*\bqs\b[^}]*\} from "\.\/core\.js"/.test(src), `${f} imports the stale qs`);
+  }
+  const cook = fs.readFileSync(path.join(ROOT, "cook.html"), "utf8");
+  assert(cook.includes('["serve", "scratch"].includes(phase)'), "cook.html accepts |scratch");
+});
+
 await test("recipe page: URL version, choices, scheduled phases = engine minutes", () => {
   const r = db.recipes.tn_chorba_frik;
   const ch = RL.versionChoices(db, r);
@@ -429,7 +520,7 @@ await test("i18n: every UI key used by assets/v2 exists in en, fr and ar", () =>
   const dyn = { "v2.nav.": ["home", "profile", "plan", "recipes", "batch", "shopping", "cook"], "v2.auth.signin.": ["google", "facebook"],
     "cuisine.": PR.CUISINES, "slot.": PR.MEALS, "day.": ["0", "1", "2", "3", "4", "5", "6"], "v2.diet.": PR.DIET_CHOICES,
     "v2.prof.": ["pork", "alcohol", "mild_dinners", "slow_carbs", "pork.help", "alcohol.help", "mild_dinners.help", "slow_carbs.help", "gluten_free", "low_calorie"],
-    "v2.store.": ["fresh", "fridge", "freezer", "top_up", "warn"], "v2.plan.mode_": ["swap", "place"], "v2.rec.phase.": ["batch", "serve"],
+    "v2.store.": ["fresh", "fridge", "freezer", "top_up", "warn"], "v2.plan.mode_": ["swap", "place"], "v2.rec.phase.": ["batch", "serve", "scratch"],
     "v2.batch.": ["full", "partial", "fresh"], "v2.addon.": ["spice", "alcohol", "pork", "other"], "flag.": ["spicy", "acidic", "rich"],
     "v2.recs.": ["cuisine", "slot", "season"], "v2.home.how.": ["1", "2", "3", "4", "5"], "season.": ["winter", "summer"],
     "shop.store.": ["superu", "asian", "bakery", "online"], "aisle.": ["produce", "dairy", "protein", "grains", "frozen", "pantry", "spices"], "v2.aisle.": ["meat", "fish"] };

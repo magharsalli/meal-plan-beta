@@ -93,7 +93,7 @@ function route() {
     history.replaceState(null, "", "#");
     if (db.recipes[id]) {
       const vars = (vs || "").split("+").filter((x) => x && x !== "-");
-      try { return begin(C.recipeSession(id, vars, phase === "serve" ? "serve" : "batch", { db, glutenFree: gf === "gf" })); } catch (e) { /* fall through to the picker */ }
+      try { return begin(C.recipeSession(id, vars, ["serve", "scratch"].includes(phase) ? phase : "batch", { db, glutenFree: gf === "gf" })); } catch (e) { /* fall through to the picker */ }
     }
   }
   showPicker();
@@ -154,7 +154,7 @@ async function startWeek() {
   const builtAt = ((raw.meta || []).find((m) => m.key === "built_at") || {}).value || "";
   const gen = generatedWeek(db, st.profile, season, (st.seeds || {})[season] || 1, { store, builtAt });
   if (!gen.days) { app.innerHTML = `<p>${esc(gen.error || "no week")}</p>`; return; }
-  const prefs = gen.low_calorie_factor != null ? { ...st.profile, low_calorie_factor: gen.low_calorie_factor } : st.profile;
+  const prefs = st.profile;
   const plan = G.applyEdits(gen.days, st.edits, weekKeyFor(season));
   begin(C.weekSession(plan, prefs, { db, weekKey: season, title: `${T.week} (${season})` }));
 }

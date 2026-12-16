@@ -1,4 +1,5 @@
 // Recipe page logic (pure): version choices, URL -> version, resolved view with scheduled steps.
+import { scratchSteps } from "../engine/cooking.js";
 import * as E from "../engine/engine.js";
 
 /** {diets: [{id|null, diet}], addons: [{id, type, label}], glutenSwap} for a recipe. */
@@ -52,8 +53,10 @@ export function recipeView(db, r, sel) {
   let variants = sel.variants, res = tryResolve(db, r, variants, sel.gluten_free), error = null;
   if (!res) { error = "This combination is not available; showing the default."; variants = []; res = tryResolve(db, r, [], sel.gluten_free); }
   const phases = {};
-  for (const ph of ["batch", "serve"]) {
-    const { evening, main } = E.splitPhase(res.steps, ph);
+  const hasBatch = res.steps.some((s) => s.phase === "batch");
+  const all = hasBatch ? [...res.steps, ...scratchSteps(res.steps)] : res.steps;
+  for (const ph of ["batch", "serve", ...(hasBatch ? ["scratch"] : [])]) {
+    const { evening, main } = E.splitPhase(all, ph);
     if (!evening.length && !main.length) continue;
     const s = main.length ? E.schedule(main) : { items: [], total: 0 };
     phases[ph] = { items: s.items, total: s.total, evening };

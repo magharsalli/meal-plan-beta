@@ -232,6 +232,59 @@ for (const m of snap.recipe_macro) {
   }
 }
 
+// ------------------------------------------------------------------ (a2) "from scratch" (no Sunday batch)
+// scratchSteps: batch + meal-time steps as one schedule, the batch-only storage steps (<id>_box and the
+// pure cooling wait before it) dropped; recipeSession(..., "scratch") must play to the engine minute.
+const scratchMin = [];
+for (const m of snap.recipe_macro) {
+  const v = m.variant_id === "default" ? [] : [m.variant_id];
+  const steps = E.resolve(m.recipe_id, v).steps;
+  if (!steps.some((s) => s.phase === "batch")) continue;
+  const label = `${m.recipe_id}/${m.variant_id}/scratch`;
+  test(`scratchSteps ${label}`, () => {
+    const sc = C.scratchSteps(steps);
+    const ids = new Set(sc.map((s) => s.id));
+    assert(sc.every((s) => s.phase === "scratch"), "phase");
+    assert(!sc.some((s) => /_box$/.test(s.id)), "boxing step kept");
+    for (const s of steps) if (s.phase === "batch" && steps.some((x) => x.id === s.id + "_box") && !(s.active > 0))
+      assert(!ids.has(s.id), `cooling wait ${s.id} kept`);
+    for (const s of steps) if (s.phase === "serve") assert(ids.has(s.id), `serve step ${s.id} missing`);
+    for (const s of steps) if (s.phase === "batch" && !/_box$/.test(s.id) && !(steps.some((x) => x.id === s.id + "_box") && !(s.active > 0)))
+      assert(ids.has(s.id), `batch step ${s.id} missing`);
+    for (const s of sc) for (const d of s.after || []) assert(ids.has(d), `${s.id} after unknown ${d}`);
+    // acyclic (Kahn)
+    const indeg = new Map(sc.map((s) => [s.id, (s.after || []).length])), q = sc.filter((s) => !(s.after || []).length).map((s) => s.id);
+    let seen = 0;
+    while (q.length) {
+      const id = q.shift(); seen++;
+      for (const s of sc) if ((s.after || []).includes(id)) { indeg.set(s.id, indeg.get(s.id) - 1); if (!indeg.get(s.id)) q.push(s.id); }
+    }
+    assert(seen === sc.length, "cycle in the from-scratch steps");
+    // meal-time steps that had no dependency now wait for the batch work (cooked food first)
+    const mainBatch = sc.filter((s) => steps.find((x) => x.id === s.id).phase === "batch" && !s.overnight);
+    for (const s of sc) {
+      const o = steps.find((x) => x.id === s.id);
+      if (o.phase === "serve" && !(o.after || []).length && mainBatch.length) assert(s.after.length > 0, `${s.id} starts before the batch work`);
+    }
+    const { main } = E.splitPhase(sc, "scratch");
+    const sch = E.schedule(main);
+    assert(sch.total > 0 && Number.isFinite(sch.total) && sch.items.length === main.length, "engine schedule");
+    const def = C.recipeSession(m.recipe_id, v, "scratch", { db });
+    assert(def.phase === "scratch" && Math.abs(def.plannedTotal - sch.total) < 1e-9, `session minutes ${def.plannedTotal} != engine ${sch.total}`);
+    const r = run(def);
+    checkAgainstEngine(def, r, label);
+    const sep = E.phaseMinutes(steps, "batch").main + E.phaseMinutes(steps, "serve").main;
+    scratchMin.push([label, sch.total, sep]);
+  });
+}
+test("scratch sessions: every recipe with batch steps has one", () => {
+  const n = db.list.filter((r) => E.resolve(r.id, []).steps.some((s) => s.phase === "batch")).length;
+  assert(n > 50 && scratchMin.length >= n, `${scratchMin.length} scratch versions for ${n} recipes`);
+  const avg = (i) => (scratchMin.reduce((t, x) => t + x[i], 0) / scratchMin.length).toFixed(1);
+  const mx = scratchMin.reduce((a, b) => (b[1] > a[1] ? b : a));
+  console.log(`  from scratch: ${scratchMin.length} versions, avg ${avg(1)} min (batch + meal-time sessions separately: ${avg(2)} min); longest ${mx[0]} ${mx[1]} min`);
+});
+
 // ------------------------------------------------------------------ (b) merged Sunday guide
 /** Oven steps really overlapping at two temperatures in a finished session (start..end in the state). */
 function ovenClashes(def, S) {

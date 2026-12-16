@@ -15,7 +15,7 @@ batch and meal-time minutes, and the full step-by-step schedule.
 |---|---|---|
 | `cuisines` | cuisines to cook from (empty = all) | all |
 | `extra_recipes` | recipe ids of OTHER cuisines the user also wants: treated as if their cuisine were chosen, but only those dishes (generation, `checkWeek`, dish selector) | none |
-| `low_calorie` | lower calorie target and lighter versions (section 1b) | false |
+| `low_calorie` | 'Low calorie' box: a daily calorie MAXIMUM (`kcal_max`, 1,800 unless overridden) and lighter versions (section 1b) | false |
 | `diet` | `omnivore`, `pescatarian`, `vegetarian` or `vegan` | omnivore |
 | `gluten_free` | every gluten ingredient is swapped for its gluten-free alternative (`gf_alt`) | false |
 | `pork`, `alcohol` | allow the pork / wine add-on versions | false |
@@ -24,8 +24,8 @@ batch and meal-time minutes, and the full step-by-step schedule.
 | `meals` | which meals to plan: `breakfast`, `lunch`, `snack`, `dinner` | all four |
 | `batch_day` | the cooking day (the week runs Sunday..Saturday) | sunday |
 | `midweek_top_up` | an evening for a 5-minute top-up (see section 4) | none |
-| `kcal_target`, `kcal_tolerance` | every day must land within target ± tolerance | 1800, 7 % |
-| `protein_min_g` | daily protein floor | sum of the per-meal minimum every recipe meets (22 g breakfast, 33 g lunch/dinner, 8 g snack) |
+| `kcal_max` | daily calorie maximum (hard): no day above it, each day as close below it as the dishes allow; never below the meals' floor (section 1b). Legacy `kcal_target` is read as `kcal_max` | none (1,800 with `low_calorie`) |
+| `high_protein`, `protein_target_g` | 'High protein' box: a daily protein TARGET (soft, strongly weighted, never an error). Legacy `protein_min_g` is read as the target | none (100 g with `high_protein`) |
 | `eggs_per_week_max` | weekly egg cap (one egg = 55 g) | none |
 | `protein_style` | `classic` (the dish as written) or `high_protein` (the richest-in-protein version) | classic |
 | `slow_carbs` | slow carbs: breakfasts capped in net carbs, legume dishes favoured over pasta and pastry (section 3) | false |
@@ -35,20 +35,23 @@ batch and meal-time minutes, and the full step-by-step schedule.
 | `max_repeats` | most times one dish may appear in a meal slot per week | 2 per slot |
 | `pins` | weekday pins, e.g. "Tuesday dinner = my tofu dish" (section 3) | none |
 
-### 1b. Low calorie and extra dishes
+### 1b. Calorie maximum, protein target and extra dishes
 
-* **`low_calorie`** (a dietary preference, no health data): the daily target becomes
-  `kcal_target x 0.85` (the user's own target, or the 1,800 default), never below **1,500 kcal** and never
-  above the user's own target (1,800 -> 1,530; 1,780 -> 1,513; 1,600 -> 1,500; 1,400 stays 1,400).
-  `normalizePrefs` keeps the user's own target in `kcal_base`, so normalizing twice changes nothing.
-  `pickVersion` then takes the **lightest** version of the diet tier (with `high_protein`: the most
-  protein per kcal), and the score weighs the distance to the target 6x more (`W.kcal_low_calorie` = 3
-  points per %). When no week fits the lowered target (few dishes, a high protein floor, an egg cap), the
-  generator retries at 0.90, 0.95 and finally the user's own target, and reports the target it used
-  (`generateWeekDetailed().kcal_target`, `.low_calorie_factor`; pass `low_calorie_factor` to `checkWeek`).
-  Example: all cuisines, no restriction: 1,530 kcal target, weekly average about 1,630 (it was about
-  1,800). Ayoub's Tunisian vegetarian profile (130 g protein, 14 eggs) only fits at 0.95 (1,691 kcal), and
-  the week found there is still his usual one (the Tunisian dishes can't go lower with that protein floor).
+* **Calorie maximum** (`kcal_max`; the 'Low calorie' box = 1,800 kcal, the Advanced settings number
+  overrides it). A hard rule: no generated day goes over it, and the score pulls each day as close
+  below it as possible (`W.kcal_gap` per % of the maximum left unused). When no week keeps every day
+  under it, the search is re-run with the limit raised by `OVER_STEPS` (25, 75, 200 kcal, then none)
+  and every kcal over costs `W.kcal_over`: the least-over week is returned with `over_max: true` and
+  `report` (`weekReport`: per-day `over` / `gap` / `short`, `days_over`, `max_over`). Never an error.
+  `pickVersion` takes the **lightest** version of the diet tier when a maximum is set and the style is
+  `classic` (`high_protein` keeps the richest-in-protein version).
+* **Floor of the maximum** (`kcalFloor(meals)`): breakfast 300 + lunch 500 + dinner 500 + snack 150,
+  meals eaten only (all four = 1,450, no snack = 1,300, lunch + dinner = 1,000). It only bounds the
+  setting (not a dish filter): the profile form clamps to it and `normalizePrefs` raises a stored
+  lower value (legacy or remote data) to it. The 1,800 default is above every floor.
+* **Protein target** (`protein_target_g`; the 'High protein' box = 100 g, overridable): soft but
+  strong, `W.protein_short` points per gram a day is below it, no bonus above. Shortfalls are reported
+  (`report.protein_short_days`, `protein_short_total`), never an error.
 * **`extra_recipes`**: e.g. `{"cuisines": ["tunisian"], "extra_recipes": ["it_minestrone", "cn_mapo_tofu"]}`
   lets the generator plan minestrone and mapo tofu (and the selector offer them) but no other Italian or
   Chinese dish. They do not count in the cuisine balance.
@@ -98,7 +101,7 @@ version for this user (section 2), and could fit the egg cap on their own.
 * storage: a batch dish eaten more than `keeps_days` after the batch day must freeze (then the
   portions eaten from Thursday go to the freezer on Sunday), or be re-made on the top-up evening;
 * eggs per week <= `eggs_per_week_max`;
-* every day within `kcal_target` ± 7 % and above the protein floor;
+* no day above `kcal_max` (when set; see section 1b for the least-over fallback);
 * a dish at most `max_repeats` times in one slot (default 2). When a slot simply has too few
   dishes to fill 7 days (two breakfasts, say) the cap rises to what is needed (2 dishes -> 4 each);
 * never the same dish twice on one day;
@@ -121,19 +124,26 @@ one with the lowest score. Points, roughly "minutes of the user's life":
 | two servings of a dish less than 3 days apart | 5 per missing day |
 | a batch portion waiting in the fridge | 2 per day (a frozen one counts 1) |
 | a liked dish | -8 per meal |
-| `slow_carbs`: a pasta/brick/filo-based dish | +60 per meal |
+| `slow_carbs`: a pasta/brick/filo-based dish | +60 per meal (and see Search) |
 | `slow_carbs`: a legume-based dish | -6 per meal |
-| distance of each day from the kcal target | 0.5 per % |
+| each day below `kcal_max` | 1.5 per % of the maximum left unused |
+| each day above `kcal_max` (fallback only) | 20 per kcal |
+| each day below `protein_target_g` | 10 per missing g |
 | uneven mix of the chosen cuisines | 6 x variance |
 | seeded jitter (only breaks ties; same seed = same week) | 0..0.5 per meal |
 
-**Search.** The week is filled day by day, meals in the user's order; each cell takes the candidate
+**Search.** The week is filled cell by cell, meals in the user's order; each cell takes the candidate
 that gives the lowest score so far. Before accepting a candidate it checks that the rest of that
-day can still reach the kcal/protein window, and that the remaining days of that slot can still all
+day can still stay under the calorie maximum, and that the remaining days of that slot can still all
 be filled with the caps and storage rules (a small matching). If a choice leads to a dead end the
 search backs up and tries the next candidate. Then it improves the finished week by hill climbing:
 replace one meal, or swap two days of one slot, whenever that lowers the score, until nothing
-helps. Everything is deterministic: the same preferences, season and seed always give the same week.
+helps. This runs twice, filling the days from Sunday and from Saturday back (the late days have the
+fewest dishes that still keep and fit, so filling them first often finds a better week); the lower
+score wins. `slow_carbs`: under a hard maximum the construction can be forced into a pasta/brick/filo
+dish whatever its cost (no single-meal change removes it without breaking a rule), so when the week
+has one the search is re-run without them, and that week wins if it is as close to the maximum and
+scores lower. Everything is deterministic: the same preferences, season and seed always give the same week.
 
 **Slow carbs: what counts.** Ingredient carbs are net carbs (EU labels). A dish is *pasta/brick/filo-based*
 when pasta, gluten-free pasta, brick, filo or wheat noodles give at least a quarter of its net carbs
@@ -263,13 +273,13 @@ The generated week is the starting point; the user can then change **any meal**.
 
 `tools/recipes/test_users/test_ayoub.json` holds the live hand-made Tunisian plan (`expected_plan`,
 winter and summer, mapped to database ids and versions) and his profile: vegetarian, high protein,
-`slow_carbs`, mild dinners, 1,780 kcal, >= 130 g protein, <= 14 eggs; no pins, no avoid list, no
+`slow_carbs`, mild dinners, at most 1,780 kcal a day (`kcal_max`), 130 g protein target, <= 14 eggs; no pins, no avoid list, no
 top-up evening. His plan is rebuilt as **generated week + favourites + edits**:
 
 * `favourite_dishes` = every dish of `expected_plan` missing from the generated week of that season.
-  Today this list is **empty**: the generator already uses every one of his dishes, only on other days.
+  Today: `tn_tajine_courgette` (summer).
 * `edits` = for each cell where the generated dish differs from his plan, an edit to his dish (all
-  are valid swaps): 25 in winter, 22 in summer. Generated + edits = his plan on **every** cell.
+  are valid swaps): 19 in winter, 18 in summer. Generated + edits = his plan on **every** cell.
 * Fridge warnings on his edited week (both seasons): dip on Friday and Saturday, oat jar on Saturday
   (5-6 days after Sunday, past their 4-day fridge life). He chose to keep them; the site warns.
 
@@ -278,17 +288,20 @@ that each `resetEdit` brings back exactly the generated dish (and keeps the othe
 `resetWeek` brings back the whole generated week, that favourites don't change the generated week,
 that the selector puts favourites first with the right versions (mild at dinner), and prints the
 weeks, the remaining differences and the nutrition of generated vs edited weeks (winter
-1,777 vs 1,784 kcal, 142.8 vs 142.6 g protein a day). After a recipe or generator change,
+generated 1,770 vs edited 1,777 kcal, 141.3 vs 142.6 g protein a day). His own plan goes over the
+1,780 kcal maximum on some days (winter Sun/Wed/Fri, up to 1,841; summer 4 days, up to 1,826): the plan
+page marks those days; the generated week never does. After a recipe or generator change,
 `node tests/engine.test.mjs --update-ayoub` rewrites the favourites and edits.
 
 ## 7. Limits
 
 * The score weights were set by hand; other sensible weights give other, equally valid weeks.
-* Portions are fixed per recipe (no portion scaling), so `kcal_target` has to suit the chosen
-  meals: roughly 1,500-2,100 kcal for four meals, 1,050-1,350 for lunch + dinner.
+* Portions are fixed per recipe (no portion scaling), so a low `kcal_max` may not be reachable with
+  the chosen dishes: the least-over week is then returned and reported (section 1b).
 * Identical steps of different dishes (toasting pumpkin seeds for several dishes) are not merged.
 * The search is a heuristic (best-first with backtracking, then hill climbing): it always returns
   a valid week when it finds one within its budget, but not necessarily the best possible one.
 * `favourite_dishes` only orders the selector; a user who wants a dish more often must add it by
   hand (or list it in `liked`, which does change generation).
-* `slow_carbs` checks the breakfast cap only; lunches and dinners are steered by the score, not capped.
+* `slow_carbs` caps breakfasts only; pasta/brick/filo lunches and dinners are kept out by the score and
+  the re-run without them (section 3), and still appear when no week without them fits as well.

@@ -2,7 +2,7 @@
 import * as G from "../engine/generator.js";
 import { app } from "./core.js";
 import { store } from "./store.js";
-import { genKey, getCache, putCache, editedWeek } from "./plan.js";
+import { genKey, getCache, putCache, editedWeek, genResult } from "./plan.js";
 import { weekKeyFor } from "./profile.js";
 
 let worker = null, seq = 0;
@@ -23,7 +23,7 @@ function viaWorker(prefs, season, seed) {
 
 export const seedFor = (season) => (app.st.seeds && app.st.seeds[season]) || 1;
 
-/** {gen, week, weekKey}: gen = {days, kcal_target, error}; week = generated + edits (null on error). */
+/** {gen, week, weekKey}: gen = {days, kcal_max, protein_target_g, over_max, error}; week = generated + edits (null on error). */
 export async function currentWeek(season = app.season) {
   const prefs = app.st.profile, seed = seedFor(season);
   const key = genKey(prefs, season, seed, app.builtAt);
@@ -31,7 +31,7 @@ export async function currentWeek(season = app.season) {
   if (!gen) {
     gen = await viaWorker(prefs, season, seed);
     if (!gen) {
-      try { const r = G.generateWeekDetailed(app.db, prefs, season, seed); gen = { days: r.days, kcal_target: r.kcal_target, low_calorie_factor: r.low_calorie_factor, error: null }; }
+      try { gen = genResult(G.generateWeekDetailed(app.db, prefs, season, seed)); }
       catch (e) { gen = { days: null, error: e.message }; }
     }
     putCache(store, key, gen);
@@ -39,5 +39,5 @@ export async function currentWeek(season = app.season) {
   return { gen, week: editedWeek(gen, app.st.edits, season), weekKey: weekKeyFor(season) };
 }
 
-/** Generator prefs actually used (low_calorie may have relaxed the factor). */
-export const usedPrefs = (gen) => (gen && gen.low_calorie_factor != null ? { ...app.st.profile, low_calorie_factor: gen.low_calorie_factor } : app.st.profile);
+/** Generator prefs of the shown week (the saved profile). */
+export const usedPrefs = () => app.st.profile;
