@@ -365,6 +365,8 @@ export function createPlayer(def, deps = {}) {
   }
   function waitLabel(s) {
     const en = tr(s.end_text).lang === "en" ? waitSubject(s.end_text) : null;
+    // other languages: the dish name until recipe texts are translated (owner: "on attend la chorba")
+    if (lang !== "en") return recipeName(s).text;
     let x = en ? en[0].toLowerCase() + en.slice(1) : shortText(tr(s.text).text);
     if (def.multi) x += " (" + recipeName(s).text + ")";
     return x;
@@ -816,7 +818,7 @@ export function createPlayer(def, deps = {}) {
         elapsedMs: (S.finishedAt ?? now) - S.t0, plannedMs: mins(def.plannedTotal),
       };
     },
-    toJSON() { return { v: 1, def, state: S }; },
+    toJSON() { return { v: SESSION_V, def, state: S }; },
   };
   return api;
 }
@@ -825,4 +827,6 @@ export function createPlayer(def, deps = {}) {
 export function restorePlayer(saved, deps = {}) {
   return createPlayer(saved.def, { ...deps, state: saved.state });
 }
+// saved-session format; sessions saved with an older format are discarded (their step list is outdated)
+export const SESSION_V = 2;
 export const storageKey = (def) => PREFIX + "cook." + def.id;

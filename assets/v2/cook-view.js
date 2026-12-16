@@ -36,6 +36,7 @@ const mmss = (ms) => { const s = Math.round(Math.abs(ms) / 1000); return `${Math
 export function savedSession(id) {
   try {
     const s = JSON.parse(localStorage.getItem(PREFIX + "cook." + id) || "null");
+    if (s && s.v !== C.SESSION_V) { localStorage.removeItem(PREFIX + "cook." + id); return null; }   // older format: cleared
     return s && s.def && s.state && !s.state.finishedAt ? s : null;
   } catch (e) { return null; }
 }

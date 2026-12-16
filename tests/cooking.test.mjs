@@ -593,7 +593,7 @@ test("Cajun salmon (serve): one step with its time, Done starts the timer, waiti
   assert(k[0] === "end:Check the potatoes: they should be tender." && /^step:Stir the lime juice into the yogurt/.test(k[1]) && k.length === 2, k.join(" | "));
   // fr wording; and with two waits blocking, the line names the one that ends first
   const fr = live(def, "fr"); fr.clk.set(T0 + MS); fr.p.done(); fr.clk.set(T0 + 3 * MS); fr.p.done(); fr.clk.set(T0 + 5 * MS); fr.p.done();
-  assert(fr.spoken[fr.spoken.length - 1].text === "Rien à faire pour l'instant : on attend the potatoes — encore 4 min.", fr.spoken[fr.spoken.length - 1].text);
+  assert(fr.spoken[fr.spoken.length - 1].text === "Rien à faire pour l'instant : on attend Cajun salmon, corn & greens — encore 4 min.", fr.spoken[fr.spoken.length - 1].text);
   const two = caseDef([{ id: "a", text: "Simmer the lentils.", active: 1, passive: 20, after: [], end_text: "The lentils are cooked." },
     { id: "b", text: "Soak the TVP.", active: 1, passive: 10, after: [], end_text: "The TVP has soaked." },
     { id: "c", text: "Mix.", active: 1, passive: 0, after: ["a", "b"] }]);
