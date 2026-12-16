@@ -333,6 +333,8 @@ await test("auth: edits <-> rows, first sign-in merge rule", () => {
 
 await test("auth configured (fake Supabase client): session restore uploads guest data to an empty account", async () => {
   const calls = [];
+  const went = [];
+  const LOC = { origin: "http://localhost:8000", pathname: "/plan.html", search: "?x=1", assign: (u) => went.push(u) };
   const q = (table) => {
     const o = { table, op: null, filters: [] };
     const api = {
@@ -349,15 +351,31 @@ await test("auth configured (fake Supabase client): session restore uploads gues
     onAuthStateChange() {}, signInWithOAuth: async (o) => { calls.push(["oauth", o.provider, o.options.redirectTo]); return { error: null }; }, signOut: async () => {} } };
   const cfg = { SUPABASE_URL: "https://x.supabase.co", SUPABASE_ANON_KEY: "anon", SUPABASE_JS_URL: "x", AUTH_PROVIDERS: ["google"], AUTH_REDIRECT_URL: null };
   const s = ST.makeStore(ST.memoryStorage());
-  const a = AU.createAuth({ cfg, store: s, loadClient: async () => ({ createClient: () => client }), location: { origin: "http://localhost:8000", pathname: "/plan.html" } });
+  const a = AU.createAuth({ cfg, store: s, loadClient: async () => ({ createClient: () => client }), location: LOC });
   const local = { profile: AYP, edits: AY.edits, seeds: {}, onboarded: true };
   await a.init(() => local, () => { throw new Error("should upload, not download"); });
   assert(a.state.mode === "signed_in" && a.state.user.id === "u9", "signed in: " + JSON.stringify(a.state));
   assert(calls.some((c) => c[0] === "upsert" && c[1] === "profile" && c[2].user_id === "u9"), "profile uploaded");
   assert(calls.some((c) => c[0] === "insert" && c[1] === "plan_edit" && c[2] === AU.editsToRows("u9", AY.edits).length), "edits uploaded");
   assert(s.get("synced_user") === "u9", "merge done once");
+  assert(eq(went, ["http://localhost:8000/profile.html?welcome=1"]) && a.state.newAccount, "new account -> profile page: " + went);
   await a.signIn("google");
-  assert(calls.some((c) => c[0] === "oauth" && c[1] === "google" && c[2] === "http://localhost:8000/"), "OAuth redirect back to the site folder");
+  assert(calls.some((c) => c[0] === "oauth" && c[1] === "google" && c[2] === "http://localhost:8000/plan.html?x=1"), "OAuth returns to the page signed in from");
+});
+
+await test("auth: returning account (profile exists) stays on its page and downloads", async () => {
+  const went = [];
+  const row = { prefs: { ...AYP, _seeds: {}, _onboarded: true }, updated_at: "2026-12-16" };
+  const q = () => { const api = { select() { return api; }, eq() { return api; }, maybeSingle: async () => ({ data: row, error: null }),
+    then(res) { return Promise.resolve({ data: [], error: null }).then(res); } }; return api; };
+  const client = { from: q, auth: { getSession: async () => ({ data: { session: { user: { id: "u7" } } } }), onAuthStateChange() {} } };
+  const cfg = { SUPABASE_URL: "https://x.supabase.co", SUPABASE_ANON_KEY: "anon", SUPABASE_JS_URL: "x", AUTH_PROVIDERS: ["google"], AUTH_REDIRECT_URL: null };
+  let applied = null;
+  const a = AU.createAuth({ cfg, store: ST.makeStore(ST.memoryStorage()), loadClient: async () => ({ createClient: () => client }),
+    location: { origin: "http://localhost:8000", pathname: "/plan.html", assign: (u) => went.push(u) } });
+  await a.init(() => ({ profile: {}, edits: {}, seeds: {} }), (st) => { applied = st; });
+  assert(applied && applied.onboarded, "account data applied");
+  assert(went.length === 0 && !a.state.newAccount, "no redirect for a returning account");
 });
 
 await test("schema: profile + plan_edit tables with own-rows RLS", () => {

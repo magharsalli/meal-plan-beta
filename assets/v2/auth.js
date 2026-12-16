@@ -47,11 +47,24 @@ export function createAuth(deps = {}) {
   const state = { mode: authConfigured(cfg) ? "signed_out" : "guest", user: null, error: null };
   let client = null, pushTimer = null;
   const emit = () => { for (const f of listeners) try { f({ ...state }); } catch (e) { /* ignore */ } };
+  const loc = () => deps.location || globalThis.location;
+  // OAuth returns to the page the user signed in from (so returning users land where they were);
+  // must be covered by the Supabase redirect allow-list (<site>/**).
   const redirectTo = () => {
     if (cfg.AUTH_REDIRECT_URL) return cfg.AUTH_REDIRECT_URL;
-    const loc = deps.location || globalThis.location;
-    return loc ? loc.origin + loc.pathname.replace(/[^/]*$/, "") : undefined;
+    const l = loc();
+    return l ? l.origin + l.pathname + (l.search || "") : undefined;
   };
+  // First sign-in of a new account (no profile row yet): send the user to the profile page so they set
+  // their own preferences (the local data uploaded may be the sample profile).
+  const PROFILE_PAGE = "profile.html";
+  function goToProfile() {
+    const l = loc();
+    if (!l || /(^|\/)profile\.html$/.test(l.pathname)) return false;
+    const url = l.origin + l.pathname.replace(/[^/]*$/, "") + PROFILE_PAGE + "?welcome=1";
+    if (typeof l.assign === "function") l.assign(url); else l.href = url;
+    return true;
+  }
 
   async function getClient() {
     if (client || !authConfigured(cfg)) return client;
@@ -112,6 +125,7 @@ export function createAuth(deps = {}) {
           if (m.action === "upload") await upload(user.id, local);
           else { if (store) store.set("guest_backup", local); applyState(m.state); }
           if (store) store.set("synced_user", user.id);
+          if (m.action === "upload") { state.newAccount = true; emit(); goToProfile(); return; }
         }
       } catch (e) { state.error = String(e.message || e); }
       emit();
