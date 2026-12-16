@@ -178,8 +178,9 @@ idea); the first one in season applies, and a pin with nothing in season sleeps 
      goes first, so long simmers and roasts start early;
    * a step with 0 hands-on minutes (preheating) can start even while the cook is busy, and it does
      not make the cook free earlier;
-   * **preheat just in time**: after scheduling, a preheat is moved later so that it ends exactly
-     when the dish goes in;
+   * **preheat early unless the bake is far** (owner, `PREHEAT_EARLY_MAX_GAP = 20`, Python and JS): a preheat
+     stays at its earliest time when the dish goes in at most 20 min after that early preheat ends; otherwise
+     it is moved later (just in time) so that it ends exactly when the dish goes in;
    * **one oven temperature at a time**: if that shift lands a preheat on a dish still in the oven at
      another temperature (Sunday guide: the tajine's 180 °C preheat while the salad roasts at 220 °C),
      the preheat gets a "not before" time (when that dish comes out) and the schedule is recomputed,

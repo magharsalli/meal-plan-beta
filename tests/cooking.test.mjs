@@ -737,22 +737,20 @@ test("preheat is a step read in order, its timer starts on Done (tn_brik_carrot 
   const def = C.recipeSession("tn_brik_carrot", ["veg"], "serve", { db });
   const clk = makeClock(T0), said = [];
   const p = C.createPlayer(def, { clock: clk.now, speak: (u) => said.push(u) }).start();
-  assert(p.state.cur === "s2", `first step ${p.state.cur}`);
-  clk.set(T0 + ms(1)); p.done();
-  // planned at 4 min, during the 4-min carrot salad: read now, before it, as the current step
-  assert(p.state.cur === "s1" && p.state.st.s1.s === "hands", `after s2: ${p.state.cur}`);
+  // planned early (0-10: the bake starts at 14, at most PREHEAT_EARLY_MAX_GAP after): read first, as the current step
+  assert(p.state.cur === "s1" && p.state.st.s1.s === "hands", `first step ${p.state.cur}`);
   const rd = said.filter((u) => u.stepId === "s1");
-  assert(rd.length === 1 && rd[0].kind === "step" && rd[0].text === "Preheat the oven (or air fryer) to 200 °C — 10 min", JSON.stringify(rd));
+  assert(rd.length === 1 && rd[0].kind === "step" && eq(rd[0].at, 0) && rd[0].text === "Preheat the oven (or air fryer) to 200 °C — 10 min", JSON.stringify(rd));
   assert(p.view().status === "hands" && p.view().current.id === "s1", "preheat shown as the current step");
-  clk.set(T0 + ms(3)); p.tick();
+  clk.set(T0 + ms(2)); p.tick();
   assert(p.state.cur === "s1" && !said.some((u) => u.kind === "start"), "a preheat never starts by itself");
   p.done();                                    // the cook switched the oven on 2 min late
   const x = p.state.st.s1;
-  assert(x.s === "bg" && eq(x.bgStart - T0, ms(3)) && eq(x.end - T0, ms(13)), `timer ${(x.bgStart - T0) / MS}-${(x.end - T0) / MS}`);
-  assert(p.state.cur === "s6" && p.state.st.s6.meanwhile, "next step, with Meanwhile");
+  assert(x.s === "bg" && eq(x.bgStart - T0, ms(2)) && eq(x.end - T0, ms(12)), `timer ${(x.bgStart - T0) / MS}-${(x.end - T0) / MS}`);
+  assert(p.state.cur === "s2" && p.state.st.s2.meanwhile, "next step, with Meanwhile");
   run(def, { player: p, clock: clk });
   const end = said.filter((u) => u.kind === "end" && u.stepId === "s1");
-  assert(end.length === 1 && eq(end[0].at, ms(13)) && end[0].text.endsWith(def.steps.find((s) => s.id === "s1").end_text), JSON.stringify(end));
+  assert(end.length === 1 && eq(end[0].at, ms(12)) && end[0].text.endsWith(def.steps.find((s) => s.id === "s1").end_text), JSON.stringify(end));
   assert(p.state.st.s5.start >= x.end, "baked once the oven is hot");
 });
 test("voice command parsing", () => {

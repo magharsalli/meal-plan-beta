@@ -280,6 +280,8 @@ export function chainLinks(steps) {
   }
   return nxt;
 }
+/** Owner: preheat first, unless baking comes more than 20 min after the early preheat ends (python). */
+export const PREHEAT_EARLY_MAX_GAP = 20;
 export const WITH_PREV_HOLD = 2;   // a waiting part of <= 2 min between two parts keeps the cook on the dish
 
 /** Python equip_ok: can a step using equipment e run from st for dur minutes, given items
@@ -379,14 +381,15 @@ function schedulePass(steps, release) {
     }
     t = Math.min(...nxt);
   }
-  // preheats (active 0, oven, not a chain part) run just in time: shift them to end when their first user starts
+  // preheats (active 0, oven, not a chain part) stay at their earliest time when their first user starts at most
+  // PREHEAT_EARLY_MAX_GAP min after that early end; otherwise they run just in time (end when the user starts)
   const starts = {};
   for (const o of out) starts[o.id] = o.start;
   for (const o of out) {
     if (isPreheatStep(o, succ)) {
       const need = Math.min(...succ[o.id].map((j) => starts[j]));
       const late = need - pas(o);
-      if (late > o.start) { o.start = late; o.end = need; }
+      if (late > o.start && need - o.end > PREHEAT_EARLY_MAX_GAP) { o.start = late; o.end = need; }
     }
   }
   out.sort((a, b) => a.start - b.start || order[a.id] - order[b.id]);

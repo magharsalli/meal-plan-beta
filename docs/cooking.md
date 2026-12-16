@@ -109,7 +109,8 @@ The player is the engine's list scheduler run online: at each moment it applies 
 the steps whose predecessors are really finished. Two details make it exact:
 * the cook is "busy" until Done is tapped (instead of start + hands-on minutes);
 * a preheat is a current step (cook busy until Done, 0 min on time) that becomes ready at its planned
-  start (`def.planned`, after the engine's just-in-time shift), or at the last Done before it when that
+  start (`def.planned`: early when the bake follows within 20 min, else just in time — engine
+  `PREHEAT_EARLY_MAX_GAP`), or at the last Done before it when that
   start falls inside the next hands-on step (then it starts earlier than the engine's minute, its
   "Meanwhile," moves to the step after it; the tests allow exactly that). A preheat the engine
   had to delay for another oven temperature carries the engine's `not_before` minute

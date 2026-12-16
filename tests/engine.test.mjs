@@ -102,6 +102,15 @@ const CHAIN_CASE = [
   { id: "x_short", text: "Chop.", active: 5, passive: 0, after: [] },
   { id: "x_tiny", text: "Zest.", active: 1, passive: 0, after: [] },
 ];
+// owner rule PREHEAT_EARLY_MAX_GAP = 20: the preheat (0-10) stays early when the bake starts 19 min after it
+// ends (prep 29 min), and runs just in time when that gap is 21 min (prep 31 min)
+const gapCase = (prep) => [
+  { id: "g_pre", text: "Preheat to 200.", active: 0, passive: 10, equip: "oven:200", after: [] },
+  { id: "g_prep", text: "Prep.", active: prep, passive: 0, after: [] },
+  { id: "g_bake", text: "Bake.", active: 1, passive: 10, equip: "oven:200", after: ["g_pre", "g_prep"] },
+];
+const GAP_CASES = { 19: gapCase(29), 21: gapCase(31) };
+const pyGap = {};
 let pyChain = null;
 let pyOven = null;
 let py = null;
@@ -116,6 +125,11 @@ for (const exe of ["python", "python3"]) {
     const c = spawnSync(exe, ["-", path.join(ROOT, "tools"), JSON.stringify(CHAIN_CASE)], { input: PY_OVEN, encoding: "utf8",
       env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
     if (c.status === 0) pyChain = JSON.parse(c.stdout);
+    for (const [gap, cs] of Object.entries(GAP_CASES)) {
+      const g = spawnSync(exe, ["-", path.join(ROOT, "tools"), JSON.stringify(cs)], { input: PY_OVEN, encoding: "utf8",
+        env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+      if (g.status === 0) pyGap[gap] = JSON.parse(g.stdout);
+    }
     break;
   }
 }
@@ -185,6 +199,19 @@ test("oven: a just-in-time preheat waits for a dish at another temperature (Pyth
   if (py) {
     assert(pyOven, "python oven case did not run");
     assert(JSON.stringify(got) === JSON.stringify(pyOven), `python ${JSON.stringify(pyOven)} vs js ${JSON.stringify(got)}`);
+  }
+});
+test("preheat early unless the bake starts > PREHEAT_EARLY_MAX_GAP min after it (19 vs 21 min, Python parity)", () => {
+  assert(E.PREHEAT_EARLY_MAX_GAP === 20, `gap ${E.PREHEAT_EARLY_MAX_GAP}`);
+  const want = { 19: [0, 10, 29], 21: [21, 31, 31] };
+  for (const [gap, cs] of Object.entries(GAP_CASES)) {
+    const got = E.schedule(cs).items.map((o) => [o.id, o.start, o.end, o.meanwhile]);
+    const pre = got.find((o) => o[0] === "g_pre"), bake = got.find((o) => o[0] === "g_bake");
+    assert(JSON.stringify([pre[1], pre[2], bake[1]]) === JSON.stringify(want[gap]), `gap ${gap}: preheat ${pre[1]}-${pre[2]}, bake ${bake[1]}`);
+    if (py) {
+      assert(pyGap[gap], `python gap ${gap} case did not run`);
+      assert(JSON.stringify(got) === JSON.stringify(pyGap[gap]), `gap ${gap}: python ${JSON.stringify(pyGap[gap])} vs js ${JSON.stringify(got)}`);
+    }
   }
 });
 // with_prev chains: each part starts when the previous part ends; no other hands-on work during a

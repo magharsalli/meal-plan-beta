@@ -250,6 +250,7 @@ def oven_conflict(out):
     return None
 
 
+PREHEAT_EARLY_MAX_GAP = 20   # owner: preheat first, unless baking comes more than 20 min after the early preheat ends
 WITH_PREV_HOLD = 2   # with_prev: a waiting part of at most 2 min keeps the cook on the dish (nothing inserted)
 
 
@@ -370,13 +371,14 @@ def _schedule_pass(steps, release):
         if not nxt:
             raise RuntimeError("deadlock: " + ", ".join(s["id"] for s in steps if s["id"] not in started))
         t = min(nxt)
-    # preheats (active 0, oven, nothing else) run just in time: shift them to end when their first user starts
+    # preheats (active 0, oven, nothing else) stay at their earliest time when their first user starts at most
+    # PREHEAT_EARLY_MAX_GAP min after that early end; otherwise they run just in time (end when the user starts)
     starts = {o["id"]: o["start"] for o in out}
     for o in out:
         if is_preheat(o, succ):
             need = min(starts[j] for j in succ[o["id"]])
             late = need - o.get("passive", 0)
-            if late > o["start"]:
+            if late > o["start"] and need - o["end"] > PREHEAT_EARLY_MAX_GAP:
                 o["start"], o["end"] = late, need
     out.sort(key=lambda o: (o["start"], order[o["id"]]))
     # "Meanwhile," once per background job: on the first hands-on step that starts while it runs
