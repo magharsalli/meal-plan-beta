@@ -674,16 +674,31 @@
      },
      "steps": {
       "s3": {
-       "text": "Boil the eggs for 9 minutes, then cool them in cold water.",
+       "text": "Boil the eggs for 9 minutes.",
        "active": 1,
        "passive": 12,
-       "end_text": "The eggs are cooked: cool them in cold water.",
+       "end_text": "The eggs are cooked.",
        "doneness": false
       },
       "s6": {
-       "text": "Peel and quarter the eggs."
+       "text": "Peel and quarter the eggs.",
+       "after": [
+        "s3_then"
+       ]
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s3_then",
+       "phase": "batch",
+       "text": "Cool the eggs in cold water.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s3"
+       ]
+      }
+     ]
     },
     {
      "id": "p",
@@ -940,10 +955,10 @@
        "active": 6
       },
       "s5": {
-       "text": "Add the rinsed lentils, the TVP, tomato paste, crumbled stock cube, thyme and water to cover, simmer until the lentils are tender and the mix is thick, then stir in the peas.",
-       "active": 2,
+       "text": "Add the rinsed lentils, the TVP, tomato paste, crumbled stock cube, thyme and water to cover, simmer until the lentils are tender and the mix is thick.",
+       "active": 1,
        "passive": 25,
-       "end_text": "Check the filling: the lentils should be tender and the mix thick. Then stir in the peas.",
+       "end_text": "Check the filling: the lentils should be tender and the mix thick.",
        "doneness": true
       },
       "s6": {
@@ -952,9 +967,26 @@
       "s8": {
        "text": "Spread the filling in a baking dish, cover with the mash, rough up the top with a fork and bake until golden.",
        "end_text": "Check the hachis parmentier: the top should be golden.",
-       "doneness": true
+       "doneness": true,
+       "after": [
+        "s5_then",
+        "s6",
+        "s7"
+       ]
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s5_then",
+       "phase": "batch",
+       "text": "Stir the peas into the filling.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s5"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -1072,13 +1104,23 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of water until tender, then drain and spread on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of water until tender.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s5_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -1122,7 +1164,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s5",
+      "s5_then",
       "s8"
      ],
      "end_text": "The blanquette has cooled: box it with the rice.",
@@ -1423,15 +1465,25 @@
     {
      "id": "s9",
      "phase": "batch",
-     "text": "Boil the potatoes in salted water until just tender, then drain.",
+     "text": "Boil the potatoes in salted water until just tender.",
      "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [
       "s8"
      ],
-     "end_text": "Check the potatoes: when they're just tender, drain them.",
+     "end_text": "Check the potatoes: they should be just tender.",
      "doneness": true
+    },
+    {
+     "id": "s9_then",
+     "phase": "batch",
+     "text": "Drain the potatoes.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s9"
+     ]
     },
     {
      "id": "s10",
@@ -1441,7 +1493,7 @@
      "passive": 20,
      "after": [
       "s7",
-      "s9"
+      "s9_then"
      ],
      "end_text": "The stew has cooled: add the parsley and box it with the potatoes.",
      "doneness": false
@@ -2174,13 +2226,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Scrub and halve the potatoes and boil them in salted water until tender, then drain.",
-     "active": 3,
+     "text": "Scrub and halve the potatoes and boil them in salted water until tender.",
+     "active": 2,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the potatoes: when they're tender, drain them.",
+     "end_text": "Check the potatoes: they should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the potatoes.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2193,26 +2255,46 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Cook the green beans in boiling salted water until just tender, then cool under cold water.",
-     "active": 2,
+     "text": "Cook the green beans in boiling salted water until just tender.",
+     "active": 1,
      "passive": 6,
      "equip": "hob",
      "after": [
       "s2"
      ],
-     "end_text": "Check the green beans: when they're just tender, cool them under cold water.",
+     "end_text": "Check the green beans: they should be just tender.",
      "doneness": true
+    },
+    {
+     "id": "s3_then",
+     "phase": "batch",
+     "text": "Cool the green beans under cold water.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
     },
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Boil the eggs for 9 minutes, then cool them in cold water.",
+     "text": "Boil the eggs for 9 minutes.",
      "active": 1,
      "passive": 12,
      "equip": "hob",
      "after": [],
-     "end_text": "The eggs are cooked: cool them in cold water.",
+     "end_text": "The eggs are cooked.",
      "doneness": false
+    },
+    {
+     "id": "s4_then",
+     "phase": "batch",
+     "text": "Cool the eggs in cold water.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -2221,7 +2303,7 @@
      "active": 3,
      "passive": 0,
      "after": [
-      "s4"
+      "s4_then"
      ]
     },
     {
@@ -2239,8 +2321,8 @@
      "active": 0,
      "passive": 15,
      "after": [
-      "s1",
-      "s3",
+      "s1_then",
+      "s3_then",
       "s5",
       "s6"
      ],
@@ -2303,7 +2385,8 @@
       "s4": {
        "text": "Cut the tofu into cubes and brown them in a dry non-stick pan over high heat.",
        "active": 6,
-       "passive": 0
+       "passive": 0,
+       "end_text": "The eggs are cooked: cool them in cold water."
       },
       "s5": {
        "text": "Rinse and drain the chickpeas.",
@@ -2321,7 +2404,10 @@
       "s8": {
        "text": "Cut the tomato into wedges and arrange everything on the lettuce with the olives and capers; dress and tear over the basil."
       }
-     }
+     },
+     "remove_steps": [
+      "s4_then"
+     ]
     }
    ]
   },
@@ -2437,26 +2523,46 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Uncover, simmer until thick, then stir in the drained beans.",
+     "text": "Uncover, simmer until thick.",
      "active": 1,
      "passive": 6,
      "equip": "hob",
      "after": [
       "s4"
      ],
-     "end_text": "Check the ratatouille: when it's thick, stir in the beans.",
+     "end_text": "Check the ratatouille: it should be thick.",
      "doneness": true
+    },
+    {
+     "id": "s5_then",
+     "phase": "batch",
+     "text": "Stir the drained beans into the ratatouille.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Rinse the quinoa and simmer it until tender, then drain and spread out to cool quickly.",
-     "active": 2,
+     "text": "Rinse the quinoa and simmer it until tender.",
+     "active": 1,
      "passive": 15,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the quinoa: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the quinoa: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s6_then",
+     "phase": "batch",
+     "text": "Drain the quinoa and spread out to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -2473,8 +2579,8 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s5",
-      "s6",
+      "s5_then",
+      "s6_then",
       "s7"
      ],
      "end_text": "The ratatouille has cooled: box it with the tofu on top and the quinoa alongside.",
@@ -2659,13 +2765,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Boil the eggs for 9 minutes, then cool them in cold water.",
+     "text": "Boil the eggs for 9 minutes.",
      "active": 1,
      "passive": 12,
      "equip": "hob",
      "after": [],
-     "end_text": "The eggs are cooked: cool them in cold water.",
+     "end_text": "The eggs are cooked.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Cool the eggs in cold water.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2674,7 +2790,7 @@
      "active": 3,
      "passive": 0,
      "after": [
-      "s1"
+      "s1_then"
      ]
     },
     {
@@ -2748,7 +2864,8 @@
        "text": "Rinse and drain the chickpeas, then mash them roughly with the mustard, capers and a pinch of salt.",
        "active": 4,
        "passive": 0,
-       "equip": null
+       "equip": null,
+       "end_text": "The eggs are cooked: cool them in cold water."
       },
       "s2": {
        "text": "Slice the smoked tofu.",
@@ -2761,7 +2878,10 @@
       "s6": {
        "text": "Split the roll, sprinkle both halves with dressing, then layer lettuce, sliced tomato, the vegetables, chickpea 'tuna', smoked tofu and basil; close and press firmly."
       }
-     }
+     },
+     "remove_steps": [
+      "s1_then"
+     ]
     }
    ]
   },
@@ -2907,13 +3027,23 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Scrub the potatoes and boil them in salted water until tender, then drain.",
-     "active": 2,
+     "text": "Scrub the potatoes and boil them in salted water until tender.",
+     "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the potatoes: when they're tender, drain them.",
+     "end_text": "Check the potatoes: they should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s7_then",
+     "phase": "batch",
+     "text": "Drain the potatoes.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -2923,7 +3053,7 @@
      "passive": 20,
      "after": [
       "s6",
-      "s7"
+      "s7_then"
      ],
      "end_text": "The flan has cooled: cut it into portions and box it with the potatoes.",
      "doneness": false
@@ -3309,13 +3439,23 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Sweat the frozen leeks in a covered pan with a splash of water and a pinch of salt until soft, then drain off any liquid.",
-     "active": 2,
+     "text": "Sweat the frozen leeks in a covered pan with a splash of water and a pinch of salt until soft.",
+     "active": 1,
      "passive": 12,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the leeks: when they're soft, drain off any liquid.",
+     "end_text": "Check the leeks: they should be soft.",
      "doneness": true
+    },
+    {
+     "id": "s2_then",
+     "phase": "batch",
+     "text": "Drain off any liquid from the leeks.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -3333,7 +3473,7 @@
      "active": 3,
      "passive": 0,
      "after": [
-      "s2",
+      "s2_then",
       "s3"
      ]
     },
@@ -3942,15 +4082,25 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Braise the endives in a covered pan with the lemon juice, a pinch of salt and a splash of water until tender, then drain and squeeze gently.",
-     "active": 2,
+     "text": "Braise the endives in a covered pan with the lemon juice, a pinch of salt and a splash of water until tender.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [
       "s1"
      ],
-     "end_text": "Check the endives: when they're tender, drain and squeeze them gently.",
+     "end_text": "Check the endives: they should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s2_then",
+     "phase": "batch",
+     "text": "Drain the endives and squeeze them gently.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -3964,13 +4114,23 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Scrub the potatoes and boil them in salted water until tender, then drain.",
-     "active": 2,
+     "text": "Scrub the potatoes and boil them in salted water until tender.",
+     "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the potatoes: when they're tender, drain them.",
+     "end_text": "Check the potatoes: they should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s4_then",
+     "phase": "batch",
+     "text": "Drain the potatoes.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -3979,9 +4139,9 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s2",
+      "s2_then",
       "s3",
-      "s4"
+      "s4_then"
      ],
      "end_text": "Everything has cooled: box the endives, sauce and potatoes.",
      "doneness": false
@@ -4201,13 +4361,23 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Rinse the quinoa and simmer it until tender, then drain and spread out to cool quickly.",
-     "active": 2,
+     "text": "Rinse the quinoa and simmer it until tender.",
+     "active": 1,
      "passive": 15,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the quinoa: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the quinoa: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s4_then",
+     "phase": "batch",
+     "text": "Drain the quinoa and spread out to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -4217,7 +4387,7 @@
      "passive": 20,
      "after": [
       "s3",
-      "s4"
+      "s4_then"
      ],
      "end_text": "The piperade has cooled: box it with the quinoa.",
      "doneness": false
@@ -4443,13 +4613,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them with the bay leaf until just tender, then drain.",
-     "active": 2,
+     "text": "Rinse the lentils and simmer them with the bay leaf until just tender.",
+     "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the lentils: when they're just tender, drain them.",
+     "end_text": "Check the lentils: they should be just tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the lentils.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -4488,7 +4668,7 @@
      "active": 3,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s3"
      ]
     },
@@ -4885,28 +5065,48 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Steam the green beans until just tender, then toss with the shallot and parsley.",
+     "text": "Steam the green beans until just tender.",
      "active": 1,
      "passive": 8,
      "equip": "hob",
      "after": [
       "s5"
      ],
-     "end_text": "Check the green beans: when they're just tender, toss them with the shallot and parsley.",
+     "end_text": "Check the green beans: they should be just tender.",
      "doneness": true
+    },
+    {
+     "id": "s6_then",
+     "phase": "serve",
+     "text": "Toss the green beans with the shallot and parsley.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Let the chicken rest for a few minutes, then serve with the potatoes and beans.",
-     "active": 1,
+     "text": "Let the chicken rest for a few minutes.",
+     "active": 0,
      "passive": 3,
      "after": [
       "s4",
-      "s6"
+      "s6_then"
      ],
-     "end_text": "The chicken has rested: serve it with the potatoes and beans.",
+     "end_text": "The chicken has rested.",
      "doneness": false
+    },
+    {
+     "id": "s7_then",
+     "phase": "serve",
+     "text": "Serve the chicken with the potatoes and beans.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     }
    ],
    "variants": []

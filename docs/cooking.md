@@ -8,30 +8,36 @@ load any of it.
 | `assets/engine/cooking.js` | the step player: a pure state machine (no DOM, no timers), clock / speech / chime injected |
 | `assets/engine/voice.js` | Web Speech wrapper: reads aloud, chime (Web Audio), "next" / "two more minutes" (SpeechRecognition), screen Wake Lock |
 | `assets/engine/settings.js` | settings in `localStorage[PREFIX + "settings"]` (`mp.settings`; `PREFIX` is the one constant in `assets/v2/store.js`, rewritten to `mpb.` on the beta) + the settings form |
-| `cook.html` + `assets/cook.css` | cooking page, linked from the site nav, recipe pages (`#recipe=<id>\|<variants>\|<batch\|serve>[\|gf]`) and the Sunday guide (`#week` = the user's edited week: profile + seed + edits from the meal plan): recipe / version / part picker, big Done button, countdown cards, settings (`cook.html#settings`) |
+| `assets/v2/cook-view.js` + `assets/cook.css` | the cooking view, opened INSIDE the recipe page (`recipe.html`, the "Cook with voice" button of the shown phase) and the Sunday guide (`batch.html`, the week's merged session). It takes over `<main>`; "← Stop" saves the session and gives the page back. A saved unfinished session of the same recipe/version/phase (or week) turns the button into "▶ Resume" + "Discard". ⚙ opens the settings panel inside the view (voice, rate, language, auto-advance, reminders, chime volume, listen, wake lock) |
+| `cook.html` | redirect stub for old links: `#recipe=<id>\|<variants>\|<phase>[\|gf]` -> `recipe.html?id=..&v=..[&gf=1]`, `#week` -> `batch.html` |
 | `tests/cooking.test.mjs` | `node tests/cooking.test.mjs` (fake clock; `-v` prints the Sunday session line by line) |
 
-The demo needs an http server (`python -m http.server` in the repo, then `/cook.html`) because it
-fetches `data/recipes.json`.
+The pages need an http server (`python -m http.server` in the repo) because they fetch `data/recipes.json`.
 
 ## 1. How a session runs
 
-* The player **reads the current hands-on step** aloud and shows it with a grey count-up
-  **stopwatch** next to the estimate ("0:12 / ~1 min"), never a countdown: a hands-on countdown next
-  to a background countdown of the same length read like a timer that "jumped" (Cajun salmon report).
-  Nothing happens by itself. The big **Done** button (or Space/Enter, or saying "next") moves on.
+* The player **reads the current hands-on step** aloud and shows it (no stopwatch). Nothing happens by
+  itself. The big **Done** button (or Space/Enter, or saying "next") moves on.
   **Auto-advance** (go on when the minutes are up) is a setting, off by default.
-* **Work vs. "runs on its own"** (generic sentences built from the step's minutes; no recipe text
-  changes). A step with a waiting part shows a tag under its text, "1 min à faire, puis 8 min sans
-  vous" ("{p} min sans vous" for 0-minute and cooling steps, "~8" for doneness steps), and after its
-  reading the player says (and shows) "Ça continue tout seul pendant 8 minutes." On Done: "C'est
-  lancé, je vous préviens. Ensuite : ..." + the next step, or, when nothing can start, "C'est lancé.
-  Rien d'autre à faire pour l'instant, je vous préviens dans 8 minutes." and the silent pause. Not for
-  waits <= 2 min between two parts of a split step (the cook stays) nor overnight steps. The end of a
-  wait is unchanged (chime + end_text). Speech kinds: `bgnote`, `launched`. 0-minute starts (preheat,
-  cooling) only get the card label; nothing extra is spoken for them.
-* When the cook taps Done on a step with a waiting part (simmer, bake, cool...), that part starts
-  as a **countdown card** labelled "Tourne tout seul" — also for 1-minute waits.
+* **A step with a background part is ONE step** (owner's decision, Dec 2026): its text followed by its
+  background time, read and shown as "Cover the soy mince with boiling water and leave it to soak — 10 min"
+  ("— ~10 min" for doneness steps; fr/ar the same with "min"/"د"). Done starts its background timer
+  (a countdown card "Running on its own") and the recipe continues at once with the next step(s);
+  "Meanwhile," prefixes as before. No generic sentences ("{a} min à faire, puis...", "Ça continue tout
+  seul...", "C'est lancé...") and no stopwatch any more. Steps with 0 hands-on minutes (preheat, cooling)
+  start by themselves with the same short line ("Preheat the oven to 200 °C — 10 min") and the session
+  continues.
+* **Nothing to do:** when no hands-on step can start, the player says and shows ONCE "Nothing to do for
+  now: waiting for the rice — 4 min left" (fr "Rien à faire pour l'instant : on attend ... — encore 4 min"),
+  naming the running wait that ends FIRST among those a pending step needs (else among all running ones),
+  then stays quiet with the countdowns until a chime (after a chime, a new pause says it again). The
+  subject comes from the English `end_text` ("Check the rice: ..." -> "the rice"), else the first words
+  of the step; in the Sunday guide the dish name follows in brackets. Speech kind `wait`.
+* **Follow-up actions are their own steps** (data, Dec 2026): a step "simmer until tender, then drain" is
+  `<id>` (the wait, `end_text` "Check the rice: it should be tender.") + `<id>_then` (hands-on, "Drain the
+  rice and spread it out to cool.", 1-2 min, after `<id>`, no `with_prev`: the cook may do other work
+  during the wait). 127 steps were split (106 default steps, 15 variant-only, 6 add_steps); per version
+  active+passive minutes are unchanged or +1/+2 (the follow-up minute), passive unchanged.
 * **Timer buttons.** Durations written in a hands-on step's English text become buttons (fr/ar get
   the same ones): "4 minutes, then 3 minutes on the other side" -> [⏱ 4 min] → [⏱ 3 min]; "2-3
   minutes" -> [⏱ 2–3 min] (times 3); "30 seconds", "a minute", "1 h 30"; "3 minutes a side" -> two
@@ -51,8 +57,9 @@ fetches `data/recipes.json`.
   player never offers another hands-on step between two parts, except during a wait of more than
   2 min, and then only a step that (on time) is over before the next part starts. If the cook is
   late on such a step, the next part waits for Done and then comes first.
-* **Pause.** When nothing hands-on can start (only background work left), the screen shows
-  "Nothing to do right now" with the countdowns and the player stays silent.
+* **Pause.** When nothing hands-on can start (only background work left), the screen shows the
+  "Nothing to do for now: waiting for ..." line with a live countdown and the timer cards; the player is
+  silent until the next chime.
 * **A wait ends:** chime + its `end_text` immediately ("The lentils are tender: drain them."), even
   in the middle of a hands-on step; then, in a single-recipe session, "Back to: <first words of the
   current step>" (not in the merged Sunday guide). If the step
@@ -69,7 +76,7 @@ fetches `data/recipes.json`.
 * **Timers survive tab sleep.** Every deadline is a `Date.now()` timestamp; each tick replays what
   happened since the last one (ends are always announced, even late; reminders more than 2 minutes
   late are dropped). The whole session is saved in `localStorage["mp.cook.<id>"]` after every tick
-  and action, so a reload (or closing the tab) resumes; the picker lists sessions in progress.
+  and action, so a reload (or closing the tab) resumes: the recipe page / Sunday guide shows "▶ Resume".
 * **Language**: the settings language, or the site's (`?lang=`, `mp.lang`). Step, end and check
   texts are looked up in the snapshot's `text_i18n` rows (fr/ar from `tools/recipes/i18n/<lang>.json`
   when they exist; today the snapshot has English only), else spoken in English with an English
@@ -85,14 +92,12 @@ two versions of a dish shared (one pot), hands-on minutes scaled by sqrt(serving
 steps moved to "the evening before". The player then runs those steps with the same scheduler rule,
 equipment limits and preheat timing, and reads the dish name in front of each step
 ("Chorba frik: Dice the onion..."). If Done is tapped right on time it reproduces the printed guide
-to the minute: test_ayoub's generated winter week = 57 steps from 10 dishes, 158 min, the same as
-the guide (summer 50 steps, 141 min). The merged guide is kept quieter than a single recipe: no "Back to"
+to the minute: test_ayoub's generated winter week = 62 steps from 10 dishes, 161 min, the same as
+the guide (summer 53 steps, 142 min; 57/158 and 50/141 before the follow-up split). The merged guide is kept quieter than a single recipe: no "Back to"
 lines and no generic "about N minutes left" reminders; only the `end_text`s, the 0-minute starts
 (preheats, cooling) and the recipe-authored `checks` interrupt (winter week: 41 spoken interruptions
-= 26 ends + 10 starts + 5 checks, down from 66). The background sentences do apply there, with the
-dish name in front: winter 16 "carries on" + 16 "It's started... Next:" (121 utterances in all,
-was 89); summer 16 + 16 (110, was 78). They are said with a step reading or on Done, so they are
-not counted as interruptions.
+= 26 ends + 10 starts + 5 checks). Steps with a wait are read with their time and the dish name in
+front ("Koshari: Rinse the lentils and simmer them ... — ~25 min"); a pause says once what it waits for.
 
 ## 3. How it stays equal to the engine
 
@@ -128,16 +133,15 @@ language fallback.
 const def = C.recipeSession("tn_markat", ["v"], "batch", { db });  // or C.weekSession(plan, prefs, { db })
 const p = C.createPlayer(def, { clock: Date.now, speak, chime, settings: () => s, texts: C.buildTexts(raw), lang: "fr" });
 p.start(); p.tick(); p.done(); p.extend(stepId, 2); p.extendLatest(5); p.dismissOffer(stepId);
-p.view();          // {status: hands|paused|finished, current, timers, offers, evening, done, total, elapsedMs, plannedMs}
+p.view();          // {status: hands|paused|finished, current, timers, waiting, offers, evening, done, total, elapsedMs, plannedMs}
 p.toJSON();        // saved as localStorage[C.storageKey(def)];  C.restorePlayer(saved, deps) resumes
 ```
-`speak(u)`: `u.kind` = `step` (new hands-on step), `bgnote` ("It carries on by itself for N
-minutes", right after a step with a waiting part), `launched` ("It's started..." on Done, said
-before the next step), `end` (a wait ended: interrupts), `timer` (a timer button ran out:
-interrupts), `start` (a 0-minute step starts by itself), `check` / `reminder`, `resume` ("Back to"),
-`more` (+N confirmed), `info` ("All done"). `p.startTimer(i)` / `p.stopTimer(i)`: timer buttons of
-the current step; `view().current` has `stopwatch, estimateMin, tag, note, buttons`; `view().launched`
-the "It's started" line shown above the next step or in the pause.
+`speak(u)`: `u.kind` = `step` (new hands-on step, with " — N min" when it has a wait), `wait` ("Nothing to
+do for now: waiting for X — N min left", once per pause), `end` (a wait ended: interrupts), `timer` (a timer
+button ran out: interrupts), `start` (a 0-minute step starts by itself, with its time), `check` / `reminder`,
+`resume` ("Back to"), `more` (+N confirmed), `info` ("All done"). `p.startTimer(i)` / `p.stopTimer(i)`: timer
+buttons of the current step; `view().current` has `text` (spoken line), `body` (shown text), `time` ("10",
+"~10" or null), `buttons`; `view().waiting` = {id, label, remainingMs, text} in a pause.
 
 ## 5. Limits
 

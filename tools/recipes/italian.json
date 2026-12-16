@@ -651,11 +651,11 @@
      ],
      "steps": {
       "s2": {
-       "text": "Cover the soy mince with boiling water and leave to soak, then squeeze dry.",
-       "active": 2,
+       "text": "Cover the soy mince with boiling water and leave to soak.",
+       "active": 1,
        "passive": 10,
        "equip": null,
-       "end_text": "The soy mince has soaked: squeeze it dry.",
+       "end_text": "The soy mince has soaked.",
        "doneness": false
       },
       "s4": {
@@ -669,8 +669,26 @@
          "text": "Give the ragù a stir."
         }
        ]
+      },
+      "s3": {
+       "after": [
+        "s1",
+        "s2_then"
+       ]
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s2_then",
+       "phase": "batch",
+       "text": "Squeeze the soy mince dry.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s2"
+       ]
+      }
+     ]
     },
     {
      "id": "v",
@@ -700,11 +718,11 @@
      ],
      "steps": {
       "s2": {
-       "text": "Cover the soy mince with boiling water and leave to soak, then squeeze dry.",
-       "active": 2,
+       "text": "Cover the soy mince with boiling water and leave to soak.",
+       "active": 1,
        "passive": 10,
        "equip": null,
-       "end_text": "The soy mince has soaked: squeeze it dry.",
+       "end_text": "The soy mince has soaked.",
        "doneness": false
       },
       "s4": {
@@ -720,17 +738,46 @@
        ]
       },
       "s8": {
-       "text": "Reheat a box in the microwave until piping hot, stirring halfway, then grate the parmesan over.",
-       "end_text": "Check the {pasta}: it should be piping hot. Grate the parmesan over.",
+       "text": "Reheat a box in the microwave until piping hot, stirring halfway.",
+       "end_text": "Check the {pasta}: it should be piping hot.",
        "doneness": true,
        "checks": [
         {
          "at": 0.5,
          "text": "Stir the {pasta}."
         }
+       ],
+       "active": 1
+      },
+      "s3": {
+       "after": [
+        "s1",
+        "s2_then"
        ]
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s2_then",
+       "phase": "batch",
+       "text": "Squeeze the soy mince dry.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s2"
+       ]
+      },
+      {
+       "id": "s8_then",
+       "phase": "serve",
+       "text": "Grate the parmesan over the {pasta}.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s8"
+       ]
+      }
+     ]
     },
     {
      "id": "pork",
@@ -768,6 +815,28 @@
       "s3": {
        "text": "In the same pan, soften the chopped vegetables in the oil until sweet and golden, then return the meat, pour in the wine and let it bubble away.",
        "active": 9
+      }
+     },
+     "steps_for": {
+      "vg": {
+       "s3": {
+        "text": "In the same pan, soften the chopped vegetables in the oil until sweet and golden, then return the meat, pour in the wine and let it bubble away.",
+        "active": 9,
+        "after": [
+         "s1",
+         "s2_then"
+        ]
+       }
+      },
+      "v": {
+       "s3": {
+        "text": "In the same pan, soften the chopped vegetables in the oil until sweet and golden, then return the meat, pour in the wine and let it bubble away.",
+        "active": 9,
+        "after": [
+         "s1",
+         "s2_then"
+        ]
+       }
       }
      }
     }
@@ -1145,13 +1214,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
-     "active": 2,
+     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the {farro}: when it's tender but still chewy, drain it.",
+     "end_text": "Check the {farro}: it should be tender but still chewy.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the {farro}.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -1202,7 +1281,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s5"
      ],
      "end_text": "The cacciatore has cooled: divide the stew and {farro} between boxes.",
@@ -1699,12 +1778,30 @@
        "text": "Cut the smoked tofu into thick slices and brown them in the oil with half the fennel seeds over high heat, then set aside."
       },
       "s4": {
-       "text": "Stir in the tomato paste, add the drained beans, cavolo nero, stock cube and a glass of water, cover and simmer on low until the greens are tender, then fold the tofu back in.",
+       "text": "Stir in the tomato paste, add the drained beans, cavolo nero, stock cube and a glass of water, cover and simmer on low until the greens are tender.",
        "passive": 15,
-       "end_text": "Check the cavolo nero: it should be tender. Then fold the tofu back in.",
-       "doneness": true
+       "end_text": "Check the cavolo nero: it should be tender.",
+       "doneness": true,
+       "active": 1
+      },
+      "s5": {
+       "after": [
+        "s4_then"
+       ]
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s4_then",
+       "phase": "batch",
+       "text": "Fold the tofu back in.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s4"
+       ]
+      }
+     ]
     }
    ]
   },
@@ -2328,13 +2425,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Simmer the rice in plenty of salted water until just tender, then drain and spread out to cool.",
-     "active": 2,
+     "text": "Simmer the rice in plenty of salted water until just tender.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's just tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be just tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread out to cool.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2386,7 +2493,7 @@
      "active": 6,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s5"
      ]
     },
@@ -3075,13 +3182,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
-     "active": 2,
+     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the {farro}: when it's tender but still chewy, drain it.",
+     "end_text": "Check the {farro}: it should be tender but still chewy.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the {farro}.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3090,7 +3207,7 @@
      "active": 1,
      "passive": 15,
      "after": [
-      "s1"
+      "s1_then"
      ],
      "end_text": "The {farro} has cooled: box it.",
      "doneness": false
@@ -3654,13 +3771,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
-     "active": 2,
+     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the {farro}: when it's tender but still chewy, drain it.",
+     "end_text": "Check the {farro}: it should be tender but still chewy.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the {farro}.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3669,7 +3796,7 @@
      "active": 1,
      "passive": 15,
      "after": [
-      "s1"
+      "s1_then"
      ],
      "end_text": "The {farro} has cooled: box it.",
      "doneness": false
@@ -3830,13 +3957,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
-     "active": 2,
+     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the {farro}: when it's tender but still chewy, drain it.",
+     "end_text": "Check the {farro}: it should be tender but still chewy.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the {farro}.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3884,7 +4021,7 @@
      "active": 0,
      "passive": 15,
      "after": [
-      "s1",
+      "s1_then",
       "s4"
      ],
      "end_text": "The {farro} and vegetables have cooled: dress them and box them together.",
@@ -4030,18 +4167,28 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Cut the potatoes into chunks and simmer them in salted water, adding the trimmed green beans for the last 6 minutes, then drain.",
-     "active": 3,
+     "text": "Cut the potatoes into chunks and simmer them in salted water, adding the trimmed green beans for the last 6 minutes.",
+     "active": 2,
      "passive": 18,
      "equip": "hob",
      "after": [],
-     "end_text": "The potatoes and beans are cooked: drain them.",
+     "end_text": "The potatoes and beans are cooked.",
      "doneness": false,
      "checks": [
       {
        "at": 0.67,
        "text": "Add the green beans to the potatoes."
       }
+     ]
+    },
+    {
+     "id": "s1_then",
+     "phase": "serve",
+     "text": "Drain the potatoes and beans.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
      ]
     },
     {
@@ -4085,7 +4232,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s4"
      ]
     }
@@ -4155,18 +4302,28 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Cut the potatoes into chunks and simmer them in salted water, adding the trimmed green beans for the last 6 minutes, then drain.",
-     "active": 3,
+     "text": "Cut the potatoes into chunks and simmer them in salted water, adding the trimmed green beans for the last 6 minutes.",
+     "active": 2,
      "passive": 18,
      "equip": "hob",
      "after": [],
-     "end_text": "The potatoes and beans are cooked: drain them.",
+     "end_text": "The potatoes and beans are cooked.",
      "doneness": false,
      "checks": [
       {
        "at": 0.67,
        "text": "Add the green beans to the potatoes."
       }
+     ]
+    },
+    {
+     "id": "s1_then",
+     "phase": "serve",
+     "text": "Drain the potatoes and beans.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
      ]
     },
     {
@@ -4220,7 +4377,7 @@
      "active": 1,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s4b"
      ]
     }

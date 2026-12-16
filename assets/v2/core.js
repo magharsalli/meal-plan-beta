@@ -164,7 +164,7 @@ export const seasonIcon = () => (app.season === "winter" ? "❄️" : "☀️");
 
 // ------------------------------------------------------------------ shell
 const NAV = [["index.html", "home"], ["profile.html", "profile"], ["plan.html", "plan"], ["recipes.html", "recipes"],
-  ["batch.html", "batch"], ["shopping.html", "shopping"], ["cook.html", "cook"]];
+  ["batch.html", "batch"], ["shopping.html", "shopping"]];   // voice cooking: inside recipe.html / batch.html
 
 function header(page, rerender) {
   const btn = (group, val, label) => `<button type="button" class="tg ${app[group] === val ? "on" : ""}" data-set="${group}" data-val="${val}" aria-pressed="${app[group] === val}">${label}</button>`;

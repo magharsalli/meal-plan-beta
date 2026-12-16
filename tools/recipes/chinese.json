@@ -471,14 +471,24 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Cool the eggs in cold water, then tap them all over with a spoon to crack the shells without peeling.",
-     "active": 3,
+     "text": "Cool the eggs in cold water.",
+     "active": 1,
      "passive": 3,
      "after": [
       "s2"
      ],
-     "end_text": "The eggs have cooled: crack the shells all over.",
+     "end_text": "The eggs have cooled.",
      "doneness": false
+    },
+    {
+     "id": "s3_then",
+     "phase": "batch",
+     "text": "Tap the eggs all over with a spoon to crack the shells without peeling.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
     },
     {
      "id": "s4",
@@ -499,7 +509,7 @@
      "passive": 20,
      "equip": "hob",
      "after": [
-      "s3",
+      "s3_then",
       "s4"
      ],
      "end_text": "The eggs have simmered: take them off the heat.",
@@ -554,7 +564,8 @@
      "remove_steps": [
       "s1",
       "s2",
-      "s3"
+      "s3",
+      "s3_then"
      ],
      "steps": {
       "s5": {
@@ -662,13 +673,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -749,7 +770,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s7b"
      ],
      "end_text": "The kung pao has cooled: divide it and the rice between boxes.",
@@ -848,7 +869,7 @@
       "s8": {
        "text": "Let the vegetables cool.",
        "after": [
-        "s1",
+        "s1_then",
         "s7b"
        ],
        "end_text": "The vegetables have cooled: divide them and the rice between boxes, and jar the sauce.",
@@ -986,13 +1007,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -1065,7 +1096,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s7"
      ],
      "end_text": "The soup has cooled: divide the soup and rice between boxes.",
@@ -1255,13 +1286,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -1326,7 +1367,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s6"
      ],
      "end_text": "The pork has cooled: divide it and the rice between boxes.",
@@ -1565,12 +1606,22 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Cover the bulgur with boiling salted water, put a lid on and leave until tender, then fluff and cool.",
-     "active": 2,
+     "text": "Cover the bulgur with boiling salted water, put a lid on and leave until tender.",
+     "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "Check the bulgur: it should be tender. Then fluff it and let it cool.",
+     "end_text": "Check the bulgur: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Fluff the bulgur and let it cool.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -1621,7 +1672,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s5"
      ],
      "end_text": "The mapo tofu has cooled: divide it and the {bulgur} between boxes.",
@@ -1827,20 +1878,30 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Cook the noodles until just tender, adding the halved bok choy for the last minute, then drain, rinse under cold water and drain well.",
-     "active": 2,
+     "text": "Cook the noodles until just tender, adding the halved bok choy for the last minute.",
+     "active": 1,
      "passive": 5,
      "equip": "hob",
      "after": [
       "s1"
      ],
-     "end_text": "Check the noodles: when they're just tender, drain them and rinse under cold water.",
+     "end_text": "Check the noodles: they should be just tender.",
      "doneness": true,
      "checks": [
       {
        "at": 0.8,
        "text": "Add the bok choy to the noodles."
       }
+     ]
+    },
+    {
+     "id": "s2_then",
+     "phase": "batch",
+     "text": "Drain the noodles and bok choy, rinse under cold water and drain well.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
      ]
     },
     {
@@ -1887,7 +1948,7 @@
      "active": 0,
      "passive": 10,
      "after": [
-      "s2",
+      "s2_then",
       "s5",
       "s6"
      ],
@@ -1907,15 +1968,25 @@
     {
      "id": "s8",
      "phase": "serve",
-     "text": "Microwave the {wheat_noodles}, bok choy and pork with a splash of water until hot, then toss with the sauce and spring onions.",
-     "active": 2,
+     "text": "Microwave the {wheat_noodles}, bok choy and pork with a splash of water until hot.",
+     "active": 1,
      "passive": 3,
      "equip": "micro",
      "after": [
       "s7_box"
      ],
-     "end_text": "The {wheat_noodles} are hot: toss them with the sauce and spring onions.",
+     "end_text": "The {wheat_noodles} are hot.",
      "doneness": false
+    },
+    {
+     "id": "s8_then",
+     "phase": "serve",
+     "text": "Toss everything with the sauce and spring onions.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     }
    ],
    "variants": [
@@ -1941,7 +2012,7 @@
       "s6": {
        "text": "Fry the soaked TVP in the rest of the oil over high heat until browned and crispy, then add the rest of the {soy_sauce}.",
        "after": [
-        "v1"
+        "v1_then"
        ]
       },
       "s4": {
@@ -1956,21 +2027,35 @@
        "text": "Divide the {wheat_noodles}, bok choy and TVP between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest."
       },
       "s8": {
-       "text": "Microwave the {wheat_noodles}, bok choy and TVP with a splash of water until hot, then toss with the sauce and spring onions.",
-       "end_text": "The {wheat_noodles} are hot: toss them with the sauce and spring onions.",
+       "text": "Microwave the {wheat_noodles}, bok choy and TVP with a splash of water until hot.",
+       "end_text": "The {wheat_noodles} are hot.",
        "doneness": false
+      },
+      "s8_then": {
+       "text": "Toss everything with the sauce and spring onions.",
+       "active": 1
       }
      },
      "add_steps": [
       {
        "id": "v1",
        "phase": "batch",
-       "text": "Soak the TVP in hot water, then squeeze it dry.",
-       "active": 2,
+       "text": "Soak the TVP in hot water.",
+       "active": 1,
        "passive": 10,
        "after": [],
-       "end_text": "The TVP has soaked: squeeze it dry.",
+       "end_text": "The TVP has soaked.",
        "doneness": false
+      },
+      {
+       "id": "v1_then",
+       "phase": "batch",
+       "text": "Squeeze the TVP dry.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "v1"
+       ]
       }
      ]
     },
@@ -1999,9 +2084,13 @@
        "text": "Divide the {wheat_noodles}, bok choy and beef between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest."
       },
       "s8": {
-       "text": "Microwave the {wheat_noodles}, bok choy and beef with a splash of water until hot, then toss with the sauce and spring onions.",
-       "end_text": "The {wheat_noodles} are hot: toss them with the sauce and spring onions.",
+       "text": "Microwave the {wheat_noodles}, bok choy and beef with a splash of water until hot.",
+       "end_text": "The {wheat_noodles} are hot.",
        "doneness": false
+      },
+      "s8_then": {
+       "text": "Toss everything with the sauce and spring onions.",
+       "active": 1
       }
      }
     }
@@ -2068,13 +2157,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2131,16 +2230,27 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Add the daikon and carrots and simmer covered until the beef and daikon are tender, then uncover to reduce the sauce.",
-     "active": 2,
+     "text": "Add the daikon and carrots and simmer covered until the beef and daikon are tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [
       "s3",
       "s5b"
      ],
-     "end_text": "Check the beef and daikon: they should be tender. Then uncover and reduce the sauce.",
+     "end_text": "Check the beef and daikon: they should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s6_then",
+     "phase": "batch",
+     "text": "Uncover and reduce the sauce.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ],
+     "equip": "hob"
     },
     {
      "id": "s7",
@@ -2149,8 +2259,8 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
-      "s6"
+      "s1_then",
+      "s6_then"
      ],
      "end_text": "The beef has cooled: divide it and the rice between boxes.",
      "doneness": false
@@ -2220,7 +2330,11 @@
       "s7": {
        "text": "Let the tempeh cool.",
        "end_text": "The tempeh has cooled: divide it and the rice between boxes.",
-       "doneness": false
+       "doneness": false,
+       "after": [
+        "s1_then",
+        "s6"
+       ]
       },
       "s7_box": {
        "text": "Divide the tempeh and rice between boxes: fridge for the first 3 days, freezer for the rest."
@@ -2235,7 +2349,10 @@
        "end_text": "The tempeh and daikon have simmered: take the lid off.",
        "doneness": false
       }
-     }
+     },
+     "remove_steps": [
+      "s6_then"
+     ]
     },
     {
      "id": "alc",
@@ -2352,20 +2469,30 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Cook the noodles until just tender, adding the edamame for the last 3 minutes, then rinse under cold water and drain well.",
-     "active": 2,
+     "text": "Cook the noodles until just tender, adding the edamame for the last 3 minutes.",
+     "active": 1,
      "passive": 5,
      "equip": "hob",
      "after": [
       "s2"
      ],
-     "end_text": "Check the noodles: when they're just tender, rinse them under cold water and drain well.",
+     "end_text": "Check the noodles: they should be just tender.",
      "doneness": true,
      "checks": [
       {
        "at": 0.4,
        "text": "Add the edamame to the noodles."
       }
+     ]
+    },
+    {
+     "id": "s3_then",
+     "phase": "batch",
+     "text": "Rinse the noodles and edamame under cold water and drain well.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s3"
      ]
     },
     {
@@ -2387,14 +2514,24 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let the chicken cool, then shred it with two forks.",
-     "active": 4,
+     "text": "Let the chicken cool.",
+     "active": 0,
      "passive": 15,
      "after": [
       "s1"
      ],
-     "end_text": "The chicken has cooled: shred it with two forks.",
+     "end_text": "The chicken has cooled.",
      "doneness": false
+    },
+    {
+     "id": "s6_then",
+     "phase": "batch",
+     "text": "Shred the chicken with two forks.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -2403,10 +2540,10 @@
      "active": 5,
      "passive": 0,
      "after": [
-      "s3",
+      "s3_then",
       "s4",
       "s5",
-      "s6"
+      "s6_then"
      ]
     },
     {
@@ -2462,9 +2599,18 @@
        "doneness": false
       },
       "s7": {
-       "text": "Divide the {wheat_noodles}, edamame, carrot, tofu and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge."
+       "text": "Divide the {wheat_noodles}, edamame, carrot, tofu and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge.",
+       "after": [
+        "s3_then",
+        "s4",
+        "s5",
+        "s6"
+       ]
       }
-     }
+     },
+     "remove_steps": [
+      "s6_then"
+     ]
     }
    ]
   },
@@ -2540,13 +2686,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2606,7 +2762,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s6"
      ],
      "end_text": "The aubergine has cooled: divide it and the rice between boxes.",
@@ -2735,13 +2891,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2750,7 +2916,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s1"
+      "s1_then"
      ]
     },
     {
@@ -2944,13 +3110,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2959,7 +3135,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s1"
+      "s1_then"
      ]
     },
     {
@@ -3131,13 +3307,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3146,7 +3332,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s1"
+      "s1_then"
      ]
     },
     {
@@ -3302,12 +3488,22 @@
     {
      "id": "s2",
      "phase": "serve",
-     "text": "Soak the glass noodles in hot water until soft, then drain.",
+     "text": "Soak the glass noodles in hot water until soft.",
      "active": 1,
      "passive": 10,
      "after": [],
-     "end_text": "Check the glass noodles: when they're soft, drain them.",
+     "end_text": "Check the glass noodles: they should be soft.",
      "doneness": true
+    },
+    {
+     "id": "s2_then",
+     "phase": "serve",
+     "text": "Drain the glass noodles.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -3334,16 +3530,26 @@
     {
      "id": "s5",
      "phase": "serve",
-     "text": "Add the chicken, cabbage leaves and edamame and simmer gently until the chicken is cooked through, then add the noodles.",
+     "text": "Add the chicken, cabbage leaves and edamame and simmer gently until the chicken is cooked through.",
      "active": 1,
      "passive": 5,
      "equip": "hob",
      "after": [
-      "s2",
+      "s2_then",
       "s4"
      ],
-     "end_text": "Check the chicken: it should be cooked through. Then add the noodles.",
+     "end_text": "Check the chicken: it should be cooked through.",
      "doneness": true
+    },
+    {
+     "id": "s5_then",
+     "phase": "serve",
+     "text": "Add the noodles.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3352,7 +3558,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s5"
+      "s5_then"
      ]
     }
    ],
@@ -3374,10 +3580,14 @@
        "text": "Cut the cabbage into wide strips, slice the mushrooms and carrot, and cut the tofu into cubes."
       },
       "s5": {
-       "text": "Add the tofu, cabbage leaves and edamame and simmer gently until hot, then add the noodles.",
+       "text": "Add the tofu, cabbage leaves and edamame and simmer gently until hot.",
        "passive": 4,
-       "end_text": "Check the hotpot: it should be hot. Then add the noodles.",
+       "end_text": "Check the hotpot: it should be hot.",
        "doneness": true
+      },
+      "s5_then": {
+       "text": "Add the noodles.",
+       "active": 1
       }
      }
     },
@@ -3402,9 +3612,13 @@
        "text": "Cut the cabbage into wide strips, slice the mushrooms and carrot, and cut the fish into chunks."
       },
       "s5": {
-       "text": "Add the fish balls, fish, cabbage leaves and edamame and simmer gently until the fish flakes, then add the noodles.",
-       "end_text": "Check the fish: it should flake. Then add the noodles.",
+       "text": "Add the fish balls, fish, cabbage leaves and edamame and simmer gently until the fish flakes.",
+       "end_text": "Check the fish: it should flake.",
        "doneness": true
+      },
+      "s5_then": {
+       "text": "Add the noodles.",
+       "active": 1
       }
      }
     }
@@ -3471,13 +3685,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3502,7 +3726,7 @@
      "active": 4,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s2",
       "s3"
      ]
@@ -3604,7 +3828,7 @@
        "text": "Box the rice in portions.",
        "active": 1,
        "after": [
-        "s1"
+        "s1_then"
        ]
       },
       "s4": {
@@ -3932,13 +4156,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3947,7 +4181,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s1"
+      "s1_then"
      ]
     },
     {
@@ -4143,24 +4377,44 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Cook the edamame in boiling water, then drain and cool under cold water.",
-     "active": 2,
+     "text": "Cook the edamame in boiling water.",
+     "active": 1,
      "passive": 5,
      "equip": "hob",
      "after": [],
-     "end_text": "The edamame are cooked: drain them and cool them under cold water.",
+     "end_text": "The edamame are cooked.",
      "doneness": false
+    },
+    {
+     "id": "s2_then",
+     "phase": "batch",
+     "text": "Drain the edamame and cool them under cold water.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -4178,8 +4432,8 @@
      "active": 3,
      "passive": 0,
      "after": [
-      "s1",
-      "s2",
+      "s1_then",
+      "s2_then",
       "s3"
      ]
     },
@@ -4242,7 +4496,7 @@
         "s4",
         "s5",
         "s6",
-        "v2"
+        "v2_then"
        ]
       }
      },
@@ -4261,15 +4515,25 @@
       {
        "id": "v2",
        "phase": "serve",
-       "text": "Poach the thawed prawns until pink, then cool them under cold water.",
+       "text": "Poach the thawed prawns until pink.",
        "active": 1,
        "passive": 3,
        "equip": "hob",
        "after": [
         "v1"
        ],
-       "end_text": "Check the prawns: when they're pink, cool them under cold water.",
+       "end_text": "Check the prawns: they should be pink.",
        "doneness": true
+      },
+      {
+       "id": "v2_then",
+       "phase": "serve",
+       "text": "Cool the prawns under cold water.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "v2"
+       ]
       }
      ]
     }
@@ -4336,13 +4600,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -4379,7 +4653,7 @@
      "active": 4,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s3",
       "s4"
      ]
@@ -4488,7 +4762,7 @@
       "s5": {
        "text": "Box the rice, wood-ear and sauce for each portion: fridge for the first 3 days, freezer for the rest.",
        "after": [
-        "s1",
+        "s1_then",
         "s4"
        ]
       },
@@ -4575,13 +4849,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -4590,7 +4874,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s1"
+      "s1_then"
      ]
     },
     {
@@ -4712,13 +4996,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered until tender, then spread it on a tray to cool fast.",
-     "active": 2,
+     "text": "Rinse the brown rice and simmer it covered until tender.",
+     "active": 1,
      "passive": 35,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the brown rice: when it's tender, spread it on a tray to cool fast.",
+     "end_text": "Check the brown rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Spread the brown rice on a tray to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -4769,7 +5063,7 @@
      "active": 3,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s4"
      ]
     },

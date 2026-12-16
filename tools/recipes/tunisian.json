@@ -741,15 +741,25 @@
     {
      "id": "s8",
      "phase": "serve",
-     "text": "Reheat a portion until it bubbles, then stir the harissa into your bowl and add the lemon juice and chopped parsley.",
-     "active": 2,
+     "text": "Reheat a portion until it bubbles.",
+     "active": 1,
      "passive": 3,
      "equip": "micro",
      "after": [
       "s7_box"
      ],
-     "end_text": "Check the chorba: when it's bubbling, stir the harissa into your bowl and add the lemon and parsley.",
+     "end_text": "Check the chorba: it should be bubbling.",
      "doneness": true
+    },
+    {
+     "id": "s8_then",
+     "phase": "serve",
+     "text": "Stir the harissa into your bowl and add the lemon juice and chopped parsley.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     },
     {
      "id": "s9",
@@ -766,7 +776,7 @@
      "active": 1,
      "passive": 0,
      "after": [
-      "s8",
+      "s8_then",
       "s6"
      ]
     }
@@ -909,12 +919,20 @@
       "s8": {
        "text": "Reheat a portion until it bubbles and add the chopped parsley.",
        "end_text": "Check the chorba: when it's bubbling, add the parsley.",
-       "doneness": true
+       "doneness": true,
+       "active": 2
+      },
+      "s10": {
+       "after": [
+        "s8",
+        "s6"
+       ]
       }
      },
      "remove_steps": [
       "s6",
-      "s10"
+      "s10",
+      "s8_then"
      ]
     }
    ],
@@ -1249,13 +1267,23 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Lower the eggs into boiling water, cook for 10 minutes, then cool them in cold water and keep them in their shells.",
+     "text": "Lower the eggs into boiling water, cook for 10 minutes.",
      "active": 1,
      "passive": 14,
      "equip": "hob",
      "after": [],
-     "end_text": "The eggs are cooked: cool them in cold water and keep them in their shells.",
+     "end_text": "The eggs are cooked.",
      "doneness": false
+    },
+    {
+     "id": "s2_then",
+     "phase": "batch",
+     "text": "Cool the eggs in cold water and keep them in their shells.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -1319,7 +1347,7 @@
      "passive": 0,
      "after": [
       "s6",
-      "s2",
+      "s2_then",
       "s3"
      ]
     }
@@ -1366,7 +1394,8 @@
       }
      },
      "remove_steps": [
-      "s2"
+      "s2",
+      "s2_then"
      ]
     }
    ],
@@ -1523,20 +1552,30 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Cook the pasta, adding the broccoli for the last 4 minutes, then drain.",
-     "active": 2,
+     "text": "Cook the pasta, adding the broccoli for the last 4 minutes.",
+     "active": 1,
      "passive": 10,
      "equip": "hob",
      "after": [
       "s6"
      ],
-     "end_text": "The pasta and broccoli are cooked: drain them.",
+     "end_text": "The pasta and broccoli are cooked.",
      "doneness": false,
      "checks": [
       {
        "at": 0.6,
        "text": "Add the broccoli to the pasta."
       }
+     ]
+    },
+    {
+     "id": "s7_then",
+     "phase": "serve",
+     "text": "Drain the pasta and broccoli.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
      ]
     },
     {
@@ -1559,7 +1598,7 @@
      "active": 1,
      "passive": 0,
      "after": [
-      "s7",
+      "s7_then",
       "s8"
      ]
     }
@@ -1802,13 +1841,23 @@
     {
      "id": "s2",
      "phase": "serve",
-     "text": "Microwave the diced potato, covered, until tender, then mash it roughly with a fork.",
+     "text": "Microwave the diced potato, covered, until tender.",
      "active": 1,
      "passive": 5,
      "equip": "micro",
      "after": [],
-     "end_text": "Check the potato: when it's tender, mash it with a fork.",
+     "end_text": "Check the potato: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s2_then",
+     "phase": "serve",
+     "text": "Mash the potato roughly with a fork.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -1817,7 +1866,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s2"
+      "s2_then"
      ]
     },
     {
@@ -1886,7 +1935,8 @@
       }
      },
      "remove_steps": [
-      "s2"
+      "s2",
+      "s2_then"
      ]
     },
     {
@@ -2346,12 +2396,22 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
-     "active": 2,
+     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes.",
+     "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled: fluff it with a fork and spread it out to cool.",
+     "end_text": "The {bulgur} has swelled.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Fluff the {bulgur} with a fork and spread out to cool.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2432,7 +2492,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s5",
       "s8"
      ],
@@ -2748,12 +2808,22 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
-     "active": 2,
+     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes.",
+     "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled: fluff it with a fork and spread it out to cool.",
+     "end_text": "The {bulgur} has swelled.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Fluff the {bulgur} with a fork and spread out to cool.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2865,7 +2935,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s5",
       "s10"
      ],
@@ -3198,13 +3268,23 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Lower the eggs into boiling water, cook for 10 minutes, then cool them in cold water; keep them in their shells.",
+     "text": "Lower the eggs into boiling water, cook for 10 minutes.",
      "active": 1,
      "passive": 14,
      "equip": "hob",
      "after": [],
-     "end_text": "The eggs are cooked: cool them in cold water and keep them in their shells.",
+     "end_text": "The eggs are cooked.",
      "doneness": false
+    },
+    {
+     "id": "s5_then",
+     "phase": "batch",
+     "text": "Cool the eggs in cold water and keep them in their shells.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -3246,7 +3326,7 @@
      "passive": 0,
      "after": [
       "s7_box",
-      "s5"
+      "s5_then"
      ]
     },
     {
@@ -3281,7 +3361,8 @@
       }
      },
      "remove_steps": [
-      "s5"
+      "s5",
+      "s5_then"
      ]
     },
     {
@@ -3302,7 +3383,8 @@
       }
      },
      "remove_steps": [
-      "s5"
+      "s5",
+      "s5_then"
      ]
     }
    ],
@@ -3361,12 +3443,22 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
-     "active": 2,
+     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes.",
+     "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled: fluff it with a fork and spread it out to cool.",
+     "end_text": "The {bulgur} has swelled.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Fluff the {bulgur} with a fork and spread out to cool.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3375,7 +3467,7 @@
      "active": 0,
      "passive": 10,
      "after": [
-      "s1"
+      "s1_then"
      ],
      "end_text": "The {bulgur} has cooled: divide it between boxes.",
      "doneness": false
@@ -3930,10 +4022,10 @@
      },
      "steps": {
       "s2": {
-       "text": "Simmer the lentils in plenty of water until just tender, then drain.",
+       "text": "Simmer the lentils in plenty of water until just tender.",
        "active": 1,
        "passive": 20,
-       "end_text": "Check the lentils: when they're just tender, drain them.",
+       "end_text": "Check the lentils: they should be just tender.",
        "doneness": true
       },
       "s3": {
@@ -3948,7 +4040,7 @@
        "passive": 15,
        "after": [
         "s3",
-        "s2"
+        "s2_then"
        ],
        "end_text": "Check the markat: it should be thick.",
        "doneness": true
@@ -3956,6 +4048,18 @@
      },
      "remove_steps": [
       "s4"
+     ],
+     "add_steps": [
+      {
+       "id": "s2_then",
+       "phase": "batch",
+       "text": "Drain the lentils.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s2"
+       ]
+      }
      ]
     },
     {
@@ -3982,10 +4086,10 @@
      },
      "steps": {
       "s2": {
-       "text": "Simmer the lentils in plenty of water until just tender, then drain.",
+       "text": "Simmer the lentils in plenty of water until just tender.",
        "active": 1,
        "passive": 20,
-       "end_text": "Check the lentils: when they're just tender, drain them.",
+       "end_text": "Check the lentils: they should be just tender.",
        "doneness": true
       },
       "s3": {
@@ -4000,7 +4104,7 @@
        "passive": 15,
        "after": [
         "s3",
-        "s2"
+        "s2_then"
        ],
        "end_text": "Check the markat: it should be thick.",
        "doneness": true
@@ -4011,6 +4115,18 @@
      },
      "remove_steps": [
       "s4"
+     ],
+     "add_steps": [
+      {
+       "id": "s2_then",
+       "phase": "batch",
+       "text": "Drain the lentils.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s2"
+       ]
+      }
      ]
     }
    ],
@@ -4641,20 +4757,30 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Cook the pasta, adding the sliced courgette for the last 3 minutes, then drain.",
-     "active": 2,
+     "text": "Cook the pasta, adding the sliced courgette for the last 3 minutes.",
+     "active": 1,
      "passive": 10,
      "equip": "hob",
      "after": [
       "s6"
      ],
-     "end_text": "The pasta and courgette are cooked: drain them.",
+     "end_text": "The pasta and courgette are cooked.",
      "doneness": false,
      "checks": [
       {
        "at": 0.7,
        "text": "Add the courgette to the pasta."
       }
+     ]
+    },
+    {
+     "id": "s7_then",
+     "phase": "serve",
+     "text": "Drain the pasta and courgette.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
      ]
     },
     {
@@ -4677,7 +4803,7 @@
      "active": 1,
      "passive": 0,
      "after": [
-      "s7",
+      "s7_then",
       "s8"
      ]
     }
@@ -4760,10 +4886,10 @@
      },
      "steps": {
       "s2": {
-       "text": "Simmer the lentils in plenty of water until just tender, then drain.",
+       "text": "Simmer the lentils in plenty of water until just tender.",
        "active": 1,
        "passive": 20,
-       "end_text": "Check the lentils: when they're just tender, drain them.",
+       "end_text": "Check the lentils: they should be just tender.",
        "doneness": true
       },
       "s3": {
@@ -4778,12 +4904,24 @@
        "passive": 10,
        "after": [
         "s3",
-        "s2"
+        "s2_then"
        ],
        "end_text": "Check the lentil sauce: it should be thick.",
        "doneness": true
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s2_then",
+       "phase": "batch",
+       "text": "Drain the lentils.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s2"
+       ]
+      }
+     ]
     },
     {
      "id": "vg",
@@ -4924,13 +5062,23 @@
     {
      "id": "s2",
      "phase": "serve",
-     "text": "Microwave the diced potato, covered, until tender, then mash it roughly with a fork.",
+     "text": "Microwave the diced potato, covered, until tender.",
      "active": 1,
      "passive": 5,
      "equip": "micro",
      "after": [],
-     "end_text": "Check the potato: when it's tender, mash it with a fork.",
+     "end_text": "Check the potato: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s2_then",
+     "phase": "serve",
+     "text": "Mash the potato roughly with a fork.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -4939,7 +5087,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s2"
+      "s2_then"
      ]
     },
     {
@@ -5011,7 +5159,8 @@
       }
      },
      "remove_steps": [
-      "s2"
+      "s2",
+      "s2_then"
      ],
      "add": [
       [
@@ -5553,13 +5702,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Lower the eggs into boiling water, cook for 10 minutes, then cool them in cold water; keep them in their shells in the fridge.",
+     "text": "Lower the eggs into boiling water, cook for 10 minutes.",
      "active": 1,
      "passive": 14,
      "equip": "hob",
      "after": [],
-     "end_text": "The eggs are cooked: cool them in cold water and keep them in their shells.",
+     "end_text": "The eggs are cooked.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Cool the eggs in cold water and keep them in their shells in the fridge.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -5586,7 +5745,7 @@
      "passive": 0,
      "after": [
       "s3",
-      "s1"
+      "s1_then"
      ]
     },
     {
@@ -5619,7 +5778,7 @@
        "text": "Add the chickpeas, tofu feta, capers, chopped parsley and the egg in quarters.",
        "after": [
         "s3",
-        "s1",
+        "s1_then",
         "v1"
        ]
       },
@@ -5676,7 +5835,8 @@
       }
      ],
      "remove_steps": [
-      "s1"
+      "s1",
+      "s1_then"
      ]
     }
    ],
@@ -6082,12 +6242,17 @@
      },
      "steps": {
       "s2": {
-       "text": "Soak the TVP and the {bulgur} together in boiling water for 10 minutes, then drain.",
-       "end_text": "The TVP and {bulgur} have soaked: drain them.",
-       "doneness": false
+       "text": "Soak the TVP and the {bulgur} together in boiling water for 10 minutes.",
+       "end_text": "The TVP and {bulgur} have soaked.",
+       "doneness": false,
+       "active": 1
       },
       "s4": {
-       "text": "Mix them with the onion, parsley, chickpea flour, paprika, cumin and salt."
+       "text": "Mix them with the onion, parsley, chickpea flour, paprika, cumin and salt.",
+       "after": [
+        "s2_then",
+        "s3"
+       ]
       },
       "s6": {
        "passive": 35
@@ -6095,7 +6260,19 @@
       "s9": {
        "text": "Serve with the soy yogurt and chopped mint."
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s2_then",
+       "phase": "batch",
+       "text": "Drain the TVP and {bulgur}.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s2"
+       ]
+      }
+     ]
     }
    ],
    "note": "Port of di_felfel + felfel_mahchi (variant veg, Super U lentil+tofu mode)."
@@ -6157,12 +6334,22 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
-     "active": 2,
+     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes.",
+     "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled: fluff it with a fork and spread it out to cool.",
+     "end_text": "The {bulgur} has swelled.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Fluff the {bulgur} with a fork and spread out to cool.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -6171,7 +6358,7 @@
      "active": 0,
      "passive": 10,
      "after": [
-      "s1"
+      "s1_then"
      ],
      "end_text": "The {bulgur} has cooled: divide it between boxes.",
      "doneness": false
@@ -7393,12 +7580,22 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Pour boiling water over the {bulgur} with a pinch of salt, cover and leave for 15 minutes, then fluff with a fork.",
-     "active": 2,
+     "text": "Pour boiling water over the {bulgur} with a pinch of salt, cover and leave for 15 minutes.",
+     "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled: fluff it with a fork.",
+     "end_text": "The {bulgur} has swelled.",
      "doneness": false
+    },
+    {
+     "id": "s6_then",
+     "phase": "serve",
+     "text": "Fluff the {bulgur} with a fork.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -7428,7 +7625,7 @@
      "active": 1,
      "passive": 0,
      "after": [
-      "s6",
+      "s6_then",
       "s8"
      ]
     }

@@ -3,7 +3,8 @@
 import * as E from "../engine/engine.js";
 import { app, boot, T, esc, $, $$, save, recipeName, recipeDesc, variantLabel, ingName, stepText, cuisineName, slotName,
   fmtN, fmtQty, pcBadge, nutrRow, FLAG_IC, link } from "./core.js";
-import { phrase } from "../engine/cooking.js";
+import { phrase, recipeSession } from "../engine/cooking.js";
+import { openCook, isCooking, savedSession, discardSession, cookLabel } from "./cook-view.js";
 import { toggleFavourite } from "./profile.js";
 import { store } from "./store.js";
 import { versionChoices, parseVersion, recipeView } from "./recipe-logic.js";
@@ -12,6 +13,7 @@ import { versionChoices, parseVersion, recipeView } from "./recipe-logic.js";
 let pickOpen = null;
 
 function render(main, redraw) {
+  if (isCooking()) return;          // the voice cooking view owns <main> until its Stop button
   const db = app.db;
   const qs = new URLSearchParams(location.search);   // fresh each redraw (setQ rewrites the URL)
   const r = db.recipes[qs.get("id")];
@@ -49,8 +51,14 @@ function render(main, redraw) {
     return `${head}
       ${p.evening.length ? `<p class="muted">🌙 ${esc(T("v2.rec.evening"))}</p><ol class="steps">${p.evening.map((o) => `<li>${esc(stepText(o.text))}</li>`).join("")}</ol>` : ""}
       <ol class="guide sched">${p.items.map(line).join("")}</ol>
-      ${!withVoice ? "" : `<p><a class="cta" href="${link("cook.html", {})}#recipe=${encodeURIComponent(r.id)}|${encodeURIComponent(vstr)}|${ph}${sel.gluten_free ? "|gf" : ""}">🎙️ ${esc(T("v2.rec.cook_voice"))}</a></p>`}`;
+      ${!withVoice ? "" : voiceButtons(ph)}`;
   };
+  // voice cooking runs inside this page: one session per recipe version and phase (PREFIX + "cook.<id>")
+  const sessionId = (ph) => `${r.id}|${vstr || "default"}|${ph}`;
+  const voiceButtons = (ph) => savedSession(sessionId(ph))
+    ? `<p class="noprint"><button type="button" class="cta" data-cook="${ph}">▶ ${esc(cookLabel(app.lang, "resume"))} · 🎙️ ${esc(T("v2.rec.cook_voice"))}</button>
+        <button type="button" class="tg" data-discard="${ph}">${esc(cookLabel(app.lang, "discard"))}</button></p>`
+    : `<p class="noprint"><button type="button" class="cta" data-cook="${ph}">🎙️ ${esc(T("v2.rec.cook_voice"))}</button></p>`;
   const flags = [...view.flags].map((f) => `${FLAG_IC[f] || ""} ${esc(T("flag." + f))}`).join(" · ");
   // version box collapsed by default (it already follows the profile); open when the user picked a version
   // in this page (URL ?v= / gf), when the profile has no version of this dish, or on an error
@@ -91,6 +99,12 @@ function render(main, redraw) {
   const gf = $("#gf", main); if (gf) gf.addEventListener("change", () => setQ({ gf: gf.checked ? "1" : "0" }));
   $("#srv", main).addEventListener("change", (e) => setQ({ n: e.target.value }));
   $("#fav", main).addEventListener("click", () => { app.st.profile = toggleFavourite(app.st.profile, r.id); save(); redraw(); });
+  $$("[data-cook]", main).forEach((b) => b.addEventListener("click", () => {
+    const ph = b.dataset.cook;
+    const def = recipeSession(r.id, sel.variants, ph, { db, glutenFree: !!sel.gluten_free });
+    openCook(main, def, { texts: app.texts, onExit: redraw });
+  }));
+  $$("[data-discard]", main).forEach((b) => b.addEventListener("click", () => { discardSession(sessionId(b.dataset.discard)); redraw(); }));
 }
 
 boot("recipe", render);

@@ -1,6 +1,6 @@
 // Voice cooking mode: the step player as a pure state machine (no DOM, no timers).
 //
-// The UI (cook.html) or a test drives it: player.tick() whenever time may have passed,
+// The UI (assets/v2/cook-view.js, inside recipe.html / batch.html) or a test drives it: player.tick() whenever time may have passed,
 // player.done() when the cook taps Done or says "next", player.extend(id, 2|5) for "+2 / +5 min".
 // Time comes from an injected clock (ms timestamps, Date.now() in the browser), so timers survive
 // tab sleep: every deadline is an absolute timestamp and tick() replays whatever happened meanwhile.
@@ -35,40 +35,25 @@ export const PHRASES = {
     meanwhile: "Meanwhile, ", back_to: "Back to: {x}", left: "{x}: about {n} {min} left.",
     min1: "minute", minN: "minutes", more: "OK, {n} more {min}.", finished: "All done. Well cooked!",
     also: "Now: {x}", tonight: "Tonight", morning: "Next morning", done: "Done", next: "next",
-    // background part of a step (generic, built from the step's minutes; owner's wording)
-    tag_both: "{a} min to do, then {p} min without you", tag_bg: "{p} min without you",
-    carry_on: "It carries on by itself for {n} {min}.", approx: "about {n}",
-    tag_both_mostly: "{a} min to do, then {p} min almost without you", tag_bg_mostly: "{p} min almost without you",
-    carry_on_stir: "It carries on almost by itself for {n} {min}, stirring now and then.",
-    carry_on_check: "It carries on almost by itself for {n} {min}; I'll tell you when to step in.",
-    launched: "It's started, I'll let you know.", next_label: "Next:",
-    launched_idle: "It's started. Nothing else to do for now, I'll let you know in {n} {min}.",
+    // a step with a background part is ONE step: its text + its background time (owner's wording)
+    with_time: "{x} — {t} min",
+    waiting: "Nothing to do for now: waiting for {x} — {n} min left.",
     flip: "Turn it over.", time_up: "Time's up.",
   },
   fr: {
     meanwhile: "Pendant ce temps, ", back_to: "On reprend : {x}", left: "{x} : encore environ {n} {min}.",
     min1: "minute", minN: "minutes", more: "D'accord, {n} {min} de plus.", finished: "C'est terminé. Bon appétit !",
     also: "Maintenant : {x}", tonight: "Ce soir", morning: "Demain matin", done: "Fait", next: "suivant",
-    tag_both: "{a} min à faire, puis {p} min sans vous", tag_bg: "{p} min sans vous",
-    carry_on: "Ça continue tout seul pendant {n} {min}.", approx: "environ {n}",
-    tag_both_mostly: "{a} min à faire, puis {p} min presque sans vous", tag_bg_mostly: "{p} min presque sans vous",
-    carry_on_stir: "Ça continue presque tout seul pendant {n} {min}, en remuant de temps en temps.",
-    carry_on_check: "Ça continue presque tout seul pendant {n} {min} ; je vous dirai quand intervenir.",
-    launched: "C'est lancé, je vous préviens.", next_label: "Ensuite :",
-    launched_idle: "C'est lancé. Rien d'autre à faire pour l'instant, je vous préviens dans {n} {min}.",
+    with_time: "{x} — {t} min",
+    waiting: "Rien à faire pour l'instant : on attend {x} — encore {n} min.",
     flip: "Retournez.", time_up: "Temps écoulé.",
   },
   ar: {
     meanwhile: "في الأثناء، ", back_to: "نعود إلى: {x}", left: "{x}: بقي حوالي {n} {min}.",
     min1: "دقيقة", minN: "دقائق", more: "حسنًا، {n} {min} إضافية.", finished: "انتهينا. بالهناء!",
     also: "الآن: {x}", tonight: "الليلة", morning: "صباح الغد", done: "تم", next: "التالي",
-    tag_both: "{a} د من العمل، ثم {p} د بدونك", tag_bg: "{p} د بدونك",
-    carry_on: "يستمر ذلك وحده لمدة {n} {min}.", approx: "حوالي {n}",
-    tag_both_mostly: "{a} د من العمل، ثم {p} د تقريبًا بدونك", tag_bg_mostly: "{p} د تقريبًا بدونك",
-    carry_on_stir: "يستمر ذلك تقريبًا وحده لمدة {n} {min}، مع التحريك من حين لآخر.",
-    carry_on_check: "يستمر ذلك تقريبًا وحده لمدة {n} {min}، وسأخبرك متى تتدخل.",
-    launched: "انطلق، وسأنبّهك.", next_label: "التالي:",
-    launched_idle: "انطلق. لا شيء آخر الآن، سأنبّهك بعد {n} {min}.",
+    with_time: "{x} — {t} د",
+    waiting: "لا شيء الآن: ننتظر {x} — بقي {n} د.",
     flip: "اقلبه.", time_up: "انتهى الوقت.",
   },
 };
@@ -345,49 +330,57 @@ export function createPlayer(def, deps = {}) {
     }
     return x ? { text: x, lang } : { text: s.recipeName || s.recipe || "", lang: "en" };
   };
+  // A step with a background part is read and shown as ONE step: its text + its background time
+  // ("Cover the soy mince with boiling water and leave it to soak — 10 min"; doneness steps "~10 min").
+  // Not for overnight steps (evening list).
+  const rmin = (x) => Math.max(1, Math.round(x));
+  const timeOf = (s) => (s.passive > 0 && !s.overnight ? (s.doneness ? "~" : "") + rmin(s.passive) : null);
   function stepLine(s, meanwhile) {
     const t = tr(s.text);
     let txt = t.text;
     if (meanwhile && !/^(meanwhile|while|pendant|في الأثناء)/i.test(txt)) {
       txt = phrase(t.lang, "meanwhile") + (t.lang === "en" || t.lang === "fr" ? txt[0].toLowerCase() + txt.slice(1) : txt);
     }
+    const tm = timeOf(s);
+    const body = tm ? txt.replace(/[.。]\s*$/, "") : txt;
+    if (tm) txt = phrase(t.lang, "with_time", { x: body, t: tm });
     if (def.multi) txt = recipeName(s).text + ": " + txt;
-    return { text: txt, lang: t.lang };
+    return { text: txt, lang: t.lang, body, time: tm };
   }
   function subjectOf(s) {
     const t = tr(s.end_text);
     if (t.lang === "en") { const x = waitSubject(s.end_text); if (x) return { text: x, lang: "en" }; }
     return recipeName(s);
   }
-  // --- background part of a step: "1 min to do, then 8 min without you" (tag), "It carries on by
-  // itself for 8 minutes." (after the reading), "It's started..." (on Done). Not for overnight steps
-  // (evening list) nor for a wait <= 2 min between two parts of a split step (the cook stays on it).
-  const rmin = (x) => Math.max(1, Math.round(x));
-  const bgNote = (s) => s.passive > 0 && !s.overnight && !(P.next[s.id] && s.passive <= E.WITH_PREV_HOLD);
-  function tagOf(s) {
-    if (!bgNote(s)) return null;
-    const p = (s.doneness ? "~" : "") + rmin(s.passive);
-    const m = s.checks && s.checks.length ? "_mostly" : "";
-    return s.active === 0 || P.cooling.has(s.id) ? phrase(lang, "tag_bg" + m, { p }) : phrase(lang, "tag_both" + m, { a: rmin(s.active), p });
+  // --- "Nothing to do for now: waiting for X — N min left": X = the running background step that ends
+  // first among those a pending step waits for (else among all running ones), said once per pause
+  function blockingWait(t) {
+    const run = def.steps.filter((s) => S.st[s.id].s === "bg");
+    if (!run.length) return null;
+    const need = new Set(), stack = def.steps.filter((s) => ["pending", "sched"].includes(S.st[s.id].s)).flatMap((s) => s.after);
+    while (stack.length) { const d = stack.pop(); if (need.has(d) || !P.by[d]) continue; need.add(d); stack.push(...P.by[d].after); }
+    const cand = run.filter((s) => need.has(s.id));
+    const list = (cand.length ? cand : run).sort((a, b) => S.st[a.id].end - S.st[b.id].end || a.order - b.order);
+    return list[0];
   }
-  // after-reading sentence: "carries on by itself", or "almost by itself" when the step has reminders
-  // (stirring now and then for 'every' checks, otherwise "I'll tell you when to step in")
-  const carryKey = (s) => !(s.checks && s.checks.length) ? "carry_on" : s.checks.some((c) => c.every) ? "carry_on_stir" : "carry_on_check";
-  // would the step presented at t start with "Meanwhile," (same rule as presentCurrent, without side effects)
-  const meanwhileAt = (s, t) => /^(meanwhile|while|pendant|في الأثناء)/i.test(tr(s.text).text)
-    || def.steps.some((y) => S.st[y.id].s === "bg" && y.passive > 0 && !S.announced.includes(y.id) && S.st[y.id].bgStart <= t && t < S.st[y.id].end);
-  const waitWords = (s) => ({ n: s.doneness ? phrase(lang, "approx", { n: rmin(s.passive) }) : rmin(s.passive),
-    min: minWord(lang, rmin(s.passive)) });
-  const dishLine = (s, text) => ({ text: def.multi ? recipeName(s).text + ": " + text : text, lang });
+  function waitLabel(s) {
+    const en = tr(s.end_text).lang === "en" ? waitSubject(s.end_text) : null;
+    let x = en ? en[0].toLowerCase() + en.slice(1) : shortText(tr(s.text).text);
+    if (def.multi) x += " (" + recipeName(s).text + ")";
+    return x;
+  }
+  function waitingLine(s, t) {
+    const n = rmin((S.st[s.id].end - t) / MS);
+    return { text: phrase(lang, "waiting", { x: waitLabel(s), n }), lang };
+  }
   // --- timer buttons of hands-on steps (parsed once from the English text)
   const btMemo = {};
   const buttonsOf = (s) => (btMemo[s.id] ||= stepTimers(s.text, s));
 
   // --- emission (suppressed while simulating ahead)
-  let sim = false, held = null, launch = null;
+  let sim = false;
   function say(kind, s, u, at) {
     if (sim) return;
-    if (held) { held.push([kind, s, u, at]); return; }
     const msg = { kind, text: u.text, lang: u.lang, stepId: s ? s.id : null, at: at - S.t0 };
     S.log.push({ kind, stepId: msg.stepId, at: msg.at });
     speakCb(msg);
@@ -525,7 +518,7 @@ export function createPlayer(def, deps = {}) {
       Object.assign(x, { s: "bg", start: x.start ?? t, bgStart: t, end: t + mins(s.passive) });
       planReminders(s, t, x.end);
     } else Object.assign(x, { s: "done", start: x.start ?? t, end: t });
-    if (kindSpoken) say(kindSpoken, s, def.multi ? stepLine(s, false) : tr(s.text), t);
+    if (kindSpoken) say(kindSpoken, s, stepLine(s, false), t);   // "Preheat the oven to 200 °C — 10 min"
   }
   function startStep(s, t) {
     const x = S.st[s.id];
@@ -550,25 +543,17 @@ export function createPlayer(def, deps = {}) {
     x.meanwhile = bg.length > 0;
     S.announced.push(...bg);
     say("step", s, stepLine(s, x.meanwhile), t);
-    if (bgNote(s)) say("bgnote", s, { text: phrase(lang, carryKey(s), waitWords(s)), lang }, t);   // dish named on the "launched" line only
   }
   function choose(t) {
-    const before = S.cur, L = launch;
-    launch = null;
-    let buf = null;
-    if (L) held = [];
-    try { choose1(t); } finally { buf = held; held = null; }
+    const before = S.cur;
+    choose1(t);
     const started = S.cur && S.cur !== before;
-    if (L) {
-      // the cook finished the hands-on part of a step that now runs on its own: say so first
-      // "Next:" is dropped when the next step itself starts with "Meanwhile," (owner's rule)
-      const txt = !started ? phrase(lang, "launched_idle", waitWords(L))
-        : meanwhileAt(P.by[S.cur], t) ? phrase(lang, "launched") : phrase(lang, "launched") + " " + phrase(lang, "next_label");
-      say("launched", L, dishLine(L, txt), t);
-      S.lastLaunch = { id: L.id, at: t, idle: !started };
-      for (const a of buf) say(...a);
+    if (started) { S.waitSaid = false; presentCurrent(t); }
+    else if (!S.cur && !S.finishedAt && !S.waitSaid && !sim) {
+      // nothing hands-on can start: say once what we are waiting for, then stay quiet until a chime
+      const w = blockingWait(t);
+      if (w) { S.waitSaid = true; say("wait", w, waitingLine(w, t), t); }
     }
-    if (started) presentCurrent(t);
   }
   function choose1(t) {
     for (let guard = 0; guard < 10000; guard++) {
@@ -615,7 +600,6 @@ export function createPlayer(def, deps = {}) {
       planReminders(s, t, x.end);
     } else Object.assign(x, { s: "done", end: t });
     S.bt = (S.bt || []).filter((b) => b.step !== s.id);       // its timer buttons are over
-    if (!sim && bgNote(s)) launch = s;
     // a dependent step was carried out: its predecessor can no longer get +2/+5
     S.offers = S.offers.filter((o) => !s.after.includes(o.id));
   }
@@ -654,6 +638,7 @@ export function createPlayer(def, deps = {}) {
           const u = s.end_text ? tr(s.end_text) : { text: shortText(s.text), lang: "en" };
           say("end", s, def.multi ? { text: recipeName(s).text + ": " + u.text, lang: u.lang } : u, x.end);
           ended = true;
+          S.waitSaid = false;                  // after a chime, a new pause says what it waits for again
           if (s.doneness) S.offers.push({ id: s.id, until: x.end + OFFER_MIN * MS });
         }
       }
@@ -809,28 +794,21 @@ export function createPlayer(def, deps = {}) {
           startsAt: x.at, remainingMs: Math.max(0, x.at - now), upcoming: true });
       }
       timers.sort((a, b) => a.remainingMs - b.remainingMs);
+      const w = !cur && !S.finishedAt ? blockingWait(now) : null;
       return {
         status: S.finishedAt ? "finished" : cur ? "hands" : "paused",
-        // hands-on step: a count-up stopwatch next to the estimate ("0:12 / ~1 min"), not a countdown
+        // the current hands-on step: text (with "Meanwhile,"), its background time when it has one
+        // ("~8" = doneness), timer buttons parsed from the text; no stopwatch
         current: cur ? { id: cur.id, ...stepLine(cur, S.st[cur.id].meanwhile), recipe: recipeName(cur).text,
-          activeMs: mins(cur.active), elapsedMs: now - S.st[cur.id].start, estimateMin: rmin(cur.active), stopwatch: true,
-          remainingMs: Math.max(0, S.st[cur.id].start + mins(cur.active) - now), tag: tagOf(cur),
-          note: bgNote(cur) ? phrase(lang, carryKey(cur), waitWords(cur)) : null,
           buttons: buttonsOf(cur).map((b, i) => {
             const r = (S.bt || []).find((y) => y.step === cur.id && y.i === i);
             return { i, sec: b.sec, loSec: b.loSec, chain: b.chain, cue: b.cue, running: !!r,
               remainingMs: r ? Math.max(0, r.end - now) : Math.round(b.sec * 1000) };
           }) } : null,
         timers,
-        // what the screen shows of the last "It's started" (above the next step, or in the pause)
-        launched: S.lastLaunch && (cur ? S.st[cur.id].start === S.lastLaunch.at && !S.lastLaunch.idle : S.lastLaunch.idle)
-          && S.st[S.lastLaunch.id] && S.st[S.lastLaunch.id].s === "bg" ? (() => {
-            const L = P.by[S.lastLaunch.id], x = S.st[L.id];
-            return { id: L.id, label: shortText(tr(L.text).text), recipe: recipeName(L).text, idle: S.lastLaunch.idle,
-              text: S.lastLaunch.idle ? phrase(lang, "launched_idle", { ...waitWords(L), n: L.doneness
-                ? phrase(lang, "approx", { n: rmin((x.end - now) / MS) }) : rmin((x.end - now) / MS), min: minWord(lang, rmin((x.end - now) / MS)) })
-                : phrase(lang, "launched") };
-          })() : null,
+        // the pause: what we are waiting for (the running wait a pending step needs that ends first)
+        waiting: w ? { id: w.id, label: waitLabel(w), recipe: recipeName(w).text, remainingMs: Math.max(0, S.st[w.id].end - now),
+          text: waitingLine(w, now).text } : null,
         offers: S.offers.map((o) => ({ id: o.id, label: shortText(tr(P.by[o.id].text).text), recipe: recipeName(P.by[o.id]).text })),
         evening: def.evening.map((s) => ({ id: s.id, recipe: recipeName(s).text, text: tr(s.text).text,
           end_text: s.end_text ? tr(s.end_text).text : null })),

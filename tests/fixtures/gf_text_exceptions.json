@@ -23,7 +23,16 @@
    "m",
    "vg"
   ],
-  "text": "Cook the noodles until just tender, adding the halved bok choy for the last minute, then drain, rinse under cold water and drain well."
+  "text": "Cook the noodles until just tender, adding the halved bok choy for the last minute."
+ },
+ "cn_dan_dan|s2_then|wheat_noodles": {
+  "kind": "integrated-technique",
+  "versions": [
+   "default",
+   "m",
+   "vg"
+  ],
+  "text": "Drain the noodles and bok choy, rinse under cold water and drain well."
  },
  "cn_mapo_tofu|s1|bulgur": {
   "kind": "integrated-technique",
@@ -35,7 +44,19 @@
    "vg",
    "vg+doubanjiang"
   ],
-  "text": "Cover the bulgur with boiling salted water, put a lid on and leave until tender, then fluff and cool."
+  "text": "Cover the bulgur with boiling salted water, put a lid on and leave until tender."
+ },
+ "cn_mapo_tofu|s1_then|bulgur": {
+  "kind": "integrated-technique",
+  "versions": [
+   "default",
+   "doubanjiang",
+   "m",
+   "m+doubanjiang",
+   "vg",
+   "vg+doubanjiang"
+  ],
+  "text": "Fluff the bulgur and let it cool."
  },
  "cn_napa_hotpot|label.p|fish_balls": {
   "kind": "dish-name",
@@ -57,7 +78,15 @@
    "default",
    "vg"
   ],
-  "text": "Cook the noodles until just tender, adding the edamame for the last 3 minutes, then rinse under cold water and drain well."
+  "text": "Cook the noodles until just tender, adding the edamame for the last 3 minutes."
+ },
+ "cn_sesame_noodles|s3_then|wheat_noodles": {
+  "kind": "integrated-technique",
+  "versions": [
+   "default",
+   "vg"
+  ],
+  "text": "Rinse the noodles and edamame under cold water and drain well."
  },
  "cn_wonton_soup|s3|wonton_wrapper": {
   "kind": "integrated-technique",
@@ -281,7 +310,18 @@
    "veg",
    "vg"
   ],
-  "text": "Cook the pasta, adding the broccoli for the last 4 minutes, then drain."
+  "text": "Cook the pasta, adding the broccoli for the last 4 minutes."
+ },
+ "tn_makarouna_broccoli|s7_then|pasta": {
+  "kind": "integrated-technique",
+  "versions": [
+   "chicken",
+   "default",
+   "tuna",
+   "veg",
+   "vg"
+  ],
+  "text": "Drain the pasta and broccoli."
  },
  "tn_makarouna_courgette|name|pasta": {
   "kind": "dish-name",
@@ -303,7 +343,18 @@
    "veg",
    "vg"
   ],
-  "text": "Cook the pasta, adding the sliced courgette for the last 3 minutes, then drain."
+  "text": "Cook the pasta, adding the sliced courgette for the last 3 minutes."
+ },
+ "tn_makarouna_courgette|s7_then|pasta": {
+  "kind": "integrated-technique",
+  "versions": [
+   "chicken",
+   "default",
+   "tuna",
+   "veg",
+   "vg"
+  ],
+  "text": "Drain the pasta and courgette."
  },
  "tn_malsouqa|s7|brick": {
   "kind": "integrated-technique",

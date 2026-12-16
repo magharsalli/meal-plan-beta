@@ -106,13 +106,23 @@
     {
      "id": "v1",
      "phase": "serve",
-     "text": "Lower the egg into boiling water and cook until just set, then cool it in cold water and peel.",
+     "text": "Lower the egg into boiling water and cook until just set.",
      "active": 1,
      "passive": 10,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the egg: it should be just set. Then cool it in cold water and peel it.",
+     "end_text": "Check the egg: it should be just set.",
      "doneness": true
+    },
+    {
+     "id": "v1_then",
+     "phase": "serve",
+     "text": "Cool the egg in cold water and peel it.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "v1"
+     ]
     },
     {
      "id": "v2",
@@ -142,7 +152,7 @@
      "active": 4,
      "passive": 0,
      "after": [
-      "v1",
+      "v1_then",
       "v2",
       "v3"
      ]
@@ -163,7 +173,8 @@
       ]
      ],
      "remove_steps": [
-      "v1"
+      "v1",
+      "v1_then"
      ],
      "steps": {
       "v4": {
@@ -225,13 +236,23 @@
     {
      "id": "f1",
      "phase": "serve",
-     "text": "Lower the egg into boiling water and cook until just set, then cool it in cold water and peel.",
+     "text": "Lower the egg into boiling water and cook until just set.",
      "active": 1,
      "passive": 10,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the egg: it should be just set. Then cool it in cold water and peel it.",
+     "end_text": "Check the egg: it should be just set.",
      "doneness": true
+    },
+    {
+     "id": "f1_then",
+     "phase": "serve",
+     "text": "Cool the egg in cold water and peel it.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "f1"
+     ]
     },
     {
      "id": "f2",
@@ -257,7 +278,7 @@
      "active": 3,
      "passive": 0,
      "after": [
-      "f1",
+      "f1_then",
       "f2",
       "f3"
      ]
@@ -290,7 +311,8 @@
       ]
      ],
      "remove_steps": [
-      "f1"
+      "f1",
+      "f1_then"
      ],
      "add_steps": [
       {
@@ -620,13 +642,23 @@
     {
      "id": "b1",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them in plenty of water until tender but whole, then drain.",
-     "active": 2,
+     "text": "Rinse the lentils and simmer them in plenty of water until tender but whole.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the lentils: when they're tender but whole, drain them.",
+     "end_text": "Check the lentils: they should be tender but whole.",
      "doneness": true
+    },
+    {
+     "id": "b1_then",
+     "phase": "batch",
+     "text": "Drain the lentils.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b1"
+     ]
     },
     {
      "id": "b2",
@@ -642,13 +674,23 @@
     {
      "id": "b3",
      "phase": "batch",
-     "text": "Bring a pan of salted water to the boil and cook the {pasta.macaroni} until al dente, then drain.",
-     "active": 2,
+     "text": "Bring a pan of salted water to the boil and cook the {pasta.macaroni} until al dente.",
+     "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the {pasta.macaroni}: when it's al dente, drain it.",
+     "end_text": "Check the {pasta.macaroni}: it should be al dente.",
      "doneness": true
+    },
+    {
+     "id": "b3_then",
+     "phase": "batch",
+     "text": "Drain the {pasta.macaroni}.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
     },
     {
      "id": "b4",
@@ -697,9 +739,9 @@
      "active": 1,
      "passive": 20,
      "after": [
-      "b1",
+      "b1_then",
       "b2",
-      "b3",
+      "b3_then",
       "b5",
       "b6"
      ],
@@ -719,15 +761,25 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Reheat the koshari and its sauce in the microwave until piping hot, then pour the sauce over.",
+     "text": "Reheat the koshari and its sauce in the microwave until piping hot.",
      "active": 1,
      "passive": 4,
      "equip": "micro",
      "after": [
       "b7_box"
      ],
-     "end_text": "Check the koshari: it should be piping hot. Then pour the sauce over.",
+     "end_text": "Check the koshari: it should be piping hot.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "serve",
+     "text": "Pour the sauce over the koshari.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     }
    ],
    "variants": []
@@ -1480,13 +1532,23 @@
     {
      "id": "b9",
      "phase": "batch",
-     "text": "Simmer the {bulgur} covered with twice its volume of salted water until the water is absorbed, then fluff.",
+     "text": "Simmer the {bulgur} covered with twice its volume of salted water until the water is absorbed.",
      "active": 1,
      "passive": 15,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the {bulgur}: the water should be absorbed. Then fluff it.",
+     "end_text": "Check the {bulgur}: the water should be absorbed.",
      "doneness": true
+    },
+    {
+     "id": "b9_then",
+     "phase": "batch",
+     "text": "Fluff the {bulgur}.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b9"
+     ]
     },
     {
      "id": "b10",
@@ -1496,7 +1558,7 @@
      "passive": 20,
      "after": [
       "b8",
-      "b9"
+      "b9_then"
      ],
      "end_text": "The kofta and {bulgur} have cooled: divide them between boxes.",
      "doneness": false
@@ -1562,23 +1624,43 @@
       {
        "id": "x1",
        "phase": "batch",
-       "text": "Simmer the lentils in plenty of water until very soft, then drain well.",
-       "active": 2,
+       "text": "Simmer the lentils in plenty of water until very soft.",
+       "active": 1,
        "passive": 25,
        "equip": "hob",
        "after": [],
-       "end_text": "Check the lentils: when they're very soft, drain them well.",
+       "end_text": "Check the lentils: they should be very soft.",
        "doneness": true
+      },
+      {
+       "id": "x1_then",
+       "phase": "batch",
+       "text": "Drain the lentils well.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "x1"
+       ]
       },
       {
        "id": "x2",
        "phase": "batch",
-       "text": "Soak the TVP in boiling water, then squeeze it dry.",
-       "active": 2,
+       "text": "Soak the TVP in boiling water.",
+       "active": 1,
        "passive": 10,
        "after": [],
-       "end_text": "The TVP has soaked: squeeze it dry.",
+       "end_text": "The TVP has soaked.",
        "doneness": false
+      },
+      {
+       "id": "x2_then",
+       "phase": "batch",
+       "text": "Squeeze the TVP dry.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "x2"
+       ]
       }
      ],
      "steps": {
@@ -1586,8 +1668,8 @@
        "text": "Mash the lentils and TVP with the grated onion, {bread}, chickpea flour, parsley, half the baharat and cumin and half the salt, then shape into small fingers.",
        "after": [
         "b1",
-        "x1",
-        "x2"
+        "x1_then",
+        "x2_then"
        ]
       },
       "b4": {
@@ -1641,7 +1723,7 @@
        "text": "Let the sauce and {bulgur} cool.",
        "after": [
         "b7",
-        "b9"
+        "b9_then"
        ],
        "end_text": "The sauce and {bulgur} have cooled: divide them between boxes.",
        "doneness": false
@@ -1876,12 +1958,22 @@
       {
        "id": "x1",
        "phase": "batch",
-       "text": "Soak the TVP in boiling water, then squeeze it dry.",
-       "active": 2,
+       "text": "Soak the TVP in boiling water.",
+       "active": 1,
        "passive": 10,
        "after": [],
-       "end_text": "The TVP has soaked: squeeze it dry.",
+       "end_text": "The TVP has soaked.",
        "doneness": false
+      },
+      {
+       "id": "x1_then",
+       "phase": "batch",
+       "text": "Squeeze the TVP dry.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "x1"
+       ]
       }
      ],
      "steps": {
@@ -1889,7 +1981,7 @@
        "text": "Mix the rinsed rice with the TVP, onion, parsley, mint, cumin, half the tomato pulp and half the salt.",
        "after": [
         "b3",
-        "x1"
+        "x1_then"
        ]
       }
      }
@@ -1972,13 +2064,23 @@
     {
      "id": "b2",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it covered with its volume and a half of salted water, then spread it out to cool fast.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it covered with its volume and a half of salted water.",
+     "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "The rice is cooked: spread it out to cool fast.",
+     "end_text": "The rice is cooked.",
      "doneness": false
+    },
+    {
+     "id": "b2_then",
+     "phase": "batch",
+     "text": "Spread the rice out to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b2"
+     ]
     },
     {
      "id": "b3",
@@ -2028,7 +2130,7 @@
      "active": 0,
      "passive": 30,
      "after": [
-      "b2",
+      "b2_then",
       "b6"
      ],
      "end_text": "The molokhia has cooled: box it with the chicken, and the rice on the side.",
@@ -2561,13 +2663,23 @@
     {
      "id": "b6",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it covered with its volume and a half of salted water, then spread it out to cool fast.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it covered with its volume and a half of salted water.",
+     "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "The rice is cooked: spread it out to cool fast.",
+     "end_text": "The rice is cooked.",
      "doneness": false
+    },
+    {
+     "id": "b6_then",
+     "phase": "batch",
+     "text": "Spread the rice out to cool fast.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b6"
+     ]
     },
     {
      "id": "b7",
@@ -2577,7 +2689,7 @@
      "passive": 30,
      "after": [
       "b5",
-      "b6"
+      "b6_then"
      ],
      "end_text": "The stew has cooled: box it, with the rice on the side.",
      "doneness": false
@@ -2984,13 +3096,23 @@
     {
      "id": "b6",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them in salted water until tender, then drain.",
-     "active": 2,
+     "text": "Rinse the lentils and simmer them in salted water until tender.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the lentils: when they're tender, drain them.",
+     "end_text": "Check the lentils: they should be tender.",
      "doneness": true
+    },
+    {
+     "id": "b6_then",
+     "phase": "batch",
+     "text": "Drain the lentils.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b6"
+     ]
     },
     {
      "id": "b7",
@@ -3008,7 +3130,7 @@
      "passive": 20,
      "after": [
       "b5",
-      "b6",
+      "b6_then",
       "b7"
      ],
      "end_text": "The falafel and lentils have cooled: box them, with the sauce in a small jar.",
@@ -3740,13 +3862,23 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Lower the eggs into boiling water and cook until soft-boiled, then cool them in cold water and peel.",
-     "active": 2,
+     "text": "Lower the eggs into boiling water and cook until soft-boiled.",
+     "active": 1,
      "passive": 10,
      "equip": "hob",
      "after": [],
-     "end_text": "The eggs are soft-boiled: cool them in cold water and peel them.",
+     "end_text": "The eggs are soft-boiled.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "serve",
+     "text": "Cool the eggs in cold water and peel them.",
+     "active": 2,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3774,7 +3906,7 @@
      "active": 1,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s2"
      ]
     }
@@ -3796,12 +3928,20 @@
       "s1": {
        "text": "Cut the tofu into cubes and brown them in a dry non-stick pan with a pinch of salt.",
        "active": 5,
-       "passive": 0
+       "passive": 0,
+       "end_text": "The eggs are soft-boiled: cool them in cold water and peel them."
       },
       "s3": {
-       "text": "Serve the soup topped with the tofu and a lemon wedge."
+       "text": "Serve the soup topped with the tofu and a lemon wedge.",
+       "after": [
+        "s1",
+        "s2"
+       ]
       }
-     }
+     },
+     "remove_steps": [
+      "s1_then"
+     ]
     }
    ]
   },
@@ -3866,12 +4006,22 @@
     {
      "id": "b1",
      "phase": "batch",
-     "text": "Cover the {bulgur} with boiling water and leave to soften, then drain and squeeze well.",
-     "active": 2,
+     "text": "Cover the {bulgur} with boiling water and leave to soften.",
+     "active": 1,
      "passive": 20,
      "after": [],
-     "end_text": "The {bulgur} has softened: drain it and squeeze it well.",
+     "end_text": "The {bulgur} has softened.",
      "doneness": false
+    },
+    {
+     "id": "b1_then",
+     "phase": "batch",
+     "text": "Drain the {bulgur} and squeeze it well.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b1"
+     ]
     },
     {
      "id": "b2",
@@ -3888,7 +4038,7 @@
      "active": 4,
      "passive": 0,
      "after": [
-      "b1",
+      "b1_then",
       "b2"
      ]
     },
@@ -4033,13 +4183,23 @@
     {
      "id": "b3",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them in salted water until tender, then drain.",
-     "active": 2,
+     "text": "Rinse the lentils and simmer them in salted water until tender.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the lentils: when they're tender, drain them.",
+     "end_text": "Check the lentils: they should be tender.",
      "doneness": true
+    },
+    {
+     "id": "b3_then",
+     "phase": "batch",
+     "text": "Drain the lentils.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "b3"
+     ]
     },
     {
      "id": "b4",
@@ -4071,7 +4231,7 @@
      "active": 0,
      "passive": 15,
      "after": [
-      "b3",
+      "b3_then",
       "b4b"
      ],
      "end_text": "The baba ghanouj and lentils have cooled: box them.",

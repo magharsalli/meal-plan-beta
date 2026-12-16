@@ -576,23 +576,43 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
-     "active": 2,
+     "text": "Cover the soy mince with boiling water and leave it to soak.",
+     "active": 1,
      "passive": 10,
      "after": [],
-     "end_text": "The soy mince has soaked: squeeze it dry.",
+     "end_text": "The soy mince has soaked.",
      "doneness": false
+    },
+    {
+     "id": "s2_then",
+     "phase": "batch",
+     "text": "Squeeze the soy mince dry.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -616,15 +636,15 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Add the tomatoes, chickpeas, soy mince, salt and a glass of water. Simmer on low until thick, crushing a few chickpeas, then stir in the garam masala.",
-     "active": 2,
+     "text": "Add the tomatoes, chickpeas, soy mince, salt and a glass of water. Simmer on low until thick, crushing a few chickpeas.",
+     "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [
-      "s2",
+      "s2_then",
       "s4"
      ],
-     "end_text": "Check the chana masala: it should be thick. Then stir in the garam masala.",
+     "end_text": "Check the chana masala: it should be thick.",
      "doneness": true,
      "checks": [
       {
@@ -634,14 +654,24 @@
      ]
     },
     {
+     "id": "s5_then",
+     "phase": "batch",
+     "text": "Stir the garam masala into the chana masala.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
      "id": "s6",
      "phase": "batch",
      "text": "Let the curry cool.",
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
-      "s5"
+      "s1_then",
+      "s5_then"
      ],
      "end_text": "The curry has cooled: divide it between boxes.",
      "doneness": false
@@ -774,23 +804,43 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
-     "active": 2,
+     "text": "Cover the soy mince with boiling water and leave it to soak.",
+     "active": 1,
      "passive": 10,
      "after": [],
-     "end_text": "The soy mince has soaked: squeeze it dry.",
+     "end_text": "The soy mince has soaked.",
      "doneness": false
+    },
+    {
+     "id": "s2_then",
+     "phase": "batch",
+     "text": "Squeeze the soy mince dry.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s2"
+     ]
     },
     {
      "id": "s3",
@@ -814,15 +864,15 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Add the tomatoes, beans, soy mince, salt and two glasses of water. Simmer on low until creamy, mashing some beans against the pan, then stir in the garam masala and crumbled fenugreek leaves.",
-     "active": 2,
+     "text": "Add the tomatoes, beans, soy mince, salt and two glasses of water. Simmer on low until creamy, mashing some beans against the pan.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [
-      "s2",
+      "s2_then",
       "s4"
      ],
-     "end_text": "Check the rajma: it should be creamy. Then stir in the garam masala and fenugreek.",
+     "end_text": "Check the rajma: it should be creamy.",
      "doneness": true,
      "checks": [
       {
@@ -832,14 +882,24 @@
      ]
     },
     {
+     "id": "s5_then",
+     "phase": "batch",
+     "text": "Stir the garam masala and crumbled fenugreek leaves into the rajma.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
+    },
+    {
      "id": "s6",
      "phase": "batch",
      "text": "Let the rajma cool.",
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
-      "s5"
+      "s1_then",
+      "s5_then"
      ],
      "end_text": "The rajma has cooled: divide it between boxes.",
      "doneness": false
@@ -971,13 +1031,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -1011,15 +1081,25 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Add the tomatoes and the rest of the salt and simmer on low until thick, then blend smooth.",
-     "active": 3,
+     "text": "Add the tomatoes and the rest of the salt and simmer on low until thick.",
+     "active": 2,
      "passive": 15,
      "equip": "hob",
      "after": [
       "s4"
      ],
-     "end_text": "Check the sauce: when it's thick, blend it smooth.",
+     "end_text": "Check the sauce: it should be thick.",
      "doneness": true
+    },
+    {
+     "id": "s5_then",
+     "phase": "batch",
+     "text": "Blend the sauce smooth.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s5"
+     ]
     },
     {
      "id": "s6",
@@ -1040,7 +1120,7 @@
      "passive": 12,
      "equip": "hob",
      "after": [
-      "s5",
+      "s5_then",
       "s6"
      ],
      "end_text": "Check the chicken: it should be cooked through.",
@@ -1053,7 +1133,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s7"
      ],
      "end_text": "The curry has cooled: divide it and the rice between boxes.",
@@ -1168,12 +1248,32 @@
        "text": "Sear the marinated paneer in the rest of the oil in a very hot pan until golden at the edges."
       },
       "s7": {
-       "text": "Add the paneer and peppers to the sauce with the fenugreek leaves and the rest of the garam masala, simmer on low, then take off the heat and stir in the rest of the yogurt.",
+       "text": "Add the paneer and peppers to the sauce with the fenugreek leaves and the rest of the garam masala, simmer on low.",
        "passive": 8,
-       "end_text": "The paneer curry has simmered: take it off the heat and stir in the rest of the yogurt.",
-       "doneness": false
+       "end_text": "The paneer curry has simmered.",
+       "doneness": false,
+       "active": 1
+      },
+      "s8": {
+       "after": [
+        "s1_then",
+        "s7_then"
+       ]
       }
-     }
+     },
+     "add_steps": [
+      {
+       "id": "s7_then",
+       "phase": "batch",
+       "text": "Take the curry off the heat and stir in the rest of the yogurt.",
+       "active": 1,
+       "passive": 0,
+       "after": [
+        "s7"
+       ],
+       "equip": "hob"
+      }
+     ]
     },
     {
      "id": "p",
@@ -1193,8 +1293,8 @@
      ],
      "steps": {
       "s5": {
-       "text": "Add the tomatoes, half the paprika and the rest of the salt and simmer on low until thick, then blend smooth.",
-       "end_text": "Check the sauce: when it's thick, blend it smooth.",
+       "text": "Add the tomatoes, half the paprika and the rest of the salt and simmer on low until thick.",
+       "end_text": "Check the sauce: it should be thick.",
        "doneness": true
       },
       "s7": {
@@ -1223,6 +1323,10 @@
        "end_text": "Check the prawns: they should be pink and just cooked. Warm the rice now.",
        "doneness": true,
        "checks": []
+      },
+      "s5_then": {
+       "text": "Blend the sauce smooth.",
+       "active": 1
       }
      },
      "add_steps": [
@@ -1380,15 +1484,25 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Boil the drained rice with the cardamom, cinnamon, bay leaf and the rest of the salt until three-quarters cooked, then drain.",
-     "active": 2,
+     "text": "Boil the drained rice with the cardamom, cinnamon, bay leaf and the rest of the salt until three-quarters cooked.",
+     "active": 1,
      "passive": 18,
      "equip": "hob",
      "after": [
       "s2"
      ],
-     "end_text": "Check the rice: when it's three-quarters cooked, drain it.",
+     "end_text": "Check the rice: it should be three-quarters cooked.",
      "doneness": true
+    },
+    {
+     "id": "s6_then",
+     "phase": "batch",
+     "text": "Drain the rice.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -1399,7 +1513,7 @@
      "equip": "hob",
      "after": [
       "s5",
-      "s6"
+      "s6_then"
      ]
     },
     {
@@ -1520,11 +1634,11 @@
      },
      "steps": {
       "s1": {
-       "text": "Boil the eggs for 9 minutes, cool them in cold water, then peel and halve.",
-       "active": 3,
+       "text": "Boil the eggs for 9 minutes, cool them in cold water.",
+       "active": 1,
        "passive": 15,
        "equip": "hob",
-       "end_text": "The eggs are cooked and cooled: peel and halve them.",
+       "end_text": "The eggs are cooked and cooled.",
        "doneness": false
       },
       "s5": {
@@ -1532,7 +1646,11 @@
        "active": 3,
        "passive": 5,
        "end_text": "The masala has cooked: nestle in the eggs.",
-       "doneness": false
+       "doneness": false,
+       "after": [
+        "s1_then",
+        "s4"
+       ]
       },
       "s9": {
        "text": "Sprinkle a box with a spoon of water and reheat in the microwave until piping hot. Serve with the rest of the yogurt.",
@@ -1544,7 +1662,7 @@
        "text": "Scatter the peas and carrot over the egg masala and layer the rice on top.",
        "after": [
         "s5b",
-        "s6"
+        "s6_then"
        ]
       }
      },
@@ -1560,6 +1678,16 @@
         "s5"
        ],
        "with_prev": true
+      },
+      {
+       "id": "s1_then",
+       "phase": "batch",
+       "text": "Peel and halve the eggs.",
+       "active": 2,
+       "passive": 0,
+       "after": [
+        "s1"
+       ]
       }
      ]
     },
@@ -1914,13 +2042,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -1985,7 +2123,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s6"
      ],
      "end_text": "The keema has cooled: divide it and the rice between boxes.",
@@ -2178,23 +2316,43 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s3_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
     },
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
-     "active": 2,
+     "text": "Cover the soy mince with boiling water and leave it to soak.",
+     "active": 1,
      "passive": 10,
      "after": [],
-     "end_text": "The soy mince has soaked: squeeze it dry.",
+     "end_text": "The soy mince has soaked.",
      "doneness": false
+    },
+    {
+     "id": "s4_then",
+     "phase": "batch",
+     "text": "Squeeze the soy mince dry.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -2207,14 +2365,24 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Leave the aubergines to cool in a covered bowl, then peel and roughly mash the flesh.",
-     "active": 4,
+     "text": "Leave the aubergines to cool in a covered bowl.",
+     "active": 0,
      "passive": 10,
      "after": [
       "s2"
      ],
-     "end_text": "The aubergines have cooled: peel them and mash the flesh.",
+     "end_text": "The aubergines have cooled.",
      "doneness": false
+    },
+    {
+     "id": "s6_then",
+     "phase": "batch",
+     "text": "Peel the aubergines and roughly mash the flesh.",
+     "active": 4,
+     "passive": 0,
+     "after": [
+      "s6"
+     ]
     },
     {
      "id": "s7",
@@ -2230,17 +2398,27 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Stir in the aubergine, chickpeas, soy mince and salt and cook on low until thick and smoky, then add the garam masala.",
-     "active": 2,
+     "text": "Stir in the aubergine, chickpeas, soy mince and salt and cook on low until thick and smoky.",
+     "active": 1,
      "passive": 12,
      "equip": "hob",
      "after": [
-      "s4",
-      "s6",
+      "s4_then",
+      "s6_then",
       "s7"
      ],
-     "end_text": "Check the bharta: it should be thick and smoky. Then add the garam masala.",
+     "end_text": "Check the bharta: it should be thick and smoky.",
      "doneness": true
+    },
+    {
+     "id": "s8_then",
+     "phase": "batch",
+     "text": "Stir the garam masala into the bharta.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s8"
+     ]
     },
     {
      "id": "s9",
@@ -2249,8 +2427,8 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s3",
-      "s8"
+      "s3_then",
+      "s8_then"
      ],
      "end_text": "The bharta has cooled: divide it and the rice between boxes.",
      "doneness": false
@@ -2378,12 +2556,22 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the chana dal and leave it to soak in plenty of cold water, then drain.",
-     "active": 2,
+     "text": "Rinse the chana dal and leave it to soak in plenty of cold water.",
+     "active": 1,
      "passive": 60,
      "after": [],
-     "end_text": "The chana dal has soaked: drain it.",
+     "end_text": "The chana dal has soaked.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the chana dal.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2393,7 +2581,7 @@
      "passive": 40,
      "equip": "hob",
      "after": [
-      "s1"
+      "s1_then"
      ],
      "end_text": "Check the dal: it should be soft but holding its shape.",
      "doneness": true
@@ -2401,23 +2589,43 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s3_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s3"
+     ]
     },
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Cover the soy mince with boiling water and leave it to soak, then squeeze dry.",
-     "active": 2,
+     "text": "Cover the soy mince with boiling water and leave it to soak.",
+     "active": 1,
      "passive": 10,
      "after": [],
-     "end_text": "The soy mince has soaked: squeeze it dry.",
+     "end_text": "The soy mince has soaked.",
      "doneness": false
+    },
+    {
+     "id": "s4_then",
+     "phase": "batch",
+     "text": "Squeeze the soy mince dry.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -2441,17 +2649,27 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Stir the vegetables and soy mince into the dal with the salt, simmer on low for the flavours to blend, then add the garam masala and lemon juice.",
-     "active": 2,
+     "text": "Stir the vegetables and soy mince into the dal with the salt, simmer on low for the flavours to blend.",
+     "active": 1,
      "passive": 10,
      "equip": "hob",
      "after": [
       "s2",
-      "s4",
+      "s4_then",
       "s6"
      ],
-     "end_text": "The dal has simmered: add the garam masala and lemon juice.",
+     "end_text": "The dal has simmered.",
      "doneness": false
+    },
+    {
+     "id": "s7_then",
+     "phase": "batch",
+     "text": "Stir the garam masala and lemon juice into the dal.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
+     ]
     },
     {
      "id": "s8",
@@ -2460,8 +2678,8 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s3",
-      "s7"
+      "s3_then",
+      "s7_then"
      ],
      "end_text": "The dal has cooled: divide it and the rice between boxes.",
      "doneness": false
@@ -2772,13 +2990,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -2829,7 +3057,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s5"
      ],
      "end_text": "The saag has cooled: divide it and the rice between boxes.",
@@ -2989,12 +3217,22 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the moong dal and rice together and leave to soak in cold water, then drain.",
-     "active": 2,
+     "text": "Rinse the moong dal and rice together and leave to soak in cold water.",
+     "active": 1,
      "passive": 30,
      "after": [],
-     "end_text": "The dal and rice have soaked: drain them.",
+     "end_text": "The dal and rice have soaked.",
      "doneness": false
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the dal and rice.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3023,7 +3261,7 @@
      "passive": 35,
      "equip": "hob",
      "after": [
-      "s1",
+      "s1_then",
       "s3"
      ],
      "end_text": "Check the khichdi: it should be soft and porridge-like. Then stir in the peas and half the salt.",
@@ -3197,13 +3435,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3227,15 +3475,25 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Add the tomatoes, salt and a glass of water and simmer on low, then blend smooth.",
-     "active": 3,
+     "text": "Add the tomatoes, salt and a glass of water and simmer on low.",
+     "active": 2,
      "passive": 15,
      "equip": "hob",
      "after": [
       "s3"
      ],
-     "end_text": "The gravy has simmered: blend it smooth.",
+     "end_text": "The gravy has simmered.",
      "doneness": false
+    },
+    {
+     "id": "s4_then",
+     "phase": "batch",
+     "text": "Blend the gravy smooth.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s4"
+     ]
     },
     {
      "id": "s5",
@@ -3245,7 +3503,7 @@
      "passive": 6,
      "equip": "hob",
      "after": [
-      "s4"
+      "s4_then"
      ],
      "end_text": "Check the peas: they should be tender.",
      "doneness": true
@@ -3257,7 +3515,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s5"
      ],
      "end_text": "The gravy has cooled: divide it and the rice between boxes.",
@@ -3429,13 +3687,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them with the turmeric in plenty of water until completely soft, then whisk smooth.",
-     "active": 2,
+     "text": "Rinse the lentils and simmer them with the turmeric in plenty of water until completely soft.",
+     "active": 1,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the lentils: when they're completely soft, whisk them smooth.",
+     "end_text": "Check the lentils: they should be completely soft.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Whisk the lentils smooth.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3466,7 +3734,7 @@
      "passive": 8,
      "equip": "hob",
      "after": [
-      "s1",
+      "s1_then",
       "s3"
      ],
      "end_text": "The sambar has simmered: take it off the heat.",
@@ -3810,13 +4078,23 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Rinse the sprouts and steam them in a covered bowl in the microwave until just tender, then spread out to cool.",
+     "text": "Rinse the sprouts and steam them in a covered bowl in the microwave until just tender.",
      "active": 1,
      "passive": 5,
      "equip": "micro",
      "after": [],
-     "end_text": "Check the sprouts: when they're just tender, spread them out to cool.",
+     "end_text": "Check the sprouts: they should be just tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "serve",
+     "text": "Spread the sprouts out to cool.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -3849,7 +4127,7 @@
      "active": 2,
      "passive": 0,
      "after": [
-      "s1",
+      "s1_then",
       "s2",
       "s3",
       "s4"
@@ -4018,13 +4296,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -4052,7 +4340,7 @@
      "active": 0,
      "passive": 15,
      "after": [
-      "s1",
+      "s1_then",
       "s2b"
      ],
      "end_text": "The rice has cooled: divide it and the marinated chicken between boxes.",
@@ -4254,7 +4542,7 @@
       "s3": {
        "text": "Let the rice cool completely.",
        "after": [
-        "s1"
+        "s1_then"
        ],
        "end_text": "The rice has cooled: divide it between boxes.",
        "doneness": false
@@ -4379,13 +4667,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -4426,7 +4724,7 @@
      "active": 0,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s2",
       "s4"
      ],
@@ -4576,13 +4874,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender, then drain and spread it out on a tray to cool quickly.",
-     "active": 2,
+     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: when it's tender, drain it and spread it out to cool.",
+     "end_text": "Check the rice: it should be tender.",
      "doneness": true
+    },
+    {
+     "id": "s1_then",
+     "phase": "batch",
+     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s1"
+     ]
     },
     {
      "id": "s2",
@@ -4623,7 +4931,7 @@
      "active": 1,
      "passive": 20,
      "after": [
-      "s1",
+      "s1_then",
       "s4"
      ],
      "end_text": "The korma has cooled: divide it and the rice between boxes.",
@@ -4653,15 +4961,26 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Reheat a portion of korma in a small pan until bubbling, then take off the heat and stir in the yogurt so it stays creamy.",
-     "active": 2,
+     "text": "Reheat a portion of korma in a small pan until bubbling.",
+     "active": 1,
      "passive": 4,
      "equip": "hob",
      "after": [
       "s5_box"
      ],
-     "end_text": "Check the korma: when it's bubbling, take it off the heat and stir in the yogurt.",
+     "end_text": "Check the korma: it should be bubbling.",
      "doneness": true
+    },
+    {
+     "id": "s7_then",
+     "phase": "serve",
+     "text": "Take the korma off the heat and stir in the yogurt so it stays creamy.",
+     "active": 1,
+     "passive": 0,
+     "after": [
+      "s7"
+     ],
+     "equip": "hob"
     },
     {
      "id": "s8",
@@ -4673,7 +4992,7 @@
      "after": [
       "s5_box",
       "s6",
-      "s7"
+      "s7_then"
      ],
      "end_text": "The rice is hot: serve it with the korma and beans.",
      "doneness": false

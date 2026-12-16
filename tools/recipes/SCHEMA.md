@@ -75,7 +75,10 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
   - `end_text` (**required** on every step with `passive > 0` that is not `overnight`; optional on overnight steps,
     e.g. "Next morning: drain the soaked chickpeas."): one short spoken sentence for the moment the background part
     ends, naming the food and saying what to do now ("The farro is cooked: drain it.", "The stew has cooled: you can
-    box it."). A follow-up action at the end of the step text ("..., then drain") goes into `end_text`. When the end
+    box it."). A hands-on follow-up after the wait ("..., then drain") is its own step: `<id>` = the wait (its
+    `end_text` names the state only: "Check the rice: it should be tender.") and `<id>_then` = the follow-up
+    ("Drain the rice and spread it out to cool fast.", active 1-2, passive 0, `after: ["<id>"]`, no `with_prev`);
+    later steps depend on `<id>_then`. When the end
     is judged by a look/feel cue ("until golden / tender / set / piping hot"), phrase it as a check: "Check the
     falafel: they should be crisp and golden." Preheats: "The oven is at 200 degrees and ready."
   - `doneness` (boolean): `true` when the end is judged by a cue rather than the clock; the app then offers +2 / +5 min.

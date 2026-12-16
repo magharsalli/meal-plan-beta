@@ -474,7 +474,7 @@ await test("recipe page: phases.scratch iff the version has batch steps (= cooki
     assert(!/import \{[^}]*\bqs\b[^}]*\} from "\.\/core\.js"/.test(src), `${f} imports the stale qs`);
   }
   const cook = fs.readFileSync(path.join(ROOT, "cook.html"), "utf8");
-  assert(cook.includes('["serve", "scratch"].includes(phase)'), "cook.html accepts |scratch");
+  assert(page.includes("recipeSession(r.id, sel.variants, ph") && cook.includes("recipe.html"), "voice mode in the recipe page (scratch phase too); cook.html redirects");
 });
 
 await test("recipe page: URL version, choices, scheduled phases = engine minutes", () => {

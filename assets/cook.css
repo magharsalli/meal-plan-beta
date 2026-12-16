@@ -1,4 +1,4 @@
-/* Voice cooking mode demo (cook.html). Colours come from style.css variables (season palettes, dark mode). */
+/* Voice cooking view (assets/v2/cook-view.js, inside recipe.html and batch.html). Colours come from style.css variables (season palettes, dark mode). */
 .ck{max-width:760px;margin:0 auto;padding:12px 14px 120px;font-size:17px;line-height:1.45}
 .ck h1{font-size:1.35rem;margin:.2em 0 .6em}
 .ck h2{font-size:1.1rem;margin:1.2em 0 .5em}
@@ -36,13 +36,8 @@
 .ck ul.eve{padding-left:1.2em;margin:.3em 0}
 .ck ul.eve li{margin:.35em 0}
 [dir=rtl] .ck ul.eve{padding-left:0;padding-right:1.2em}
-/* hands-on step: what the step leaves running, count-up stopwatch (grey: not a countdown), timer buttons */
-.ck .tag{display:inline-block;margin:0 0 .4em;padding:3px 10px;border-radius:10px;font-size:.92rem;
-  background:var(--infobg,#e3f2fd);color:var(--infofg,#0d47a1)}
-.ck .note{margin:.1em 0 .5em;color:var(--muted,#666)}
-.ck .clock.sw{color:var(--muted,#666)}
-.ck .clock.sw span{font-size:.95rem}
-.ck .launched{margin:.4em 0;color:var(--ok,#2e7d32);font-weight:600}
+/* the step's background time ("— 10 min", doneness "~10 min"), timer buttons */
+.ck .bgtime{white-space:nowrap;color:var(--accent2,#e67e22);font-weight:600}
 .ck .tbtns{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:.3em 0 .6em}
 .ck .tbtn{font:inherit;font-variant-numeric:tabular-nums;border:1px solid var(--line,#ccc);border-radius:10px;padding:8px 14px;
   background:var(--card,#fff);color:inherit;cursor:pointer}

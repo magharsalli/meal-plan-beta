@@ -1,7 +1,8 @@
-// Sunday guide: engine.weekBatchGuide of the (edited) week, ticks, storage table, voice guide link.
+// Sunday guide: engine.weekBatchGuide of the (edited) week, ticks, storage table, voice guide (cook-view.js, in this page).
 import * as E from "../engine/engine.js";
 import { app, boot, T, esc, $, $$, recipeName, stepText, dayName, slotName, fmtN, link, seasonIcon } from "./core.js";
-import { phrase } from "../engine/cooking.js";
+import { phrase, weekSession } from "../engine/cooking.js";
+import { openCook, isCooking, savedSession, discardSession, cookLabel } from "./cook-view.js";
 import { currentWeek, usedPrefs } from "./week.js";
 import { editCount, weekWarnings } from "./plan.js";
 import { store } from "./store.js";
@@ -9,6 +10,7 @@ import { store } from "./store.js";
 const clock = (m) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")}`;
 
 async function render(main, redraw) {
+  if (isCooking()) return;          // the voice cooking view owns <main> until its Stop button
   main.innerHTML = `<h1>${esc(T("v2.batch.title"))} ${seasonIcon()}</h1><p class="muted" role="status">${esc(T("v2.plan.generating"))}</p>`;
   const { gen, week } = await currentWeek();
   if (!week) { main.innerHTML = `<h1>${esc(T("v2.batch.title"))}</h1><p class="warn">${esc(T("v2.plan.no_week"))}</p>`; return; }
@@ -26,10 +28,15 @@ async function render(main, redraw) {
     ${o.passive ? `<span class="muted small">(${esc(T("v2.rec.wait", { n: fmtN(o.passive) }))}${o.equip ? " · " + esc(o.equip.replace("oven:", "🔥 ") + (o.equip.startsWith("oven") ? " °C" : "")) : ""})</span>` : ""}</span></label></li>`;
   const cells = (l) => l.map((x) => `${dayName(E.DAYS.indexOf(x.day))} ${slotName(x.slot).toLowerCase()}`).join(", ");
   const nEd = editCount(app.st.edits, app.season);
+  // voice guide of this week, inside this page (session PREFIX + "cook.week-<season>")
+  const weekId = "week-" + app.season;
+  const resumable = savedSession(weekId);
   main.innerHTML = `<h1>${esc(T("v2.batch.title"))} ${seasonIcon()}</h1><p>${esc(T("v2.batch.intro"))}</p>
     ${nEd ? `<p class="note">✎ ${esc(T("v2.batch.edits", { n: nEd }))}</p>` : ""}
     <div class="totals"><div><span>${esc(T("v2.batch.total"))}</span><b>${clock(g.total)}</b></div><div><span>${esc(T("v2.batch.dishes"))}</span><b>${g.portions.length}</b></div>
-      <a class="tg on big" href="cook.html#week">🎙️ ${esc(T("v2.batch.voice"))}</a></div>
+      ${resumable ? `<button type="button" class="tg on big" id="cookWeek">▶ ${esc(cookLabel(app.lang, "resume"))} · 🎙️ ${esc(T("v2.batch.voice"))}</button>
+        <button type="button" class="tg" id="discardWeek">${esc(cookLabel(app.lang, "discard"))}</button>`
+      : `<button type="button" class="tg on big" id="cookWeek">🎙️ ${esc(T("v2.batch.voice"))}</button>`}</div>
     ${g.evening.length ? `<h2>🌙 ${esc(T("v2.rec.evening"))}</h2><ol class="guide">${g.evening.map((o, i) => li(o, "e" + i + o.recipe + o.step)).join("")}</ol>` : ""}
     <h2>${esc(T("v2.batch.timeline"))}</h2>
     <ol class="guide">${g.timeline.map((o) => li(o, o.recipe + ":" + o.step)).join("")}</ol>
@@ -44,6 +51,12 @@ async function render(main, redraw) {
     c.closest("li").classList.toggle("done", c.checked);
   }));
   $("#resetTicks", main).addEventListener("click", () => { store.set(key, {}); redraw(); });
+  $("#cookWeek", main).addEventListener("click", () => {
+    const def = weekSession(week, prefs, { db: app.db, weekKey: app.season, title: T("v2.batch.title") });
+    openCook(main, def, { texts: app.texts, onExit: redraw });
+  });
+  const dw = $("#discardWeek", main);
+  if (dw) dw.addEventListener("click", () => { discardSession(weekId); redraw(); });
 }
 
 boot("batch", render);
