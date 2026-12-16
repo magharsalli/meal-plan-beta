@@ -24,9 +24,13 @@ The pages need an http server (`python -m http.server` in the repo) because they
   ("— ~10 min" for doneness steps; fr/ar the same with "min"/"د"). Done starts its background timer
   (a countdown card "Running on its own") and the recipe continues at once with the next step(s);
   "Meanwhile," prefixes as before. No generic sentences ("{a} min à faire, puis...", "Ça continue tout
-  seul...", "C'est lancé...") and no stopwatch any more. Steps with 0 hands-on minutes (preheat, cooling)
-  start by themselves with the same short line ("Preheat the oven to 200 °C — 10 min") and the session
-  continues.
+  seul...", "C'est lancé...") and no stopwatch any more. Other steps with 0 hands-on minutes (cooling...)
+  start by themselves with the same short line and the session continues.
+* **Oven preheat = a normal step** (owner, option B, Dec 2026): read and shown as the current step in its
+  place ("Preheat the oven (or air fryer) to 200 °C — 10 min"); the cook presses Done when the oven is on
+  and its 10-min timer starts then (chime + `end_text` when hot). Never started by itself (not even with
+  auto-advance). It comes up once the engine's planned start is reached; if the cook would be on a
+  hands-on step at that minute, it is read at the Done before (switch on early, never late).
 * **Nothing to do:** when no hands-on step can start, the player says and shows ONCE "Nothing to do for
   now: waiting for the rice — 4 min left" (fr "Rien à faire pour l'instant : on attend ... — encore 4 min"),
   naming the running wait that ends FIRST among those a pending step needs (else among all running ones),
@@ -50,8 +54,8 @@ The pages need an http server (`python -m http.server` in the repo) because they
   (`state.bt`), so they survive reload; Done clears them. Parser: `stepTimers(text, step)`.
 * **One hands-on step at a time.** The next step is chosen with exactly the engine's scheduler rule
   (ready steps, longest remaining chain first, 4 burners / 1 microwave / 1 oven at one temperature
-  with 2 dishes, preheats just in time). Steps with 0 hands-on minutes (preheat, "let it cool") are
-  just announced ("Preheat the oven to 220 °C") and start by themselves, even while the cook is busy.
+  with 2 dishes). Steps with 0 hands-on minutes other than preheats ("let it cool") are just
+  announced and start by themselves, even while the cook is busy.
 * **Split steps stay together** (`with_prev`, see `docs/generator.md`): when a part ends (Done on
   its hands-on part, or the end of its wait), the next part of the same step starts at once. The
   player never offers another hands-on step between two parts, except during a wait of more than
@@ -104,9 +108,10 @@ front ("Koshari: Rinse the lentils and simmer them ... — ~25 min"); a pause sa
 The player is the engine's list scheduler run online: at each moment it applies the same choice to
 the steps whose predecessors are really finished. Two details make it exact:
 * the cook is "busy" until Done is tapped (instead of start + hands-on minutes);
-* a preheat that the engine shifts "just in time" is held, for the scheduler's bookkeeping, from the
-  moment the greedy rule picks it, and really announced at (first use - preheat minutes); that first
-  use is found by simulating the rest of the session with every step on time. A preheat the engine
+* a preheat is a current step (cook busy until Done, 0 min on time) that becomes ready at its planned
+  start (`def.planned`, after the engine's just-in-time shift), or at the last Done before it when that
+  start falls inside the next hands-on step (then it starts earlier than the engine's minute, its
+  "Meanwhile," moves to the step after it; the tests allow exactly that). A preheat the engine
   had to delay for another oven temperature carries the engine's `not_before` minute
   (`step.notBefore`) and is not picked earlier;
 * with_prev chains: the greedy rule only picks the first part of a chain, and only when the whole

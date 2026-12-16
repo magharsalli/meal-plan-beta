@@ -9,7 +9,7 @@
 // Scheduling = the engine scheduler (engine.js schedule) run online: at every decision point the
 // player applies the same greedy rule (ready steps, equipment limits, one cook, longest remaining
 // chain first, data order on ties, 0-minute hands-on steps may start while the cook is busy, oven
-// preheats just in time). If the cook taps Done exactly when each hands-on part's minutes elapse,
+// oven preheats read as steps at their planned start, started on Done). If the cook taps Done exactly when each hands-on part's minutes elapse,
 // every step starts and ends exactly where engine.schedule puts it (tests/cooking.test.mjs).
 // with_prev chains (parts of one split step): a follow-on part starts by itself the moment the
 // previous part ends (end of its hands-on part or of its wait); the greedy rule only picks chain heads,
@@ -206,7 +206,8 @@ export function recipeSession(recipeId, variants = [], phase = "batch", opts = {
  *  meal-time steps as one session, for this meal. The batch-only storage steps are dropped: every
  *  "<id>_box" boxing step, and its cooling wait when that is a pure wait (dependents inherit the dropped
  *  steps' dependencies).
- *  Meal-time steps with no dependency start after the last batch steps (the food they use is cooked there).
+ *  Meal-time steps keep only their own (resolved) dependencies: those without any are independent preps
+ *  that run during the batch waits (reheat steps name the batch steps they need).
  *  Every step gets phase "scratch"; overnight steps stay overnight (evening before). */
 export function scratchSteps(steps) {
   const ids = new Set(steps.map((s) => s.id));
@@ -221,13 +222,7 @@ export function scratchSteps(steps) {
     return [...new Set(out)];
   };
   const batch = steps.filter((s) => s.phase === "batch" && !drop.has(s.id)).map((s) => ({ ...s, after: resolveDeps(s.after) }));
-  const mainBatch = batch.filter((s) => !s.overnight);
-  const used = new Set(mainBatch.flatMap((s) => s.after));
-  const sinks = mainBatch.filter((s) => !used.has(s.id)).map((s) => s.id);
-  const serve = steps.filter((s) => s.phase === "serve").map((s) => {
-    const after = resolveDeps(s.after);
-    return { ...s, after: after.length ? after : [...sinks] };
-  });
+  const serve = steps.filter((s) => s.phase === "serve").map((s) => ({ ...s, after: resolveDeps(s.after) }));
   return [...batch, ...serve].map((s) => ({ ...s, phase: "scratch" }));
 }
 
@@ -269,7 +264,11 @@ function prepare(def) {
   for (const [a, b] of Object.entries(next)) prev[b] = a;
   const chain = (h) => { const c = [by[h]]; while (next[c[c.length - 1].id]) c.push(by[next[c[c.length - 1].id]]); return c; };
   const heads = def.steps.filter((s) => next[s.id] && !prev[s.id]).map((s) => s.id);
-  return { by, succ, tail: memo, cooling: new Set(def.steps.filter((s) => ids.has(s.id + "_box")).map((s) => s.id)),
+  // oven preheats are read as steps in their planned place (owner, option B): the cook presses Done when
+  // the oven is on, its timer starts then; it comes up once the engine's planned start is reached
+  const pre = {};
+  for (const o of def.planned || []) if (by[o.id] && isPreheat(by[o.id], { succ })) pre[o.id] = o.start;
+  return { by, succ, tail: memo, pre, cooling: new Set(def.steps.filter((s) => ids.has(s.id + "_box")).map((s) => s.id)),
     next, prev, chain, heads };
 }
 
@@ -415,9 +414,7 @@ export function createPlayer(def, deps = {}) {
   }
 
   // --- the online scheduler
-  // A just-in-time preheat keeps the engine's bookkeeping: for the scheduler it holds the oven from
-  // the moment the greedy rule picked it (reservedAt) for its passive minutes (until vEnd), exactly as
-  // engine.schedule does before shifting preheats; its real run later (deferred) holds nothing.
+  // ("sched" = a preheat deferred just in time by older players; no longer created, kept harmless)
   function occupying() {
     const o = [];
     for (const s of def.steps) {
@@ -432,7 +429,8 @@ export function createPlayer(def, deps = {}) {
     return def.steps.filter((s) => S.st[s.id].s === "pending" && !P.prev[s.id]
       && s.after.every((d) => !S.st[d] || S.st[d].s === "done")
       && (s.notBefore == null || t >= S.t0 + mins(s.notBefore))
-      && equipFree(s.equip, occ) && !ovenOther(s).length && (S.cur === null || s.active === 0)
+      && (P.pre[s.id] == null || t >= S.t0 + mins(P.pre[s.id]))
+      && equipFree(s.equip, occ) && !ovenOther(s).length && (S.cur === null || (s.active === 0 && P.pre[s.id] == null))
       && fits(s, t, res));
   }
   /** Predicted end (on time from now) of a hands-on part that is running. */
@@ -524,15 +522,10 @@ export function createPlayer(def, deps = {}) {
   }
   function startStep(s, t) {
     const x = S.st[s.id];
-    if (s.active > 0) {
+    if (s.active > 0 || P.pre[s.id] != null) {   // hands-on, or a preheat (current step until Done)
       Object.assign(x, { s: "hands", start: t, meanwhile: false });
       S.cur = s.id;
       return;                                  // read aloud at the end of choose(t)
-    }
-    if (!sim && isPreheat(s, P)) {
-      const need = predictNeed(s, t);
-      const at = Math.max(t, need - mins(s.passive));
-      if (at > t) { Object.assign(x, { s: "sched", reservedAt: t, vEnd: t + mins(s.passive), at }); return; }
     }
     startBg(s, t, "start");
   }
@@ -542,8 +535,8 @@ export function createPlayer(def, deps = {}) {
     // (after every 0-minute start of this instant, like the engine's post-pass)
     const bg = def.steps.filter((y) => S.st[y.id].s === "bg" && y.passive > 0 && !S.announced.includes(y.id)
       && S.st[y.id].bgStart <= t && t < S.st[y.id].end).map((y) => y.id);
-    x.meanwhile = bg.length > 0;
-    S.announced.push(...bg);
+    if (s.active === 0) x.meanwhile = false;   // a preheat: no "Meanwhile," (kept for the next hands-on step)
+    else { x.meanwhile = bg.length > 0; S.announced.push(...bg); }
     say("step", s, stepLine(s, x.meanwhile), t);
   }
   function choose(t) {
@@ -567,6 +560,7 @@ export function createPlayer(def, deps = {}) {
         const a = P.tail[s.id], c = P.tail[b.id];
         if (a > c || (a === c && s.order < b.order)) b = s;
       }
+      if (b.active > 0) b = preheatFirst(t, b) || b;
       startStep(b, t);
     }
     if (!S.finishedAt && def.steps.every((s) => S.st[s.id].s === "done")) {
@@ -574,25 +568,15 @@ export function createPlayer(def, deps = {}) {
       say("info", null, { text: phrase(lang, "finished"), lang }, t);
     }
   }
-  /** When would the first user of preheat s start if the cook keeps to the minutes from now on? */
-  function predictNeed(s, t) {
-    const saved = S, savedSim = sim;
-    S = clone(S); sim = true;
-    try {
-      startBg(s, t, null);
-      choose(t);
-      const users = P.succ[s.id];
-      for (let guard = 0; guard < 100000; guard++) {
-        const hit = users.filter((u) => S.st[u].s !== "pending").map((u) => S.st[u].start);
-        if (hit.length) return Math.min(...hit);
-        const e = nextEvent();
-        if (e == null) break;
-        step(Math.max(e, S.t));
-      }
-      return t + mins(s.passive);
-    } finally { S = saved; sim = savedSim; }
+  /** A preheat whose planned start falls while the cook would be on hands-on step b (on time) is read
+   *  now, before b: the oven is switched on at the last moment the cook is free, never later. */
+  function preheatFirst(t, b) {
+    const end = t + mins(b.active), res = reservations(t), occ = occupying();
+    return def.steps.find((s) => P.pre[s.id] != null && S.st[s.id].s === "pending"
+      && S.t0 + mins(P.pre[s.id]) < end && s.after.every((d) => !S.st[d] || S.st[d].s === "done")
+      && (s.notBefore == null || t >= S.t0 + mins(s.notBefore))
+      && equipFree(s.equip, occ) && !ovenOther(s).length && fits(s, t, res)) || null;
   }
-
   function finishHands(t) {
     const s = P.by[S.cur], x = S.st[S.cur];
     S.cur = null;
@@ -614,8 +598,9 @@ export function createPlayer(def, deps = {}) {
       const x = S.st[s.id];
       if (x.s === "bg") m(x.end);
       else if (x.s === "sched") { m(x.at); if (x.vEnd > S.t) m(x.vEnd); }
-      else if (x.s === "hands" && s.active > 0 && (sim || settings().autoAdvance)) m(x.start + mins(s.active));
+      else if (x.s === "hands" && (sim || (s.active > 0 && settings().autoAdvance))) m(x.start + mins(s.active));
       else if (x.s === "pending" && s.notBefore != null && S.t0 + mins(s.notBefore) > S.t) m(S.t0 + mins(s.notBefore));
+      if (x.s === "pending" && P.pre[s.id] != null && S.t0 + mins(P.pre[s.id]) > S.t) m(S.t0 + mins(P.pre[s.id]));
     }
     if (!sim) {
       for (const [id, list] of Object.entries(S.rem)) {
@@ -659,7 +644,7 @@ export function createPlayer(def, deps = {}) {
       }
     }
     if (!sim) fireButtons(t);
-    if (S.cur && P.by[S.cur].active > 0 && (sim || settings().autoAdvance)
+    if (S.cur && (sim || (P.by[S.cur].active > 0 && settings().autoAdvance))
       && S.st[S.cur].start + mins(P.by[S.cur].active) <= t) { finishHands(t); noChoose = false; }
     if (!sim) {
       for (const [id, list] of Object.entries(S.rem)) {
@@ -828,5 +813,5 @@ export function restorePlayer(saved, deps = {}) {
   return createPlayer(saved.def, { ...deps, state: saved.state });
 }
 // saved-session format; sessions saved with an older format are discarded (their step list is outdated)
-export const SESSION_V = 2;
+export const SESSION_V = 3;   // 3: preheats are steps started on Done
 export const storageKey = (def) => PREFIX + "cook." + def.id;

@@ -51,7 +51,8 @@ function run(def, opt = {}) {
     if (S.finishedAt) break;
     if (opt.stopAt && opt.stopAt(p, clk)) return { p, spoken, chimes, clk, pauses, deps, settings, stopped: true };
     const ev = p.nextEventAt();
-    const handsEnd = S.cur && !settings.autoAdvance ? S.st[S.cur].start + ms(by[S.cur].active * (opt.slow || 1)) : null;
+    // a preheat (0 active minutes) always waits for Done, even with auto-advance
+    const handsEnd = S.cur && (!settings.autoAdvance || by[S.cur].active === 0) ? S.st[S.cur].start + ms(by[S.cur].active * (opt.slow || 1)) : null;
     const cand = [ev, handsEnd].filter((x) => x != null);
     if (!cand.length) throw new Error(`stuck at ${(clk.now() - T0) / MS} min: nothing running, nothing to do`);
     const next = Math.min(...cand);
@@ -87,6 +88,10 @@ function chainBlocked(def, S, s, now, L) {
     if (x.s === "bg" && (P.passive <= 2 || now + ms(s.active) > x.end)) return true;
   }
   return false;
+}
+/** Oven preheat (independent of the player): 0 active minutes, oven, a step waits for it, not a follow-on part. */
+function isPreheatStep(def, s) {
+  return !s.with_prev && s.active === 0 && (s.equip || "").startsWith("oven") && def.steps.some((y) => y.after.includes(s.id));
 }
 function checkInvariants(def, S, by, pauses, now) {
   const hands = def.steps.filter((s) => S.st[s.id].s === "hands");
@@ -127,22 +132,37 @@ function checkAgainstEngine(def, r, label) {
   assert(eq(r.elapsed, ms(def.plannedTotal)), `${label}: elapsed ${r.elapsed / MS} min != engine ${def.plannedTotal}`);
   const S = r.p.state;
   let expRem = [];
+  const pre = new Set(def.steps.filter((s) => isPreheatStep(def, s)).map((s) => s.id));
   for (const pl of def.planned) {
     const s = def.steps.find((x) => x.id === pl.id), x = S.st[pl.id];
-    assert(eq(x.start - S.t0, ms(pl.start)), `${label} ${pl.id}: start ${(x.start - S.t0) / MS} != ${pl.start}`);
-    assert(eq(x.end - S.t0, ms(pl.end)), `${label} ${pl.id}: end ${(x.end - S.t0) / MS} != ${pl.end}`);
+    // a preheat is a step read in order, its timer started on Done: at its planned start, or earlier (at the
+    // last Done before it) when the cook would be on a hands-on step at that minute; never later
+    const st = (x.start - S.t0) / MS, en = (x.end - S.t0) / MS;
+    if (pre.has(s.id)) {
+      assert(x.start - S.t0 <= ms(pl.start) + 5 && eq(x.end - x.start, ms(s.passive)), `${label} ${pl.id}: preheat ${st}-${en} vs ${pl.start}-${pl.end}`);
+      const rd = r.spoken.filter((u) => u.kind === "step" && u.stepId === s.id);
+      assert(rd.length === 1 && eq(rd[0].at, x.start - S.t0), `${label} ${s.id}: preheat read ${rd.length}x`);
+      assert(!r.spoken.some((u) => u.kind === "start" && u.stepId === s.id), `${label} ${s.id}: preheat started by itself`);
+    } else {
+      assert(eq(x.start - S.t0, ms(pl.start)), `${label} ${pl.id}: start ${st} != ${pl.start}`);
+      assert(eq(x.end - S.t0, ms(pl.end)), `${label} ${pl.id}: end ${en} != ${pl.end}`);
+    }
     if (s.passive > 0) {
       const ends = r.spoken.filter((u) => u.kind === "end" && u.stepId === s.id);
       assert(ends.length === 1, `${label} ${s.id}: end spoken ${ends.length} times`);
-      assert(eq(ends[0].at, ms(pl.end)), `${label} ${s.id}: end spoken at ${ends[0].at / MS} != ${pl.end}`);
+      assert(eq(ends[0].at, x.end - S.t0), `${label} ${s.id}: end spoken at ${ends[0].at / MS} != ${en}`);
       assert(s.end_text, `${label} ${s.id}: no end_text`);
       assert(ends[0].text.endsWith(s.end_text), `${label} ${s.id}: spoke "${ends[0].text}"`);
-      expRem.push(...expectedReminders(def, s, pl.end - s.passive, pl.end));
+      expRem.push(...expectedReminders(def, s, en - s.passive, en));
     }
     if (s.active > 0) {
       const st = r.spoken.filter((u) => u.kind === "step" && u.stepId === s.id);
       assert(st.length === 1 && eq(st[0].at, ms(pl.start)), `${label} ${s.id}: step read ${st.length}x`);
-      assert(!!pl.meanwhile === !!x.meanwhile, `${label} ${s.id}: meanwhile ${x.meanwhile} != engine ${pl.meanwhile}`);
+      // a preheat read earlier than planned moves its "Meanwhile," to the step after it: not compared
+      // for steps starting while such a preheat runs
+      const moved = [...pre].some((id) => { const y = S.st[id], o = def.planned.find((q) => q.id === id);
+        return y.start - S.t0 < ms(o.start) - 5 && x.start >= y.start && x.start - S.t0 <= ms(o.end); });
+      assert(moved || !!pl.meanwhile === !!x.meanwhile, `${label} ${s.id}: meanwhile ${x.meanwhile} != engine ${pl.meanwhile}`);
     }
   }
   const got = r.spoken.filter((u) => u.kind === "check" || u.kind === "reminder").map(key).sort();
@@ -256,11 +276,10 @@ for (const m of snap.recipe_macro) {
       for (const s of sc) if ((s.after || []).includes(id)) { indeg.set(s.id, indeg.get(s.id) - 1); if (!indeg.get(s.id)) q.push(s.id); }
     }
     assert(seen === sc.length, "cycle in the from-scratch steps");
-    // meal-time steps that had no dependency now wait for the batch work (cooked food first)
-    const mainBatch = sc.filter((s) => steps.find((x) => x.id === s.id).phase === "batch" && !s.overnight);
+    // meal-time steps without a dependency stay independent (preps run during the batch waits)
     for (const s of sc) {
       const o = steps.find((x) => x.id === s.id);
-      if (o.phase === "serve" && !(o.after || []).length && mainBatch.length) assert(s.after.length > 0, `${s.id} starts before the batch work`);
+      if (o.phase === "serve" && !(o.after || []).length) assert(!s.after.length, `${s.id} got dependencies ${s.after}`);
     }
     const { main } = E.splitPhase(sc, "scratch");
     const sch = E.schedule(main);
@@ -714,6 +733,28 @@ test("voice queue: a preheat/start line is never cut; a step cut by an end of wa
   assert(said.join(" | ") === "Spread the filling | <cut> | The oven is ready | Spread the filling", said.join(" | "));
 });
 
+test("preheat is a step read in order, its timer starts on Done (tn_brik_carrot veg, meal time)", () => {
+  const def = C.recipeSession("tn_brik_carrot", ["veg"], "serve", { db });
+  const clk = makeClock(T0), said = [];
+  const p = C.createPlayer(def, { clock: clk.now, speak: (u) => said.push(u) }).start();
+  assert(p.state.cur === "s2", `first step ${p.state.cur}`);
+  clk.set(T0 + ms(1)); p.done();
+  // planned at 4 min, during the 4-min carrot salad: read now, before it, as the current step
+  assert(p.state.cur === "s1" && p.state.st.s1.s === "hands", `after s2: ${p.state.cur}`);
+  const rd = said.filter((u) => u.stepId === "s1");
+  assert(rd.length === 1 && rd[0].kind === "step" && rd[0].text === "Preheat the oven (or air fryer) to 200 °C — 10 min", JSON.stringify(rd));
+  assert(p.view().status === "hands" && p.view().current.id === "s1", "preheat shown as the current step");
+  clk.set(T0 + ms(3)); p.tick();
+  assert(p.state.cur === "s1" && !said.some((u) => u.kind === "start"), "a preheat never starts by itself");
+  p.done();                                    // the cook switched the oven on 2 min late
+  const x = p.state.st.s1;
+  assert(x.s === "bg" && eq(x.bgStart - T0, ms(3)) && eq(x.end - T0, ms(13)), `timer ${(x.bgStart - T0) / MS}-${(x.end - T0) / MS}`);
+  assert(p.state.cur === "s6" && p.state.st.s6.meanwhile, "next step, with Meanwhile");
+  run(def, { player: p, clock: clk });
+  const end = said.filter((u) => u.kind === "end" && u.stepId === "s1");
+  assert(end.length === 1 && eq(end[0].at, ms(13)) && end[0].text.endsWith(def.steps.find((s) => s.id === "s1").end_text), JSON.stringify(end));
+  assert(p.state.st.s5.start >= x.end, "baked once the oven is hot");
+});
 test("voice command parsing", () => {
   assert(V.parseCommand("Next", "en") === "next", "next");
   assert(V.parseCommand("ok suivant", "fr") === "next", "suivant");
