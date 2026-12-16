@@ -8,10 +8,11 @@ Usage:
   python tools/recipes_build.py --check tools/recipes/italian.json   validate one file (no DB write)
   python tools/recipes_build.py --check-all                          validate every cuisine file
   python tools/recipes_build.py --build                              validate all + write data/recipes.db
-  python tools/recipes_build.py --show <recipe_id> [variant]          print the scheduled recipe
-                                                                     (variant may be a combination: vg+alc)
+  python tools/recipes_build.py --show <recipe_id> [variant] [--gf]   print the scheduled recipe
+                                                                     (variant may be a combination: vg+alc;
+                                                                     --gf = gluten-free version)
 """
-import glob, json, os, sqlite3, sys
+import glob, json, os, re, sqlite3, sys
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -49,20 +50,97 @@ def cuisine_files():
 ADDON = ("spice", "alcohol", "pork", "other")
 
 
-def resolve(r, vid=None):
+def resolve(r, vid=None, gluten_free=False, switches=None):
     """Return (ingredients [[id, g]], steps [dict]) for the default, one variant id, or a list of
     variant ids applied in order (a diet variant first, then add-ons such as spice/alcohol/other).
-    An add-on's `steps_for[<earlier variant id>]` step overrides replace its plain `steps` entries for those steps."""
-    if isinstance(vid, (list, tuple)):
-        ings, steps = [list(x) for x in r["ingredients"]], [dict(s) for s in r["steps"]]
-        for n, v in enumerate(vid):
-            ings, steps = _apply(r, v, ings, steps, prior=vid[:n])
-        return ings, steps
-    ings = [list(x) for x in r["ingredients"]]
-    steps = [dict(s) for s in r["steps"]]
-    if not vid:
-        return ings, steps
-    return _apply(r, vid, ings, steps)
+    An add-on's `steps_for[<earlier variant id>]` step overrides replace its plain `steps` entries for those steps.
+    Step texts come back rendered ({ingredient} slots filled, see resolve_full)."""
+    v = resolve_full(r, vid, gluten_free=gluten_free, switches=switches)
+    return v["ings"], v["steps"]
+
+
+# ------------------------------------------------------------------ ingredient slots + substitution layer
+# A text may name a swappable ingredient through a slot: {id}, {id.form}, {id|literal} or {id.form|literal}.
+# It renders as the literal (or the ingredient's noun) when the ingredient is not swapped in this version, and as
+# the noun (same form; sg when the substitute has no such form) of whatever replaced it otherwise (variant
+# `replace` 1 -> 1, the user's ingredient switches, then the gluten-free gf_alt swap), capitalised like the literal.
+TOKEN = re.compile(r"\{([a-z0-9_]+)(?:\.([a-z_]+))?(?:\|([^{}]*))?\}")
+_ING_CACHE = []
+
+
+def ing_table():
+    if not _ING_CACHE:
+        _ING_CACHE.append(load_ing())
+    return _ING_CACHE[0]
+
+
+def noun(i, form=None, lang="en", ING=None):
+    n = ((ING or ing_table()).get(i) or {}).get("noun", {}).get(lang) or {}
+    return n.get(form or "sg") or n.get("sg") or ((ING or ing_table()).get(i) or {}).get("name", i).lower()
+
+
+def fill_slots(text, subs, ING=None):
+    if not text or "{" not in text:
+        return text
+
+    def rep(m):
+        i, form, lit = m.groups()
+        t = subs.get(i, i)
+        if t == i:
+            return lit if lit is not None else noun(i, form, ING=ING)
+        s = noun(t, form, ING=ING)
+        # sentence-initial literal ("Bulgur, ...") -> capitalised noun; not for proper nouns ("Shaoxing wine")
+        cap = lit and lit[:1].isupper() and not noun(i, form, ING=ING)[:1].isupper()
+        return s[:1].upper() + s[1:] if cap else s
+    return TOKEN.sub(rep, text)
+
+
+def _sub(subs, old, new):
+    """Record old -> new in the version's substitution map (earlier originals that had become `old` follow)."""
+    for k, v in list(subs.items()):
+        if v == old:
+            subs[k] = new
+    if old not in subs:
+        subs[old] = new
+
+
+def render_step(s, subs, ING=None):
+    for k in ("text", "end_text"):
+        if s.get(k) and "{" in s[k]:
+            s[k] = fill_slots(s[k], subs, ING)
+    if any("{" in c.get("text", "") for c in s.get("checks") or []):
+        s["checks"] = [dict(c, text=fill_slots(c["text"], subs, ING)) for c in s["checks"]]
+    return s
+
+
+def resolve_full(r, vid=None, gluten_free=False, switches=None, ING=None):
+    """One version: {ings, steps, subs, name, labels}. subs = {original id: resolved id} for every ingredient swapped
+    in this version (variant replace 1 -> 1, switches {id: id}, gluten-free gf_alt), used to render the slots of
+    step texts / end_text / checks, the dish name and the labels of the applied variants."""
+    ING = ING or ing_table()
+    vids = list(vid) if isinstance(vid, (list, tuple)) else ([vid] if vid else [])
+    ings, steps = [list(x) for x in r["ingredients"]], [dict(s) for s in r["steps"]]
+    subs = {}
+    for n, v in enumerate(vids):
+        ings, steps = _apply(r, v, ings, steps, prior=vids[:n], subs=subs)
+    for old, new in (switches or {}).items():
+        if any(i == old for i, _ in ings):
+            ings = [[new, g] if i == old else [i, g] for i, g in ings]
+            _sub(subs, old, new)
+    if gluten_free:
+        out = []
+        for i, g in ings:
+            x = ING.get(i)
+            if x and "gluten" in x["flags"] and x.get("gf_alt"):
+                _sub(subs, i, x["gf_alt"])
+                out.append([x["gf_alt"], g])
+            else:
+                out.append([i, g])
+        ings = out
+    for s in steps:
+        render_step(s, subs, ING)
+    labels = {v: fill_slots(next(x for x in r.get("variants", []) if x["id"] == v).get("label", ""), subs, ING) for v in vids}
+    return {"ings": ings, "steps": steps, "subs": subs, "name": fill_slots(r["name"], subs, ING), "labels": labels}
 
 
 def step_overrides(v, prior=()):
@@ -74,7 +152,7 @@ def step_overrides(v, prior=()):
     return ovs
 
 
-def _apply(r, vid, ings, steps, prior=()):
+def _apply(r, vid, ings, steps, prior=(), subs=None):
     ings = [list(x) for x in ings]
     steps = [dict(s) for s in steps]
     v = next((v for v in r.get("variants", []) if v["id"] == vid), None)
@@ -86,6 +164,8 @@ def _apply(r, vid, ings, steps, prior=()):
             raise KeyError(f"{r['id']}/{vid}: replace target {old} not in ingredients")
         i = idx[0]
         ings[i:i + 1] = [list(n) for n in new]
+        if subs is not None and len(new) == 1 and new[0][0] != old:
+            _sub(subs, old, new[0][0])
     rm = set(v.get("remove", []))
     ings = [x for x in ings if x[0] not in rm]
     for a in v.get("add", []):
@@ -430,6 +510,44 @@ def check_steps(rid, steps, errs):
             errs.append(f"{rid}/{s['id']}: batch step depends on a serve step")
 
 
+def slot_texts(r):
+    """(where, text) for every user-visible text of a recipe source: name, step text/end_text/checks, variant labels,
+    variant step overrides, steps_for and add_steps (where = a readable location tag)."""
+    yield "name", r.get("name", "")
+
+    def step_fields(tag, s):
+        for k in ("text", "end_text"):
+            if s.get(k):
+                yield f"{tag}.{k}", s[k]
+        for n, c in enumerate(s.get("checks") or []):
+            yield f"{tag}.check.{n}", c.get("text", "")
+    for s in r.get("steps", []):
+        yield from step_fields(f"s.{s['id']}", s)
+    for v in r.get("variants", []):
+        yield f"v.{v['id']}.label", v.get("label", "")
+        for sid, o in v.get("steps", {}).items():
+            yield from step_fields(f"v.{v['id']}.s.{sid}", o)
+        for dv, ovs in v.get("steps_for", {}).items():
+            for sid, o in ovs.items():
+                yield from step_fields(f"v.{v['id']}.for.{dv}.s.{sid}", o)
+        for s in v.get("add_steps", []):
+            yield from step_fields(f"v.{v['id']}.add.{s['id']}", s)
+
+
+def check_slots(rid, r, ING, errs):
+    for where, t in slot_texts(r):
+        for m in TOKEN.finditer(t or ""):
+            i, form, lit = m.groups()
+            if i not in ING:
+                errs.append(f"{rid}/{where}: slot {m.group(0)} names an unknown ingredient")
+            elif not ING[i].get("noun", {}).get("en", {}).get("sg"):
+                errs.append(f"{rid}/{where}: slot {m.group(0)}: ingredient {i} has no noun.en.sg")
+            elif lit is None and form and form not in ING[i]["noun"]["en"]:
+                errs.append(f"{rid}/{where}: slot {m.group(0)}: {i} has no noun form '{form}'")
+        if "{" in TOKEN.sub("", t or "") or "}" in TOKEN.sub("", t or ""):
+            errs.append(f"{rid}/{where}: stray brace outside an {{ingredient}} slot")
+
+
 def check_file(path, ING, quiet=False):
     data = json.load(open(path, encoding="utf-8"))
     errs, warns, rows = [], [], []
@@ -457,6 +575,7 @@ def check_file(path, ING, quiet=False):
         for i, g in r.get("ingredients", []):
             if i not in ING:
                 errs.append(f"{rid}: unknown ingredient {i}")
+        check_slots(rid, r, ING, errs)
         vids = [None] + [v["id"] for v in r.get("variants", [])]
         for v in r.get("variants", []):
             if v.get("type") not in VTYPES:
@@ -629,14 +748,14 @@ def build():
     for d in datas:
         con.execute("INSERT INTO cuisine VALUES(?,?)", (d["cuisine"], d.get("name", d["cuisine"])))
         for r in d["recipes"]:
-            ings, steps = resolve(r)
+            ings, steps = resolve(r)   # default version, slots rendered (raw templates stay in variant spec_json)
             con.execute("INSERT INTO recipe VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                        (r["id"], d["cuisine"], r["name"], r.get("desc", ""), r["slot"], r["season"], r["batch"],
+                        (r["id"], d["cuisine"], fill_slots(r["name"], {}), r.get("desc", ""), r["slot"], r["season"], r["batch"],
                          r.get("keeps_days"), int(bool(r.get("freezes"))), r.get("cook_servings", 1),
                          diet_of(ings, ING2)[0], r.get("diet_specific"), ",".join(r.get("flags", [])), r.get("note")))
             for n, (i, g) in enumerate(r["ingredients"]):
                 con.execute("INSERT INTO recipe_ingredient VALUES(?,?,?,?)", (r["id"], i, g, n))
-            for n, s in enumerate(r["steps"]):
+            for n, s in enumerate(steps):
                 con.execute("INSERT INTO step VALUES(?,?,?,?,?,?,?,?,?)", (r["id"], s["id"], n, s["phase"], s["text"],
                             s["active"], s["passive"], s.get("equip"), int(bool(s.get("overnight")))))
                 for a in s.get("after", []):
@@ -650,7 +769,7 @@ def build():
                             (r["id"], vid or "default", m["kcal"], m["p"], m["c"], m["f"], m["fib"], tb, tv))
                 if vid:
                     v = next(v for v in r["variants"] if v["id"] == vid)
-                    con.execute("INSERT INTO variant VALUES(?,?,?,?,?,?)", (r["id"], vid, v["type"], v.get("label", ""),
+                    con.execute("INSERT INTO variant VALUES(?,?,?,?,?,?)", (r["id"], vid, v["type"], fill_slots(v.get("label", ""), {}),
                                 diet_of(vi, ING2)[0], json.dumps(v, ensure_ascii=False)))
     con.commit()
     n = con.execute("SELECT count(*) FROM recipe").fetchone()[0]
@@ -658,15 +777,16 @@ def build():
     return 0
 
 
-def show(rid, vid=None):
+def show(rid, vid=None, gluten_free=False):
     ING = load_ing()
     for f in cuisine_files():
         d = json.load(open(f, encoding="utf-8"))
         ING.update(d.get("new_ingredients", {}))
         for r in d["recipes"]:
             if r["id"] == rid:
-                ings, steps = resolve(r, vid)
-                print(r["name"], f"[{vid or 'default'}]", macros(ings, ING))
+                full = resolve_full(r, vid, gluten_free=gluten_free)
+                ings, steps = full["ings"], full["steps"]
+                print(full["name"], f"[{vid or 'default'}{' gluten-free' if gluten_free else ''}]", macros(ings, ING))
                 for i, g in ings:
                     print(f"  {g:>6} g  {ING[i]['name']}")
                 for ph in PHASES:
@@ -695,6 +815,8 @@ if __name__ == "__main__":
     if a and a[0] == "--build":
         sys.exit(build())
     if a and a[0] == "--show":
-        show(a[1], (a[2].split("+") if "+" in a[2] else a[2]) if len(a) > 2 else None)
+        gf = "--gf" in a
+        a = [x for x in a if x != "--gf"]
+        show(a[1], (a[2].split("+") if "+" in a[2] else a[2]) if len(a) > 2 else None, gluten_free=gf)
         sys.exit(0)
     print(__doc__)

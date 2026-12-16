@@ -69,7 +69,7 @@
     {
      "id": "s3",
      "phase": "serve",
-     "text": "Toast the bread until crisp.",
+     "text": "Toast the {bread} until crisp.",
      "active": 1,
      "passive": 3,
      "after": [],
@@ -1097,7 +1097,7 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Melt the butter in a saucepan, stir in the flour for a minute, then whisk in enough hot broth for a smooth sauce and simmer, stirring, until it coats a spoon.",
+     "text": "Melt the butter in a saucepan, stir in the {flour} for a minute, then whisk in enough hot broth for a smooth sauce and simmer, stirring, until it coats a spoon.",
      "active": 6,
      "passive": 0,
      "equip": "hob",
@@ -1244,7 +1244,7 @@
        "doneness": true
       },
       "s7": {
-       "text": "Heat the oil in a saucepan, stir in the flour for a minute, then whisk in enough hot broth for a smooth sauce and simmer, stirring, until it coats a spoon."
+       "text": "Heat the oil in a saucepan, stir in the {flour} for a minute, then whisk in enough hot broth for a smooth sauce and simmer, stirring, until it coats a spoon."
       },
       "s8": {
        "text": "Off the heat, stir in the soy milk, lemon juice and parsley, then fold back the tofu, beans, mushrooms and vegetables."
@@ -1365,7 +1365,7 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "In the same pot, fry the turkey bacon, onion and carrots in the rest of the oil until golden, then stir in the garlic, tomato paste and flour for a minute.",
+     "text": "In the same pot, fry the turkey bacon, onion and carrots in the rest of the oil until golden, then stir in the garlic, tomato paste and {flour} for a minute.",
      "active": 6,
      "passive": 0,
      "equip": "hob",
@@ -1543,7 +1543,7 @@
        "active": 8
       },
       "s4": {
-       "text": "In the same pot, fry the smoked tofu, onion and carrots in the rest of the oil until golden, then stir in the garlic, tomato paste and flour for a minute."
+       "text": "In the same pot, fry the smoked tofu, onion and carrots in the rest of the oil until golden, then stir in the garlic, tomato paste and {flour} for a minute."
       },
       "s5": {
        "text": "Return the tempeh, add the crumbled stock cube, the vinegar, thyme, bay leaf and hot water to just cover, then cover and simmer on low for the flavours to blend.",
@@ -1700,7 +1700,7 @@
       "s5",
       "s6"
      ],
-     "end_text": "Check the cassoulet: a crust should have formed. Then add the breadcrumbs.",
+     "end_text": "Check the cassoulet: a crust should have formed. Then add the {bread.crumbs}.",
      "doneness": true,
      "checks": [
       {
@@ -1712,7 +1712,7 @@
     {
      "id": "s8",
      "phase": "batch",
-     "text": "Blitz the bread into crumbs.",
+     "text": "Blitz the {bread} into crumbs.",
      "active": 2,
      "passive": 0,
      "after": []
@@ -1720,7 +1720,7 @@
     {
      "id": "s9",
      "phase": "batch",
-     "text": "Scatter the breadcrumbs over the cassoulet and bake until golden.",
+     "text": "Scatter the {bread.crumbs} over the cassoulet and bake until golden.",
      "active": 1,
      "passive": 15,
      "equip": "oven:170",
@@ -1728,7 +1728,7 @@
       "s7",
       "s8"
      ],
-     "end_text": "Check the cassoulet: the breadcrumbs should be golden.",
+     "end_text": "Check the cassoulet: the {bread.crumbs} should be golden.",
      "doneness": true
     },
     {
@@ -1821,11 +1821,11 @@
      },
      "steps": {
       "s1": {
-       "text": "Cut the smoked tofu into cubes and the veggie sausages into thick slices.",
+       "text": "Cut the smoked tofu into cubes and the {veg_sausage.pl} into thick slices.",
        "active": 4
       },
       "s3": {
-       "text": "Brown the tofu and veggie sausage in the oil in an ovenproof casserole, then set aside.",
+       "text": "Brown the tofu and {veg_sausage} in the oil in an ovenproof casserole, then set aside.",
        "active": 6
       },
       "s5": {
@@ -3320,7 +3320,7 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Melt the butter, stir in the flour for a minute, whisk in the milk and simmer, stirring, until thick; off the heat stir in the nutmeg and fromage blanc.",
+     "text": "Melt the butter, stir in the {flour} for a minute, whisk in the milk and simmer, stirring, until thick; off the heat stir in the nutmeg and fromage blanc.",
      "active": 8,
      "passive": 0,
      "equip": "hob",
@@ -3410,7 +3410,7 @@
      ],
      "steps": {
       "s3": {
-       "text": "Blend the silken tofu with the soy milk, flour, nutmeg and salt, then heat with the oil in a pan, whisking, until thick.",
+       "text": "Blend the silken tofu with the soy milk, {flour}, nutmeg and salt, then heat with the oil in a pan, whisking, until thick.",
        "active": 7
       },
       "s4b": {
@@ -3955,7 +3955,7 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Melt the butter, stir in the flour for a minute, whisk in the milk and simmer, stirring, until thick; season with nutmeg, salt and pepper.",
+     "text": "Melt the butter, stir in the {flour} for a minute, whisk in the milk and simmer, stirring, until thick; season with nutmeg, salt and pepper.",
      "active": 8,
      "passive": 0,
      "equip": "hob",
@@ -4084,7 +4084,7 @@
      ],
      "steps": {
       "s3": {
-       "text": "Heat the oil, stir in the flour for a minute, whisk in the soy milk and simmer, stirring, until thick; season with nutmeg, salt and pepper."
+       "text": "Heat the oil, stir in the {flour} for a minute, whisk in the soy milk and simmer, stirring, until thick; season with nutmeg, salt and pepper."
       },
       "s7": {
        "text": "Lay the endives in a small baking dish with slices of smoked tofu, the drained beans and the potatoes, and cover with the sauce.",

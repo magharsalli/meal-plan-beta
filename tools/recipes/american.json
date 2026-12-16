@@ -56,7 +56,7 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Blend the oats, eggs, milk, a third of the fromage blanc, baking powder, cinnamon and salt into a smooth batter.",
+     "text": "Blend the {oats}, eggs, milk, a third of the fromage blanc, baking powder, cinnamon and salt into a smooth batter.",
      "active": 4,
      "passive": 0,
      "after": []
@@ -64,7 +64,7 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Let the batter rest so the oats swell.",
+     "text": "Let the batter rest so the {oats} swell.",
      "active": 0,
      "passive": 10,
      "after": [
@@ -167,7 +167,7 @@
      },
      "steps": {
       "s1": {
-       "text": "Blend the oats, chickpea flour, silken tofu, soy milk, a third of the soy yogurt, baking powder, cinnamon and salt into a smooth batter."
+       "text": "Blend the {oats}, chickpea flour, silken tofu, soy milk, a third of the soy yogurt, baking powder, cinnamon and salt into a smooth batter."
       },
       "s3": {
        "text": "Cook small pancakes in a lightly oiled non-stick pan over medium-low heat, about 3 minutes a side until set and golden, in batches.",
@@ -279,13 +279,13 @@
       "s2",
       "s4"
      ],
-     "end_text": "The filling has cooled a little: fill and roll the tortillas.",
+     "end_text": "The filling has cooled a little: fill and roll the {tortilla.pl}.",
      "doneness": false
     },
     {
      "id": "s5_box",
      "phase": "batch",
-     "text": "Fill each tortilla with egg, bacon, beans and cheddar, fold in the sides and roll up tightly.",
+     "text": "Fill each {tortilla} with egg, bacon, beans and cheddar, fold in the sides and roll up tightly.",
      "active": 8,
      "passive": 0,
      "after": [
@@ -341,11 +341,11 @@
       },
       "s5": {
        "text": "Let the filling cool a little.",
-       "end_text": "The filling has cooled a little: fill and roll the tortillas.",
+       "end_text": "The filling has cooled a little: fill and roll the {tortilla.pl}.",
        "doneness": false
       },
       "s5_box": {
-       "text": "Fill each tortilla with egg, turkey bacon, beans and cheddar, fold in the sides and roll up tightly."
+       "text": "Fill each {tortilla} with egg, turkey bacon, beans and cheddar, fold in the sides and roll up tightly."
       }
      }
     },
@@ -368,11 +368,11 @@
      "steps": {
       "s5": {
        "text": "Let the filling cool a little.",
-       "end_text": "The filling has cooled a little: fill and roll the tortillas.",
+       "end_text": "The filling has cooled a little: fill and roll the {tortilla.pl}.",
        "doneness": false
       },
       "s5_box": {
-       "text": "Fill each tortilla with egg, beans and cheddar, fold in the sides and roll up tightly."
+       "text": "Fill each {tortilla} with egg, beans and cheddar, fold in the sides and roll up tightly."
       }
      }
     },
@@ -412,11 +412,11 @@
       },
       "s5": {
        "text": "Let the filling cool a little.",
-       "end_text": "The filling has cooled a little: fill and roll the tortillas.",
+       "end_text": "The filling has cooled a little: fill and roll the {tortilla.pl}.",
        "doneness": false
       },
       "s5_box": {
-       "text": "Fill each tortilla with tofu scramble and beans, fold in the sides and roll up tightly."
+       "text": "Fill each {tortilla} with tofu scramble and beans, fold in the sides and roll up tightly."
       }
      }
     }
@@ -508,7 +508,7 @@
     {
      "id": "s2",
      "phase": "serve",
-     "text": "Layer the yogurt, berries and granola in a glass.",
+     "text": "Layer the yogurt, berries and {granola} in a glass.",
      "active": 1.5,
      "passive": 0,
      "after": [
@@ -531,7 +531,7 @@
      },
      "steps": {
       "s2": {
-       "text": "Layer the soy yogurt, berries and granola in a glass."
+       "text": "Layer the soy yogurt, berries and {granola} in a glass."
       }
      }
     }
@@ -1645,20 +1645,20 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Warm the chicken in the microwave, then warm the tortilla for a few seconds.",
+     "text": "Warm the chicken in the microwave, then warm the {tortilla} for a few seconds.",
      "active": 1,
      "passive": 1,
      "equip": "micro",
      "after": [
       "s6_box"
      ],
-     "end_text": "The chicken is warm: now warm the tortilla for a few seconds.",
+     "end_text": "The chicken is warm: now warm the {tortilla} for a few seconds.",
      "doneness": false
     },
     {
      "id": "s8",
      "phase": "serve",
-     "text": "Fill the tortilla with lettuce, corn, tomatoes, chicken and dressing, roll it up and serve the sticks on the side.",
+     "text": "Fill the {tortilla} with lettuce, corn, tomatoes, chicken and dressing, roll it up and serve the sticks on the side.",
      "active": 3,
      "passive": 0,
      "after": [
@@ -1728,12 +1728,12 @@
        "text": "Box the tofu: fridge for the first 3 days, freezer for the rest; keep the vegetables, drained corn and dressing in separate boxes in the fridge."
       },
       "s7": {
-       "text": "Warm the tofu in the microwave, then warm the tortilla for a few seconds.",
-       "end_text": "The tofu is warm: now warm the tortilla for a few seconds.",
+       "text": "Warm the tofu in the microwave, then warm the {tortilla} for a few seconds.",
+       "end_text": "The tofu is warm: now warm the {tortilla} for a few seconds.",
        "doneness": false
       },
       "s8": {
-       "text": "Fill the tortilla with lettuce, corn, tomatoes, tofu and dressing, roll it up and serve the sticks on the side."
+       "text": "Fill the {tortilla} with lettuce, corn, tomatoes, tofu and dressing, roll it up and serve the sticks on the side."
       }
      }
     }
@@ -1858,7 +1858,7 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Add the chicken, potato and mushrooms and cook for 3 minutes, then stir in the flour.",
+     "text": "Add the chicken, potato and mushrooms and cook for 3 minutes, then stir in the {flour}.",
      "active": 4,
      "passive": 0,
      "equip": "hob",
@@ -2006,7 +2006,7 @@
        "text": "Soften the onion, leek, carrot and celery in half the oil in a large pan."
       },
       "s4": {
-       "text": "Add the potato and mushrooms and cook for 3 minutes, then stir in the flour.",
+       "text": "Add the potato and mushrooms and cook for 3 minutes, then stir in the {flour}.",
        "after": [
         "s3"
        ]
@@ -2406,7 +2406,7 @@
     {
      "id": "s4",
      "phase": "serve",
-     "text": "Slice the tomato and cucumber and spread the tuna salad on the bread with lettuce and tomato; cucumber on the side.",
+     "text": "Slice the tomato and cucumber and spread the tuna salad on the {bread} with lettuce and tomato; cucumber on the side.",
      "active": 4,
      "passive": 0,
      "after": [
@@ -2468,7 +2468,7 @@
        "text": "Box the egg salad: fridge, up to 3 days."
       },
       "s4": {
-       "text": "Slice the tomato and cucumber and spread the egg salad on the bread with lettuce and tomato; cucumber on the side."
+       "text": "Slice the tomato and cucumber and spread the egg salad on the {bread} with lettuce and tomato; cucumber on the side."
       }
      }
     },
@@ -2526,7 +2526,7 @@
        "text": "Box the chickpea 'tuna': fridge, up to 3 days."
       },
       "s4": {
-       "text": "Slice the tomato and cucumber and spread the chickpea 'tuna' on the bread with lettuce and tomato; cucumber on the side."
+       "text": "Slice the tomato and cucumber and spread the chickpea 'tuna' on the {bread} with lettuce and tomato; cucumber on the side."
       }
      }
     }
@@ -3332,7 +3332,7 @@
      "passive": 8,
      "equip": "hob",
      "after": [],
-     "end_text": "The water is boiling: add the macaroni.",
+     "end_text": "The water is boiling: add the {pasta.macaroni}.",
      "doneness": false
     },
     {
@@ -3376,7 +3376,7 @@
     {
      "id": "s5",
      "phase": "serve",
-     "text": "Drain the pasta and broccoli, return them to the pan with the rinsed beans and the sauce and stir over low heat for a minute.",
+     "text": "Drain the {pasta} and broccoli, return them to the pan with the rinsed beans and the sauce and stir over low heat for a minute.",
      "active": 2,
      "passive": 0,
      "equip": "hob",
@@ -3425,7 +3425,7 @@
   },
   {
    "id": "us_chicken_noodle_soup",
-   "name": "Chicken noodle soup",
+   "name": "Chicken {wheat_noodles.adj} soup",
    "desc": "Comforting broth with poached chicken, carrot, celery, leek and peas, with noodles cooked fresh in each bowl.",
    "slot": "dinner",
    "season": "all",
@@ -3567,7 +3567,7 @@
      "after": [
       "s5_box"
      ],
-     "end_text": "The soup is boiling: add the noodles and peas.",
+     "end_text": "The soup is boiling: add the {wheat_noodles} and peas.",
      "doneness": false
     },
     {
@@ -3598,7 +3598,7 @@
     {
      "id": "vg",
      "type": "vegan",
-     "label": "Tofu noodle soup",
+     "label": "Tofu {wheat_noodles.adj} soup",
      "replace": {
       "chicken_breast": [
        [
@@ -4628,7 +4628,7 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Mix the turkey, oats, egg, onion, carrot, thyme, paprika and most of the salt and shape into a loaf on a lined tray.",
+     "text": "Mix the turkey, {oats}, egg, onion, carrot, thyme, paprika and most of the salt and shape into a loaf on a lined tray.",
      "active": 5,
      "passive": 0,
      "after": [

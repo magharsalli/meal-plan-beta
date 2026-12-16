@@ -33,9 +33,18 @@ export function loadSnapshot(json) {
     ing[r.id] = { id: r.id, name: r.name, aisle: r.aisle, kcal: r.kcal, p: r.protein, c: r.carbs,
       f: r.fat, fib: r.fibre, flags: r.flags || [], gf_alt: r.gf_alt || null };
   }
+  // sentence nouns of the {ingredient} slots: text_i18n i.<id>.n (+ .n.<form>), per language
+  const nouns = {};
+  for (const t of json.text_i18n || []) {
+    const m = /^i\.([^.]+)\.n(?:\.([a-z_]+))?$/.exec(t.key);
+    if (m) ((nouns[t.lang] ||= {})[m[1]] ||= {})[m[2] || "sg"] = t.text;
+  }
+  const nounEn = (i, form) => nounOf({ nouns, ing }, i, form, "en");
   const recipes = {}, list = [];
   json.recipe.forEach((r, n) => {
-    const x = { id: r.id, cuisine: r.cuisine_id, name: r.name, description: r.description, slot: r.slot,
+    // name / labels / step texts are raw templates; name and label hold the default rendering (no swap)
+    const x = { id: r.id, cuisine: r.cuisine_id, name: renderSlots(r.name, {}, nounEn), name_tpl: r.name,
+      description: r.description, slot: r.slot,
       also_slots: r.also_slots || [], season: r.season, batch: r.batch, keeps_days: r.keeps_days,
       freezes: !!r.freezes, cook_servings: r.cook_servings || 1, flags: r.taste_flags || [],
       diet_specific: r.diet_specific, default_diet: r.default_diet, order: n,
@@ -58,11 +67,12 @@ export function loadSnapshot(json) {
     recipes[s.recipe_id].steps.push(o);
   }
   for (const v of json.variant) {
-    recipes[v.recipe_id].variants.push({ ...v.spec, id: v.id, type: v.type, label: v.label, diet: v.diet });
+    recipes[v.recipe_id].variants.push({ ...v.spec, id: v.id, type: v.type, label: renderSlots(v.label, {}, nounEn),
+      label_tpl: v.label, diet: v.diet });
   }
   const macroRef = {};
   for (const m of json.recipe_macro || []) macroRef[`${m.recipe_id}|${m.variant_id}`] = m;
-  const db = { __indexed: true, ing, recipes, list, macroRef, cuisines: json.cuisine || [] };
+  const db = { __indexed: true, ing, nouns, recipes, list, macroRef, cuisines: json.cuisine || [] };
   CURRENT = db;
   return db;
 }
@@ -80,27 +90,73 @@ function getRecipe(r, db) {
 }
 const clone = (o) => JSON.parse(JSON.stringify(o));
 
+// ------------------------------------------------------------------ ingredient slots
+// Texts name a swappable ingredient through a slot: {id}, {id.form}, {id|literal}, {id.form|literal}
+// (tools/recipes/SCHEMA.md). Not swapped in this version: the literal (or the noun); swapped: the noun (same
+// form, else sg) of what replaced it, capitalised like the literal. Same rules as recipes_build.fill_slots.
+export const SLOT = /\{([a-z0-9_]+)(?:\.([a-z_]+))?(?:\|([^{}]*))?\}/g;
+const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+/** Sentence noun of ingredient i (form: sg/pl/...) in `lang`, English fallback, then the lower-cased name. */
+export function nounOf(db, i, form, lang = "en") {
+  for (const l of lang === "en" ? ["en"] : [lang, "en"]) {
+    const n = db.nouns && db.nouns[l] && db.nouns[l][i];
+    if (n) return n[form || "sg"] || n.sg;
+  }
+  return ((db.ing[i] || {}).name || i).toLowerCase();
+}
+export function renderSlots(text, subs = {}, noun) {
+  if (!text || text.indexOf("{") < 0) return text;
+  return text.replace(SLOT, (m, i, form, lit) => {
+    const t = has(subs, i) ? subs[i] : i;
+    if (t === i) return lit !== undefined ? lit : noun(i, form);
+    const s = noun(t, form), up = (c) => !!c && c !== c.toLowerCase();
+    // sentence-initial literal ("Bulgur, ...") -> capitalised noun; not for proper nouns ("Shaoxing wine")
+    return lit && up(lit[0]) && !up(noun(i, form)[0]) ? s[0].toUpperCase() + s.slice(1) : s;
+  });
+}
+/** Record old -> new in a version's substitution map (originals that had become `old` follow it). */
+function addSub(subs, old, neu) {
+  for (const k of Object.keys(subs)) if (subs[k] === old) subs[k] = neu;
+  if (!has(subs, old)) subs[old] = neu;
+}
+function renderStep(s, subs, noun) {
+  for (const k of ["text", "end_text"]) if (s[k] && s[k].indexOf("{") >= 0) s[k] = renderSlots(s[k], subs, noun);
+  if ((s.checks || []).some((c) => (c.text || "").indexOf("{") >= 0)) s.checks = s.checks.map((c) => ({ ...c, text: renderSlots(c.text, subs, noun) }));
+  return s;
+}
+
 // ------------------------------------------------------------------ variants
 /** Resolve the default (variantIds empty), one variant id, or a list applied in order (diet variant
- *  first, then add-ons). glutenFree swaps every gluten-flagged ingredient for its gf_alt (same grams). */
+ *  first, then add-ons), then opts.switches ({id: id}, the user's ingredient switches) and opts.glutenFree
+ *  (every gluten-flagged ingredient -> its gf_alt, same grams). One substitution layer records
+ *  subs = {original id: resolved id}; step texts / end_text / checks, the dish name and the applied variants'
+ *  labels come back with their {ingredient} slots rendered (opts.lang picks the nouns, default en). */
 export function resolve(recipeId, variantIds = [], opts = {}) {
   const db = getDb(opts);
   const r = getRecipe(recipeId, db);
   const vids = variantIds == null ? [] : Array.isArray(variantIds) ? variantIds : [variantIds];
   let ings = r.ingredients.map((x) => [x[0], x[1]]);
   let steps = r.steps.map((s) => clone(s));
-  const prior = [];
-  for (const vid of vids) if (vid) { [ings, steps] = applyVariant(r, vid, ings, steps, prior); prior.push(vid); }
+  const prior = [], subs = {};
+  for (const vid of vids) if (vid) { [ings, steps] = applyVariant(r, vid, ings, steps, prior, subs); prior.push(vid); }
+  for (const [old, neu] of Object.entries(opts.switches || {})) {
+    if (ings.some((x) => x[0] === old)) { ings = ings.map(([i, g]) => (i === old ? [neu, g] : [i, g])); addSub(subs, old, neu); }
+  }
   if (opts.glutenFree) {
     ings = ings.map(([i, g]) => {
       const x = db.ing[i];
-      return x && x.flags.includes("gluten") && x.gf_alt ? [x.gf_alt, g] : [i, g];
+      if (x && x.flags.includes("gluten") && x.gf_alt) { addSub(subs, i, x.gf_alt); return [x.gf_alt, g]; }
+      return [i, g];
     });
   }
-  return { ingredients: ings, steps };
+  const noun = (i, form) => nounOf(db, i, form, opts.lang || "en");
+  for (const s of steps) renderStep(s, subs, noun);
+  const labels = {};
+  for (const vid of vids) if (vid) labels[vid] = renderSlots((r.variants.find((v) => v.id === vid) || {}).label_tpl ?? "", subs, noun);
+  return { ingredients: ings, steps, subs, name: renderSlots(r.name_tpl ?? r.name, subs, noun), labels };
 }
 
-function applyVariant(r, vid, ings0, steps0, prior = []) {
+function applyVariant(r, vid, ings0, steps0, prior = [], subs = null) {
   let ings = ings0.map((x) => [x[0], x[1]]);
   let steps = steps0.map((s) => clone(s));
   const v = r.variants.find((v) => v.id === vid);
@@ -109,6 +165,7 @@ function applyVariant(r, vid, ings0, steps0, prior = []) {
     const i = ings.findIndex((x) => x[0] === old);
     if (i < 0) throw new Error(`${r.id}/${vid}: replace target ${old} not in ingredients`);
     ings.splice(i, 1, ...neu.map((n) => [n[0], n[1]]));
+    if (subs && neu.length === 1 && neu[0][0] !== old) addSub(subs, old, neu[0][0]);
   }
   const rm = new Set(v.remove || []);
   ings = ings.filter((x) => !rm.has(x[0]));

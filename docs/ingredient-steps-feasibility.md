@@ -209,6 +209,18 @@ ingredient (couscous, makarouna, brik, dan dan noodles), and the fr/ar gender an
 
 ## 5. Recommendation and phases
 
+**Status (phase 1 done, Dec 2026).** Every ingredient has a sentence noun (`noun.en`, forms `pl`/`crumbs`/pasta
+shapes/`adj`; text_i18n `i.<id>.n[.<form>]` for fr/ar later). One substitution layer in Python `resolve_full` and JS
+`resolve` (variant 1 -> 1 replace, user `switches`, gluten-free `gf_alt`) records `subs` and renders slots in step
+texts, end_text, checks, dish names and variant labels at resolve time; Python/JS parity is tested for every version
+with gluten-free on, with switches and both (`tests/slots.test.mjs`). 338 slots were inserted by script (309 in
+step/voice texts, 20 dish names, 9 labels). Golden check: all 452 versions without a swap render byte-identical
+texts, names and labels to the pre-slot sources. Gluten-free: 260 versions, 747 texts renamed; the only gluten
+words left are the 29 integrated-technique step texts (23 recipe/step/ingredient triples, + 3 related texts) and 13
+dish-identity names/labels, listed with suggested options in `docs/gluten-free-integrated-cases.md` for the owner.
+No timing changed and no prep template was written (phase 2); the 34 standalone prep steps are renamed but keep the
+original method/time until then.
+
 1. **Phase 1, slots (about 2 days).** Add `noun` (en, fr later) and a generic `subs` layer in `resolve` (gf_alt,
    variant replace, user switches), with `{id}` tokens in texts, voice fields, names and labels for the about 30
    swappable ids. Insert tokens with a script, then run the golden check. This fixes 187 of 254 gluten-free pairs

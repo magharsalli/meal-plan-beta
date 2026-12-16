@@ -80,6 +80,9 @@ create table if not exists recipe_macro (
 -- translations of every user-facing text: key like r.<recipe>.name / r.<recipe>.desc / r.<recipe>.s.<step>
 -- / r.<recipe>.s.<step>.end / r.<recipe>.s.<step>.check.<n> (same under .v.<variant>.)
 -- / r.<recipe>.v.<variant>.label / r.<recipe>.v.<variant>.s.<step> / i.<ingredient>; lang en|fr|ar
+-- / i.<ingredient>.n (+ .n.<form>: pl, crumbs...) = the noun used to fill {ingredient} slots.
+-- Recipe names, variant labels, step texts and their text_i18n rows are raw templates that may contain slots
+-- ({bulgur}, {pasta.spaghetti|spaghetti}); the engine renders them per version (tools/recipes/SCHEMA.md).
 create table if not exists text_i18n (
   key  text not null,
   lang text not null check (lang in ('en','fr','ar')),

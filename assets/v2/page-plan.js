@@ -24,9 +24,9 @@ function cellHtml(d, slot) {
   const fav = (app.st.profile.favourite_dishes || []).includes(m.recipe);
   const ver = versionText(m.recipe, m.variants);
   return `<td class="cell ${edited ? "swapped" : ""}" data-d="${d}" data-s="${slot}">
-    <div class="dish" data-d="${d}" data-s="${slot}" tabindex="0" aria-label="${esc(recipeName(m.recipe) + " — " + dayName(d) + ", " + slotName(slot))}">
+    <div class="dish" data-d="${d}" data-s="${slot}" tabindex="0" aria-label="${esc(recipeName(m.recipe, m.variants) + " — " + dayName(d) + ", " + slotName(slot))}">
       <span class="handle noprint" title="${esc(T("v2.plan.drag"))}" aria-hidden="true">⠿</span>
-      <a href="${link("recipe.html", { id: m.recipe, v: (m.variants || []).join("+"), slot })}">${esc(recipeName(m.recipe))}</a>
+      <a href="${link("recipe.html", { id: m.recipe, v: (m.variants || []).join("+"), slot })}">${esc(recipeName(m.recipe, m.variants))}</a>
       <span class="ic" title="${esc(T("v2.store." + st))}">${ST_IC[st]}</span>${fl ? ` <span class="ic">${fl}</span>` : ""}
       ${ctx.P.cuisines.length !== 1 || !ctx.P.cuisines.includes(r.cuisine) ? `<span class="muted small">· ${esc(cuisineName(r.cuisine))}</span>` : ""}
       <div class="ver small muted">${esc(ver || T("v2.plan.default_version"))}</div>
@@ -120,7 +120,7 @@ function bind(main, redraw) {
       const d = +sel.dataset.d, slot = sel.dataset.s;
       const g = ctx.gen.days[d][slot], cur = ctx.week[d][slot];
       const cands = G.swapCandidates(db, ctx.prefs, ctx.week, d, slot, ctx.season);
-      const opt = (c) => `<option value="${c.recipe}">${c.favourite ? "♥ " : ""}${esc(recipeName(c.recipe))}${c.variants.length ? " (" + esc(versionText(c.recipe, c.variants)) + ")" : ""}${c.fridge_warning ? " ⚠️" : ""}${c.current ? " ✓" : ""}</option>`;
+      const opt = (c) => `<option value="${c.recipe}">${c.favourite ? "♥ " : ""}${esc(recipeName(c.recipe, c.variants))}${c.variants.length ? " (" + esc(versionText(c.recipe, c.variants)) + ")" : ""}${c.fridge_warning ? " ⚠️" : ""}${c.current ? " ✓" : ""}</option>`;
       const fav = cands.filter((c) => c.favourite), rest = cands.filter((c) => !c.favourite);
       sel.innerHTML = `<option value="" selected>⇄ ${esc(T("v2.plan.swap"))}…</option>`
         + (cur.recipe !== g.recipe ? `<option value="__reset">↩ ${esc(T("v2.plan.generated"))}: ${esc(recipeName(g.recipe))}</option>` : "")

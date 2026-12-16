@@ -61,6 +61,10 @@ def tables():
         T["ingredient"].append(dict(id=k, name=v["name"], aisle=v["aisle"], kcal=v["kcal"], protein=v["p"], carbs=v["c"],
                                     fat=v["f"], fibre=v["fib"], flags=v["flags"], gf_alt=v.get("gf_alt")))
         T["text_i18n"].append(dict(key=f"i.{k}", lang="en", text=v["name"]))
+        # sentence nouns for {ingredient} slots: i.<id>.n (singular / default form), i.<id>.n.<form> (pl, crumbs...)
+        for lang, forms in (v.get("noun") or {}).items():
+            for form, txt in forms.items():
+                T["text_i18n"].append(dict(key=f"i.{k}.n" + ("" if form == "sg" else f".{form}"), lang=lang, text=txt))
     for d in datas:
         T["cuisine"].append(dict(id=d["cuisine"], name=d.get("name", d["cuisine"])))
         for r in d["recipes"]:

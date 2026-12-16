@@ -98,6 +98,35 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
   boxes."), then `<id>_box` does the hands-on boxing (text with the fridge/freezer sentence, passive 0,
   `after: ["<id>"]`). Later steps depend on `<id>_box`.
 
+## Ingredient slots (swappable ingredients in texts)
+Every ingredient in `ingredients.json` has a sentence noun: `"noun": {"en": {"sg": "bulgur"}}`, with optional extra
+forms (`"pl": "tortillas"`, `"crumbs": "breadcrumbs"`, `"spaghetti": "gluten-free spaghetti"`, `"adj": "rice noodle"`).
+fr/ar nouns go to the text_i18n keys `i.<id>.n` / `i.<id>.n.<form>` (the snapshot ships the English ones there too).
+
+Step `text`, `end_text`, `checks[].text`, the recipe `name` and variant `label`s (also inside variant `steps`,
+`steps_for`, `add_steps`) name a **swappable** ingredient through a slot instead of plain words:
+
+| slot | renders when the ingredient is not swapped | when it is swapped (e.g. bulgur -> quinoa) |
+|---|---|---|
+| `{bulgur}` | its noun (`bulgur`) | the substitute's noun (`quinoa`) |
+| `{tortilla.pl}` | its `pl` form | the substitute's `pl` form (`corn tortillas`), else its `sg` |
+| `{bulgur\|Bulgur}` | the literal, byte for byte | the substitute's noun, capitalised when the literal is (unless the original noun itself is, e.g. `Shaoxing wine`) |
+| `{pasta.spaghetti\|spaghetti}` | the literal | the substitute's `spaghetti` form (`gluten-free spaghetti`) |
+
+- One substitution layer in `resolve` (Python `recipes_build.resolve_full`, JS `engine.resolve`, identical) builds
+  `subs = {original id: resolved id}` for the version: variant `replace` with exactly one new ingredient, then the
+  user's ingredient switches (`switches={id: id}`), then the gluten-free `gf_alt` swap; chains compose (a variant's
+  couscous that gluten-free turns into quinoa renders `{bulgur}` and `{couscous}` as quinoa). Slots are rendered at
+  resolve time, so the recipe page, Sunday guide, voice mode and snapshot consumers get final text; the snapshot and
+  text_i18n keep the raw templates (translations keep the slots).
+- Use slots only for ingredients that really get swapped (the gluten ingredients with a `gf_alt` today). Without a
+  swap, the rendered text must equal the plain text (`tests/slots.test.mjs` checks every version against
+  `tests/fixtures/slots_head.json`). The validator errors on unknown ids, missing forms and stray braces.
+- A step whose ingredient is cooked *inside* the dish (frik simmered in the soup, brik folding) keeps plain words: a
+  rename would give wrong instructions. These cases and dish-identity names ("Chorba frik", "Oven briks") are listed in
+  `docs/gluten-free-integrated-cases.md` and allowed by `tests/fixtures/gf_text_exceptions.json`; any other gluten
+  word left in a gluten-free version fails the test. `--show <id> [variant] --gf` prints the gluten-free version.
+
 ## Variants
 ```json
 {"id": "vg", "type": "vegan", "label": "Lentil ragù",
@@ -126,7 +155,8 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
 - Every switch in the approved list = one variant. Vegan/vegetarian/pescatarian variants are checked against
   ingredient flags. Alcohol and pork are add-ons to the default (non-alcoholic default is fine too: then the
   `alcohol` variant adds the wine). A variant must rewrite every step text that names a replaced ingredient and
-  adjust times (chicken simmers 30-40 min, tofu 10-15; fish moves to a serve step).
+  adjust times (chicken simmers 30-40 min, tofu 10-15; fish moves to a serve step); a 1 -> 1 `replace` of an
+  ingredient written as a slot renames itself (same technique only).
 - Gluten-free is NOT a variant: it is automatic through `gf_alt` in ingredients.json. Every gluten ingredient needs
   a `gf_alt` (new gluten ingredients you add must have one).
 - Each version (default and every variant) must hit the slot target per serving:

@@ -236,7 +236,7 @@
     {
      "id": "f2",
      "phase": "serve",
-     "text": "Mix the za'atar with the oil, brush it over the bread and toast in a dry pan until crisp.",
+     "text": "Mix the za'atar with the oil, brush it over the {bread} and toast in a dry pan until crisp.",
      "active": 3,
      "passive": 0,
      "equip": "hob",
@@ -642,12 +642,12 @@
     {
      "id": "b3",
      "phase": "batch",
-     "text": "Bring a pan of salted water to the boil and cook the macaroni until al dente, then drain.",
+     "text": "Bring a pan of salted water to the boil and cook the {pasta.macaroni} until al dente, then drain.",
      "active": 2,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the macaroni: when it's al dente, drain it.",
+     "end_text": "Check the {pasta.macaroni}: when it's al dente, drain it.",
      "doneness": true
     },
     {
@@ -693,7 +693,7 @@
     {
      "id": "b7",
      "phase": "batch",
-     "text": "Mix the lentils, rice, macaroni and drained chickpeas and spread them out to cool fast.",
+     "text": "Mix the lentils, rice, {pasta.macaroni} and drained chickpeas and spread them out to cool fast.",
      "active": 1,
      "passive": 20,
      "after": [
@@ -858,7 +858,7 @@
      "after": [
       "b3"
      ],
-     "end_text": "Check the lamb: it should be tender. Then add the chickpeas and vermicelli.",
+     "end_text": "Check the lamb: it should be tender. Then add the chickpeas and {pasta.vermicelli}.",
      "doneness": true
     },
     {
@@ -877,7 +877,7 @@
     {
      "id": "b6",
      "phase": "batch",
-     "text": "Whisk the flour with a little cold water, stir it into the soup with the salt and simmer, stirring, until silky; stir in the rest of the herbs.",
+     "text": "Whisk the {flour} with a little cold water, stir it into the soup with the salt and simmer, stirring, until silky; stir in the rest of the herbs.",
      "active": 7,
      "passive": 0,
      "equip": "hob",
@@ -950,7 +950,7 @@
       "b4": {
        "text": "Add the tomato pulp and paste, the rinsed lentils, half the herbs and plenty of water, cover and simmer on low until the lentils are soft.",
        "passive": 35,
-       "end_text": "Check the lentils: they should be soft. Then add the chickpeas and vermicelli.",
+       "end_text": "Check the lentils: they should be soft. Then add the chickpeas and {pasta.vermicelli}.",
        "doneness": true
       }
      }
@@ -987,7 +987,7 @@
       "b4": {
        "text": "Add the tomato pulp and paste, the rinsed lentils, half the herbs and plenty of water, cover and simmer on low until the lentils are soft.",
        "passive": 35,
-       "end_text": "Check the lentils: they should be soft. Then add the chickpeas and vermicelli.",
+       "end_text": "Check the lentils: they should be soft. Then add the chickpeas and {pasta.vermicelli}.",
        "doneness": true
       },
       "b5": {
@@ -1326,7 +1326,7 @@
   },
   {
    "id": "ar_kofta_tomato",
-   "name": "Kofta in tomato sauce with bulgur",
+   "name": "Kofta in tomato sauce with {bulgur}",
    "desc": "Lean beef kofta with parsley and baharat, baked then simmered in a tomato and pepper sauce, with bulgur pilaf.",
    "slot": "lunch",
    "season": "all",
@@ -1391,7 +1391,7 @@
     {
      "id": "b1",
      "phase": "batch",
-     "text": "Grate half the onion and chop the parsley; soak the bread in a little water and squeeze it.",
+     "text": "Grate half the onion and chop the parsley; soak the {bread} in a little water and squeeze it.",
      "active": 5,
      "passive": 0,
      "after": []
@@ -1399,7 +1399,7 @@
     {
      "id": "b2",
      "phase": "batch",
-     "text": "Knead the mince with the grated onion, bread, parsley, half the baharat and cumin and half the salt, then shape into small fingers.",
+     "text": "Knead the mince with the grated onion, {bread}, parsley, half the baharat and cumin and half the salt, then shape into small fingers.",
      "active": 10,
      "passive": 0,
      "after": [
@@ -1480,31 +1480,31 @@
     {
      "id": "b9",
      "phase": "batch",
-     "text": "Simmer the bulgur covered with twice its volume of salted water until the water is absorbed, then fluff.",
+     "text": "Simmer the {bulgur} covered with twice its volume of salted water until the water is absorbed, then fluff.",
      "active": 1,
      "passive": 15,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the bulgur: the water should be absorbed. Then fluff it.",
+     "end_text": "Check the {bulgur}: the water should be absorbed. Then fluff it.",
      "doneness": true
     },
     {
      "id": "b10",
      "phase": "batch",
-     "text": "Let the kofta, sauce and bulgur cool.",
+     "text": "Let the kofta, sauce and {bulgur} cool.",
      "active": 0,
      "passive": 20,
      "after": [
       "b8",
       "b9"
      ],
-     "end_text": "The kofta and bulgur have cooled: divide them between boxes.",
+     "end_text": "The kofta and {bulgur} have cooled: divide them between boxes.",
      "doneness": false
     },
     {
      "id": "b10_box",
      "phase": "batch",
-     "text": "Divide the kofta, sauce and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "text": "Divide the kofta, sauce and {bulgur} between boxes: fridge for the first 3 days, freezer for the rest.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -1583,7 +1583,7 @@
      ],
      "steps": {
       "b2": {
-       "text": "Mash the lentils and TVP with the grated onion, bread, chickpea flour, parsley, half the baharat and cumin and half the salt, then shape into small fingers.",
+       "text": "Mash the lentils and TVP with the grated onion, {bread}, chickpea flour, parsley, half the baharat and cumin and half the salt, then shape into small fingers.",
        "after": [
         "b1",
         "x1",
@@ -1635,22 +1635,22 @@
      ],
      "steps": {
       "b2": {
-       "text": "Pulse the fish briefly with the grated onion, bread, parsley, half the baharat and cumin and half the salt, shape into small balls, freeze them on a tray and bag them."
+       "text": "Pulse the fish briefly with the grated onion, {bread}, parsley, half the baharat and cumin and half the salt, shape into small balls, freeze them on a tray and bag them."
       },
       "b10": {
-       "text": "Let the sauce and bulgur cool.",
+       "text": "Let the sauce and {bulgur} cool.",
        "after": [
         "b7",
         "b9"
        ],
-       "end_text": "The sauce and bulgur have cooled: divide them between boxes.",
+       "end_text": "The sauce and {bulgur} have cooled: divide them between boxes.",
        "doneness": false
       },
       "b10_box": {
-       "text": "Divide the sauce and bulgur between boxes: fridge for the first 3 days, freezer for the rest."
+       "text": "Divide the sauce and {bulgur} between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s1": {
-       "text": "Bring a box of sauce to a simmer in a small pan, add the frozen fish kofta, cover and cook on low until cooked through, turning once; reheat the bulgur in the microwave.",
+       "text": "Bring a box of sauce to a simmer in a small pan, add the frozen fish kofta, cover and cook on low until cooked through, turning once; reheat the {bulgur} in the microwave.",
        "active": 3,
        "passive": 15,
        "equip": "hob",
@@ -1658,7 +1658,7 @@
         "b2",
         "b10_box"
        ],
-       "end_text": "Check the fish kofta: they should be cooked through. Reheat the bulgur now.",
+       "end_text": "Check the fish kofta: they should be cooked through. Reheat the {bulgur} now.",
        "doneness": true,
        "checks": [
         {
@@ -2265,7 +2265,7 @@
     {
      "id": "b2",
      "phase": "batch",
-     "text": "Cut the pita into small squares.",
+     "text": "Cut the {pita} into small squares.",
      "active": 2,
      "passive": 0,
      "after": []
@@ -2293,7 +2293,7 @@
     {
      "id": "b4",
      "phase": "batch",
-     "text": "Bake the pita squares on a second tray until crisp.",
+     "text": "Bake the {pita} squares on a second tray until crisp.",
      "active": 1,
      "passive": 8,
      "equip": "oven:200",
@@ -2301,7 +2301,7 @@
       "b0",
       "b2"
      ],
-     "end_text": "Check the pita squares: they should be crisp.",
+     "end_text": "Check the {pita} squares: they should be crisp.",
      "doneness": true
     },
     {
@@ -2338,7 +2338,7 @@
     {
      "id": "b7_box",
      "phase": "batch",
-     "text": "Box the vegetables, herbs, drained chickpeas and tofu, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
+     "text": "Box the vegetables, herbs, drained chickpeas and tofu, with the dressing in a small jar and the {pita} chips in an airtight jar: fridge for up to 3 days.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -2348,7 +2348,7 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Tear the lettuce and dice the tomato into the box, toss with the dressing and top with the pita chips.",
+     "text": "Tear the lettuce and dice the tomato into the box, toss with the dressing and top with the {pita} chips.",
      "active": 3,
      "passive": 0,
      "after": [
@@ -2379,7 +2379,7 @@
        "text": "Whisk the lemon juice with the oil, sumac, crushed garlic and salt."
       },
       "b7_box": {
-       "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
+       "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the {pita} chips in an airtight jar: fridge for up to 3 days.",
        "after": [
         "b3",
         "b4",
@@ -2428,11 +2428,11 @@
        "text": "Whisk the lemon juice with the oil, sumac, crushed garlic and salt."
       },
       "s1": {
-       "text": "Tear the lettuce and dice the tomato into the box, flake the drained tuna over, toss with the dressing and top with the pita chips.",
+       "text": "Tear the lettuce and dice the tomato into the box, flake the drained tuna over, toss with the dressing and top with the {pita} chips.",
        "active": 4
       },
       "b7_box": {
-       "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the pita chips in an airtight jar: fridge for up to 3 days.",
+       "text": "Box the vegetables, herbs and drained chickpeas, with the dressing in a small jar and the {pita} chips in an airtight jar: fridge for up to 3 days.",
        "after": [
         "b3",
         "b4",
@@ -3135,7 +3135,7 @@
     {
      "id": "f1",
      "phase": "serve",
-     "text": "Tear the pita into pieces and toast them in a dry pan until crisp.",
+     "text": "Tear the {pita} into pieces and toast them in a dry pan until crisp.",
      "active": 4,
      "passive": 0,
      "equip": "hob",
@@ -3180,7 +3180,7 @@
     {
      "id": "f6",
      "phase": "serve",
-     "text": "Layer the pita, the chickpeas with a little of their liquid and the sauce, then spoon over the almond oil and scatter the parsley.",
+     "text": "Layer the {pita}, the chickpeas with a little of their liquid and the sauce, then spoon over the almond oil and scatter the parsley.",
      "active": 2,
      "passive": 0,
      "after": [
@@ -3866,11 +3866,11 @@
     {
      "id": "b1",
      "phase": "batch",
-     "text": "Cover the bulgur with boiling water and leave to soften, then drain and squeeze well.",
+     "text": "Cover the {bulgur} with boiling water and leave to soften, then drain and squeeze well.",
      "active": 2,
      "passive": 20,
      "after": [],
-     "end_text": "The bulgur has softened: drain it and squeeze it well.",
+     "end_text": "The {bulgur} has softened: drain it and squeeze it well.",
      "doneness": false
     },
     {
@@ -3884,7 +3884,7 @@
     {
      "id": "b3",
      "phase": "batch",
-     "text": "Mix the bulgur, herbs, spring onion and drained chickpeas with the lemon juice, oil and salt, then box: fridge for up to 3 days.",
+     "text": "Mix the {bulgur}, herbs, spring onion and drained chickpeas with the lemon juice, oil and salt, then box: fridge for up to 3 days.",
      "active": 4,
      "passive": 0,
      "after": [
@@ -4509,7 +4509,7 @@
     {
      "id": "s2",
      "phase": "serve",
-     "text": "Bake until hot and the bread is crisp at the edges.",
+     "text": "Bake until hot and the {pita|bread} is crisp at the edges.",
      "active": 1,
      "passive": 8,
      "equip": "oven:200",
@@ -4517,7 +4517,7 @@
       "s0",
       "s1"
      ],
-     "end_text": "Check the musakhan: it should be hot, with the bread crisp at the edges.",
+     "end_text": "Check the musakhan: it should be hot, with the {pita|bread} crisp at the edges.",
      "doneness": true
     },
     {

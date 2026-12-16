@@ -483,7 +483,7 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Put the tea, soy sauce, five-spice and sugar in a pan with enough water to cover the eggs and bring to the boil.",
+     "text": "Put the tea, {soy_sauce}, five-spice and sugar in a pan with enough water to cover the eggs and bring to the boil.",
      "active": 1,
      "passive": 6,
      "equip": "hob",
@@ -673,7 +673,7 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Dice the chicken and toss it with a third of the soy sauce and half the cornflour.",
+     "text": "Dice the chicken and toss it with a third of the {soy_sauce} and half the cornflour.",
      "active": 5,
      "passive": 15,
      "after": [],
@@ -691,7 +691,7 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Mix the rest of the soy sauce and cornflour with the vinegar, sugar and a splash of water.",
+     "text": "Mix the rest of the {soy_sauce} and cornflour with the vinegar, sugar and a splash of water.",
      "active": 1,
      "passive": 0,
      "after": []
@@ -806,7 +806,7 @@
      },
      "steps": {
       "s2": {
-       "text": "Cut the tofu into cubes, pat dry and toss with a third of the soy sauce and half the cornflour.",
+       "text": "Cut the tofu into cubes, pat dry and toss with a third of the {soy_sauce} and half the cornflour.",
        "passive": 10,
        "end_text": "The tofu has marinated: heat the wok.",
        "doneness": false
@@ -1007,7 +1007,7 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Cut the pork into thin strips and toss with a little of the soy sauce.",
+     "text": "Cut the pork into thin strips and toss with a little of the {soy_sauce}.",
      "active": 5,
      "passive": 0,
      "after": []
@@ -1048,7 +1048,7 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Add the tofu, the rest of the soy sauce, the vinegar and pepper, then stir in the cornflour mixed with a little cold water and simmer until slightly thickened.",
+     "text": "Add the tofu, the rest of the {soy_sauce}, the vinegar and pepper, then stir in the cornflour mixed with a little cold water and simmer until slightly thickened.",
      "active": 3,
      "passive": 3,
      "equip": "hob",
@@ -1156,7 +1156,7 @@
        "doneness": false
       },
       "s7": {
-       "text": "Add the tofu, edamame, soy sauce, vinegar and pepper, then stir in the cornflour mixed with a little cold water and simmer until slightly thickened.",
+       "text": "Add the tofu, edamame, {soy_sauce}, vinegar and pepper, then stir in the cornflour mixed with a little cold water and simmer until slightly thickened.",
        "end_text": "Check the soup: it should be slightly thickened.",
        "doneness": true
       },
@@ -1183,7 +1183,7 @@
      },
      "steps": {
       "s3": {
-       "text": "Cut the chicken into thin strips and toss with a little of the soy sauce."
+       "text": "Cut the chicken into thin strips and toss with a little of the {soy_sauce}."
       },
       "s6": {
        "text": "Bring the stock cube and water to the boil in a large pot, add the chicken, mushrooms, wood-ear, carrot and bamboo shoots and simmer on low.",
@@ -1296,7 +1296,7 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Add the soy sauce, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender.",
+     "text": "Add the {soy_sauce}, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender.",
      "active": 2,
      "passive": 70,
      "equip": "hob",
@@ -1403,7 +1403,7 @@
        "text": "Add the sugar and stir until it turns amber, then add the ginger, garlic and spring onions and toss the tofu to coat."
       },
       "s5": {
-       "text": "Add the soy sauce, five-spice, edamame and a little water, cover and simmer on low.",
+       "text": "Add the {soy_sauce}, five-spice, edamame and a little water, cover and simmer on low.",
        "passive": 10,
        "end_text": "The tofu has simmered: add the mushrooms.",
        "doneness": false
@@ -1447,7 +1447,7 @@
        "text": "Add the sugar and stir until it turns amber, then add the ginger, garlic and spring onions and toss the chicken to coat."
       },
       "s5": {
-       "text": "Add the soy sauce, five-spice and a little water, put the lid on and simmer on low until the chicken is tender.",
+       "text": "Add the {soy_sauce}, five-spice and a little water, put the lid on and simmer on low until the chicken is tender.",
        "passive": 30,
        "end_text": "Check the chicken: it should be tender. Then add the mushrooms.",
        "doneness": true
@@ -1465,7 +1465,7 @@
     {
      "id": "alc",
      "type": "alcohol",
-     "label": "With Shaoxing wine",
+     "label": "With {shaoxing}",
      "add": [
       [
        "shaoxing",
@@ -1474,7 +1474,7 @@
      ],
      "steps": {
       "s5": {
-       "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender.",
+       "text": "Pour in the {shaoxing} and let it bubble, then add the {soy_sauce}, five-spice and enough water to just cover, put the lid on and simmer on low until the pork is tender.",
        "end_text": "Check the pork: it should be tender. Then add the mushrooms.",
        "doneness": true
       }
@@ -1482,14 +1482,14 @@
      "steps_for": {
       "vg": {
        "s5": {
-        "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice, edamame and a little water, cover and simmer on low.",
+        "text": "Pour in the {shaoxing} and let it bubble, then add the {soy_sauce}, five-spice, edamame and a little water, cover and simmer on low.",
         "end_text": "The tofu has simmered: add the mushrooms.",
         "doneness": false
        }
       },
       "m": {
        "s5": {
-        "text": "Pour in the Shaoxing wine and let it bubble, then add the soy sauce, five-spice and a little water, put the lid on and simmer on low until the chicken is tender.",
+        "text": "Pour in the {shaoxing} and let it bubble, then add the {soy_sauce}, five-spice and a little water, put the lid on and simmer on low until the chicken is tender.",
         "end_text": "Check the chicken: it should be tender. Then add the mushrooms.",
         "doneness": true
        }
@@ -1500,7 +1500,7 @@
   },
   {
    "id": "cn_mapo_tofu",
-   "name": "Mapo tofu with pork, broccoli and bulgur",
+   "name": "Mapo tofu with pork, broccoli and {bulgur}",
    "desc": "Sichuan-style soft tofu and a little pork mince in a spicy, garlicky soy sauce (harissa and paprika stand in for chilli bean paste), with broccoli and bulgur.",
    "slot": "lunch",
    "season": "all",
@@ -1592,7 +1592,7 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Add the onion, garlic and ginger and fry for 2 minutes, then stir in the harissa, paprika and soy sauce.",
+     "text": "Add the onion, garlic and ginger and fry for 2 minutes, then stir in the harissa, paprika and {soy_sauce}.",
      "active": 3,
      "passive": 0,
      "equip": "hob",
@@ -1624,13 +1624,13 @@
       "s1",
       "s5"
      ],
-     "end_text": "The mapo tofu has cooled: divide it and the bulgur between boxes.",
+     "end_text": "The mapo tofu has cooled: divide it and the {bulgur} between boxes.",
      "doneness": false
     },
     {
      "id": "s6_box",
      "phase": "batch",
-     "text": "Divide the mapo tofu and bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "text": "Divide the mapo tofu and {bulgur} between boxes: fridge for the first 3 days, freezer for the rest.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -1640,7 +1640,7 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Reheat the mapo tofu and bulgur in the microwave until bubbling.",
+     "text": "Reheat the mapo tofu and {bulgur} in the microwave until bubbling.",
      "active": 1,
      "passive": 3,
      "equip": "micro",
@@ -1691,7 +1691,7 @@
      ],
      "steps": {
       "s4": {
-       "text": "Fry the onion, garlic and ginger in the oil for 2 minutes, then stir in the harissa, paprika and soy sauce.",
+       "text": "Fry the onion, garlic and ginger in the oil for 2 minutes, then stir in the harissa, paprika and {soy_sauce}.",
        "after": [
         "s2"
        ]
@@ -1719,7 +1719,7 @@
     {
      "id": "doubanjiang",
      "type": "other",
-     "label": "Chilli bean paste (doubanjiang) instead of harissa",
+     "label": "{doubanjiang|Chilli bean paste (doubanjiang)} instead of harissa",
      "replace": {
       "harissa": [
        [
@@ -1736,13 +1736,13 @@
      },
      "steps": {
       "s4": {
-       "text": "Add the onion, garlic and ginger and fry for 2 minutes, then stir in the chilli bean paste and fry for 1 minute until the oil turns red; add the paprika and the soy sauce."
+       "text": "Add the onion, garlic and ginger and fry for 2 minutes, then stir in the {doubanjiang} and fry for 1 minute until the oil turns red; add the paprika and the {soy_sauce}."
       }
      },
      "steps_for": {
       "vg": {
        "s4": {
-        "text": "Fry the onion, garlic and ginger in the oil for 2 minutes, then stir in the chilli bean paste and fry for 1 minute until the oil turns red; add the paprika and the soy sauce."
+        "text": "Fry the onion, garlic and ginger in the oil for 2 minutes, then stir in the {doubanjiang} and fry for 1 minute until the oil turns red; add the paprika and the {soy_sauce}."
        }
       }
      }
@@ -1751,7 +1751,7 @@
   },
   {
    "id": "cn_dan_dan",
-   "name": "Dan dan noodles with pork and bok choy",
+   "name": "Dan dan {wheat_noodles} with pork and bok choy",
    "desc": "Wheat noodles in a sesame, chilli-oil and Sichuan pepper sauce, topped with crispy soy-glazed pork mince and bok choy.",
    "slot": "lunch",
    "season": "winter",
@@ -1821,7 +1821,7 @@
      "passive": 10,
      "equip": "hob",
      "after": [],
-     "end_text": "The water is boiling: add the noodles.",
+     "end_text": "The water is boiling: add the {wheat_noodles}.",
      "doneness": false
     },
     {
@@ -1863,7 +1863,7 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Whisk the tahini with two thirds of the soy sauce, the vinegar, sugar, garlic, the chilli oil and a splash of hot water.",
+     "text": "Whisk the tahini with two thirds of the {soy_sauce}, the vinegar, sugar, garlic, the chilli oil and a splash of hot water.",
      "active": 2,
      "passive": 0,
      "after": [
@@ -1874,7 +1874,7 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Fry the pork mince in a dry wok over high heat until browned and crispy, then add the rest of the soy sauce.",
+     "text": "Fry the pork mince in a dry wok over high heat until browned and crispy, then add the rest of the {soy_sauce}.",
      "active": 7,
      "passive": 0,
      "equip": "hob",
@@ -1883,7 +1883,7 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let the noodles, bok choy and pork cool.",
+     "text": "Let the {wheat_noodles}, bok choy and pork cool.",
      "active": 0,
      "passive": 10,
      "after": [
@@ -1897,7 +1897,7 @@
     {
      "id": "s7_box",
      "phase": "batch",
-     "text": "Divide the noodles, bok choy and pork between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest.",
+     "text": "Divide the {wheat_noodles}, bok choy and pork between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -1907,14 +1907,14 @@
     {
      "id": "s8",
      "phase": "serve",
-     "text": "Microwave the noodles, bok choy and pork with a splash of water until hot, then toss with the sauce and spring onions.",
+     "text": "Microwave the {wheat_noodles}, bok choy and pork with a splash of water until hot, then toss with the sauce and spring onions.",
      "active": 2,
      "passive": 3,
      "equip": "micro",
      "after": [
       "s7_box"
      ],
-     "end_text": "The noodles are hot: toss them with the sauce and spring onions.",
+     "end_text": "The {wheat_noodles} are hot: toss them with the sauce and spring onions.",
      "doneness": false
     }
    ],
@@ -1939,7 +1939,7 @@
      ],
      "steps": {
       "s6": {
-       "text": "Fry the soaked TVP in the rest of the oil over high heat until browned and crispy, then add the rest of the soy sauce.",
+       "text": "Fry the soaked TVP in the rest of the oil over high heat until browned and crispy, then add the rest of the {soy_sauce}.",
        "after": [
         "v1"
        ]
@@ -1948,16 +1948,16 @@
        "text": "Heat most of the oil until shimmering and pour it over the chilli flakes and Sichuan pepper in a heatproof bowl."
       },
       "s7": {
-       "text": "Let the noodles, bok choy and TVP cool.",
+       "text": "Let the {wheat_noodles}, bok choy and TVP cool.",
        "end_text": "Everything has cooled: divide it between boxes, with the sauce on the side.",
        "doneness": false
       },
       "s7_box": {
-       "text": "Divide the noodles, bok choy and TVP between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest."
+       "text": "Divide the {wheat_noodles}, bok choy and TVP between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest."
       },
       "s8": {
-       "text": "Microwave the noodles, bok choy and TVP with a splash of water until hot, then toss with the sauce and spring onions.",
-       "end_text": "The noodles are hot: toss them with the sauce and spring onions.",
+       "text": "Microwave the {wheat_noodles}, bok choy and TVP with a splash of water until hot, then toss with the sauce and spring onions.",
+       "end_text": "The {wheat_noodles} are hot: toss them with the sauce and spring onions.",
        "doneness": false
       }
      },
@@ -1988,19 +1988,19 @@
      },
      "steps": {
       "s6": {
-       "text": "Fry the beef mince in a dry wok over high heat until browned and crispy, then add the rest of the soy sauce."
+       "text": "Fry the beef mince in a dry wok over high heat until browned and crispy, then add the rest of the {soy_sauce}."
       },
       "s7": {
-       "text": "Let the noodles, bok choy and beef cool.",
+       "text": "Let the {wheat_noodles}, bok choy and beef cool.",
        "end_text": "Everything has cooled: divide it between boxes, with the sauce on the side.",
        "doneness": false
       },
       "s7_box": {
-       "text": "Divide the noodles, bok choy and beef between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest."
+       "text": "Divide the {wheat_noodles}, bok choy and beef between boxes with the sauce in a small pot on the side: fridge for the first 3 days, freezer for the rest."
       },
       "s8": {
-       "text": "Microwave the noodles, bok choy and beef with a splash of water until hot, then toss with the sauce and spring onions.",
-       "end_text": "The noodles are hot: toss them with the sauce and spring onions.",
+       "text": "Microwave the {wheat_noodles}, bok choy and beef with a splash of water until hot, then toss with the sauce and spring onions.",
+       "end_text": "The {wheat_noodles} are hot: toss them with the sauce and spring onions.",
        "doneness": false
       }
      }
@@ -2117,7 +2117,7 @@
     {
      "id": "s5b",
      "phase": "batch",
-     "text": "Add the soy sauce, five-spice and water to cover, put the lid on and simmer on low.",
+     "text": "Add the {soy_sauce}, five-spice and water to cover, put the lid on and simmer on low.",
      "active": 1,
      "passive": 60,
      "equip": "hob",
@@ -2226,7 +2226,7 @@
        "text": "Divide the tempeh and rice between boxes: fridge for the first 3 days, freezer for the rest."
       },
       "s5b": {
-       "text": "Add the soy sauce, five-spice, daikon, carrots and water to cover, put the lid on and simmer on low.",
+       "text": "Add the {soy_sauce}, five-spice, daikon, carrots and water to cover, put the lid on and simmer on low.",
        "passive": 20,
        "after": [
         "s5",
@@ -2240,7 +2240,7 @@
     {
      "id": "alc",
      "type": "alcohol",
-     "label": "With Shaoxing wine",
+     "label": "With {shaoxing}",
      "add": [
       [
        "shaoxing",
@@ -2249,7 +2249,7 @@
      ],
      "steps": {
       "s5": {
-       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, then pour in the Shaoxing wine and let it bubble."
+       "text": "Add the sugar, ginger, garlic and spring onions and stir for a minute, then pour in the {shaoxing} and let it bubble."
       }
      }
     }
@@ -2257,7 +2257,7 @@
   },
   {
    "id": "cn_sesame_noodles",
-   "name": "Cold sesame noodles with shredded chicken and smacked cucumber",
+   "name": "Cold sesame {wheat_noodles} with shredded chicken and smacked cucumber",
    "desc": "Chilled wheat noodles in a garlicky sesame-soy dressing with poached shredded chicken, carrot, edamame and smacked cucumber.",
    "slot": "lunch",
    "season": "summer",
@@ -2346,7 +2346,7 @@
      "passive": 10,
      "equip": "hob",
      "after": [],
-     "end_text": "The water is boiling: add the noodles.",
+     "end_text": "The water is boiling: add the {wheat_noodles}.",
      "doneness": false
     },
     {
@@ -2379,7 +2379,7 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Whisk the tahini with the soy sauce, vinegar, sugar, crushed garlic, chilli flakes, sesame oil and a splash of water.",
+     "text": "Whisk the tahini with the {soy_sauce}, vinegar, sugar, crushed garlic, chilli flakes, sesame oil and a splash of water.",
      "active": 3,
      "passive": 0,
      "after": []
@@ -2399,7 +2399,7 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Divide the noodles, edamame, carrot, chicken and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge.",
+     "text": "Divide the {wheat_noodles}, edamame, carrot, chicken and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -2450,7 +2450,7 @@
      ],
      "steps": {
       "s1": {
-       "text": "Cut the tofu into thin strips and fry them in a non-stick pan with a splash of the soy sauce until golden.",
+       "text": "Cut the tofu into thin strips and fry them in a non-stick pan with a splash of the {soy_sauce} until golden.",
        "active": 8,
        "passive": 0
       },
@@ -2462,7 +2462,7 @@
        "doneness": false
       },
       "s7": {
-       "text": "Divide the noodles, edamame, carrot, tofu and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge."
+       "text": "Divide the {wheat_noodles}, edamame, carrot, tofu and spring onions between boxes with the dressing in a small pot on the side and keep them in the fridge."
       }
      }
     }
@@ -2570,7 +2570,7 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Mix the soy sauce, vinegar, sugar and cornflour with a splash of water.",
+     "text": "Mix the {soy_sauce}, vinegar, sugar and cornflour with a splash of water.",
      "active": 1,
      "passive": 0,
      "after": []
@@ -2578,7 +2578,7 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Fry the pork mince in the oil over high heat until browned, then add the chilli bean paste, garlic, ginger and most of the spring onion and fry for a minute.",
+     "text": "Fry the pork mince in the oil over high heat until browned, then add the {doubanjiang}, garlic, ginger and most of the spring onion and fry for a minute.",
      "active": 6,
      "passive": 0,
      "equip": "hob",
@@ -2657,7 +2657,7 @@
      },
      "steps": {
       "s5": {
-       "text": "Crumble the tofu and fry it in the oil over high heat until golden, then add the chilli bean paste, garlic, ginger and most of the spring onion and fry for a minute.",
+       "text": "Crumble the tofu and fry it in the oil over high heat until golden, then add the {doubanjiang}, garlic, ginger and most of the spring onion and fry for a minute.",
        "active": 8
       }
      }
@@ -2676,7 +2676,7 @@
      },
      "steps": {
       "s5": {
-       "text": "Fry the beef mince in the oil over high heat until browned, then add the chilli bean paste, garlic, ginger and most of the spring onion and fry for a minute."
+       "text": "Fry the beef mince in the oil over high heat until browned, then add the {doubanjiang}, garlic, ginger and most of the spring onion and fry for a minute."
       }
      }
     }
@@ -2786,7 +2786,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Return the egg, add the soy sauce and the green of the spring onion, and toss.",
+     "text": "Return the egg, add the {soy_sauce} and the green of the spring onion, and toss.",
      "active": 1,
      "passive": 0,
      "equip": "hob",
@@ -2814,7 +2814,7 @@
        "active": 4
       },
       "s6": {
-       "text": "Return the tofu, add the soy sauce and the green of the spring onion, and toss."
+       "text": "Return the tofu, add the {soy_sauce} and the green of the spring onion, and toss."
       }
      }
     },
@@ -2843,7 +2843,7 @@
        ]
       },
       "s6": {
-       "text": "Return the prawns and egg, add the soy sauce and the green of the spring onion, and toss."
+       "text": "Return the prawns and egg, add the {soy_sauce} and the green of the spring onion, and toss."
       }
      },
      "add_steps": [
@@ -2885,7 +2885,7 @@
        "active": 4
       },
       "s6": {
-       "text": "Return the chicken and egg, add the soy sauce and the green of the spring onion, and toss."
+       "text": "Return the chicken and egg, add the {soy_sauce} and the green of the spring onion, and toss."
       }
      }
     }
@@ -3011,7 +3011,7 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Scatter the rest of the ginger and the spring onions over the fish, heat the oil until smoking and pour it over, then drizzle with the soy sauce.",
+     "text": "Scatter the rest of the ginger and the spring onions over the fish, heat the oil until smoking and pour it over, then drizzle with the {soy_sauce}.",
      "active": 2,
      "passive": 0,
      "equip": "hob",
@@ -3047,14 +3047,14 @@
        "doneness": true
       },
       "s7": {
-       "text": "Scatter the rest of the ginger and the spring onions over the tofu, heat the oil until smoking and pour it over, then drizzle with the soy sauce."
+       "text": "Scatter the rest of the ginger and the spring onions over the tofu, heat the oil until smoking and pour it over, then drizzle with the {soy_sauce}."
       }
      }
     },
     {
      "id": "alc",
      "type": "alcohol",
-     "label": "With Shaoxing wine",
+     "label": "With {shaoxing}",
      "add": [
       [
        "shaoxing",
@@ -3063,7 +3063,7 @@
      ],
      "steps": {
       "s5": {
-       "text": "Lay the fish on a plate on half the ginger, splash over the Shaoxing wine and steam it with the bok choy, mushrooms and edamame alongside until the fish just flakes.",
+       "text": "Lay the fish on a plate on half the ginger, splash over the {shaoxing} and steam it with the bok choy, mushrooms and edamame alongside until the fish just flakes.",
        "end_text": "Check the fish: it should just flake.",
        "doneness": true
       }
@@ -3071,7 +3071,7 @@
      "steps_for": {
       "vg": {
        "s5": {
-        "text": "Cut the tofu into thick slices, lay them on a plate on half the ginger, splash over the Shaoxing wine and steam with the bok choy, mushrooms and edamame alongside until hot through.",
+        "text": "Cut the tofu into thick slices, lay them on a plate on half the ginger, splash over the {shaoxing} and steam with the bok choy, mushrooms and edamame alongside until hot through.",
         "end_text": "Check the tofu: it should be hot through.",
         "doneness": true
        }
@@ -3348,7 +3348,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Mix the tahini with the soy sauce and a splash of broth for a dip and scatter the spring onion over the pot.",
+     "text": "Mix the tahini with the {soy_sauce} and a splash of broth for a dip and scatter the spring onion over the pot.",
      "active": 2,
      "passive": 0,
      "after": [
@@ -3412,7 +3412,7 @@
   },
   {
    "id": "cn_beef_broccoli",
-   "name": "Beef and broccoli in black-bean sauce with brown rice",
+   "name": "Beef and broccoli in {black_bean_sauce} with brown rice",
    "desc": "Tender marinated beef strips wok-tossed with broccoli, onion and pepper in a savoury black-bean sauce, with brown rice.",
    "slot": "dinner",
    "season": "winter",
@@ -3482,7 +3482,7 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Slice the beef thinly across the grain and toss it with the soy sauce and half the cornflour.",
+     "text": "Slice the beef thinly across the grain and toss it with the {soy_sauce} and half the cornflour.",
      "active": 6,
      "passive": 0,
      "after": []
@@ -3490,7 +3490,7 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Mix the black-bean sauce with the rest of the cornflour, chopped garlic and ginger and a splash of water.",
+     "text": "Mix the {black_bean_sauce} with the rest of the cornflour, chopped garlic and ginger and a splash of water.",
      "active": 4,
      "passive": 0,
      "after": []
@@ -3573,7 +3573,7 @@
      },
      "steps": {
       "s2": {
-       "text": "Cut the tofu into cubes, pat dry and toss with the soy sauce and half the cornflour."
+       "text": "Cut the tofu into cubes, pat dry and toss with the {soy_sauce} and half the cornflour."
       },
       "s4": {
        "text": "Box the rice, the tofu and the sauce for each portion: fridge for the first 3 days, freezer for the rest."
@@ -3616,7 +3616,7 @@
        ]
       },
       "s6": {
-       "text": "Toss the thawed prawns with the soy sauce and stir-fry them in half the oil in a very hot wok until pink, then set aside.",
+       "text": "Toss the thawed prawns with the {soy_sauce} and stir-fry them in half the oil in a very hot wok until pink, then set aside.",
        "after": [
         "s4",
         "v1"
@@ -3626,7 +3626,7 @@
        "text": "Stir-fry the onion, pepper and frozen broccoli in the rest of the oil with a splash of water until tender-crisp, return the prawns, add the sauce and toss until glossy."
       },
       "s3": {
-       "text": "Mix the black-bean sauce with the cornflour, chopped garlic and ginger and a splash of water."
+       "text": "Mix the {black_bean_sauce} with the cornflour, chopped garlic and ginger and a splash of water."
       }
      },
      "add_steps": [
@@ -3717,7 +3717,7 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Mix the pork mince with the prawns, ginger, spring onion, half the soy sauce and the sesame oil until sticky.",
+     "text": "Mix the pork mince with the prawns, ginger, spring onion, half the {soy_sauce} and the sesame oil until sticky.",
      "active": 3,
      "passive": 0,
      "after": [
@@ -3749,7 +3749,7 @@
     {
      "id": "s5",
      "phase": "serve",
-     "text": "Bring the stock cube and water to the boil with the rest of the soy sauce.",
+     "text": "Bring the stock cube and water to the boil with the rest of the {soy_sauce}.",
      "active": 1,
      "passive": 6,
      "equip": "hob",
@@ -3825,7 +3825,7 @@
        "text": "Finely chop half the mushrooms, the ginger and half the spring onion, and mash the tofu with a fork."
       },
       "s2": {
-       "text": "Fry the chopped mushrooms in a dry pan until their liquid evaporates, then mix with the tofu, ginger, spring onion, half the soy sauce and the sesame oil.",
+       "text": "Fry the chopped mushrooms in a dry pan until their liquid evaporates, then mix with the tofu, ginger, spring onion, half the {soy_sauce} and the sesame oil.",
        "active": 6
       },
       "s6": {
@@ -3851,7 +3851,7 @@
        "active": 10
       },
       "s2": {
-       "text": "Mix the chicken with the prawns, ginger, spring onion, half the soy sauce and the sesame oil until sticky."
+       "text": "Mix the chicken with the prawns, ginger, spring onion, half the {soy_sauce} and the sesame oil until sticky."
       }
      }
     },
@@ -3877,7 +3877,7 @@
        "text": "Finely chop half the thawed prawns and roughly chop the rest; chop the ginger and half the spring onion."
       },
       "s2": {
-       "text": "Mix the prawns with the ginger, spring onion, half the soy sauce and the sesame oil until sticky."
+       "text": "Mix the prawns with the ginger, spring onion, half the {soy_sauce} and the sesame oil until sticky."
       }
      }
     }
@@ -3991,7 +3991,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Blister the beans in the oil over high heat until wrinkled in places, add the garlic, ginger and pork, then the soy sauce and spring onion, and toss.",
+     "text": "Blister the beans in the oil over high heat until wrinkled in places, add the garlic, ginger and pork, then the {soy_sauce} and spring onion, and toss.",
      "active": 5,
      "passive": 0,
      "equip": "hob",
@@ -4043,7 +4043,7 @@
        ]
       },
       "s6": {
-       "text": "Blister the beans in the rest of the oil over high heat until wrinkled in places, add the garlic, ginger and TVP, then the soy sauce and spring onion, and toss."
+       "text": "Blister the beans in the rest of the oil over high heat until wrinkled in places, add the garlic, ginger and TVP, then the {soy_sauce} and spring onion, and toss."
       }
      },
      "add_steps": [
@@ -4076,7 +4076,7 @@
        "text": "Fry the beef mince in a hot wok without oil until browned and crispy, then set aside."
       },
       "s6": {
-       "text": "Blister the beans in the oil over high heat until wrinkled in places, add the garlic, ginger and beef, then the soy sauce and spring onion, and toss."
+       "text": "Blister the beans in the oil over high heat until wrinkled in places, add the garlic, ginger and beef, then the {soy_sauce} and spring onion, and toss."
       }
      }
     }
@@ -4194,7 +4194,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Mix the soy sauce, vinegar, sesame oil and grated ginger.",
+     "text": "Mix the {soy_sauce}, vinegar, sesame oil and grated ginger.",
      "active": 2,
      "passive": 0,
      "after": []
@@ -4357,7 +4357,7 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Slice the chicken thinly and toss it with half the soy sauce and half the cornflour.",
+     "text": "Slice the chicken thinly and toss it with half the {soy_sauce} and half the cornflour.",
      "active": 6,
      "passive": 0,
      "after": []
@@ -4365,7 +4365,7 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Drain the wood-ear, tear it into pieces and mix the rest of the soy sauce and cornflour with a splash of water.",
+     "text": "Drain the wood-ear, tear it into pieces and mix the rest of the {soy_sauce} and cornflour with a splash of water.",
      "active": 3,
      "passive": 0,
      "after": [
@@ -4450,7 +4450,7 @@
      ],
      "steps": {
       "s3": {
-       "text": "Cut the tofu into slices, pat dry and toss with half the soy sauce and half the cornflour."
+       "text": "Cut the tofu into slices, pat dry and toss with half the {soy_sauce} and half the cornflour."
       },
       "s5": {
        "text": "Box the rice, tofu, wood-ear and sauce for each portion: fridge for the first 3 days, freezer for the rest."
@@ -4493,7 +4493,7 @@
        ]
       },
       "s4": {
-       "text": "Drain the wood-ear, tear it into pieces and mix the soy sauce and cornflour with a splash of water."
+       "text": "Drain the wood-ear, tear it into pieces and mix the {soy_sauce} and cornflour with a splash of water."
       },
       "s7": {
        "text": "Stir-fry the thawed prawns in half the oil in a hot wok until pink, then set aside.",
@@ -4523,7 +4523,7 @@
   },
   {
    "id": "cn_salmon_black_bean",
-   "name": "Salmon in black-bean sauce with bok choy and brown rice",
+   "name": "Salmon in {black_bean_sauce} with bok choy and brown rice",
    "desc": "Oven-roasted salmon glazed with black-bean, ginger and garlic sauce, with stir-fried bok choy and brown rice.",
    "slot": "dinner",
    "season": "all",
@@ -4607,7 +4607,7 @@
     {
      "id": "s4",
      "phase": "serve",
-     "text": "Grate the ginger and garlic, mix them with the black-bean sauce and spread it over the salmon on a lined tray.",
+     "text": "Grate the ginger and garlic, mix them with the {black_bean_sauce} and spread it over the salmon on a lined tray.",
      "active": 3,
      "passive": 0,
      "after": []
@@ -4822,7 +4822,7 @@
     {
      "id": "alc",
      "type": "alcohol",
-     "label": "With Shaoxing wine",
+     "label": "With {shaoxing}",
      "add": [
       [
        "shaoxing",
@@ -4831,7 +4831,7 @@
      ],
      "steps": {
       "s2": {
-       "text": "Bring a large pot of water to the boil with a few slices of the ginger, the Shaoxing wine and a third of the salt.",
+       "text": "Bring a large pot of water to the boil with a few slices of the ginger, the {shaoxing} and a third of the salt.",
        "end_text": "The water is boiling: add the chicken.",
        "doneness": false
       }

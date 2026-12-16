@@ -189,14 +189,17 @@ const pick = (s) => ({ id: s.id, text: s.text, active: s.active || 0, passive: s
   equip: s.equip || null, after: [...(s.after || [])], end_text: s.end_text || null, doneness: !!s.doneness,
   checks: (s.checks || []).map((c) => ({ ...c })), overnight: !!s.overnight, with_prev: !!s.with_prev });
 
-function finishDef(def, main, evening, db) {
+function finishDef(def, main, evening, db, names = {}) {
   const sched = main.length ? E.schedule(main) : { items: [], total: 0 };
   const nb = {};
   for (const o of sched.items) if (o.not_before != null) nb[o.id] = o.not_before;
+  // dish name of the version cooked ({ingredient} slots rendered: gluten-free / variant swaps)
+  const nameOf = (rid) => (names[rid] && names[rid].name) || (db.recipes[rid] || {}).name || "";
+  def.subs = Object.fromEntries(Object.entries(names).map(([rid, x]) => [rid, x.subs || {}]));
   def.steps = main.map((s, n) => ({ ...pick(s), order: n, recipe: s.recipe || def.recipe,
-    recipeName: (db.recipes[s.recipe || def.recipe] || {}).name || "", ...(s.id in nb ? { notBefore: nb[s.id] } : {}) }));
+    recipeName: nameOf(s.recipe || def.recipe), ...(s.id in nb ? { notBefore: nb[s.id] } : {}) }));
   def.evening = evening.map((s) => ({ ...pick(s), recipe: s.recipe || def.recipe,
-    recipeName: (db.recipes[s.recipe || def.recipe] || {}).name || "" }));
+    recipeName: nameOf(s.recipe || def.recipe) }));
   def.plannedTotal = sched.total;
   def.planned = sched.items.map((o) => ({ id: o.id, start: o.start, end: o.end, meanwhile: o.meanwhile }));
   return def;
@@ -210,7 +213,8 @@ export function recipeSession(recipeId, variants = [], phase = "batch", opts = {
   const res = E.resolve(recipeId, variants, { db, glutenFree: !!opts.glutenFree });
   const { evening, main } = E.splitPhase(phase === "scratch" ? scratchSteps(res.steps) : res.steps, phase);
   return finishDef({ id: `${recipeId}|${(variants || []).join("+") || "default"}|${phase}`, kind: "recipe",
-    recipe: recipeId, variants: [...(variants || [])], phase, title: r.name, multi: false }, main, evening, db);
+    recipe: recipeId, variants: [...(variants || [])], phase, title: res.name, multi: false }, main, evening, db,
+    { [recipeId]: { name: res.name, subs: res.subs } });
 }
 
 /** "From scratch" version of a recipe (the cook did NOT batch-cook on Sunday): the batch steps and then the
@@ -249,8 +253,15 @@ export function weekSession(plan, prefs = {}, opts = {}) {
   const db = opts.db;
   const g = E.weekBatchGuide(plan, prefs, { db, withSteps: true });
   const { evening, main } = E.splitPhase(g.steps, "batch");
+  const names = {};   // first planned version of each dish: its rendered name ({ingredient} slots)
+  for (const day of Array.isArray(plan) ? plan : plan.days) {
+    for (const m of Object.values(day || {})) {
+      if (!m || !m.recipe || names[m.recipe] || !db.recipes[m.recipe]) continue;
+      try { const x = E.resolve(m.recipe, m.variants || [], { db, glutenFree: !!prefs.gluten_free }); names[m.recipe] = { name: x.name, subs: x.subs }; } catch (e) { /* not offered */ }
+    }
+  }
   const def = finishDef({ id: `week-${opts.weekKey || "current"}`, kind: "week", title: opts.title || "Sunday batch",
-    phase: "batch", multi: true, guideTotal: g.total, portions: g.portions, warnings: g.warnings }, main, evening, db);
+    phase: "batch", multi: true, guideTotal: g.total, portions: g.portions, warnings: g.warnings }, main, evening, db, names);
   return def;
 }
 
@@ -324,7 +335,14 @@ export function createPlayer(def, deps = {}) {
     return x ? { text: x, lang } : { text: en || "", lang: "en" };
   };
   const recipeName = (s) => {
-    const x = texts && texts.key(`r.${s.recipe}.name`, lang);
+    // translated name (raw template: fill its {ingredient} slots with this version's swaps, nouns in `lang`);
+    // English = the engine-rendered s.recipeName
+    let x = lang !== "en" && texts && texts.key(`r.${s.recipe}.name`, lang);
+    if (x && x.indexOf("{") >= 0) {
+      const noun = (i, f) => (f && f !== "sg" && (texts.key(`i.${i}.n.${f}`, lang) || texts.key(`i.${i}.n.${f}`, "en")))
+        || texts.key(`i.${i}.n`, lang) || texts.key(`i.${i}.n`, "en") || i;
+      x = E.renderSlots(x, (def.subs || {})[s.recipe] || {}, noun);
+    }
     return x ? { text: x, lang } : { text: s.recipeName || s.recipe || "", lang: "en" };
   };
   function stepLine(s, meanwhile) {

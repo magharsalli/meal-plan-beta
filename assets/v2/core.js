@@ -61,13 +61,29 @@ export function T(key, vars) {
 export function RT(key, fallback = "") {
   return (app.texts && (app.texts.key(key, app.lang) || app.texts.key(key, "en"))) || fallback;
 }
-export const recipeName = (id) => RT(`r.${id}.name`, (app.db.recipes[id] || {}).name || id);
-export const recipeDesc = (id) => RT(`r.${id}.desc`, (app.db.recipes[id] || {}).description || "");
-export function variantLabel(id, vid) {
-  const v = ((app.db.recipes[id] || {}).variants || []).find((x) => x.id === vid);
-  return RT(`r.${id}.v.${vid}.label`, (v && v.label) || vid);
+// Names, labels and step texts may hold {ingredient} slots (engine.renderSlots): they are rendered for the
+// version shown (variants + the profile's gluten-free setting, or an explicit gf flag), nouns in the current language.
+const subsCache = new Map();
+function versionSubs(id, variants, gf) {
+  const g = gf == null ? !!(app.st && app.st.profile && app.st.profile.gluten_free) : !!gf;
+  const k = `${id}|${(variants || []).join("+")}|${g ? 1 : 0}`;
+  if (!subsCache.has(k)) {
+    let s = {};
+    try { s = E.resolve(id, variants || [], { db: app.db, glutenFree: g }).subs; } catch (e) { /* combination not offered */ }
+    subsCache.set(k, s);
+  }
+  return subsCache.get(k);
 }
-export const versionText = (id, variants) => (variants || []).map((v) => variantLabel(id, v)).join(" · ");
+export const ingNoun = (i, form) => E.nounOf(app.db, i, form, app.lang);
+const slots = (txt, id, variants, gf) => E.renderSlots(txt, versionSubs(id, variants, gf), ingNoun);
+/** Dish name of a version (variants optional; gf defaults to the profile's gluten-free setting). */
+export const recipeName = (id, variants, gf) => slots(RT(`r.${id}.name`, (app.db.recipes[id] || {}).name_tpl || id), id, variants, gf);
+export const recipeDesc = (id) => RT(`r.${id}.desc`, (app.db.recipes[id] || {}).description || "");
+export function variantLabel(id, vid, variants, gf) {
+  const v = ((app.db.recipes[id] || {}).variants || []).find((x) => x.id === vid);
+  return slots(RT(`r.${id}.v.${vid}.label`, (v && v.label_tpl) || vid), id, variants || [vid], gf);
+}
+export const versionText = (id, variants, gf) => (variants || []).map((v) => variantLabel(id, v, variants, gf)).join(" · ");
 /** Ingredient name: UI dictionary (the live site's translations), then the database, then the id. */
 export function ingName(id) {
   const k = "i." + id;

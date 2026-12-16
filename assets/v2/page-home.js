@@ -15,7 +15,7 @@ async function render(main) {
   if (week) {
     const prefs = usedPrefs(gen);
     todayHtml = `<ul class="ings">${SLOT_ORDER.filter((s) => week[today][s]).map((s) => { const m = week[today][s];
-      return `<li><span class="q">${esc(slotName(s))}</span> <a href="${link("recipe.html", { id: m.recipe, v: (m.variants || []).join("+") || "-", slot: s })}">${esc(recipeName(m.recipe))}</a> <span class="muted small">${esc(versionText(m.recipe, m.variants))}</span></li>`; }).join("")}</ul>`;
+      return `<li><span class="q">${esc(slotName(s))}</span> <a href="${link("recipe.html", { id: m.recipe, v: (m.variants || []).join("+") || "-", slot: s })}">${esc(recipeName(m.recipe, m.variants))}</a> <span class="muted small">${esc(versionText(m.recipe, m.variants))}</span></li>`; }).join("")}</ul>`;
     avg = nutrRow(G.weekNutrition(app.db, prefs, week).avg);
   }
   main.innerHTML = head + `<div class="cards">

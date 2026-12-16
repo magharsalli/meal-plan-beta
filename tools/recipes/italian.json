@@ -51,7 +51,7 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Toast the bread.",
+     "text": "Toast the {bread}.",
      "active": 1,
      "passive": 3,
      "after": [],
@@ -126,7 +126,7 @@
   },
   {
    "id": "it_tiramisu_oats",
-   "name": "Tiramisù overnight oats",
+   "name": "Tiramisù overnight {oats}",
    "desc": "Oats soaked in coffee, layered with vanilla-style fromage blanc and dusted with cocoa.",
    "slot": "breakfast",
    "season": "all",
@@ -173,7 +173,7 @@
      "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The coffee has cooled: mix it into the oats.",
+     "end_text": "The coffee has cooled: mix it into the {oats}.",
      "doneness": false
     },
     {
@@ -187,7 +187,7 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Mix the oats and flax with the coffee and milk in jars, spoon the fromage blanc on top and dust with cocoa. Close and refrigerate overnight; they keep 3 days.",
+     "text": "Mix the {oats} and flax with the coffee and milk in jars, spoon the fromage blanc on top and dust with cocoa. Close and refrigerate overnight; they keep 3 days.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -235,7 +235,7 @@
        "active": 5
       },
       "s3": {
-       "text": "Mix the oats and flax with the coffee and soy milk in jars, spoon the yogurt cream on top and dust with cocoa. Close and refrigerate overnight; they keep 3 days."
+       "text": "Mix the {oats} and flax with the coffee and soy milk in jars, spoon the yogurt cream on top and dust with cocoa. Close and refrigerate overnight; they keep 3 days."
       }
      }
     }
@@ -443,7 +443,7 @@
   },
   {
    "id": "it_tagliatelle_bolognese",
-   "name": "Wholewheat tagliatelle bolognese",
+   "name": "{pasta.tagliatelle|Wholewheat tagliatelle} bolognese",
    "desc": "Slow-simmered lean beef ragù with carrot, celery and a splash of milk, over wholewheat tagliatelle.",
    "slot": "lunch",
    "season": "all",
@@ -544,7 +544,7 @@
      "after": [
       "s3"
      ],
-     "end_text": "The ragù has simmered: it's ready for the pasta.",
+     "end_text": "The ragù has simmered: it's ready for the {pasta}.",
      "doneness": false,
      "checks": [
       {
@@ -561,13 +561,13 @@
      "passive": 12,
      "equip": "hob",
      "after": [],
-     "end_text": "The water is boiling: add the tagliatelle.",
+     "end_text": "The water is boiling: add the {pasta.tagliatelle}.",
      "doneness": false
     },
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Cook the tagliatelle until just al dente, drain and toss with a spoon of sauce so it does not stick.",
+     "text": "Cook the {pasta.tagliatelle} until just al dente, drain and toss with a spoon of sauce so it does not stick.",
      "active": 2,
      "passive": 8,
      "equip": "hob",
@@ -575,25 +575,25 @@
       "s5",
       "s4"
      ],
-     "end_text": "Check the tagliatelle: when they're just al dente, drain them and toss with a spoon of sauce.",
+     "end_text": "Check the {pasta.tagliatelle}: when they're just al dente, drain them and toss with a spoon of sauce.",
      "doneness": true
     },
     {
      "id": "s7",
      "phase": "batch",
-     "text": "Let the pasta and ragù cool.",
+     "text": "Let the {pasta} and ragù cool.",
      "active": 0,
      "passive": 20,
      "after": [
       "s6"
      ],
-     "end_text": "The pasta and ragù have cooled: divide them between boxes.",
+     "end_text": "The {pasta} and ragù have cooled: divide them between boxes.",
      "doneness": false
     },
     {
      "id": "s7_box",
      "phase": "batch",
-     "text": "Divide the pasta and ragù between boxes: fridge for the first 3 days, freezer for the rest.",
+     "text": "Divide the {pasta} and ragù between boxes: fridge for the first 3 days, freezer for the rest.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -610,12 +610,12 @@
      "after": [
       "s7_box"
      ],
-     "end_text": "Check the pasta: it should be piping hot.",
+     "end_text": "Check the {pasta}: it should be piping hot.",
      "doneness": true,
      "checks": [
       {
        "at": 0.5,
-       "text": "Stir the pasta."
+       "text": "Stir the {pasta}."
       }
      ]
     }
@@ -721,12 +721,12 @@
       },
       "s8": {
        "text": "Reheat a box in the microwave until piping hot, stirring halfway, then grate the parmesan over.",
-       "end_text": "Check the pasta: it should be piping hot. Grate the parmesan over.",
+       "end_text": "Check the {pasta}: it should be piping hot. Grate the parmesan over.",
        "doneness": true,
        "checks": [
         {
          "at": 0.5,
-         "text": "Stir the pasta."
+         "text": "Stir the {pasta}."
         }
        ]
       }
@@ -775,7 +775,7 @@
   },
   {
    "id": "it_lasagne",
-   "name": "Lasagne alla bolognese",
+   "name": "{pasta.lasagne|Lasagne} alla bolognese",
    "desc": "Layers of wholewheat lasagne, lean beef ragù and a light milk béchamel with a parmesan crust.",
    "slot": "lunch",
    "season": "all",
@@ -886,7 +886,7 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Whisk the flour into the cold milk, then stir over medium heat until it thickens into a béchamel; season with nutmeg and the rest of the salt.",
+     "text": "Whisk the {flour} into the cold milk, then stir over medium heat until it thickens into a béchamel; season with nutmeg and the rest of the salt.",
      "active": 8,
      "passive": 0,
      "equip": "hob",
@@ -906,7 +906,7 @@
     {
      "id": "s7",
      "phase": "batch",
-     "text": "In a baking dish, layer ragù, lasagne sheets and béchamel three times, finishing with béchamel and the parmesan.",
+     "text": "In a baking dish, layer ragù, {pasta.lasagne} sheets and béchamel three times, finishing with béchamel and the parmesan.",
      "active": 8,
      "passive": 0,
      "after": [
@@ -925,31 +925,31 @@
       "s6",
       "s7"
      ],
-     "end_text": "Check the lasagne: the top should be golden.",
+     "end_text": "Check the {pasta.lasagne}: the top should be golden.",
      "doneness": true,
      "checks": [
       {
        "at": 0.75,
-       "text": "Take the foil off the lasagne."
+       "text": "Take the foil off the {pasta.lasagne}."
       }
      ]
     },
     {
      "id": "s9",
      "phase": "batch",
-     "text": "Let the lasagne rest and cool.",
+     "text": "Let the {pasta.lasagne} rest and cool.",
      "active": 0,
      "passive": 30,
      "after": [
       "s8"
      ],
-     "end_text": "The lasagne has cooled: cut it into portions and box them.",
+     "end_text": "The {pasta.lasagne} has cooled: cut it into portions and box them.",
      "doneness": false
     },
     {
      "id": "s9_box",
      "phase": "batch",
-     "text": "Cut the lasagne into portions and box them: fridge for the first 3 days, freezer for the rest.",
+     "text": "Cut the {pasta.lasagne} into portions and box them: fridge for the first 3 days, freezer for the rest.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -966,7 +966,7 @@
      "after": [
       "s9_box"
      ],
-     "end_text": "Check the lasagne: it should be piping hot in the middle.",
+     "end_text": "Check the {pasta.lasagne}: it should be piping hot in the middle.",
      "doneness": true
     }
    ],
@@ -1019,10 +1019,10 @@
        "doneness": true
       },
       "s5": {
-       "text": "Whisk the flour into the cold soy milk, then stir over medium heat until it thickens into a béchamel; season with nutmeg and the rest of the salt."
+       "text": "Whisk the {flour} into the cold soy milk, then stir over medium heat until it thickens into a béchamel; season with nutmeg and the rest of the salt."
       },
       "s7": {
-       "text": "In a baking dish, layer tomato sauce, lasagne sheets, tofu ricotta and béchamel three times, finishing with béchamel and the rest of the yeast flakes.",
+       "text": "In a baking dish, layer tomato sauce, {pasta.lasagne} sheets, tofu ricotta and béchamel three times, finishing with béchamel and the rest of the yeast flakes.",
        "after": [
         "s2",
         "s4",
@@ -1071,7 +1071,7 @@
        "doneness": true
       },
       "s7": {
-       "text": "In a baking dish, layer tomato sauce, lasagne sheets, ricotta-spinach filling and béchamel three times, finishing with béchamel and the parmesan.",
+       "text": "In a baking dish, layer tomato sauce, {pasta.lasagne} sheets, ricotta-spinach filling and béchamel three times, finishing with béchamel and the parmesan.",
        "after": [
         "s2",
         "s4",
@@ -1084,7 +1084,7 @@
   },
   {
    "id": "it_cacciatore",
-   "name": "Chicken cacciatore with farro",
+   "name": "Chicken cacciatore with {farro}",
    "desc": "Chicken braised with peppers, mushrooms, tomato, olives and rosemary, over farro.",
    "slot": "lunch",
    "season": "all",
@@ -1145,12 +1145,12 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
      "active": 2,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the farro: when it's tender but still chewy, drain it.",
+     "end_text": "Check the {farro}: when it's tender but still chewy, drain it.",
      "doneness": true
     },
     {
@@ -1198,20 +1198,20 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Let the stew and farro cool.",
+     "text": "Let the stew and {farro} cool.",
      "active": 0,
      "passive": 20,
      "after": [
       "s1",
       "s5"
      ],
-     "end_text": "The cacciatore has cooled: divide the stew and farro between boxes.",
+     "end_text": "The cacciatore has cooled: divide the stew and {farro} between boxes.",
      "doneness": false
     },
     {
      "id": "s6_box",
      "phase": "batch",
-     "text": "Divide the stew and farro between boxes: fridge for the first 3 days, freezer for the rest.",
+     "text": "Divide the stew and {farro} between boxes: fridge for the first 3 days, freezer for the rest.",
      "active": 5,
      "passive": 0,
      "after": [
@@ -1444,7 +1444,7 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Toast the bread.",
+     "text": "Toast the {bread}.",
      "active": 1,
      "passive": 2,
      "after": [],
@@ -1951,7 +1951,7 @@
   },
   {
    "id": "it_caprese_pasta_salad",
-   "name": "Caprese pasta salad with chickpeas",
+   "name": "Caprese {pasta} salad with chickpeas",
    "desc": "Wholewheat fusilli with chickpeas, cherry tomatoes, rocket, basil and light mozzarella.",
    "slot": "lunch",
    "season": "summer",
@@ -2007,20 +2007,20 @@
      "passive": 12,
      "equip": "hob",
      "after": [],
-     "end_text": "The water is boiling: add the pasta.",
+     "end_text": "The water is boiling: add the {pasta}.",
      "doneness": false
     },
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Cook the pasta until al dente, drain and rinse under cold water.",
+     "text": "Cook the {pasta} until al dente, drain and rinse under cold water.",
      "active": 2,
      "passive": 10,
      "equip": "hob",
      "after": [
       "s1"
      ],
-     "end_text": "Check the pasta: when it's al dente, drain it and rinse it under cold water.",
+     "end_text": "Check the {pasta}: when it's al dente, drain it and rinse it under cold water.",
      "doneness": true
     },
     {
@@ -2034,7 +2034,7 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Whisk the oil, vinegar and salt, toss with the pasta, chickpeas and tomatoes and divide between boxes for the fridge.",
+     "text": "Whisk the oil, vinegar and salt, toss with the {pasta}, chickpeas and tomatoes and divide between boxes for the fridge.",
      "active": 4,
      "passive": 0,
      "after": [
@@ -2078,7 +2078,7 @@
        "active": 8
       },
       "s4": {
-       "text": "Whisk the oil, vinegar, oregano and salt, toss with the pasta, chickpeas, tomatoes and tofu and divide between boxes for the fridge."
+       "text": "Whisk the oil, vinegar, oregano and salt, toss with the {pasta}, chickpeas, tomatoes and tofu and divide between boxes for the fridge."
       },
       "s5": {
        "text": "Top a box with the rocket and basil and toss."
@@ -2179,7 +2179,7 @@
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Cut the bread into cubes and spread on a tray.",
+     "text": "Cut the {bread} into cubes and spread on a tray.",
      "active": 3,
      "passive": 0,
      "after": []
@@ -2187,7 +2187,7 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Toast the bread until crisp, then let cool and store in a dry tin.",
+     "text": "Toast the {bread} until crisp, then let cool and store in a dry tin.",
      "active": 1,
      "passive": 10,
      "equip": "oven:200",
@@ -2195,7 +2195,7 @@
       "s1",
       "s2"
      ],
-     "end_text": "Check the bread: it should be crisp. Then let it cool.",
+     "end_text": "Check the {bread}: it should be crisp. Then let it cool.",
      "doneness": true
     },
     {
@@ -2219,7 +2219,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Toss a box with a portion of toasted bread and torn basil; let it soak for a few minutes.",
+     "text": "Toss a box with a portion of toasted {bread} and torn basil; let it soak for a few minutes.",
      "active": 2,
      "passive": 5,
      "after": [
@@ -2631,7 +2631,7 @@
      "after": [
       "s5_box"
      ],
-     "end_text": "The soup is simmering: add the pasta.",
+     "end_text": "The soup is simmering: add the {pasta}.",
      "doneness": false
     },
     {
@@ -2815,7 +2815,7 @@
      "after": [
       "s4_box"
      ],
-     "end_text": "The soup is simmering: add the pasta.",
+     "end_text": "The soup is simmering: add the {pasta}.",
      "doneness": false
     },
     {
@@ -2871,7 +2871,7 @@
   },
   {
    "id": "it_puttanesca",
-   "name": "Spaghetti puttanesca with white beans",
+   "name": "{pasta.spaghetti|Spaghetti} puttanesca with white beans",
    "desc": "Wholewheat spaghetti in a quick tomato sauce with olives, capers, anchovies, tuna and white beans; no chilli.",
    "slot": "dinner",
    "season": "all",
@@ -2936,7 +2936,7 @@
      "passive": 10,
      "equip": "hob",
      "after": [],
-     "end_text": "The water is boiling: add the spaghetti.",
+     "end_text": "The water is boiling: add the {pasta.spaghetti}.",
      "doneness": false
     },
     {
@@ -2963,20 +2963,20 @@
     {
      "id": "s4",
      "phase": "serve",
-     "text": "Cook the spaghetti until al dente.",
+     "text": "Cook the {pasta.spaghetti} until al dente.",
      "active": 1,
      "passive": 10,
      "equip": "hob",
      "after": [
       "s1"
      ],
-     "end_text": "Check the spaghetti: when it's al dente, drain it.",
+     "end_text": "Check the {pasta.spaghetti}: when it's al dente, drain it.",
      "doneness": true
     },
     {
      "id": "s5",
      "phase": "serve",
-     "text": "Flake the tuna into the sauce, drain the spaghetti and toss it in the pan with a splash of cooking water and the parsley.",
+     "text": "Flake the tuna into the sauce, drain the {pasta.spaghetti} and toss it in the pan with a splash of cooking water and the parsley.",
      "active": 3,
      "passive": 0,
      "equip": "hob",
@@ -3008,11 +3008,11 @@
      "steps": {
       "s3": {
        "text": "Warm the oil with the garlic until fragrant, then add the passata, olives, capers and beans and simmer on low.",
-       "end_text": "The sauce has simmered: it's ready for the spaghetti.",
+       "end_text": "The sauce has simmered: it's ready for the {pasta.spaghetti}.",
        "doneness": false
       },
       "s5": {
-       "text": "Drain the spaghetti and toss it in the pan with a splash of cooking water, the yeast flakes and the parsley."
+       "text": "Drain the {pasta.spaghetti} and toss it in the pan with a splash of cooking water, the yeast flakes and the parsley."
       }
      }
     }
@@ -3075,30 +3075,30 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
      "active": 2,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the farro: when it's tender but still chewy, drain it.",
+     "end_text": "Check the {farro}: when it's tender but still chewy, drain it.",
      "doneness": true
     },
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Spread the farro out to cool.",
+     "text": "Spread the {farro} out to cool.",
      "active": 1,
      "passive": 15,
      "after": [
       "s1"
      ],
-     "end_text": "The farro has cooled: box it.",
+     "end_text": "The {farro} has cooled: box it.",
      "doneness": false
     },
     {
      "id": "s2_box",
      "phase": "batch",
-     "text": "Box the farro: fridge for the first 3 days, freezer for the rest.",
+     "text": "Box the {farro}: fridge for the first 3 days, freezer for the rest.",
      "active": 2,
      "passive": 0,
      "after": [
@@ -3150,7 +3150,7 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Stir the parmesan and parsley into the farro and serve with the eggs on top.",
+     "text": "Stir the parmesan and parsley into the {farro} and serve with the eggs on top.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -3185,7 +3185,7 @@
        "passive": 0
       },
       "s7": {
-       "text": "Stir the yeast flakes and parsley into the farro and serve with the tofu on top."
+       "text": "Stir the yeast flakes and parsley into the {farro} and serve with the tofu on top."
       }
      }
     },
@@ -3214,7 +3214,7 @@
        "passive": 0
       },
       "s7": {
-       "text": "Stir the parmesan and parsley into the farro and serve with the prawns on top."
+       "text": "Stir the parmesan and parsley into the {farro} and serve with the prawns on top."
       }
      }
     },
@@ -3243,7 +3243,7 @@
        "passive": 0
       },
       "s7": {
-       "text": "Stir the parmesan and parsley into the farro and serve with the chicken on top."
+       "text": "Stir the parmesan and parsley into the {farro} and serve with the chicken on top."
       }
      }
     },
@@ -3603,7 +3603,7 @@
   },
   {
    "id": "it_courgette_farro_prawns",
-   "name": "Courgette-lemon farro with prawns",
+   "name": "Courgette-lemon {farro} with prawns",
    "desc": "Pre-cooked farro tossed with garlicky courgettes, peas, lemon zest, mint and seared prawns.",
    "slot": "dinner",
    "season": "summer",
@@ -3654,30 +3654,30 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
      "active": 2,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the farro: when it's tender but still chewy, drain it.",
+     "end_text": "Check the {farro}: when it's tender but still chewy, drain it.",
      "doneness": true
     },
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Spread the farro out to cool.",
+     "text": "Spread the {farro} out to cool.",
      "active": 1,
      "passive": 15,
      "after": [
       "s1"
      ],
-     "end_text": "The farro has cooled: box it.",
+     "end_text": "The {farro} has cooled: box it.",
      "doneness": false
     },
     {
      "id": "s2_box",
      "phase": "batch",
-     "text": "Box the farro: fridge for the first 3 days, freezer for the rest.",
+     "text": "Box the {farro}: fridge for the first 3 days, freezer for the rest.",
      "active": 2,
      "passive": 0,
      "after": [
@@ -3716,7 +3716,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Add the farro, lemon zest and juice, salt and torn mint, toss until hot and top with the prawns.",
+     "text": "Add the {farro}, lemon zest and juice, salt and torn mint, toss until hot and top with the prawns.",
      "active": 2,
      "passive": 1,
      "equip": "hob",
@@ -3724,7 +3724,7 @@
       "s5",
       "s2_box"
      ],
-     "end_text": "The farro is hot: top it with the prawns.",
+     "end_text": "The {farro} is hot: top it with the prawns.",
      "doneness": false
     }
    ],
@@ -3757,8 +3757,8 @@
        "active": 5
       },
       "s6": {
-       "text": "Add the farro, lemon zest and juice, salt, yeast flakes and torn mint, toss until hot and top with the chickpeas.",
-       "end_text": "The farro is hot: top it with the chickpeas.",
+       "text": "Add the {farro}, lemon zest and juice, salt, yeast flakes and torn mint, toss until hot and top with the chickpeas.",
+       "end_text": "The {farro} is hot: top it with the chickpeas.",
        "doneness": false
       }
      }
@@ -3767,7 +3767,7 @@
   },
   {
    "id": "it_farro_salad_tofu",
-   "name": "Farro salad with grilled vegetables & tofu",
+   "name": "{farro|Farro} salad with grilled vegetables & tofu",
    "desc": "Farro with roasted aubergine, courgette and pepper, cherry tomatoes, rocket, basil and seared tofu.",
    "slot": "dinner",
    "season": "summer",
@@ -3830,12 +3830,12 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
+     "text": "Rinse the {farro}, cover with plenty of salted water and simmer until tender but still chewy, then drain.",
      "active": 2,
      "passive": 25,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the farro: when it's tender but still chewy, drain it.",
+     "end_text": "Check the {farro}: when it's tender but still chewy, drain it.",
      "doneness": true
     },
     {
@@ -3880,20 +3880,20 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Let the farro and vegetables cool.",
+     "text": "Let the {farro} and vegetables cool.",
      "active": 0,
      "passive": 15,
      "after": [
       "s1",
       "s4"
      ],
-     "end_text": "The farro and vegetables have cooled: dress them and box them together.",
+     "end_text": "The {farro} and vegetables have cooled: dress them and box them together.",
      "doneness": false
     },
     {
      "id": "s5_box",
      "phase": "batch",
-     "text": "Dress the farro and vegetables with the vinegar and box them together for the fridge.",
+     "text": "Dress the {farro} and vegetables with the vinegar and box them together for the fridge.",
      "active": 4,
      "passive": 0,
      "after": [
@@ -3912,7 +3912,7 @@
     {
      "id": "s7",
      "phase": "serve",
-     "text": "Halve the cherry tomatoes and toss with a box of farro and vegetables, the rocket and basil; top with the tofu.",
+     "text": "Halve the cherry tomatoes and toss with a box of {farro} and vegetables, the rocket and basil; top with the tofu.",
      "active": 3,
      "passive": 0,
      "after": [
@@ -3946,7 +3946,7 @@
        "active": 4
       },
       "s7": {
-       "text": "Halve the cherry tomatoes and toss with a box of farro and vegetables, the rocket and basil; top with the prawns."
+       "text": "Halve the cherry tomatoes and toss with a box of {farro} and vegetables, the rocket and basil; top with the prawns."
       }
      }
     },
@@ -3971,7 +3971,7 @@
      ],
      "steps": {
       "s7": {
-       "text": "Halve the cherry tomatoes and toss with a box of farro and vegetables, the drained beans, rocket and basil; top with torn mozzarella and the rest of the oil and salt."
+       "text": "Halve the cherry tomatoes and toss with a box of {farro} and vegetables, the drained beans, rocket and basil; top with torn mozzarella and the rest of the oil and salt."
       }
      }
     }
@@ -4172,7 +4172,7 @@
     {
      "id": "s2",
      "phase": "serve",
-     "text": "Slice the chicken breast horizontally into thin escalopes, season and dust with the flour.",
+     "text": "Slice the chicken breast horizontally into thin escalopes, season and dust with the {flour}.",
      "active": 4,
      "passive": 0,
      "after": []

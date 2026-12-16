@@ -44,7 +44,7 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Put the oats, chopped walnuts and cinnamon into jars and close them; the dry mix keeps for weeks in the cupboard.",
+     "text": "Put the {oats}, chopped walnuts and cinnamon into jars and close them; the dry mix keeps for weeks in the cupboard.",
      "active": 3,
      "passive": 0,
      "after": []
@@ -145,7 +145,7 @@
     {
      "id": "s1",
      "phase": "serve",
-     "text": "Stir the bsissa, olive oil and cinnamon into the fromage blanc until smooth.",
+     "text": "Stir the {bsissa_flour}, olive oil and cinnamon into the fromage blanc until smooth.",
      "active": 2,
      "passive": 0,
      "after": []
@@ -185,7 +185,7 @@
      ],
      "steps": {
       "s1": {
-       "text": "Stir the bsissa and cinnamon into the soy yogurt until smooth."
+       "text": "Stir the {bsissa_flour} and cinnamon into the soy yogurt until smooth."
       },
       "s2": {
        "text": "Stir in the ground flaxseed and top with the chopped dates and pumpkin seeds."
@@ -267,7 +267,7 @@
     {
      "id": "s3",
      "phase": "serve",
-     "text": "Off the heat, stir in the ground flaxseed and eat with the bread.",
+     "text": "Off the heat, stir in the ground flaxseed and eat with the {bread}.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -795,7 +795,7 @@
        "text": "Soften the diced vegetables, leek and garlic in the oil in a large pot for 5 minutes, stirring."
       },
       "s5": {
-       "text": "Rinse the lentils and add them with the bulgur, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
+       "text": "Rinse the lentils and add them with the {bulgur}, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
        "active": 3,
        "passive": 30,
        "end_text": "Check the lentils: they should be soft.",
@@ -845,7 +845,7 @@
        "text": "Soften the diced vegetables, leek and garlic in the oil in a large pot for 5 minutes, stirring."
       },
       "s5": {
-       "text": "Rinse the lentils and add them with the TVP, the bulgur, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
+       "text": "Rinse the lentils and add them with the TVP, the {bulgur}, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
        "active": 3,
        "passive": 30,
        "end_text": "Check the lentils: they should be soft.",
@@ -1036,7 +1036,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Drizzle the rapeseed oil over it (raw), sprinkle with the pumpkin seeds and eat with the bread.",
+     "text": "Drizzle the rapeseed oil over it (raw), sprinkle with the pumpkin seeds and eat with the {bread}.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -1298,13 +1298,13 @@
      "after": [
       "s4_box"
      ],
-     "end_text": "The chickpeas are boiling: ladle them over the bread.",
+     "end_text": "The chickpeas are boiling: ladle them over the {bread}.",
      "doneness": false
     },
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Tear the bread into a bowl and ladle the chickpeas and broth over it.",
+     "text": "Tear the {bread} into a bowl and ladle the chickpeas and broth over it.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -1517,7 +1517,7 @@
      "passive": 8,
      "equip": "hob",
      "after": [],
-     "end_text": "The water is boiling: add the pasta.",
+     "end_text": "The water is boiling: add the {pasta}.",
      "doneness": false
     },
     {
@@ -2120,11 +2120,11 @@
     {
      "id": "s8",
      "phase": "serve",
-     "text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous, cover for 5 minutes and fluff with a fork.",
+     "text": "Boil the kettle, pour an equal volume of boiling salted water over the {couscous}, cover for 5 minutes and fluff with a fork.",
      "active": 1,
      "passive": 8,
      "after": [],
-     "end_text": "The couscous has swelled: fluff it with a fork.",
+     "end_text": "The {couscous} has swelled: fluff it with a fork.",
      "doneness": false
     },
     {
@@ -2143,7 +2143,7 @@
     {
      "id": "s10",
      "phase": "serve",
-     "text": "Ladle the broth over the couscous, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
+     "text": "Ladle the broth over the {couscous}, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2231,7 +2231,7 @@
        "after": []
       },
       "s10": {
-       "text": "Reheat a portion of the broth until bubbling, ladle it over the couscous, top with the tofu, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
+       "text": "Reheat a portion of the broth until bubbling, ladle it over the {couscous}, top with the tofu, drizzle with the raw rapeseed oil and sprinkle with the pumpkin seeds.",
        "active": 2,
        "passive": 3,
        "equip": "micro",
@@ -2241,7 +2241,7 @@
         "s6",
         "s7_box"
        ],
-       "end_text": "Check the broth: when it's bubbling, ladle it over the couscous and add the toppings.",
+       "end_text": "Check the broth: when it's bubbling, ladle it over the {couscous} and add the toppings.",
        "doneness": true
       }
      },
@@ -2254,7 +2254,7 @@
   },
   {
    "id": "tn_bulgur_bowl_w",
-   "name": "Bulgur, spicy kefta mince & omek houria bowl",
+   "name": "{bulgur|Bulgur}, spicy kefta mince & omek houria bowl",
    "desc": "Bulgur with a kefta-style cumin-tomato beef mince, Tunisian mashed carrot salad with caraway, and a garlic fromage blanc sauce.",
    "slot": "lunch",
    "also_slots": [
@@ -2346,11 +2346,11 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
+     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
      "active": 2,
      "passive": 15,
      "after": [],
-     "end_text": "The bulgur has swelled: fluff it with a fork and spread it out to cool.",
+     "end_text": "The {bulgur} has swelled: fluff it with a fork and spread it out to cool.",
      "doneness": false
     },
     {
@@ -2436,13 +2436,13 @@
       "s5",
       "s8"
      ],
-     "end_text": "Everything has cooled: box the bulgur, mince and omek houria.",
+     "end_text": "Everything has cooled: box the {bulgur}, mince and omek houria.",
      "doneness": false
     },
     {
      "id": "s20_box",
      "phase": "batch",
-     "text": "Box the bulgur, mince and omek houria: fridge for the first 3 days, freezer for the rest.",
+     "text": "Box the {bulgur}, mince and omek houria: fridge for the first 3 days, freezer for the rest.",
      "active": 6,
      "passive": 0,
      "after": [
@@ -2452,14 +2452,14 @@
     {
      "id": "s21",
      "phase": "serve",
-     "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave and stir the harissa into the mince.",
+     "text": "Reheat a portion of {bulgur} and mince for 2 minutes in the microwave and stir the harissa into the mince.",
      "active": 1,
      "passive": 2,
      "equip": "micro",
      "after": [
       "s20_box"
      ],
-     "end_text": "The bulgur and mince are hot: stir the harissa into the mince.",
+     "end_text": "The {bulgur} and mince are hot: stir the harissa into the mince.",
      "doneness": false
     },
     {
@@ -2619,8 +2619,8 @@
        "text": "Add the cold omek houria and top with the sauce."
       },
       "s21": {
-       "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave.",
-       "end_text": "The bulgur and mince are hot: add the omek houria.",
+       "text": "Reheat a portion of {bulgur} and mince for 2 minutes in the microwave.",
+       "end_text": "The {bulgur} and mince are hot: add the omek houria.",
        "doneness": false
       },
       "s22": {
@@ -2643,7 +2643,7 @@
   },
   {
    "id": "tn_bulgur_bowl_s",
-   "name": "Bulgur, spicy kefta mince & mechouia bowl",
+   "name": "{bulgur|Bulgur}, spicy kefta mince & mechouia bowl",
    "desc": "Bulgur with a kefta-style cumin-tomato beef mince, smoky grilled pepper salad (mechouia) and a garlic fromage blanc sauce.",
    "slot": "lunch",
    "also_slots": [
@@ -2748,11 +2748,11 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
+     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
      "active": 2,
      "passive": 15,
      "after": [],
-     "end_text": "The bulgur has swelled: fluff it with a fork and spread it out to cool.",
+     "end_text": "The {bulgur} has swelled: fluff it with a fork and spread it out to cool.",
      "doneness": false
     },
     {
@@ -2869,13 +2869,13 @@
       "s5",
       "s10"
      ],
-     "end_text": "Everything has cooled: box the bulgur, mince and mechouia.",
+     "end_text": "Everything has cooled: box the {bulgur}, mince and mechouia.",
      "doneness": false
     },
     {
      "id": "s20_box",
      "phase": "batch",
-     "text": "Box the bulgur, mince and mechouia: fridge for the first 3 days, freezer for the rest.",
+     "text": "Box the {bulgur}, mince and mechouia: fridge for the first 3 days, freezer for the rest.",
      "active": 6,
      "passive": 0,
      "after": [
@@ -2885,14 +2885,14 @@
     {
      "id": "s21",
      "phase": "serve",
-     "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave and stir the harissa into the mince.",
+     "text": "Reheat a portion of {bulgur} and mince for 2 minutes in the microwave and stir the harissa into the mince.",
      "active": 1,
      "passive": 2,
      "equip": "micro",
      "after": [
       "s20_box"
      ],
-     "end_text": "The bulgur and mince are hot: stir the harissa into the mince.",
+     "end_text": "The {bulgur} and mince are hot: stir the harissa into the mince.",
      "doneness": false
     },
     {
@@ -3053,8 +3053,8 @@
        "active": 2
       },
       "s21": {
-       "text": "Reheat a portion of bulgur and mince for 2 minutes in the microwave.",
-       "end_text": "The bulgur and mince are hot: add the mechouia.",
+       "text": "Reheat a portion of {bulgur} and mince for 2 minutes in the microwave.",
+       "end_text": "The {bulgur} and mince are hot: add the mechouia.",
        "doneness": false
       },
       "s22": {
@@ -3310,7 +3310,7 @@
   },
   {
    "id": "tn_tofu_broccoli",
-   "name": "Cumin tofu, broccoli & bulgur + herb fromage blanc",
+   "name": "Cumin tofu, broccoli & {bulgur} + herb fromage blanc",
    "desc": "A quick, mild plate: browned cumin tofu, steamed broccoli and bulgur with a parsley-mint fromage blanc.",
    "slot": "dinner",
    "season": "winter",
@@ -3361,29 +3361,29 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
+     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
      "active": 2,
      "passive": 15,
      "after": [],
-     "end_text": "The bulgur has swelled: fluff it with a fork and spread it out to cool.",
+     "end_text": "The {bulgur} has swelled: fluff it with a fork and spread it out to cool.",
      "doneness": false
     },
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Let the bulgur cool.",
+     "text": "Let the {bulgur} cool.",
      "active": 0,
      "passive": 10,
      "after": [
       "s1"
      ],
-     "end_text": "The bulgur has cooled: divide it between boxes.",
+     "end_text": "The {bulgur} has cooled: divide it between boxes.",
      "doneness": false
     },
     {
      "id": "s2_box",
      "phase": "batch",
-     "text": "Divide the bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "text": "Divide the {bulgur} between boxes: fridge for the first 3 days, freezer for the rest.",
      "active": 2,
      "passive": 0,
      "after": [
@@ -3421,7 +3421,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Reheat the bulgur and serve it with the tofu, the broccoli and the herb fromage blanc.",
+     "text": "Reheat the {bulgur} and serve it with the tofu, the broccoli and the herb fromage blanc.",
      "active": 1,
      "passive": 2,
      "equip": "micro",
@@ -3431,7 +3431,7 @@
       "s4",
       "s5"
      ],
-     "end_text": "The bulgur is hot: serve it with the tofu, broccoli and herb fromage blanc.",
+     "end_text": "The {bulgur} is hot: serve it with the tofu, broccoli and herb fromage blanc.",
      "doneness": false
     }
    ],
@@ -3453,8 +3453,8 @@
        "text": "Mix the soy yogurt with the chopped parsley and dried mint."
       },
       "s6": {
-       "text": "Reheat the bulgur and serve it with the tofu, the broccoli and the herb yogurt.",
-       "end_text": "The bulgur is hot: serve it with the tofu, broccoli and herb yogurt.",
+       "text": "Reheat the {bulgur} and serve it with the tofu, the broccoli and the herb yogurt.",
+       "end_text": "The {bulgur} is hot: serve it with the tofu, broccoli and herb yogurt.",
        "doneness": false
       }
      }
@@ -4356,7 +4356,7 @@
     {
      "id": "s8",
      "phase": "serve",
-     "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the bread and the fromage blanc.",
+     "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the {bread} and the fromage blanc.",
      "active": 2,
      "passive": 0,
      "after": [
@@ -4399,7 +4399,7 @@
        "doneness": true
       },
       "s8": {
-       "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the bread."
+       "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the {bread}."
       }
      }
     },
@@ -4483,7 +4483,7 @@
        "doneness": true
       },
       "s8": {
-       "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the bread."
+       "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the {bread}."
       }
      }
     }
@@ -4635,7 +4635,7 @@
      "passive": 8,
      "equip": "hob",
      "after": [],
-     "end_text": "The water is boiling: add the pasta.",
+     "end_text": "The water is boiling: add the {pasta}.",
      "doneness": false
     },
     {
@@ -5092,7 +5092,7 @@
   },
   {
    "id": "tn_couscous_salad",
-   "name": "Cold couscous salad with tuna",
+   "name": "Cold {couscous} salad with tuna",
    "desc": "A Tunisian-style tabbouleh of couscous, chickpeas, tomato, cucumber, mint and parsley with tuna and a harissa-lemon dressing.",
    "slot": "lunch",
    "season": "summer",
@@ -5336,7 +5336,7 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them in salted water until just tender, adding the bulgur for the last 8 minutes.",
+     "text": "Rinse the lentils and simmer them in salted water until just tender, adding the {bulgur} for the last 8 minutes.",
      "active": 2,
      "passive": 20,
      "equip": "hob",
@@ -5346,7 +5346,7 @@
      "checks": [
       {
        "at": 0.6,
-       "text": "Add the bulgur to the lentils."
+       "text": "Add the {bulgur} to the lentils."
       }
      ]
     },
@@ -5743,7 +5743,7 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them in salted water until just tender, adding the bulgur for the last 8 minutes.",
+     "text": "Rinse the lentils and simmer them in salted water until just tender, adding the {bulgur} for the last 8 minutes.",
      "active": 2,
      "passive": 20,
      "equip": "hob",
@@ -5753,7 +5753,7 @@
      "checks": [
       {
        "at": 0.6,
-       "text": "Add the bulgur to the lentils."
+       "text": "Add the {bulgur} to the lentils."
       }
      ]
     },
@@ -6015,7 +6015,7 @@
     {
      "id": "veg",
      "type": "vegetarian",
-     "label": "Lentils, tofu & bulgur (current)",
+     "label": "Lentils, tofu & {bulgur} (current)",
      "replace": {
       "beef_mince": [
        [
@@ -6036,14 +6036,14 @@
      },
      "steps": {
       "s2": {
-       "text": "Simmer the lentils in plenty of water until just tender and drain; soak the bulgur in boiling water for 10 minutes.",
+       "text": "Simmer the lentils in plenty of water until just tender and drain; soak the {bulgur} in boiling water for 10 minutes.",
        "passive": 20,
        "equip": "hob",
-       "end_text": "The lentils and bulgur are ready: drain them.",
+       "end_text": "The lentils and {bulgur} are ready: drain them.",
        "doneness": false
       },
       "s4": {
-       "text": "Mix the lentils and bulgur with the crumbled tofu, onion, parsley, egg, paprika, cumin and salt."
+       "text": "Mix the lentils and {bulgur} with the crumbled tofu, onion, parsley, egg, paprika, cumin and salt."
       },
       "s6": {
        "passive": 35
@@ -6053,7 +6053,7 @@
     {
      "id": "vg",
      "type": "vegan",
-     "label": "TVP & bulgur",
+     "label": "TVP & {bulgur}",
      "replace": {
       "beef_mince": [
        [
@@ -6082,8 +6082,8 @@
      },
      "steps": {
       "s2": {
-       "text": "Soak the TVP and the bulgur together in boiling water for 10 minutes, then drain.",
-       "end_text": "The TVP and bulgur have soaked: drain them.",
+       "text": "Soak the TVP and the {bulgur} together in boiling water for 10 minutes, then drain.",
+       "end_text": "The TVP and {bulgur} have soaked: drain them.",
        "doneness": false
       },
       "s4": {
@@ -6102,7 +6102,7 @@
   },
   {
    "id": "tn_tofu_courgette",
-   "name": "Cumin tofu, courgette & bulgur + herb fromage blanc",
+   "name": "Cumin tofu, courgette & {bulgur} + herb fromage blanc",
    "desc": "A quick, mild plate: browned cumin tofu, sautéed oregano courgette and bulgur with a parsley-mint fromage blanc.",
    "slot": "dinner",
    "season": "summer",
@@ -6157,29 +6157,29 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the bulgur with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
+     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes, then fluff with a fork and spread out to cool.",
      "active": 2,
      "passive": 15,
      "after": [],
-     "end_text": "The bulgur has swelled: fluff it with a fork and spread it out to cool.",
+     "end_text": "The {bulgur} has swelled: fluff it with a fork and spread it out to cool.",
      "doneness": false
     },
     {
      "id": "s2",
      "phase": "batch",
-     "text": "Let the bulgur cool.",
+     "text": "Let the {bulgur} cool.",
      "active": 0,
      "passive": 10,
      "after": [
       "s1"
      ],
-     "end_text": "The bulgur has cooled: divide it between boxes.",
+     "end_text": "The {bulgur} has cooled: divide it between boxes.",
      "doneness": false
     },
     {
      "id": "s2_box",
      "phase": "batch",
-     "text": "Divide the bulgur between boxes: fridge for the first 3 days, freezer for the rest.",
+     "text": "Divide the {bulgur} between boxes: fridge for the first 3 days, freezer for the rest.",
      "active": 2,
      "passive": 0,
      "after": [
@@ -6215,7 +6215,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Reheat the bulgur and serve it with the tofu, the courgette and the herb fromage blanc.",
+     "text": "Reheat the {bulgur} and serve it with the tofu, the courgette and the herb fromage blanc.",
      "active": 1,
      "passive": 2,
      "equip": "micro",
@@ -6225,7 +6225,7 @@
       "s4",
       "s5"
      ],
-     "end_text": "The bulgur is hot: serve it with the tofu, courgette and herb fromage blanc.",
+     "end_text": "The {bulgur} is hot: serve it with the tofu, courgette and herb fromage blanc.",
      "doneness": false
     }
    ],
@@ -6253,8 +6253,8 @@
        "text": "Mix the soy yogurt with the chopped parsley and mint."
       },
       "s6": {
-       "text": "Reheat the bulgur and serve it with the tofu, the courgette and the herb yogurt.",
-       "end_text": "The bulgur is hot: serve it with the tofu, courgette and herb yogurt.",
+       "text": "Reheat the {bulgur} and serve it with the tofu, the courgette and the herb yogurt.",
+       "end_text": "The {bulgur} is hot: serve it with the tofu, courgette and herb yogurt.",
        "doneness": false
       }
      }
@@ -6657,7 +6657,7 @@
     {
      "id": "s4",
      "phase": "serve",
-     "text": "Chop everything together on the board, the kafteji way, and eat with the bread; fromage blanc with chopped mint on the side.",
+     "text": "Chop everything together on the board, the kafteji way, and eat with the {bread}; fromage blanc with chopped mint on the side.",
      "active": 3,
      "passive": 0,
      "after": [
@@ -6751,7 +6751,7 @@
        "active": 3
       },
       "s4": {
-       "text": "Chop everything together on the board, the kafteji way, and eat with the bread; soy yogurt with chopped mint on the side."
+       "text": "Chop everything together on the board, the kafteji way, and eat with the {bread}; soy yogurt with chopped mint on the side."
       }
      }
     },
@@ -7086,7 +7086,7 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Line an oiled dish with overlapping brick sheets, letting them hang over the edges, and brush them with a little more of the oil.",
+     "text": "Line an oiled dish with overlapping {brick.pl}, letting them hang over the edges, and brush them with a little more of the oil.",
      "active": 4,
      "passive": 0,
      "after": []
@@ -7393,11 +7393,11 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Pour boiling water over the bulgur with a pinch of salt, cover and leave for 15 minutes, then fluff with a fork.",
+     "text": "Pour boiling water over the {bulgur} with a pinch of salt, cover and leave for 15 minutes, then fluff with a fork.",
      "active": 2,
      "passive": 15,
      "after": [],
-     "end_text": "The bulgur has swelled: fluff it with a fork.",
+     "end_text": "The {bulgur} has swelled: fluff it with a fork.",
      "doneness": false
     },
     {
@@ -7424,7 +7424,7 @@
     {
      "id": "s9",
      "phase": "serve",
-     "text": "Serve the fish with the mechouia, the bulgur and chopped parsley.",
+     "text": "Serve the fish with the mechouia, the {bulgur} and chopped parsley.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -7601,7 +7601,7 @@
     {
      "id": "s9",
      "phase": "serve",
-     "text": "Sprinkle the stew with chopped parsley and eat with the bread and the carrot salad.",
+     "text": "Sprinkle the stew with chopped parsley and eat with the {bread} and the carrot salad.",
      "active": 1,
      "passive": 0,
      "after": [

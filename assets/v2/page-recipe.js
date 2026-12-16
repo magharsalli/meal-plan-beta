@@ -54,21 +54,21 @@ function render(main, redraw) {
   const flags = [...view.flags].map((f) => `${FLAG_IC[f] || ""} ${esc(T("flag." + f))}`).join(" · ");
   // version box collapsed by default (it already follows the profile); open when the user picked a version
   // in this page (URL ?v= / gf), when the profile has no version of this dish, or on an error
-  const curLabel = [sel.diet ? variantLabel(r.id, sel.diet) : T("v2.rec.default"), ...sel.addons.map((v) => variantLabel(r.id, v)),
+  const curLabel = [sel.diet ? variantLabel(r.id, sel.diet, sel.variants, sel.gluten_free) : T("v2.rec.default"), ...sel.addons.map((v) => variantLabel(r.id, v, sel.variants, sel.gluten_free)),
     ...(sel.gluten_free ? [T("v2.prof.gluten_free")] : [])].join(" · ");
   const openPick = pickOpen ?? !!(view.error || !sel.picked);
   main.innerHTML = `<p><a href="recipes.html">← ${esc(T("v2.rec.back"))}</a></p>
-    <h1>${esc(recipeName(r.id))} <button type="button" class="tg mini ${fav ? "on" : ""}" id="fav" aria-pressed="${fav}" title="${esc(T(fav ? "v2.fav.remove" : "v2.fav.add"))}">${fav ? "♥" : "♡"}</button></h1>
+    <h1>${esc(recipeName(r.id, sel.variants, sel.gluten_free))} <button type="button" class="tg mini ${fav ? "on" : ""}" id="fav" aria-pressed="${fav}" title="${esc(T(fav ? "v2.fav.remove" : "v2.fav.add"))}">${fav ? "♥" : "♡"}</button></h1>
     <p class="lead">${esc(recipeDesc(r.id))}</p>
     <p class="muted">${esc(cuisineName(r.cuisine))} · ${esc(slotName(r.slot))}${r.also_slots.length ? " / " + r.also_slots.map(slotName).map(esc).join(" / ") : ""} · ${esc(r.season === "all" ? T("v2.rec.all_year") : T("season." + r.season))}
       · ${esc(T("v2.batch." + r.batch))}${r.batch !== "fresh" ? ` · ${esc(T("v2.rec.keeps", { n: r.keeps_days }))}${r.freezes ? " · 🧊 " + esc(T("v2.rec.freezes")) : ""}` : ""}</p>
     ${flags ? `<p class="rwarn">${flags}</p>` : ""}
     <details class="card vpick noprint" ${openPick ? "open" : ""}><summary><h2>${esc(T("v2.rec.version"))}</h2> <span class="muted">· ${esc(curLabel)}</span></summary>
-      <div class="chips">${ch.diets.map((v) => `<label class="chipsel"><input type="radio" name="dv" value="${v.id || ""}" ${(sel.diet || "") === (v.id || "") ? "checked" : ""} ${view.allowed(v.id) ? "" : "disabled"}> ${esc(v.id ? variantLabel(r.id, v.id) : T("v2.rec.default"))} <span class="muted small">(${esc(T("v2.diet." + (v.diet === "omnivore" ? "none" : v.diet)))})</span></label>`).join("")}</div>
-      ${ch.addons.length ? `<div class="chips">${ch.addons.map((v) => `<label class="switch"><input type="checkbox" data-addon="${v.id}" ${sel.addons.includes(v.id) ? "checked" : ""} ${view.addonOk(v.id) ? "" : "disabled"}> <span>${esc(T("v2.addon." + v.type))}: ${esc(variantLabel(r.id, v.id))}</span></label>`).join("")}</div>` : ""}
+      <div class="chips">${ch.diets.map((v) => `<label class="chipsel"><input type="radio" name="dv" value="${v.id || ""}" ${(sel.diet || "") === (v.id || "") ? "checked" : ""} ${view.allowed(v.id) ? "" : "disabled"}> ${esc(v.id ? variantLabel(r.id, v.id, null, sel.gluten_free) : T("v2.rec.default"))} <span class="muted small">(${esc(T("v2.diet." + (v.diet === "omnivore" ? "none" : v.diet)))})</span></label>`).join("")}</div>
+      ${ch.addons.length ? `<div class="chips">${ch.addons.map((v) => `<label class="switch"><input type="checkbox" data-addon="${v.id}" ${sel.addons.includes(v.id) ? "checked" : ""} ${view.addonOk(v.id) ? "" : "disabled"}> <span>${esc(T("v2.addon." + v.type))}: ${esc(variantLabel(r.id, v.id, null, sel.gluten_free))}</span></label>`).join("")}</div>` : ""}
       ${ch.glutenSwap ? `<label class="switch"><input type="checkbox" id="gf" ${sel.gluten_free ? "checked" : ""}> <span>${esc(T("v2.prof.gluten_free"))}</span></label>` : ""}
       ${view.error ? `<p class="warn">${esc(view.error)}</p>` : ""}
-      <p class="muted small">${esc(T("v2.rec.your_version"))}: ${esc(sel.picked ? (sel.picked.variants.map((v) => variantLabel(r.id, v)).join(" · ") || T("v2.rec.default")) : T("v2.rec.not_for_you"))}</p></details>
+      <p class="muted small">${esc(T("v2.rec.your_version"))}: ${esc(sel.picked ? (sel.picked.variants.map((v) => variantLabel(r.id, v, sel.picked.variants, sel.gluten_free)).join(" · ") || T("v2.rec.default")) : T("v2.rec.not_for_you"))}</p></details>
     <h2>${esc(T("v2.rec.per_serving"))}</h2>${nutrRow(view.macros)}
     <div class="cols"><div><h2>${esc(T("v2.rec.ingredients"))}</h2>
       <label class="row noprint">${esc(T("v2.rec.servings"))} <input type="number" id="srv" min="1" max="24" value="${servings}"></label>
