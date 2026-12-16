@@ -4210,7 +4210,8 @@
      "equip": "hob",
      "after": [
       "s4"
-     ]
+     ],
+     "with_prev": true
     },
     {
      "id": "s5",

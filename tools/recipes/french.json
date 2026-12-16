@@ -2547,7 +2547,8 @@
        "equip": "micro",
        "after": [
         "s9"
-       ]
+       ],
+       "with_prev": true
       }
      ]
     },
@@ -3344,7 +3345,8 @@
      "passive": 0,
      "after": [
       "s4"
-     ]
+     ],
+     "with_prev": true
     },
     {
      "id": "s5",

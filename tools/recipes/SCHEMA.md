@@ -53,10 +53,18 @@ the way the scheduler orders it. Worked example: `tools/recipes/examples/example
   depend on each other, so the scheduler can run it during background steps. Preheating the oven is its own step
   (`active 0, passive 10, equip oven:<°C>`) that the oven step depends on.
 - `text`: short, natural, imperative (at most 200 characters: it is read aloud; split a longer step into
-  `<id>`, `<id>b`, `<id>c` chained by `after`, the waiting time on the part that waits); no quantities in grams (they come from the ingredient list; "half the oil",
+  `<id>`, `<id>b`, `<id>c` chained by `after`, the waiting time on the part that waits, and `"with_prev": true` on
+  `<id>b` / `<id>c`, see below); no quantities in grams (they come from the ingredient list; "half the oil",
   "the rest of the spices" are fine); temperatures in °C, doneness cues ("until golden"). Never write "meanwhile",
   "in the background", "while X": the scheduler orders steps and adds "Meanwhile," itself. Never mention
   foreground/background.
+- `with_prev: true`: the step is the next part of the same task as its FIRST dependency (`after[0]`, which must
+  exist in the same version, phase and overnight group, and must not be an oven preheat). The scheduler runs the
+  parts back to back: each part starts exactly when the previous one ends (end of its hands-on part or of its
+  wait), with its equipment reserved; the cook is reserved for every hands-on part and for a wait of <= 2 min
+  between two parts; during a longer wait other hands-on work may run only if it is over before the next part.
+  Every split of a long step carries it (`"after": ["s5"], "with_prev": true` on `s5b`). Don't use it for an
+  alternative step (e.g. a pan reheat offered next to the oven one).
 - Voice cooking mode (the site reads steps aloud; hands-on steps wait for the cook to tap Done, and when only
   background work is left it pauses with a countdown and speaks again when a background part ends):
   ```json

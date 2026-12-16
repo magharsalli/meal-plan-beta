@@ -11,6 +11,12 @@
 // chain first, data order on ties, 0-minute hands-on steps may start while the cook is busy, oven
 // preheats just in time). If the cook taps Done exactly when each hands-on part's minutes elapse,
 // every step starts and ends exactly where engine.schedule puts it (tests/cooking.test.mjs).
+// with_prev chains (parts of one split step): a follow-on part starts by itself the moment the
+// previous part ends (end of its hands-on part or of its wait); the greedy rule only picks chain heads,
+// and only when the whole chain fits: the cook is reserved for every coming hands-on part and for
+// waits <= 2 min between two parts, so another hands-on step is only offered during a longer wait and
+// only when it is over (on time) before the next part starts. A late cook: the next part waits for Done
+// and then comes first.
 // Docs: docs/cooking.md.
 import * as E from "./engine.js";
 
@@ -84,7 +90,7 @@ export function waitSubject(endText) {
 // ------------------------------------------------------------------ session definitions
 const pick = (s) => ({ id: s.id, text: s.text, active: s.active || 0, passive: s.passive || 0,
   equip: s.equip || null, after: [...(s.after || [])], end_text: s.end_text || null, doneness: !!s.doneness,
-  checks: (s.checks || []).map((c) => ({ ...c })), overnight: !!s.overnight });
+  checks: (s.checks || []).map((c) => ({ ...c })), overnight: !!s.overnight, with_prev: !!s.with_prev });
 
 function finishDef(def, main, evening, db) {
   const sched = main.length ? E.schedule(main) : { items: [], total: 0 };
@@ -136,7 +142,13 @@ function prepare(def) {
   };
   for (const s of def.steps) tail(s.id);
   const ids = new Set(def.steps.map((s) => s.id));
-  return { by, succ, tail: memo, cooling: new Set(def.steps.filter((s) => ids.has(s.id + "_box")).map((s) => s.id)) };
+  // with_prev chains (engine.chainLinks): next[id] = follow-on part, prev[follow-on] = id
+  const next = E.chainLinks(def.steps), prev = {};
+  for (const [a, b] of Object.entries(next)) prev[b] = a;
+  const chain = (h) => { const c = [by[h]]; while (next[c[c.length - 1].id]) c.push(by[next[c[c.length - 1].id]]); return c; };
+  const heads = def.steps.filter((s) => next[s.id] && !prev[s.id]).map((s) => s.id);
+  return { by, succ, tail: memo, cooling: new Set(def.steps.filter((s) => ids.has(s.id + "_box")).map((s) => s.id)),
+    next, prev, chain, heads };
 }
 
 function equipFree(e, occ) {
@@ -151,7 +163,7 @@ function equipFree(e, occ) {
   return busy.length < (E.CAPACITY[kind] ?? 99);
 }
 
-const isPreheat = (s, P) => s.active === 0 && (s.equip || "").startsWith("oven") && (P.succ[s.id] || []).length > 0;
+const isPreheat = (s, P) => !s.with_prev && s.active === 0 && (s.equip || "").startsWith("oven") && (P.succ[s.id] || []).length > 0;
 const mins = (m) => Math.round(m * MS);
 
 /** New session state (plain JSON, persisted as localStorage 'mp.cook.<def.id>'). */
@@ -253,10 +265,84 @@ export function createPlayer(def, deps = {}) {
   }
   function readyList(t) {
     const occ = occupying();
-    return def.steps.filter((s) => S.st[s.id].s === "pending"
+    const res = reservations(t);
+    return def.steps.filter((s) => S.st[s.id].s === "pending" && !P.prev[s.id]
       && s.after.every((d) => !S.st[d] || S.st[d].s === "done")
       && (s.notBefore == null || t >= S.t0 + mins(s.notBefore))
-      && equipFree(s.equip, occ) && !ovenOther(s).length && (S.cur === null || s.active === 0));
+      && equipFree(s.equip, occ) && !ovenOther(s).length && (S.cur === null || s.active === 0)
+      && fits(s, t, res));
+  }
+  /** Predicted end (on time from now) of a hands-on part that is running. */
+  const handsEnd = (s, x, t) => Math.max(x.start + mins(s.active), t + 1);
+  /** What the scheduler must keep free from now on (engine bookkeeping, in ms):
+   *  equip = items {start, end, equip} running or reserved; cook = [start, end] intervals in which the
+   *  cook is busy (current hands-on step) or reserved for a coming part of a chain in progress. */
+  function reservations(t) {
+    const equip = [], cook = [];
+    for (const s of def.steps) {
+      const x = S.st[s.id];
+      if (x.s === "hands") equip.push({ start: x.start, end: handsEnd(s, x, t) + mins(s.passive), equip: s.equip });
+      else if (x.s === "bg" && !x.deferred) equip.push({ start: x.start ?? x.bgStart, end: x.end, equip: s.equip });
+      else if (x.s === "sched" && x.vEnd > t) equip.push({ start: x.reservedAt, end: x.vEnd, equip: s.equip });
+    }
+    if (S.cur) { const s = P.by[S.cur], x = S.st[S.cur]; cook.push([x.start, handsEnd(s, x, t)]); }
+    for (const h of P.heads) {
+      const c = P.chain(h);
+      const k0 = c.findIndex((s) => S.st[s.id].s !== "done");
+      if (k0 < 0 || (k0 === 0 && S.st[c[0].id].s === "pending")) continue;   // finished / not started
+      let st;
+      const s0 = c[k0], x0 = S.st[s0.id], last0 = k0 === c.length - 1;
+      if (x0.s === "hands") {
+        const he = handsEnd(s0, x0, t);
+        st = he + mins(s0.passive);
+        if (!last0 && s0.passive <= E.WITH_PREV_HOLD && s0.passive > 0) cook.push([he, st]);
+      } else if (x0.s === "bg") {
+        st = x0.end;
+        if (!last0 && s0.passive <= E.WITH_PREV_HOLD) cook.push([x0.bgStart, st]);
+      } else {                                 // a part due now that waits for the cook or its equipment
+        st = S.cur ? handsEnd(P.by[S.cur], S.st[S.cur], t) : t;
+        const hold = mins(s0.active) + (!last0 && s0.passive <= E.WITH_PREV_HOLD ? mins(s0.passive) : 0);
+        if (hold > 0) cook.push([st, st + hold]);
+        equip.push({ start: st, end: st + mins(s0.active + s0.passive), equip: s0.equip });
+        st += mins(s0.active + s0.passive);
+      }
+      for (let k = k0 + 1; k < c.length; k++) {
+        const s = c[k], dur = mins(s.active + s.passive);
+        const hold = mins(s.active) + (k < c.length - 1 && s.passive <= E.WITH_PREV_HOLD ? mins(s.passive) : 0);
+        if (hold > 0) cook.push([st, st + hold]);
+        equip.push({ start: st, end: st + dur, equip: s.equip });
+        st += dur;
+      }
+    }
+    return { equip, cook };
+  }
+  /** engine plan(): can s (a single step or the head of a chain) start at t without touching what is
+   *  reserved? Later parts need their other dependencies finished now. */
+  function fits(s, t, res) {
+    const c = P.chain(s.id), inside = new Set(), ivs = [], extra = [];
+    let st = t;
+    for (let k = 0; k < c.length; k++) {
+      const y = c[k], dur = mins(y.active + y.passive);
+      if (k && !y.after.every((d) => inside.has(d) || !S.st[d] || S.st[d].s === "done")) return false;
+      if (!E.equipOk(y.equip, st, dur, res.equip.concat(extra))) return false;
+      const hold = mins(y.active) + (k < c.length - 1 && y.passive <= E.WITH_PREV_HOLD ? mins(y.passive) : 0);
+      if (hold > 0) ivs.push([st, st + hold]);
+      extra.push({ start: st, end: st + dur, equip: y.equip });
+      inside.add(y.id);
+      st += dur;
+    }
+    return !ivs.some(([a, b]) => res.cook.some(([x, y]) => a < y && x < b));
+  }
+  /** Follow-on parts whose previous part has ended start at once (the cook and the equipment allowing). */
+  function startFollowers(t) {
+    for (const s of def.steps) {
+      const pv = P.prev[s.id];
+      if (!pv || S.st[s.id].s !== "pending" || S.st[pv].s !== "done") continue;
+      if (!s.after.every((d) => !S.st[d] || S.st[d].s === "done")) continue;
+      if (s.active > 0 && S.cur !== null) continue;
+      if (!equipFree(s.equip, occupying()) || ovenOther(s).length) continue;
+      startStep(s, t);
+    }
   }
   /** Steps really in the oven (hands-on or waiting, incl. a just-in-time preheat that is running) at
    *  another temperature than s: the oven holds one temperature at a time. */
@@ -304,6 +390,7 @@ export function createPlayer(def, deps = {}) {
   }
   function choose1(t) {
     for (let guard = 0; guard < 10000; guard++) {
+      startFollowers(t);
       const ready = readyList(t);
       if (!ready.length) break;
       let b = ready[0];

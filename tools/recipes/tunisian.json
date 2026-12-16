@@ -6377,12 +6377,12 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Preheat the oven to 180 °C.",
+     "text": "Preheat the oven to 190 °C.",
      "active": 0,
      "passive": 10,
-     "equip": "oven:180",
+     "equip": "oven:190",
      "after": [],
-     "end_text": "The oven is at 180 degrees and ready.",
+     "end_text": "The oven is at 190 degrees and ready.",
      "doneness": false
     },
     {
@@ -6430,8 +6430,8 @@
      "phase": "batch",
      "text": "Pour into a small oiled dish and bake until set.",
      "active": 1,
-     "passive": 25,
-     "equip": "oven:180",
+     "passive": 22,
+     "equip": "oven:190",
      "after": [
       "s1",
       "s5"
@@ -6553,7 +6553,7 @@
        "text": "Blend the tofu with the chickpea flour, a splash of water, the chopped parsley, caraway, salt and pepper until smooth, then stir in the onion and courgette."
       },
       "s6": {
-       "passive": 30
+       "passive": 27
       }
      }
     }

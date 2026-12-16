@@ -52,6 +52,7 @@ create table if not exists step (
   equip       text,                              -- hob | micro | oven:<C>
   overnight   boolean not null default false,    -- done the evening before; never counted in Sunday/meal time
   after       text[] not null default '{}',      -- real dependencies (step ids)
+  with_prev   boolean not null default false,    -- runs straight after after[0] (parts of one split step)
   end_text    text,                              -- spoken when the background part ends (voice cooking mode)
   doneness    boolean not null default false,    -- end judged by a look/feel cue: the app offers +2/+5 min
   checks      jsonb not null default '[]',       -- reminders during the wait: [{at: 0.5 | every: 7, text}]

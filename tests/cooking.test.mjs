@@ -66,14 +66,37 @@ function equipFree(e, occ) {   // engine.equipFree, independent copy
   if (kind === "oven") return !busy.length || (new Set(busy).size === 1 && busy.includes(e) && busy.length < E.OVEN_TRAYS);
   return busy.length < (E.CAPACITY[kind] ?? 99);
 }
+/** with_prev links of a session ({previous part: follow-on}), independent of engine.chainLinks. */
+function links(def) {
+  const ids = new Set(def.steps.map((s) => s.id)), out = {};
+  for (const s of def.steps) if (s.with_prev && s.after.length && ids.has(s.after[0]) && !(s.after[0] in out)) out[s.after[0]] = s.id;
+  return out;
+}
+/** A pending hands-on step the player may hold back because of a chain in progress: the cook is held
+ *  during a wait <= 2 min between two parts, a due part comes first, and during a longer wait only work
+ *  that is over (on time) before the next part may start; a chain head may wait for a free slot. */
+function chainBlocked(def, S, s, now, L) {
+  const inProgress = Object.entries(L).filter(([p, q]) => S.st[q].s === "pending" && S.st[p].s !== "pending");
+  if (Object.keys(L).includes(s.id) && inProgress.length) return true;
+  for (const [p] of inProgress) {
+    const P = def.steps.find((x) => x.id === p), x = S.st[p];
+    if (x.s === "done") return true;
+    if (x.s === "bg" && (P.passive <= 2 || now + ms(s.active) > x.end)) return true;
+  }
+  return false;
+}
 function checkInvariants(def, S, by, pauses, now) {
   const hands = def.steps.filter((s) => S.st[s.id].s === "hands");
   assert(hands.length <= 1, `two hands-on steps at once: ${hands.map((s) => s.id)}`);
   assert((hands[0] ? hands[0].id : null) === S.cur, `current ${S.cur} vs hands ${hands.map((s) => s.id)}`);
   if (S.finishedAt) return;
+  const L = links(def), follow = new Set(Object.values(L));
   const occ = def.steps.filter((s) => ["hands", "bg", "sched"].includes(S.st[s.id].s)).map((s) => s.equip);
-  const startable = def.steps.filter((s) => S.st[s.id].s === "pending" && s.active > 0
-    && s.after.every((d) => !S.st[d] || S.st[d].s === "done") && equipFree(s.equip, occ));
+  const startable = def.steps.filter((s) => S.st[s.id].s === "pending" && s.active > 0 && !follow.has(s.id)
+    && s.after.every((d) => !S.st[d] || S.st[d].s === "done") && equipFree(s.equip, occ) && !chainBlocked(def, S, s, now, L));
+  for (const [p, q] of Object.entries(L)) {   // a follow-on part never waits once its previous part is over
+    if (S.st[p].s === "done" && S.st[q].s === "pending" && !S.cur) assert(false, `${q} not started after ${p}`);
+  }
   const background = def.steps.filter((s) => ["bg", "sched"].includes(S.st[s.id].s));
   if (!S.cur) {
     assert(!startable.length, `paused although ${startable.map((s) => s.id)} could start`);
@@ -124,7 +147,29 @@ function checkAgainstEngine(def, r, label) {
   assert(JSON.stringify(got) === JSON.stringify(exp), `${label}: reminders\n got ${got}\n exp ${exp}`);
   // pause <=> only background work: checked live; every pause must be bounded by a background end
   for (const pz of r.pauses) assert(pz.end == null || pz.end > pz.start, `${label}: empty pause`);
+  const cb = chainBreaks(def, S);
+  assert(!cb.bad.length, `${label}: ${cb.bad.join("; ")}`);
   return expRem.length;
+}
+
+/** with_prev chains in a played session: a follow-on part starts when the previous part ends, or (late
+ *  cook) when the cook finishes the step in hand, with no other hands-on step started in between; a step
+ *  started during the previous part's wait needs a wait > 2 min and must be over, on time, before it ends. */
+function chainBreaks(def, S, onTime = true) {
+  const L = links(def), bad = [];
+  for (const [p, q] of Object.entries(L)) {
+    const P = def.steps.find((x) => x.id === p), x = S.st[p], y = S.st[q];
+    if (onTime && !eq(y.start, x.end)) bad.push(`${q} starts at ${(y.start - S.t0) / MS}, ${p} ends at ${(x.end - S.t0) / MS}`);
+    const pHandsEnd = x.handsEnd ?? x.start;
+    for (const o of def.steps) {
+      if (o.id === p || o.id === q || !(o.active > 0)) continue;
+      const z = S.st[o.id];
+      if (z.start >= x.end && z.start < y.start) bad.push(`${o.id} started between ${p} and ${q}`);
+      if (z.start >= pHandsEnd && z.start < x.end && (P.passive <= 2 || z.start + ms(o.active) > x.end + 5))
+        bad.push(`${o.id} started during the ${P.passive}-min wait of ${p} and does not end before ${q}`);
+    }
+  }
+  return { bad, links: Object.keys(L).length };
 }
 
 // ------------------------------------------------------------------ (a) every version, both phases
@@ -210,6 +255,62 @@ for (const season of ["winter", "summer"]) {
     if (VERBOSE && season === "winter") for (const u of r.spoken) console.log(`  [${(u.at / MS).toFixed(1).padStart(6)}] ${u.kind.padEnd(8)} ${u.text}`);
   });
 }
+
+// ------------------------------------------------------------------ with_prev chains
+const CHAIN_CASE = [   // same case as tests/engine.test.mjs (Python parity checked there)
+  { id: "c1", text: "Fry.", active: 4, passive: 0, equip: "hob", after: [] },
+  { id: "c1b", text: "Simmer.", active: 1, passive: 10, equip: "hob", after: ["c1"], with_prev: true },
+  { id: "c1c", text: "Finish.", active: 2, passive: 0, equip: "hob", after: ["c1b"], with_prev: true },
+  { id: "d1", text: "Whisk.", active: 2, passive: 2, after: [] },
+  { id: "d1b", text: "Fold.", active: 3, passive: 0, after: ["d1"], with_prev: true },
+  { id: "x_long", text: "Chop a lot.", active: 12, passive: 0, after: [] },
+  { id: "x_short", text: "Chop.", active: 5, passive: 0, after: [] },
+  { id: "x_tiny", text: "Zest.", active: 1, passive: 0, after: [] },
+];
+function caseDef(steps) {
+  const sc = E.schedule(steps);
+  return { id: "chain-case", kind: "recipe", recipe: "case", title: "Case", phase: "batch", multi: false, evening: [],
+    steps: steps.map((s, n) => ({ id: s.id, text: s.text, active: s.active, passive: s.passive, equip: s.equip || null,
+      after: [...s.after], end_text: s.passive ? `The ${s.id} is ready.` : null, doneness: false, checks: [], overnight: false,
+      with_prev: !!s.with_prev, order: n, recipe: "case", recipeName: "Case" })),
+    plannedTotal: sc.total, planned: sc.items.map((o) => ({ id: o.id, start: o.start, end: o.end, meanwhile: o.meanwhile })) };
+}
+const CHAIN_WEEK = (() => {
+  const L = ["us_chili", "ar_mahshi_cabbage", "cn_beef_daikon", "in_biryani", "fr_gratin_poireaux_haricots", "us_jambalaya", "ar_baba_ghanouj_bowl"];
+  const D = ["cn_kung_pao", "us_pot_pie", "in_tandoori_skewers", "us_chili", "in_biryani", "cn_beef_daikon", "ar_mahshi_cabbage"];
+  return L.map((l, i) => {
+    const day = {};
+    for (const [k, id, v] of [["lunch", l, []], ["dinner", D[i], i % 2 ? ["vg"] : []]])
+      day[k] = { recipe: id, variants: v.filter((x) => db.recipes[id].variants.some((y) => y.id === x)) };
+    return day;
+  });
+})();
+test("with_prev: live sessions keep chains together (on time, and a 1.5x / 2x slower cook)", () => {
+  let n = 0;
+  const defs = [["synthetic case", caseDef(CHAIN_CASE)], ["week of split dishes", C.weekSession(CHAIN_WEEK, {}, { db, weekKey: "chains" })],
+    ["test_ayoub winter", weekDefs.winter], ["test_ayoub summer", weekDefs.summer]];
+  for (const [label, def] of defs) {
+    assert(def, `${label}: no session`);
+    const r = run(def);
+    checkAgainstEngine(def, r, label);
+    n += chainBreaks(def, r.p.state).links;
+    for (const slow of [1.5, 2]) {
+      const z = run(def, { slow });
+      const cb = chainBreaks(def, z.p.state, false);
+      assert(!cb.bad.length, `${label} ${slow}x slower: ${cb.bad.join("; ")}`);
+    }
+  }
+  const at = (id) => caseDef(CHAIN_CASE).planned.find((o) => o.id === id).start;
+  assert(at("x_tiny") === 12 && at("d1") === 5, "synthetic case schedule");
+  assert(n >= 11, `only ${n} chains played`);
+  // every recipe session with a chain: on time the parts are back to back (checked in checkAgainstEngine)
+  let m = 0;
+  for (const x of snap.recipe_macro) for (const phase of ["batch", "serve"]) {
+    const def = C.recipeSession(x.recipe_id, x.variant_id === "default" ? [] : [x.variant_id], phase, { db });
+    m += Object.keys(links(def)).length;
+  }
+  assert(m >= 25, `only ${m} chains in recipe sessions`);
+});
 
 // ------------------------------------------------------------------ (c) resume, sleep, extend, auto, i18n
 function firstWith(pred) {

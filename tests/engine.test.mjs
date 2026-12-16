@@ -90,6 +90,19 @@ sys.path.insert(0, sys.argv[1])
 import recipes_build as rb
 print(json.dumps([[o["id"], o["start"], o["end"], o["meanwhile"]] for o in rb.schedule(json.loads(sys.argv[2]))[0]]))
 `;
+// with_prev: a 3-part chain (wait 10 min between parts 2 and 3), a 2-part chain with a 2-min wait
+// (cook held), and loose hands-on work that may only use the long wait when it ends in time
+const CHAIN_CASE = [
+  { id: "c1", text: "Fry.", active: 4, passive: 0, equip: "hob", after: [] },
+  { id: "c1b", text: "Simmer.", active: 1, passive: 10, equip: "hob", after: ["c1"], with_prev: true },
+  { id: "c1c", text: "Finish.", active: 2, passive: 0, equip: "hob", after: ["c1b"], with_prev: true },
+  { id: "d1", text: "Whisk.", active: 2, passive: 2, after: [], with_prev: false },
+  { id: "d1b", text: "Fold.", active: 3, passive: 0, after: ["d1"], with_prev: true },
+  { id: "x_long", text: "Chop a lot.", active: 12, passive: 0, after: [] },
+  { id: "x_short", text: "Chop.", active: 5, passive: 0, after: [] },
+  { id: "x_tiny", text: "Zest.", active: 1, passive: 0, after: [] },
+];
+let pyChain = null;
 let pyOven = null;
 let py = null;
 for (const exe of ["python", "python3"]) {
@@ -100,6 +113,9 @@ for (const exe of ["python", "python3"]) {
     const o = spawnSync(exe, ["-", path.join(ROOT, "tools"), JSON.stringify(OVEN_CASE)], { input: PY_OVEN, encoding: "utf8",
       env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
     if (o.status === 0) pyOven = JSON.parse(o.stdout);
+    const c = spawnSync(exe, ["-", path.join(ROOT, "tools"), JSON.stringify(CHAIN_CASE)], { input: PY_OVEN, encoding: "utf8",
+      env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+    if (c.status === 0) pyChain = JSON.parse(c.stdout);
     break;
   }
 }
@@ -171,6 +187,102 @@ test("oven: a just-in-time preheat waits for a dish at another temperature (Pyth
     assert(JSON.stringify(got) === JSON.stringify(pyOven), `python ${JSON.stringify(pyOven)} vs js ${JSON.stringify(got)}`);
   }
 });
+// with_prev chains: each part starts when the previous part ends; no other hands-on work during a
+// wait <= 2 min between parts; during a longer wait only hands-on work that is over before the next part
+function chainIssues(items) {
+  const by = Object.fromEntries(items.map((o) => [o.id, o])), bad = [];
+  const links = Object.entries(E.chainLinks(items));
+  for (const [p, q] of links) {
+    const P = by[p], Q = by[q];
+    if (Math.abs(Q.start - P.end) > 1e-9) bad.push(`${p}->${q}: ${q} starts at ${Q.start}, ${p} ends at ${P.end}`);
+    const holdEnd = (P.passive || 0) <= E.WITH_PREV_HOLD ? P.end : P.start + (P.active || 0);
+    for (const o of items) {
+      if (o.id === p || o.id === q || !(o.active > 0)) continue;
+      const hs = o.start, he = o.start + o.active;
+      if (hs < Q.start - 1e-9 && he > P.start + 1e-9 && (hs < holdEnd - 1e-9 || he > Q.start + 1e-9))
+        bad.push(`${o.id} [${hs}-${he}] inside ${p}->${q} (${P.start}-${Q.start})`);
+    }
+  }
+  return { bad, links: links.length };
+}
+function guideChainIssues(plan, prefs) {
+  const g = E.weekBatchGuide(plan, prefs, { withSteps: true });
+  const main = E.splitPhase(g.steps, "batch").main;
+  const sc = main.length ? E.schedule(main) : { items: [], total: 0 };
+  assert(Math.abs(sc.total - g.total) < 1e-9, `guide total ${g.total} vs schedule ${sc.total}`);
+  return chainIssues(sc.items);
+}
+test("with_prev: chained parts back to back, nothing inserted (every version and combination)", () => {
+  const bad = [];
+  let n = 0;
+  for (const r of db.list) {
+    const dv = r.variants.filter((v) => !E.ADDON_TYPES.has(v.type));
+    const combos = [[], ...r.variants.map((v) => [v.id]),
+      ...r.variants.filter((a) => E.ADDON_TYPES.has(a.type)).flatMap((a) => dv.map((d) => [d.id, a.id]))];
+    for (const c of combos) {
+      let steps;
+      try { steps = E.resolve(r.id, c).steps; } catch { continue; }
+      for (const ph of ["batch", "serve"]) {
+        const sp = E.splitPhase(steps, ph);
+        for (const part of [sp.main, sp.evening]) if (part.length) {
+          const x = chainIssues(E.schedule(part).items);
+          n += x.links;
+          for (const b of x.bad) bad.push(`${r.id}/${c.join("+") || "default"}/${ph}: ${b}`);
+        }
+      }
+    }
+  }
+  assert(n >= 30, `only ${n} chain links`);
+  assert(!bad.length, bad.slice(0, 5).join("; "));
+});
+test("with_prev: every split part (<id>b after <id>, <id>c after <id>b) is chained", () => {
+  const miss = [];
+  for (const r of db.list) for (const c of [[], ...r.variants.map((v) => [v.id])]) {
+    let steps;
+    try { steps = E.resolve(r.id, c).steps; } catch { continue; }
+    const ids = new Set(steps.map((s) => s.id));
+    for (const s of steps) {
+      const m = /^(.+?)([bc])$/.exec(s.id);
+      if (!m) continue;
+      const prev = m[2] === "b" ? m[1] : m[1] + "b";
+      if (ids.has(prev) && (s.after || []).includes(prev) && !(s.with_prev && s.after[0] === prev))
+        miss.push(`${r.id}/${c.join("+") || "default"}/${s.id}`);
+    }
+  }
+  assert(!miss.length, `split parts without with_prev: ${miss.join(", ")}`);
+});
+test("with_prev: synthetic case (Python parity, long wait used, short wait held)", () => {
+  const items = E.schedule(CHAIN_CASE).items;
+  const got = items.map((o) => [o.id, o.start, o.end, o.meanwhile]);
+  const at = Object.fromEntries(items.map((o) => [o.id, o]));
+  const x = chainIssues(items);
+  assert(x.links === 3 && !x.bad.length, x.bad.join("; "));
+  assert(at.c1b.start === 4 && at.c1c.start === 15, `chain c1 at ${at.c1b.start}/${at.c1c.start}`);
+  assert(at.d1.start === 5 && at.d1b.end <= at.c1c.start, `d1 chain should run in the 10-min wait: ${at.d1.start}-${at.d1b.end}`);
+  assert(at.x_tiny.start === 12, `x_tiny at ${at.x_tiny.start} (the 2-min wait of d1 holds the cook)`);
+  assert(at.x_long.start >= 17, `x_long at ${at.x_long.start} does not fit before c1c`);
+  assert(!E.handsOnOverlaps(items).length, "hands-on overlap");
+  if (py) {
+    assert(pyChain, "python chain case did not run");
+    assert(JSON.stringify(got) === JSON.stringify(pyChain), `python ${JSON.stringify(pyChain)} vs js ${JSON.stringify(got)}`);
+  }
+});
+// a week full of split dishes (merged Sunday guide: shared steps, sqrt servings scaling)
+const CHAIN_WEEK = (() => {
+  const L = ["us_chili", "ar_mahshi_cabbage", "cn_beef_daikon", "in_biryani", "fr_gratin_poireaux_haricots", "us_jambalaya", "ar_baba_ghanouj_bowl"];
+  const D = ["cn_kung_pao", "us_pot_pie", "in_tandoori_skewers", "us_chili", "in_biryani", "cn_beef_daikon", "ar_mahshi_cabbage"];
+  return L.map((l, i) => ({ lunch: { recipe: l, variants: [] }, dinner: { recipe: D[i], variants: i % 2 ? ["vg"] : [] } }));
+})();
+test("with_prev: merged Sunday guide of a week of split dishes keeps every chain together", () => {
+  const plan = CHAIN_WEEK.map((d) => Object.fromEntries(Object.entries(d).map(([k, m]) => {
+    const r = db.recipes[m.recipe];
+    return [k, { recipe: m.recipe, variants: m.variants.filter((v) => r.variants.some((x) => x.id === v)) }];
+  })));
+  const x = guideChainIssues(plan, {});
+  assert(x.links >= 8, `only ${x.links} chains in the guide`);
+  assert(!x.bad.length, x.bad.slice(0, 5).join("; "));
+});
+
 // gluten-free: every gluten ingredient is replaced by its gf_alt
 test("gluten-free resolve", () => {
   let n = 0;
@@ -267,6 +379,10 @@ for (const s of SEASONS) {
     assert(!ovenClashes(ge.timeline).length, `edited week: oven at two temperatures: ${ovenClashes(ge.timeline).join("; ")}`);
     assert(!g.warnings.length, g.warnings.join("; "));
     assert(g.total > 0 && g.timeline.every((o) => o.recipe && o.end <= g.total + 1e-9), "timeline");
+    for (const [w, lab] of [[wk, "generated"], [mine, "edited"]]) {
+      const x = guideChainIssues(w, UP);
+      assert(!x.bad.length, `${lab} week: ${x.bad.join("; ")}`);
+    }
   });
   test(`test_ayoub ${s} generated + edits = expected_plan on every swappable cell`, () => {
     const bad = [];

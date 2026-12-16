@@ -739,7 +739,8 @@
      "equip": "hob",
      "after": [
       "s7"
-     ]
+     ],
+     "with_prev": true
     },
     {
      "id": "s8",
@@ -1114,6 +1115,7 @@
      "after": [
       "s10"
      ],
+     "with_prev": true,
      "end_text": "The rice is hot.",
      "doneness": false
     }
@@ -2122,6 +2124,7 @@
      "after": [
       "s5"
      ],
+     "with_prev": true,
      "end_text": "The beef has simmered: add the daikon and carrots.",
      "doneness": false
     },

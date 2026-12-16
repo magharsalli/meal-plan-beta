@@ -50,6 +50,7 @@ export function loadSnapshot(json) {
       after: [...(s.after || [])] };
     if (s.equip) o.equip = s.equip;
     if (s.overnight) o.overnight = true;
+    if (s.with_prev) o.with_prev = true;
     // voice cooking fields
     if (s.end_text) o.end_text = s.end_text;
     if (s.doneness) o.doneness = true;
@@ -204,13 +205,51 @@ export function ovenConflict(items) {
   for (const o of items) for (const d of o.after || []) (succ[d] ||= []).push(o.id);
   const ov = items.filter((o) => (o.equip || "").startsWith("oven"));
   for (const o of ov) {
-    if (!((o.active || 0) === 0 && (succ[o.id] || []).length)) continue;
+    if (!isPreheatStep(o, succ)) continue;
     const other = ov.filter((x) => x.equip !== o.equip && x.start < o.end && o.start < x.end);
     if (other.length) return [o.id, Math.max(...other.map((x) => x.end))];
   }
   return null;
 }
 
+/** with_prev chains of a step list: {previous part id: follow-on id} (python chain_links). A step with
+ *  `with_prev` follows its FIRST dependency (after[0]) when that step is in the list; only the first such
+ *  follow-on of a step counts (any other is scheduled as a normal step). */
+export function chainLinks(steps) {
+  const ids = new Set(steps.map((s) => s.id)), nxt = {};
+  for (const s of steps) {
+    const af = s.after || [];
+    if (s.with_prev && af.length && ids.has(af[0]) && !(af[0] in nxt)) nxt[af[0]] = s.id;
+  }
+  return nxt;
+}
+export const WITH_PREV_HOLD = 2;   // a waiting part of <= 2 min between two parts keeps the cook on the dish
+
+/** Python equip_ok: can a step using equipment e run from st for dur minutes, given items
+ *  {end, equip, id, start} that may start in the future (reserved chain parts)? An item counts when it
+ *  is running at st or starts before st + dur; limits are checked at every minute. */
+export function equipOk(e, st, dur, items) {
+  if (!e) return true;
+  const kind = e.split(":")[0];
+  const busy = items.filter((x) => x.equip && x.equip.split(":")[0] === kind && x.end > st
+    && (x.start <= st || x.start < st + dur));
+  if (!busy.length) return true;
+  let cap;
+  if (kind === "oven") {
+    if (busy.some((x) => x.equip !== e)) return false;
+    cap = OVEN_TRAYS;
+  } else cap = CAPACITY[kind] ?? 99;
+  const points = [st, ...busy.filter((x) => x.start > st).map((x) => x.start)];
+  return points.every((pt) => busy.filter((x) => x.start <= pt && pt < x.end).length < cap);
+}
+
+const isPreheatStep = (s, succ) => !s.with_prev && (s.active || 0) === 0 && (s.equip || "").startsWith("oven")
+  && (succ[s.id] || []).length > 0;
+
+/** Greedy pass (python _schedule_pass). A with_prev chain is placed as one block when its first part is
+ *  picked (dependencies of later parts outside the chain must be finished by then): each part starts when
+ *  the previous one ends, its equipment reserved for those minutes; the cook is reserved for every
+ *  hands-on part and for waits <= WITH_PREV_HOLD min between two parts. */
 function schedulePass(steps, release) {
   const by = {}, succ = {}, order = {};
   steps.forEach((s, n) => { by[s.id] = s; order[s.id] = n; });
@@ -224,32 +263,55 @@ function schedulePass(steps, release) {
     }
     return memo[i];
   };
+  const nxtOf = chainLinks(steps), follower = new Set(Object.values(nxtOf));
+  const chain = (h) => { const c = [by[h]]; while (c[c.length - 1].id in nxtOf) c.push(by[nxtOf[c[c.length - 1].id]]); return c; };
   const doneAt = {}, started = new Set(), out = [];
-  let running = [];   // {end, equip, id, start}
-  let t = 0, cookFree = 0, guard = 0;
+  let running = [];   // {end, equip, id, start}; reserved chain parts may start in the future
+  let cook = [];      // [start, end] minutes the cook is busy or reserved
+  let t = 0, guard = 0;
+  const plan = (h) => {
+    const c = chain(h), parts = [], ivs = [], extra = [], inside = new Set();
+    let st = t;
+    for (let k = 0; k < c.length; k++) {
+      const s = c[k], a = act(s), p = pas(s);
+      if (k && !(s.after || []).every((d) => inside.has(d) || (d in doneAt && doneAt[d] <= t))) return null;
+      if (!equipOk(s.equip, st, a + p, running.concat(extra))) return null;
+      const hold = a + (k < c.length - 1 && p <= WITH_PREV_HOLD ? p : 0);
+      if (hold > 0) ivs.push([st, st + hold]);
+      extra.push({ end: st + a + p, equip: s.equip, id: s.id, start: st });
+      parts.push([s, st]);
+      inside.add(s.id);
+      st += a + p;
+    }
+    if (ivs.some(([x, y]) => cook.some(([b, e]) => x < e && b < y))) return null;
+    return { parts, ivs };
+  };
   while (started.size < steps.length) {
     if (++guard > 10000) throw new Error("scheduler loop");
     running = running.filter((x) => x.end > t);
-    let ready = steps.filter((s) => !started.has(s.id) && (release[s.id] || 0) <= t
-      && (s.after || []).every((d) => d in doneAt && doneAt[d] <= t)
-      && equipFree(s.equip, running));
-    ready = ready.filter((s) => t >= cookFree || act(s) === 0);
-    if (ready.length) {
-      let s = ready[0];
-      for (const x of ready) {
-        const a = tail(x.id), b = tail(s.id);
-        if (a > b || (a === b && order[x.id] < order[s.id])) s = x;
+    let best = null, bestPlan = null;
+    for (const s of steps) {
+      if (started.has(s.id) || follower.has(s.id) || (release[s.id] || 0) > t) continue;
+      if (!(s.after || []).every((d) => d in doneAt && doneAt[d] <= t)) continue;
+      const pl = plan(s.id);
+      if (!pl) continue;
+      if (!best) { best = s; bestPlan = pl; continue; }
+      const a = tail(s.id), b = tail(best.id);
+      if (a > b || (a === b && order[s.id] < order[best.id])) { best = s; bestPlan = pl; }
+    }
+    if (best) {
+      for (const [x, st] of bestPlan.parts) {
+        const a = act(x), p = pas(x);
+        started.add(x.id);
+        doneAt[x.id] = st + a + p;
+        running.push({ end: st + a + p, equip: x.equip, id: x.id, start: st });
+        out.push({ ...clone(x), start: st, end: st + a + p, meanwhile: false });
       }
-      const a = act(s), p = pas(s);
-      started.add(s.id);
-      doneAt[s.id] = t + a + p;
-      running.push({ end: t + a + p, equip: s.equip, id: s.id, start: t });
-      out.push({ ...clone(s), start: t, end: t + a + p, meanwhile: false });
-      cookFree = Math.max(cookFree, t + a);   // a 0-min hands-on start must not free the cook
+      cook = cook.concat(bestPlan.ivs);   // a 0-min hands-on start does not occupy the cook
       continue;
     }
     const nxt = running.filter((x) => x.end > t).map((x) => x.end);
-    if (cookFree > t) nxt.push(cookFree);
+    for (const [, e] of cook) if (e > t) nxt.push(e);
     for (const s of steps) {
       if (started.has(s.id)) continue;
       for (const d of s.after || []) if (d in doneAt && doneAt[d] > t) nxt.push(doneAt[d]);
@@ -260,11 +322,11 @@ function schedulePass(steps, release) {
     }
     t = Math.min(...nxt);
   }
-  // preheats (active 0, oven) run just in time: shift them to end when their first user starts
+  // preheats (active 0, oven, not a chain part) run just in time: shift them to end when their first user starts
   const starts = {};
   for (const o of out) starts[o.id] = o.start;
   for (const o of out) {
-    if (act(o) === 0 && (o.equip || "").startsWith("oven") && (succ[o.id] || []).length) {
+    if (isPreheatStep(o, succ)) {
       const need = Math.min(...succ[o.id].map((j) => starts[j]));
       const late = need - pas(o);
       if (late > o.start) { o.start = late; o.end = need; }

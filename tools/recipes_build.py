@@ -150,7 +150,7 @@ def schedule(steps):
 
 
 def is_preheat(s, succ):
-    return s.get("active", 0) == 0 and (s.get("equip") or "").startswith("oven") and bool(succ.get(s["id"]))
+    return not s.get("with_prev") and s.get("active", 0) == 0 and (s.get("equip") or "").startswith("oven") and bool(succ.get(s["id"]))
 
 
 def oven_conflict(out):
@@ -170,7 +170,50 @@ def oven_conflict(out):
     return None
 
 
+WITH_PREV_HOLD = 2   # with_prev: a waiting part of at most 2 min keeps the cook on the dish (nothing inserted)
+
+
+def chain_links(steps):
+    """with_prev chains of a step list: {previous part id: follow-on id}. A step with `with_prev` follows its
+    FIRST dependency (`after[0]`) when that step is in the list; only the first such follow-on of a step counts
+    (any other is scheduled as a normal step)."""
+    ids = {s["id"] for s in steps}
+    nxt = {}
+    for s in steps:
+        af = s.get("after") or []
+        if s.get("with_prev") and af and af[0] in ids and af[0] not in nxt:
+            nxt[af[0]] = s["id"]
+    return nxt
+
+
+def equip_ok(e, st, dur, items):
+    """Can a step using equipment e run from minute st for dur minutes, given items (end, equip, id, start)
+    that may start in the future (reserved chain parts)? Same limits as equip_free at every minute: hob x4,
+    micro x1, oven one temperature / OVEN_TRAYS dishes. An item counts when it is running at st or starts
+    before st + dur."""
+    if not e:
+        return True
+    kind = e.split(":")[0]
+    busy = [x for x in items if x[1] and x[1].split(":")[0] == kind and x[0] > st and (x[3] <= st or x[3] < st + dur)]
+    if not busy:
+        return True
+    if kind == "oven":
+        if any(x[1] != e for x in busy):
+            return False
+        cap = OVEN_TRAYS
+    else:
+        cap = CAPACITY.get(kind, 99)
+    points = [st] + [x[3] for x in busy if x[3] > st]
+    return all(sum(1 for x in busy if x[3] <= pt < x[0]) < cap for pt in points)
+
+
 def _schedule_pass(steps, release):
+    """Greedy list scheduling. A with_prev chain (<id>, <id>b, <id>c) is placed as one block when its first
+    part is picked (every dependency of the later parts outside the chain must be finished by then): each part
+    starts exactly when the previous part ends (hands-on end, or end of its waiting part), with its equipment
+    reserved for those future minutes. The cook is reserved for every hands-on part and for a waiting part of
+    <= WITH_PREV_HOLD min between two parts; during a longer wait other hands-on work may run, but only work
+    that is over before the next part starts. Without with_prev steps this is the plain greedy pass."""
     by = {s["id"]: s for s in steps}
     succ = defaultdict(list)
     for s in steps:
@@ -184,35 +227,63 @@ def _schedule_pass(steps, release):
             memo[i] = s.get("active", 0) + s.get("passive", 0) + max([tail(j) for j in succ[i]], default=0)
         return memo[i]
 
-    done_at, started, out, announced = {}, set(), [], set()
-    running = []          # (end, equip, id)
-    t, cook_free = 0.0, 0.0
+    nxt_of = chain_links(steps)
+    follower = set(nxt_of.values())
+
+    def chain(h):
+        c = [by[h]]
+        while c[-1]["id"] in nxt_of:
+            c.append(by[nxt_of[c[-1]["id"]]])
+        return c
+
+    done_at, started, out = {}, set(), []
+    running = []          # (end, equip, id, start); reserved chain parts may start in the future
+    cook = []             # (start, end): minutes the cook is busy or reserved
+    t = 0.0
     order = {s["id"]: n for n, s in enumerate(steps)}
+
+    def plan(h):
+        """([(step, start)], cook intervals) of the chain headed by h if it can start now, else None."""
+        c, st, parts, ivs, extra = chain(h), t, [], [], []
+        inside = set()
+        for k, s in enumerate(c):
+            a, p = s.get("active", 0), s.get("passive", 0)
+            if k and not all(d in done_at and done_at[d] <= t for d in s.get("after", []) if d not in inside):
+                return None
+            if not equip_ok(s.get("equip"), st, a + p, running + extra):
+                return None
+            hold = a + (p if k < len(c) - 1 and p <= WITH_PREV_HOLD else 0)
+            if hold > 0:
+                ivs.append((st, st + hold))
+            extra.append((st + a + p, s.get("equip"), s["id"], st))
+            parts.append((s, st))
+            inside.add(s["id"])
+            st += a + p
+        if any(x < e and b < y for x, y in ivs for b, e in cook):
+            return None
+        return parts, ivs
+
     guard = 0
     while len(started) < len(steps):
         guard += 1
         if guard > 10000:
             raise RuntimeError("scheduler loop")
         running = [x for x in running if x[0] > t]
-        ready = [s for s in steps if s["id"] not in started and release.get(s["id"], 0) <= t
-                 and all(d in done_at and done_at[d] <= t for d in s.get("after", []))
-                 and equip_free(s.get("equip"), running)]
-        ready = [s for s in ready if t >= cook_free or s.get("active", 0) == 0]
+        cand = [s for s in steps if s["id"] not in started and s["id"] not in follower
+                and release.get(s["id"], 0) <= t
+                and all(d in done_at and done_at[d] <= t for d in s.get("after", []))]
+        ready = [(s, pl) for s in cand for pl in [plan(s["id"])] if pl]
         if ready:
-            s = max(ready, key=lambda s: (tail(s["id"]), -order[s["id"]]))
-            a, p = s.get("active", 0), s.get("passive", 0)
-            bg = [x[2] for x in running if x[0] > t and x[3] < t and by[x[2]].get("passive", 0) > 0
-                  and x[2] not in announced]
-            meanwhile = bool(bg) and s.get("active", 0) > 0
-            if meanwhile:
-                announced.update(bg)
-            started.add(s["id"])
-            done_at[s["id"]] = t + a + p
-            running.append((t + a + p, s.get("equip"), s["id"], t))
-            out.append(dict(s, start=t, end=t + a + p, meanwhile=meanwhile))
-            cook_free = max(cook_free, t + a)   # a 0-min hands-on start must not free the cook
+            s, (parts, ivs) = max(ready, key=lambda x: (tail(x[0]["id"]), -order[x[0]["id"]]))
+            for x, st in parts:
+                a, p = x.get("active", 0), x.get("passive", 0)
+                started.add(x["id"])
+                done_at[x["id"]] = st + a + p
+                running.append((st + a + p, x.get("equip"), x["id"], st))
+                out.append(dict(x, start=st, end=st + a + p, meanwhile=False))
+            cook += ivs           # a 0-min hands-on start does not occupy the cook
             continue
-        nxt = [x[0] for x in running if x[0] > t] + ([cook_free] if cook_free > t else [])
+        nxt = [x[0] for x in running if x[0] > t] + [e for _, e in cook if e > t]
         nxt += [done_at[d] for s in steps if s["id"] not in started for d in s.get("after", [])
                 if d in done_at and done_at[d] > t]
         nxt += [release[s["id"]] for s in steps if s["id"] not in started and release.get(s["id"], 0) > t]
@@ -222,7 +293,7 @@ def _schedule_pass(steps, release):
     # preheats (active 0, oven, nothing else) run just in time: shift them to end when their first user starts
     starts = {o["id"]: o["start"] for o in out}
     for o in out:
-        if o.get("active", 0) == 0 and (o.get("equip") or "").startswith("oven") and succ[o["id"]]:
+        if is_preheat(o, succ):
             need = min(starts[j] for j in succ[o["id"]])
             late = need - o.get("passive", 0)
             if late > o["start"]:
@@ -334,6 +405,24 @@ def check_steps(rid, steps, errs):
         if any(ch.isdigit() for ch in s.get("text", "")) and " g " in f" {s.get('text', '')} ":
             errs.append(f"{rid}/{s['id']}: gram quantity in step text (quantities belong in the ingredient list)")
         check_voice(rid, s, errs)
+    # with_prev: the step runs straight after its first dependency (parts of one split step)
+    by = {s["id"]: s for s in steps}
+    for s in steps:
+        if "with_prev" not in s:
+            continue
+        if not isinstance(s["with_prev"], bool):
+            errs.append(f"{rid}/{s['id']}: with_prev must be true/false")
+            continue
+        if not s["with_prev"]:
+            continue
+        af = s.get("after") or []
+        prev = by.get(af[0]) if af else None
+        if prev is None:
+            errs.append(f"{rid}/{s['id']}: with_prev needs after[0] = an existing step of this version (the previous part)")
+        elif prev.get("phase") != s.get("phase") or bool(prev.get("overnight")) != bool(s.get("overnight")):
+            errs.append(f"{rid}/{s['id']}: with_prev step and its previous part {af[0]} must share phase and overnight")
+        elif prev.get("active", 0) == 0 and (prev.get("equip") or "").startswith("oven"):
+            errs.append(f"{rid}/{s['id']}: with_prev cannot follow an oven preheat ({af[0]} runs just in time)")
     # phase order: serve steps may depend on batch steps, never the reverse
     ph = {s["id"]: s.get("phase") for s in steps}
     for s in steps:

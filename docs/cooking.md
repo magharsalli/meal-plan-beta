@@ -26,6 +26,11 @@ fetches `data/recipes.json`.
   (ready steps, longest remaining chain first, 4 burners / 1 microwave / 1 oven at one temperature
   with 2 dishes, preheats just in time). Steps with 0 hands-on minutes (preheat, "let it cool") are
   just announced ("Preheat the oven to 220 °C") and start by themselves, even while the cook is busy.
+* **Split steps stay together** (`with_prev`, see `docs/generator.md`): when a part ends (Done on
+  its hands-on part, or the end of its wait), the next part of the same step starts at once. The
+  player never offers another hands-on step between two parts, except during a wait of more than
+  2 min, and then only a step that (on time) is over before the next part starts. If the cook is
+  late on such a step, the next part waits for Done and then comes first.
 * **Pause.** When nothing hands-on can start (only background work left), the screen shows
   "Nothing to do right now" with the countdowns and the player stays silent.
 * **A wait ends:** chime + its `end_text` immediately ("The lentils are tender: drain them."), even
@@ -61,7 +66,7 @@ steps moved to "the evening before". The player then runs those steps with the s
 equipment limits and preheat timing, and reads the dish name in front of each step
 ("Chorba frik: Dice the onion..."). If Done is tapped right on time it reproduces the printed guide
 to the minute: test_ayoub's generated winter week = 57 steps from 10 dishes, 158 min, the same as
-the guide (summer 156 min). The merged guide is kept quieter than a single recipe: no "Back to"
+the guide (summer 50 steps, 141 min). The merged guide is kept quieter than a single recipe: no "Back to"
 lines and no generic "about N minutes left" reminders; only the `end_text`s, the 0-minute starts
 (preheats, cooling) and the recipe-authored `checks` interrupt (winter week: 41 spoken interruptions
 = 26 ends + 10 starts + 5 checks, down from 66).
@@ -76,6 +81,11 @@ the steps whose predecessors are really finished. Two details make it exact:
   use is found by simulating the rest of the session with every step on time. A preheat the engine
   had to delay for another oven temperature carries the engine's `not_before` minute
   (`step.notBefore`) and is not picked earlier;
+* with_prev chains: the greedy rule only picks the first part of a chain, and only when the whole
+  chain fits around what is already reserved, computed from the session state with every step on
+  time from now (running steps, chain parts still to come with their equipment, the cook held for
+  the current hands-on step, for coming hands-on parts and for waits <= 2 min between parts); the
+  later parts start by themselves when the previous one ends;
 * the oven holds one temperature at a time also when the cook is late: a preheat whose announce time
   comes while a dish at another temperature is still in the oven waits until that dish comes out, and
   no oven step starts while a running preheat holds the oven at another temperature (on time, neither

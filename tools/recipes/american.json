@@ -680,6 +680,7 @@
      "after": [
       "s4"
      ],
+     "with_prev": true,
      "end_text": "The chili has simmered: add the beans.",
      "doneness": false
     },
@@ -1887,6 +1888,7 @@
      "after": [
       "s5"
      ],
+     "with_prev": true,
      "end_text": "Check the filling: the potato should be tender and the sauce thick. Then stir in the peas.",
      "doneness": true
     },
@@ -2161,6 +2163,7 @@
      "after": [
       "s5"
      ],
+     "with_prev": true,
      "end_text": "Check the jambalaya: the rice should be tender.",
      "doneness": true
     },

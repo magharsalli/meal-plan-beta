@@ -154,6 +154,16 @@ idea); the first one in season applies, and a pin with nothing in season sleeps 
      the preheat gets a "not before" time (when that dish comes out) and the schedule is recomputed,
      until no two oven steps at different temperatures overlap. Same-temperature dishes still share
      the oven (2 at most), as before;
+   * **split steps stay together** (`with_prev`): the parts of a long step that was split for voice
+     mode (`s5`, `s5b`, `s5c`) run back to back. A `with_prev` step follows its first dependency
+     (`after[0]`). The whole chain is placed when its first part is picked (dependencies of the later
+     parts outside the chain must be finished by then): each part starts exactly when the previous one
+     ends (end of its hands-on part, or end of its wait), its equipment reserved for those minutes.
+     The cook is reserved for every hands-on part and for waits of 2 min or less between two parts;
+     during a longer wait (the aubergine draining 10 min before it is mashed) other hands-on work may
+     run, but only work that is over before the next part starts. Preheats inside a chain are not
+     allowed (the validator refuses `with_prev` after a preheat), so the just-in-time shift never
+     moves a chain part;
    * "**Meanwhile,**" is added once per background job, to the first hands-on step that starts
      while it runs (computed after the preheat shift).
 4. **Evening before.** Overnight steps (soaking pulses, overnight oat jars) form a separate "the
@@ -168,8 +178,10 @@ It returns the evening-before list, the Sunday timeline (start, end, text, recip
 the total minutes, the per-dish fridge/freezer/top-up portions and any storage warning.
 
 **Worked example: Ayoub's generated winter week.** 10 batch dishes; Sunday takes **158 minutes**
-(summer: 156; it was 145 before the one-oven-temperature rule: the courgette tajine at 180 °C now
-waits for the stuffed peppers at 190 °C to come out). Excerpt:
+(summer: 141. It was 145 before the one-oven-temperature rule, then 156 while the courgette tajine
+baked at 180 °C and had to wait for the stuffed peppers at 190 °C to come out; the tajine now bakes
+at 190 °C for 3 min less and shares the oven with the peppers. His edited summer week: 133 min).
+Excerpt:
 
 ```
 [  0- 10] chorba    Dice the onion, celery and part of the carrots ... and crush the garlic.

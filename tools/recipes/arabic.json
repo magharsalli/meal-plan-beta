@@ -1813,6 +1813,7 @@
      "after": [
       "b6"
      ],
+     "with_prev": true,
      "end_text": "Check the rolls: the rice inside should be cooked.",
      "doneness": true
     },
@@ -4060,7 +4061,8 @@
      "passive": 0,
      "after": [
       "b4"
-     ]
+     ],
+     "with_prev": true
     },
     {
      "id": "b5",

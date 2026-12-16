@@ -77,7 +77,7 @@ def tables():
             for n, s in enumerate(r["steps"]):
                 T["step"].append(dict(recipe_id=r["id"], id=s["id"], pos=n, phase=s["phase"], text=s["text"],
                                       active_min=s["active"], passive_min=s["passive"], equip=s.get("equip"),
-                                      overnight=bool(s.get("overnight")), after=s.get("after", []),
+                                      overnight=bool(s.get("overnight")), after=s.get("after", []), with_prev=bool(s.get("with_prev")),
                                       end_text=s.get("end_text"), doneness=bool(s.get("doneness")),
                                       checks=s.get("checks", [])))
                 T["text_i18n"] += voice_texts(f"r.{r['id']}.s.{s['id']}", s)
