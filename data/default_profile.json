@@ -19,13 +19,11 @@
   ],
   "batch_day": "sunday",
   "low_calorie": true,
-  "kcal_max": 1780,
+  "kcal_max": 1850,
   "high_protein": true,
   "protein_target_g": 130,
   "eggs_per_week_max": 14,
-  "favourite_dishes": [
-   "tn_tajine_courgette"
-  ]
+  "favourite_dishes": []
  },
  "edits": {
   "winter": {
@@ -90,8 +88,8 @@
     "recipe": "tn_fruit_fb",
     "variants": []
    },
-   "friday.lunch": {
-    "recipe": "tn_bulgur_bowl_w",
+   "thursday.dinner": {
+    "recipe": "tn_markat",
     "variants": [
      "veg"
     ]
@@ -129,6 +127,12 @@
      "veg"
     ]
    },
+   "sunday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": [
+     "summer"
+    ]
+   },
    "sunday.dinner": {
     "recipe": "tn_lentil_courgette",
     "variants": []
@@ -137,6 +141,12 @@
     "recipe": "tn_bulgur_bowl_s",
     "variants": [
      "veg"
+    ]
+   },
+   "monday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": [
+     "summer"
     ]
    },
    "monday.dinner": {
@@ -151,6 +161,12 @@
      "veg"
     ]
    },
+   "tuesday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": [
+     "summer"
+    ]
+   },
    "tuesday.dinner": {
     "recipe": "tn_tofu_courgette",
     "variants": []
@@ -158,6 +174,12 @@
    "wednesday.lunch": {
     "recipe": "tn_lentil_salad",
     "variants": []
+   },
+   "wednesday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": [
+     "summer"
+    ]
    },
    "wednesday.dinner": {
     "recipe": "tn_tajine_courgette",
@@ -181,21 +203,11 @@
      "veg"
     ]
    },
-   "friday.lunch": {
-    "recipe": "tn_bulgur_bowl_s",
-    "variants": [
-     "veg"
-    ]
-   },
    "friday.snack": {
     "recipe": "tn_dip_crudites",
     "variants": [
      "summer"
     ]
-   },
-   "friday.dinner": {
-    "recipe": "tn_chickpea_courgette",
-    "variants": []
    },
    "saturday.breakfast": {
     "recipe": "tn_oat_jar",

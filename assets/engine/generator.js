@@ -26,8 +26,8 @@
 //      Sunday, and from Saturday back: opts.lateFirst); the lower score wins.
 //   slow_carbs (preference): breakfasts above breakfast_carbs_max_g net carbs are not candidates;
 //      pasta/brick/filo-based dishes cost W.slow_refined per meal, legume-based ones earn W.slow_legume.
-//      Under a hard calorie maximum the construction can be forced into a refined dish whatever its
-//      cost, so a week with one is re-searched without them (generateWeekDetailed keeps the better).
+//      A soft preference only (no extra search pass): a refined dish still appears when no
+//      better-scoring week is found.
 //
 // User edits (the dish selector, all four slots), applied on top of the generated week:
 //   swapCandidates(snapshot, prefs, plan, day, slot[, season]) -> favourites first (any cuisine), then the other
@@ -404,18 +404,8 @@ export function generateWeekDetailed(snapshot, prefs, season, seed = 1, opts = {
     }
     return null;
   };
-  let best = run(opts);
-  // slow_carbs: the search builds the week cell by cell under a hard calorie maximum, so the soft cost
-  // W.slow_refined alone cannot keep a pasta/brick/filo dish out when the construction is forced into
-  // one. When the week has one, the search is re-run without them; that week wins when it is at least
-  // as close to the maximum (same OVER_STEPS level) and scores lower (the first score includes
-  // W.slow_refined per refined meal).
-  if (P.slow_carbs && !opts.start && best.r.refined_meals > 0) {
-    let alt = null;
-    try { alt = run({ ...opts, noRefined: true }); } catch { alt = null; }
-    if (alt && (alt.step < best.step || (alt.step === best.step && alt.r.score < best.r.score - 1e-9))) best = alt;
-  }
-  const r = best.r;
+  // slow_carbs is a soft preference: W.slow_refined / W.slow_legume in the score, no extra search pass
+  const r = run(opts).r;
   r.report = weekReport(db, P, r.days);
   r.over_max = r.report.days_over > 0;
   return r;
@@ -423,7 +413,6 @@ export function generateWeekDetailed(snapshot, prefs, season, seed = 1, opts = {
 
 function generateOnce(db, P, season, seed, opts, limit) {
   const cand = candidates(db, P, season);
-  if (opts.noRefined) for (const slot of P.meals) cand[slot] = cand[slot].filter((c) => !c.carb.refined);
   const ctx = { db, P, seed, limit, sunCache: new Map(), resCache: new Map(), bounds: {}, cap: {} };
   for (const slot of P.meals) {
     const cs = cand[slot];

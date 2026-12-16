@@ -365,10 +365,6 @@ for (const s of SEASONS) {
   test(`test_ayoub ${s} generated week satisfies every rule`, () => {
     const errs = G.checkWeek(db, UP, s, wk);
     assert(!errs.length, errs.join("; "));
-    for (const d of wk) for (const sl of UP.meals) {
-      const cb = G.carbBase(db, E.resolve(d[sl].recipe, d[sl].variants).ingredients);
-      assert(!cb.refined, `${d[sl].recipe} is pasta/brick/filo-based`);
-    }
   });
   test(`test_ayoub ${s} Sunday guide`, () => {
     const g = E.weekBatchGuide(wk, UP);
@@ -516,10 +512,28 @@ test("slow_carbs: breakfast cap and pasta/brick/filo vs legume scoring", () => {
   assert(G.carbBase(db, E.resolve("tn_brik_carrot", []).ingredients).refined, "brik refined");
   assert(G.carbBase(db, E.resolve("tn_lablabi", ["veg"]).ingredients).legume, "lablabi legume");
   assert(!G.carbBase(db, E.resolve("ar_harira", []).ingredients).refined, "harira: a little pasta is not pasta-based");
-  const pOn = {}, pOff = {};
-  G.scoreDays(snap, UP, "winter", gen.winter, 1, pOn);
-  G.scoreDays(snap, { ...UP, slow_carbs: false }, "winter", gen.winter, 1, pOff);
-  assert(pOn.slow < 0 && pOff.slow === 0, `slow term ${pOn.slow} / ${pOff.slow}`);
+  // soft preference: the score term is applied per meal (pasta/brick/filo dishes may still appear)
+  for (const s of SEASONS) {
+    const pOn = {}, pOff = {};
+    G.scoreDays(snap, UP, s, gen[s], 1, pOn);
+    G.scoreDays(snap, { ...UP, slow_carbs: false }, s, gen[s], 1, pOff);
+    let want = 0;
+    for (const d of gen[s]) for (const sl of UP.meals) {
+      const cb = G.carbBase(db, E.resolve(d[sl].recipe, d[sl].variants).ingredients);
+      want += (cb.refined ? G.W.slow_refined : 0) + (cb.legume ? G.W.slow_legume : 0);
+    }
+    assert(Math.abs(pOn.slow - want) < 1e-9 && pOff.slow === 0, `${s}: slow term ${pOn.slow} (want ${want}) / ${pOff.slow}`);
+  }
+  // other things equal (same week, one lunch swapped), a legume dish scores better than a refined one
+  const lun = G.candidates(db, UP, "winter").lunch;
+  const ref = lun.find((c) => c.carb.refined), leg = lun.find((c) => c.carb.legume && !c.carb.refined);
+  assert(ref && leg, "need a refined and a legume winter lunch");
+  const withLunch = (c) => gen.winter.map((d, i) => (i === 1 ? { ...d, lunch: { recipe: c.id, variants: [] } } : d));
+  const slowOf = (prefs, c) => { const p = {}; G.scoreDays(snap, prefs, "winter", withLunch(c), 1, p); return p.slow; };
+  const dOn = slowOf(UP, ref) - slowOf(UP, leg);
+  assert(Math.abs(dOn - (G.W.slow_refined - G.W.slow_legume)) < 1e-9 && dOn > 0, `refined - legume slow term ${dOn}`);
+  const off = { ...UP, slow_carbs: false };
+  assert(slowOf(off, ref) === 0 && slowOf(off, leg) === 0, "slow term without slow_carbs");
 });
 
 // report: weeks, favourites, edits, remaining differences, nutrition (generated vs edited)

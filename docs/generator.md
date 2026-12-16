@@ -124,7 +124,7 @@ one with the lowest score. Points, roughly "minutes of the user's life":
 | two servings of a dish less than 3 days apart | 5 per missing day |
 | a batch portion waiting in the fridge | 2 per day (a frozen one counts 1) |
 | a liked dish | -8 per meal |
-| `slow_carbs`: a pasta/brick/filo-based dish | +60 per meal (and see Search) |
+| `slow_carbs`: a pasta/brick/filo-based dish | +60 per meal |
 | `slow_carbs`: a legume-based dish | -6 per meal |
 | each day below `kcal_max` | 1.5 per % of the maximum left unused |
 | each day above `kcal_max` (fallback only) | 20 per kcal |
@@ -140,10 +140,9 @@ search backs up and tries the next candidate. Then it improves the finished week
 replace one meal, or swap two days of one slot, whenever that lowers the score, until nothing
 helps. This runs twice, filling the days from Sunday and from Saturday back (the late days have the
 fewest dishes that still keep and fit, so filling them first often finds a better week); the lower
-score wins. `slow_carbs`: under a hard maximum the construction can be forced into a pasta/brick/filo
-dish whatever its cost (no single-meal change removes it without breaking a rule), so when the week
-has one the search is re-run without them, and that week wins if it is as close to the maximum and
-scores lower. Everything is deterministic: the same preferences, season and seed always give the same week.
+score wins. `slow_carbs` only acts through the score (section 3): there is no extra search pass
+without pasta/brick/filo dishes, so one still appears when no better-scoring week is found.
+Everything is deterministic: the same preferences, season and seed always give the same week.
 
 **Slow carbs: what counts.** Ingredient carbs are net carbs (EU labels). A dish is *pasta/brick/filo-based*
 when pasta, gluten-free pasta, brick, filo or wheat noodles give at least a quarter of its net carbs
@@ -273,13 +272,13 @@ The generated week is the starting point; the user can then change **any meal**.
 
 `tools/recipes/test_users/test_ayoub.json` holds the live hand-made Tunisian plan (`expected_plan`,
 winter and summer, mapped to database ids and versions) and his profile: vegetarian, high protein,
-`slow_carbs`, mild dinners, at most 1,780 kcal a day (`kcal_max`), 130 g protein target, <= 14 eggs; no pins, no avoid list, no
+`slow_carbs`, mild dinners, at most 1,850 kcal a day (`kcal_max`), 130 g protein target, <= 14 eggs; no pins, no avoid list, no
 top-up evening. His plan is rebuilt as **generated week + favourites + edits**:
 
 * `favourite_dishes` = every dish of `expected_plan` missing from the generated week of that season.
-  Today: `tn_tajine_courgette` (summer).
+  Today: none (the generated weeks contain every dish of his plan).
 * `edits` = for each cell where the generated dish differs from his plan, an edit to his dish (all
-  are valid swaps): 19 in winter, 18 in summer. Generated + edits = his plan on **every** cell.
+  are valid swaps): 19 in winter, 20 in summer. Generated + edits = his plan on **every** cell.
 * Fridge warnings on his edited week (both seasons): dip on Friday and Saturday, oat jar on Saturday
   (5-6 days after Sunday, past their 4-day fridge life). He chose to keep them; the site warns.
 
@@ -288,9 +287,9 @@ that each `resetEdit` brings back exactly the generated dish (and keeps the othe
 `resetWeek` brings back the whole generated week, that favourites don't change the generated week,
 that the selector puts favourites first with the right versions (mild at dinner), and prints the
 weeks, the remaining differences and the nutrition of generated vs edited weeks (winter
-generated 1,770 vs edited 1,777 kcal, 141.3 vs 142.6 g protein a day). His own plan goes over the
-1,780 kcal maximum on some days (winter Sun/Wed/Fri, up to 1,841; summer 4 days, up to 1,826): the plan
-page marks those days; the generated week never does. After a recipe or generator change,
+generated 1,794 vs edited 1,777 kcal, 143.7 vs 142.6 g protein a day). His own plan stays under the
+1,850 kcal maximum every day (winter up to 1,841, summer up to 1,826); generated days peak at 1,846
+(winter) and 1,841 (summer), with no pasta/brick/filo dish in either season. After a recipe or generator change,
 `node tests/engine.test.mjs --update-ayoub` rewrites the favourites and edits.
 
 ## 7. Limits
@@ -303,5 +302,5 @@ page marks those days; the generated week never does. After a recipe or generato
   a valid week when it finds one within its budget, but not necessarily the best possible one.
 * `favourite_dishes` only orders the selector; a user who wants a dish more often must add it by
   hand (or list it in `liked`, which does change generation).
-* `slow_carbs` caps breakfasts only; pasta/brick/filo lunches and dinners are kept out by the score and
-  the re-run without them (section 3), and still appear when no week without them fits as well.
+* `slow_carbs` is a soft preference: it caps breakfasts only; pasta/brick/filo lunches and dinners
+  only cost score (section 3), so they still appear when the rest of the week is better with them.

@@ -102,9 +102,9 @@ await test("calorie floor from the meals: kcalFloor, form clamp, UI clamp helper
 
 await test("owner profile survives form round trip (same generated week key)", () => {
   const f = PR.formFromPrefs(AYP);
-  assert(f.diet === "vegetarian" && f.low_calorie && f.kcal_max === 1780 && f.high_protein && f.protein_target_g === 130 && f.eggs_per_week_max === 14, "form values " + JSON.stringify(f));
+  assert(f.diet === "vegetarian" && f.low_calorie && f.kcal_max === 1850 && f.high_protein && f.protein_target_g === 130 && f.eggs_per_week_max === 14, "form values " + JSON.stringify(f));
   const back = PR.prefsFromForm(f, db, { favourite_dishes: AYP.favourite_dishes });
-  assert(back.kcal_max === 1780 && back.protein_target_g === 130, "numbers back");
+  assert(back.kcal_max === 1850 && back.protein_target_g === 130, "numbers back");
   assert(PR.generationKey(back) === PR.generationKey(AYP), "generation key changed by the round trip");
   // defaults stay out of the advanced fields
   const d = PR.formFromPrefs({ low_calorie: true, high_protein: true });
@@ -186,10 +186,10 @@ await test("calorie maximum no week can meet: the least-over week is returned an
   assert(errs.every((e) => / kcal over the 1000 kcal maximum$/.test(e)), "other rule broken: " + errs.join("; "));
 });
 
-await test("owner profile: hard 1780 kcal maximum, 130 g protein target met", () => {
+await test("owner profile: hard 1850 kcal maximum, 130 g protein target met", () => {
   for (const s of ["winter", "summer"]) {
     const r = G.generateWeekDetailed(db, AYP, s, 1);
-    assert(!r.over_max && r.report.days.every((d) => d.kcal <= 1780 + 1e-9), `${s}: over the maximum`);
+    assert(!r.over_max && r.report.days.every((d) => d.kcal <= 1850 + 1e-9), `${s}: over the maximum`);
     assert(r.report.protein_short_days === 0, `${s}: protein short on ${r.report.protein_short_days} days`);
     assert(!G.checkWeek(db, AYP, s, r.days).length, `${s}: rules`);
   }

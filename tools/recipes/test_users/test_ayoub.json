@@ -20,18 +20,16 @@
   ],
   "batch_day": "sunday",
   "low_calorie": true,
-  "kcal_max": 1780,
+  "kcal_max": 1850,
   "high_protein": true,
   "protein_target_g": 130,
   "eggs_per_week_max": 14,
-  "favourite_dishes": [
-   "tn_tajine_courgette"
-  ],
+  "favourite_dishes": [],
   "_doc": {
    "cuisines": "Only Tunisian dishes: the live plan is the Tunisian menu.",
    "diet": "Lacto-ovo vegetarian: eggs and dairy yes, no meat or fish.",
    "protein_style": "high_protein: among the vegetarian versions of a dish, take the one with the most protein (ojja/chakchouka with tofu + eggs, scramble with tofu).",
-   "slow_carbs": "Slow carbs: breakfasts at most 40 g net carbs (removes bsissa); pasta/brick/filo-based dishes are penalised and legume-based ones favoured in the score (replaces the old avoid list).",
+   "slow_carbs": "Slow carbs: breakfasts at most 40 g net carbs (removes bsissa); pasta/brick/filo-based dishes are penalised and legume-based ones favoured in the score (a soft preference: they may still appear; replaces the old avoid list).",
    "gluten_free": "No gluten restriction.",
    "pork": "No pork add-ons.",
    "alcohol": "No alcohol add-ons.",
@@ -39,7 +37,7 @@
    "meals": "Breakfast, lunch, snack and dinner every day.",
    "batch_day": "Cooks once on Sunday (no mid-week top-up: dishes that keep 4 days and don't freeze, like the dip and the oat jars, are not planned after Thursday).",
    "low_calorie": "Low calorie ticked with a custom maximum (Advanced settings): no day over kcal_max.",
-   "kcal_max": "1780 kcal/day maximum (hard): every generated day at or under 1780, as close to it as the dishes allow.",
+   "kcal_max": "1850 kcal/day maximum (hard): every generated day at or under 1850, as close to it as the dishes allow.",
    "high_protein": "High protein ticked with a custom target (Advanced settings).",
    "protein_target_g": "130 g protein a day target: days below it are strongly penalised (never an error) and reported.",
    "eggs_per_week_max": "At most 14 eggs a week.",
@@ -109,8 +107,8 @@
     "recipe": "tn_fruit_fb",
     "variants": []
    },
-   "friday.lunch": {
-    "recipe": "tn_bulgur_bowl_w",
+   "thursday.dinner": {
+    "recipe": "tn_markat",
     "variants": [
      "veg"
     ]
@@ -148,6 +146,12 @@
      "veg"
     ]
    },
+   "sunday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": [
+     "summer"
+    ]
+   },
    "sunday.dinner": {
     "recipe": "tn_lentil_courgette",
     "variants": []
@@ -156,6 +160,12 @@
     "recipe": "tn_bulgur_bowl_s",
     "variants": [
      "veg"
+    ]
+   },
+   "monday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": [
+     "summer"
     ]
    },
    "monday.dinner": {
@@ -170,6 +180,12 @@
      "veg"
     ]
    },
+   "tuesday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": [
+     "summer"
+    ]
+   },
    "tuesday.dinner": {
     "recipe": "tn_tofu_courgette",
     "variants": []
@@ -177,6 +193,12 @@
    "wednesday.lunch": {
     "recipe": "tn_lentil_salad",
     "variants": []
+   },
+   "wednesday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": [
+     "summer"
+    ]
    },
    "wednesday.dinner": {
     "recipe": "tn_tajine_courgette",
@@ -200,21 +222,11 @@
      "veg"
     ]
    },
-   "friday.lunch": {
-    "recipe": "tn_bulgur_bowl_s",
-    "variants": [
-     "veg"
-    ]
-   },
    "friday.snack": {
     "recipe": "tn_dip_crudites",
     "variants": [
      "summer"
     ]
-   },
-   "friday.dinner": {
-    "recipe": "tn_chickpea_courgette",
-    "variants": []
    },
    "saturday.breakfast": {
     "recipe": "tn_oat_jar",
