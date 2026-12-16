@@ -187,7 +187,7 @@ test("gluten-free resolve", () => {
 // expected_plan missing from the generated week; edits = for each lunch/dinner cell where the generated
 // dish differs from expected_plan, the expected dish (when it is a valid swap for that cell). Both are
 // stored in test_ayoub.json; `node tests/engine.test.mjs --update-ayoub` rewrites them after a recipe
-// or generator change. Breakfast and snack can't be swapped (site rule): their differences are listed.
+// or generator change. All four slots can be switched (a breakfast dish may fill a snack slot, not the reverse).
 const AYOUB = path.join(ROOT, "tools/recipes/test_users/test_ayoub.json");
 const user = JSON.parse(fs.readFileSync(AYOUB, "utf8"));
 const UP = user.preferences;
@@ -303,32 +303,64 @@ for (const s of SEASONS) {
     const other = SEASONS.find((x) => x !== s);
     assert(JSON.stringify(G.resetWeek(EDITS, s)[other]) === JSON.stringify(EDITS[other]), "resetWeek touched another week");
   });
-  test(`test_ayoub ${s} dish selector: favourites first, lunch/dinner only`, () => {
+  test(`test_ayoub ${s} dish selector: favourites first, slot rules, fridge warnings`, () => {
     const prefs = { ...UP, favourite_dishes: FAV };
     for (let d = 0; d < 7; d++) for (const sl of G.SWAP_SLOTS) {
       const cs = G.swapCandidates(snap, prefs, wk, d, sl, s);
       assert(cs.length > 0, `${E.DAYS[d]} ${sl}: no candidate`);
       const nf = cs.filter((c) => c.favourite).length;
       assert(cs.slice(0, nf).every((c) => c.favourite) && cs.slice(nf).every((c) => !c.favourite), "favourites not first");
-      const favOrder = cs.slice(0, nf).map((c) => c.recipe);
-      assert(JSON.stringify(favOrder) === JSON.stringify(FAV.filter((f) => favOrder.includes(f))), "favourite order");
+      for (const fw of [false, true]) {   // dishes that keep come first; favourites keep their own order within each group
+        const favOrder = cs.slice(0, nf).filter((c) => c.fridge_warning === fw).map((c) => c.recipe);
+        assert(JSON.stringify(favOrder) === JSON.stringify(FAV.filter((f) => favOrder.includes(f))), "favourite order");
+      }
+      const rk = (c) => (c.favourite ? 0 : 2) + (c.fridge_warning ? 1 : 0);
+      assert(cs.every((c, i) => !i || rk(cs[i - 1]) <= rk(c)), "kept dishes not before fridge-warning ones");
       assert(new Set(cs.map((c) => c.recipe)).size === cs.length, "duplicate candidate");
       for (const c of cs) {
-        const v = E.pickVersion(db.recipes[c.recipe], prefs, sl, s, { db });
+        const r = db.recipes[c.recipe], fits = r.slot === sl || r.also_slots.includes(sl);
+        assert(fits || G.SWAP_FROM[sl].includes(r.slot), `${c.recipe} (${r.slot}) offered for ${sl}`);
+        assert(!(sl === "breakfast" && r.slot === "snack"), "snack offered for breakfast");
+        assert(c.fridge_warning === !E.keepsOk(r, E.dayOffset(d, prefs), prefs), `${c.recipe}: fridge flag`);
+        const v = E.pickVersion(r, prefs, fits ? sl : r.slot, s, { db });
         assert(v && v.variants.join("+") === c.variants.join("+"), `${c.recipe}: version is not pickVersion's`);
         assert(db.recipes[c.recipe].cuisine === "tunisian", "cuisine");
       }
       assert(cs.some((c) => c.current), "current dish missing from the selector");
     }
-    for (const sl of ["breakfast", "snack"]) {
-      assert(!G.swapCandidates(snap, prefs, wk, 1, sl, s).length, `${sl} offered swaps`);
-      let threw = false;
-      try { G.setEdit(snap, prefs, s, {}, s, wk, 1, sl, wk[1][sl].recipe); } catch { threw = true; }
-      assert(threw, `setEdit allowed a ${sl} swap`);
-    }
+    // breakfast dishes may fill a snack slot; snacks never fill a breakfast slot
+    const snackC = G.swapCandidates(snap, prefs, wk, 1, "snack", s).map((c) => db.recipes[c.recipe].slot);
+    assert(snackC.includes("breakfast") && snackC.includes("snack"), "snack slot: breakfast and snack dishes expected");
+    const bfC = G.swapCandidates(snap, prefs, wk, 1, "breakfast", s).map((c) => db.recipes[c.recipe].slot);
+    assert(bfC.length && !bfC.includes("snack"), "breakfast slot: no snack dishes");
+    let threw = false;
+    try { G.setEdit(snap, prefs, s, {}, s, wk, 1, "breakfast", wk[1].snack.recipe); } catch { threw = true; }
+    assert(threw, "setEdit put a snack in a breakfast slot");
   });
 }
 function applyEditsSafe(wk, s) { return G.applyEdits(wk, EDITS, s); }
+
+test("test_ayoub: edited week = his plan exactly; fridge warnings only where a switch goes past fridge life", () => {
+  for (const s of SEASONS) {
+    const mine = G.applyEdits(gen[s], EDITS, s);
+    for (let d = 0; d < 7; d++) for (const sl of UP.meals)
+      assert(same(mine[d][sl], user.expected_plan[s][d][sl]), `${s} ${E.DAYS[d]} ${sl} differs`);
+    assert(!G.fridgeWarnings(snap, UP, gen[s]).length, `${s}: generated week has fridge warnings`);
+    const w = G.fridgeWarnings(snap, UP, mine).map((x) => `${x.day} ${x.slot} ${x.recipe}`);
+    for (const x of w) {
+      const [dn, sl] = x.split(" ");
+      assert(EDITS[s][`${dn}.${sl}`], `${s}: warning on a cell the user did not switch: ${x}`);
+    }
+    console.log(`  ${s} fridge warnings: ${w.join("; ") || "none"}`);
+    const back = G.applyEdits(gen[s], G.resetWeek(EDITS, s), s);
+    assert(JSON.stringify(back) === JSON.stringify(gen[s]), "resetWeek");
+    for (const k of Object.keys(EDITS[s] || {})) {
+      const [dn, sl] = k.split("."), d = E.DAYS.indexOf(dn);
+      const one = G.applyEdits(gen[s], G.resetEdit(EDITS, s, dn, sl), s);
+      assert(same(one[d][sl], gen[s][d][sl]), `reset ${s} ${k}`);
+    }
+  }
+});
 
 test("dish selector lists favourites first in their own order, skipping unfit ones", () => {
   const favs = ["tn_markat", "no_such_dish", "tn_bsissa", "tn_tofu_broccoli", "tn_markat", "tn_lentil_courgette"];

@@ -188,22 +188,24 @@ Thursday; Friday and Saturday get the fruit snack and the scramble.
 
 ## 5. Favourite dishes and the user's own edits
 
-The generated week is the starting point; the user can then change any **lunch or dinner** (breakfast
-and snack follow the plan, site rule). Code: `generator.js`.
+The generated week is the starting point; the user can then change **any meal**. Code: `generator.js`.
 
+* **Slot rules** (`SWAP_FROM`): breakfast <- breakfast dishes; snack <- snack or breakfast dishes;
+  lunch <- lunch dishes; dinner <- dinner dishes (plus any dish listing the slot in `also_slots`).
+  A snack never fills a breakfast slot. A breakfast dish in a snack slot keeps its breakfast version.
 * **Dish selector.** `swapCandidates(snapshot, prefs, plan, day, slot[, season])` lists the dishes the
   user can put in that cell: **favourites first** (`favourite_dishes`, in the user's order), then every
-  other dish of the user's cuisines written for that meal (or listing it in `also_slots`), in season,
-  not disliked, with a version for the user, and that keeps until that day (same storage rule as the
-  generator). Each comes with the version `pickVersion` picks for that slot, so a spicy dish offered
-  at dinner to a `mild_dinners` user comes as its mild version, and flags `favourite`, `current`
-  (the dish now in the cell) and `in_week` (already a lunch/dinner this week). Breakfast and snack
-  return an empty list. Kcal, eggs and repeats are not checked: the user decides, and the nutrition
-  shown follows the edit.
+  other allowed dish of the user's cuisines, in season, not disliked, with a version for the user.
+  Each comes with the version `pickVersion` picks (mild at dinner for `mild_dinners`) and flags
+  `favourite`, `current`, `in_week` and **`fridge_warning`**: dishes eaten later than they keep are
+  still offered (the user decides) but flagged, and listed after the ones that keep within each group.
+  Kcal, eggs and repeats are not checked: the nutrition shown follows the edit.
+* **Fridge warnings.** `fridgeWarnings(snapshot, prefs, week)` lists every cell eaten past its dish's
+  fridge life; the site shows a warning on that meal. The generator itself never produces one.
 * **Saved edits.** `edits = {weekKey: {"<day>.<slot>": {recipe, variants}}}`, e.g.
   `{"2026-W51": {"tuesday.dinner": {"recipe": "tn_chorba_frik", "variants": ["veg", "mild"]}}}`.
   `setEdit(snapshot, prefs, season, edits, weekKey, plan, day, slot, recipe)` adds one (version chosen
-  by `pickVersion`; refuses breakfast/snack and dishes not in the selector).
+  by `pickVersion`; refuses dishes not in the selector, e.g. a snack in a breakfast slot).
   `applyEdits(week, edits, weekKey)` returns the week with the edits on top (edits on other slots
   or unknown days are ignored). `resetEdit(edits, weekKey, day, slot)` removes one edit (the cell
   shows the generated dish again); `resetWeek(edits, weekKey)` removes every edit of that week. All
@@ -221,13 +223,12 @@ top-up evening. His plan is rebuilt as **generated week + favourites + edits**:
 
 * `favourite_dishes` = every dish of `expected_plan` missing from the generated week of that season.
   Today this list is **empty**: the generator already uses every one of his dishes, only on other days.
-* `edits` = for each lunch/dinner cell where the generated dish differs from his plan, an edit to his
-  dish (all of them are valid swaps): 13 in winter, 14 in summer.
-* What edits can't reach: breakfast and snack. Without the top-up evening the generator plans the
-  dip and the oat jars only up to Thursday, and alternates breakfasts/snacks on other days than his
-  plan (12 winter cells, 8 summer cells differ).
+* `edits` = for each cell where the generated dish differs from his plan, an edit to his dish (all
+  are valid swaps): 25 in winter, 22 in summer. Generated + edits = his plan on **every** cell.
+* Fridge warnings on his edited week (both seasons): dip on Friday and Saturday, oat jar on Saturday
+  (5-6 days after Sunday, past their 4-day fridge life). He chose to keep them; the site warns.
 
-`node tests/engine.test.mjs` checks that generated + edits equals his plan on every lunch/dinner cell,
+`node tests/engine.test.mjs` checks that generated + edits equals his plan on every cell, that fridge warnings only appear on cells he switched,
 that each `resetEdit` brings back exactly the generated dish (and keeps the other edits), that
 `resetWeek` brings back the whole generated week, that favourites don't change the generated week,
 that the selector puts favourites first with the right versions (mild at dinner), and prints the

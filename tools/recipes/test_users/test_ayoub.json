@@ -42,11 +42,19 @@
  },
  "edits": {
   "winter": {
+   "sunday.breakfast": {
+    "recipe": "tn_oat_jar",
+    "variants": []
+   },
    "sunday.lunch": {
     "recipe": "tn_ojja_spinach",
     "variants": [
      "veg"
     ]
+   },
+   "sunday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": []
    },
    "sunday.dinner": {
     "recipe": "tn_chorba_frik",
@@ -55,11 +63,19 @@
      "mild"
     ]
    },
+   "monday.breakfast": {
+    "recipe": "tn_tofu_scramble",
+    "variants": []
+   },
    "monday.lunch": {
     "recipe": "tn_lablabi",
     "variants": [
      "veg"
     ]
+   },
+   "monday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": []
    },
    "monday.dinner": {
     "recipe": "tn_bulgur_bowl_w",
@@ -68,12 +84,24 @@
      "mild"
     ]
    },
+   "tuesday.breakfast": {
+    "recipe": "tn_oat_jar",
+    "variants": []
+   },
    "tuesday.lunch": {
     "recipe": "tn_winter_salad",
     "variants": []
    },
+   "tuesday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": []
+   },
    "tuesday.dinner": {
     "recipe": "tn_tofu_broccoli",
+    "variants": []
+   },
+   "wednesday.breakfast": {
+    "recipe": "tn_tofu_scramble",
     "variants": []
    },
    "wednesday.lunch": {
@@ -82,12 +110,20 @@
      "veg"
     ]
    },
+   "wednesday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": []
+   },
    "wednesday.dinner": {
     "recipe": "tn_tajine_spinach",
     "variants": []
    },
    "thursday.lunch": {
     "recipe": "tn_winter_salad",
+    "variants": []
+   },
+   "thursday.snack": {
+    "recipe": "tn_fruit_fb",
     "variants": []
    },
    "thursday.dinner": {
@@ -102,8 +138,20 @@
      "veg"
     ]
    },
+   "friday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": []
+   },
    "friday.dinner": {
     "recipe": "tn_leek_chickpea",
+    "variants": []
+   },
+   "saturday.breakfast": {
+    "recipe": "tn_oat_jar",
+    "variants": []
+   },
+   "saturday.snack": {
+    "recipe": "tn_dip_crudites",
     "variants": []
    },
    "saturday.dinner": {
@@ -121,6 +169,12 @@
      "veg"
     ]
    },
+   "sunday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": [
+     "summer"
+    ]
+   },
    "sunday.dinner": {
     "recipe": "tn_lentil_courgette",
     "variants": []
@@ -129,6 +183,12 @@
     "recipe": "tn_bulgur_bowl_s",
     "variants": [
      "veg"
+    ]
+   },
+   "monday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": [
+     "summer"
     ]
    },
    "monday.dinner": {
@@ -143,6 +203,12 @@
      "veg"
     ]
    },
+   "tuesday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": [
+     "summer"
+    ]
+   },
    "tuesday.dinner": {
     "recipe": "tn_tofu_courgette",
     "variants": []
@@ -150,6 +216,12 @@
    "wednesday.lunch": {
     "recipe": "tn_lentil_salad",
     "variants": []
+   },
+   "wednesday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": [
+     "summer"
+    ]
    },
    "wednesday.dinner": {
     "recipe": "tn_tajine_courgette",
@@ -159,6 +231,12 @@
     "recipe": "tn_salade_tunisienne",
     "variants": [
      "veg"
+    ]
+   },
+   "thursday.snack": {
+    "recipe": "tn_fruit_fb",
+    "variants": [
+     "summer"
     ]
    },
    "thursday.dinner": {
@@ -173,14 +251,30 @@
      "veg"
     ]
    },
+   "friday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": [
+     "summer"
+    ]
+   },
    "friday.dinner": {
     "recipe": "tn_chickpea_courgette",
+    "variants": []
+   },
+   "saturday.breakfast": {
+    "recipe": "tn_oat_jar",
     "variants": []
    },
    "saturday.lunch": {
     "recipe": "tn_couscous_salad",
     "variants": [
      "vg"
+    ]
+   },
+   "saturday.snack": {
+    "recipe": "tn_dip_crudites",
+    "variants": [
+     "summer"
     ]
    },
    "saturday.dinner": {

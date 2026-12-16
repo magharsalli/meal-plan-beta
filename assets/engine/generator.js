@@ -91,8 +91,11 @@ export function carbBase(db, ings) {
   return { refined: tot > 0 && ref >= s * tot - 1e-9, legume: tot > 0 && leg >= s * tot - 1e-9 };
 }
 
-/** Slots the user may change by hand (site rule: breakfast and snack follow the plan). */
-export const SWAP_SLOTS = ["lunch", "dinner"];
+/** Slots the user may change by hand: all four. */
+export const SWAP_SLOTS = ["breakfast", "lunch", "snack", "dinner"];
+/** Which dishes may fill a slot by hand: dishes written for that slot (or listing it in also_slots),
+ *  plus breakfast dishes in a snack slot. A snack never fills a breakfast slot. */
+export const SWAP_FROM = { breakfast: ["breakfast"], lunch: ["lunch"], snack: ["snack", "breakfast"], dinner: ["dinner"] };
 
 const BASE_AISLES = new Set(["grains", "protein"]);
 
@@ -531,18 +534,27 @@ export function swapCandidates(snapshot, prefs, plan, day, slot, season = null) 
   const inWeek = new Set();
   for (const x of days) for (const s of SWAP_SLOTS) if (x && x[s]) inWeek.add(x[s].recipe);
   const disliked = new Set(P.disliked), fav = P.favourite_dishes;
-  const ok = (r) => r && (r.slot === slot || r.also_slots.includes(slot)) && (r.season === "all" || r.season === season)
-    && (!P.cuisines.length || P.cuisines.includes(r.cuisine)) && !disliked.has(r.id) && keepsOk(r, dayOffset(d, P), P);
+  const fits = (r) => r.slot === slot || r.also_slots.includes(slot);
+  // the slot the dish is versioned for: the target slot when written for it, else its own slot
+  // (a breakfast dish in a snack slot keeps its breakfast version)
+  const asSlot = (r) => (fits(r) ? slot : r.slot);
+  const ok = (r) => r && (fits(r) || (SWAP_FROM[slot] || []).includes(r.slot)) && (r.season === "all" || r.season === season)
+    && (!P.cuisines.length || P.cuisines.includes(r.cuisine)) && !disliked.has(r.id);
   const out = [];
   const push = (r, favourite) => {
-    const v = pickVersion(r, P, slot, season, { db });
+    const v = pickVersion(r, P, asSlot(r), season, { db });
     if (!v) return;
-    out.push({ recipe: r.id, variants: v.variants, favourite, current: r.id === cur, in_week: inWeek.has(r.id) });
+    // past its fridge life on that day: still offered (the user decides), flagged for a warning
+    const keeps = keepsOk(r, dayOffset(d, P), P);
+    out.push({ recipe: r.id, variants: v.variants, favourite, current: r.id === cur, in_week: inWeek.has(r.id),
+      fridge_warning: !keeps });
   };
   const seen = new Set();
   for (const id of fav) { const r = db.recipes[id]; if (!seen.has(id) && ok(r)) { seen.add(id); push(r, true); } }
   for (const r of db.list) if (!seen.has(r.id) && ok(r)) push(r, false);
-  return out;
+  // dishes that keep come first within each group (favourites, then the rest)
+  const rank = (c) => (c.favourite ? 0 : 2) + (c.fridge_warning ? 1 : 0);
+  return out.map((c, i) => [c, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map((x) => x[0]);
 }
 
 /** Returns a new edits object with one cell set to `recipe` (its version is chosen by pickVersion for
@@ -569,6 +581,24 @@ export function applyEdits(week, edits, weekKey = null) {
     if (d < 0 || !SWAP_SLOTS.includes(slot) || !out[d] || !e || !e.recipe) continue;
     out[d][slot] = { recipe: e.recipe, variants: [...(e.variants || [])] };
   }
+  return out;
+}
+
+/** Fridge-life warnings of a (possibly edited) week: [{day, slot, recipe, days, keeps_days}] for every
+ *  cell eaten later than its dish keeps (only user edits can produce these; generation respects keeps). */
+export function fridgeWarnings(snapshot, prefs, week) {
+  const db = dbOf(snapshot);
+  const P = normalizePrefs(prefs);
+  const out = [];
+  week.forEach((day, d) => {
+    for (const slot of SLOTS) {
+      const m = day && day[slot];
+      if (!m) continue;
+      const r = db.recipes[m.recipe];
+      if (r && !keepsOk(r, dayOffset(d, P), P))
+        out.push({ day: DAYS[d], slot, recipe: m.recipe, days: dayOffset(d, P), keeps_days: r.keeps_days });
+    }
+  });
   return out;
 }
 
