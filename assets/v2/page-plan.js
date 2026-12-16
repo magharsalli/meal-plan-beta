@@ -199,7 +199,7 @@ function bindDrag(main, redraw) {
       drag.dish.closest("td").classList.add("drag-src");
       for (const t of drag.targets) { const td = main.querySelector(`td.cell[data-d="${t.day}"][data-s="${t.slot}"]`); if (td) td.classList.add("drop-" + t.mode); }
       const g = document.createElement("div");
-      g.className = "ghost"; g.textContent = drag.dish.querySelector("a").textContent;
+      g.className = "dragghost"; g.textContent = drag.dish.querySelector("a").textContent;
       document.body.appendChild(g); drag.ghost = g;
     }
     e.preventDefault();
