@@ -1892,6 +1892,9 @@
       "s7": {
        "passive": 40
       }
+     },
+     "label_by": {
+      "veg_sausage:smoked_tofu": "Smoked tofu"
      }
     }
    ]
@@ -3342,7 +3345,41 @@
       "s6_box"
      ],
      "end_text": "Check the pasta: it should be tender. Then stir in the pistou.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "pasta:gf_pasta": {
+       "text": "Cook the gluten-free pasta in a small pan of boiling salted water for the time on the packet.",
+       "active": 1,
+       "passive": 12,
+       "end_text": "Check the gluten-free pasta: it should be just tender.",
+       "doneness": true,
+       "after": [],
+       "add": [
+        {
+         "id": "s7a",
+         "text": "Bring a portion of soup to a simmer in another small pan.",
+         "active": 1,
+         "passive": 5,
+         "equip": "hob",
+         "after": [
+          "s6_box"
+         ],
+         "end_text": "The soup is hot.",
+         "doneness": false
+        },
+        {
+         "id": "s7_then",
+         "text": "Drain the gluten-free pasta and add it to the hot soup.",
+         "active": 1,
+         "passive": 0,
+         "after": [
+          "s7",
+          "s7a"
+         ]
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s8",
@@ -3380,7 +3417,41 @@
        "text": "Bring a portion of soup to a simmer in a small pan, add the pasta and the diced tofu and cook until the pasta is tender.",
        "active": 3,
        "end_text": "Check the pasta: it should be tender. Then stir in the pistou.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "pasta:gf_pasta": {
+         "text": "Cook the gluten-free pasta in a small pan of boiling salted water for the time on the packet.",
+         "active": 1,
+         "passive": 12,
+         "end_text": "Check the gluten-free pasta: it should be just tender.",
+         "doneness": true,
+         "after": [],
+         "add": [
+          {
+           "id": "s7a",
+           "text": "Bring a portion of soup to a simmer in another small pan with the diced tofu.",
+           "active": 2,
+           "passive": 5,
+           "equip": "hob",
+           "after": [
+            "s6_box"
+           ],
+           "end_text": "The soup and tofu are hot.",
+           "doneness": false
+          },
+          {
+           "id": "s7_then",
+           "text": "Drain the gluten-free pasta and add it to the hot soup.",
+           "active": 1,
+           "passive": 0,
+           "after": [
+            "s7",
+            "s7a"
+           ]
+          }
+         ]
+        }
+       }
       }
      }
     }

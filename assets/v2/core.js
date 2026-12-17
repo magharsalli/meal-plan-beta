@@ -64,25 +64,34 @@ export function RT(key, fallback = "") {
 // Names, labels and step texts may hold {ingredient} slots (engine.renderSlots): they are rendered for the
 // version shown (variants + the profile's gluten-free setting, or an explicit gf flag), nouns in the current language.
 const subsCache = new Map();
-function versionSubs(id, variants, gf) {
+function versionInfo(id, variants, gf) {
   const g = gf == null ? !!(app.st && app.st.profile && app.st.profile.gluten_free) : !!gf;
   const k = `${id}|${(variants || []).join("+")}|${g ? 1 : 0}`;
   if (!subsCache.has(k)) {
-    let s = {};
-    try { s = E.resolve(id, variants || [], { db: app.db, glutenFree: g }).subs; } catch (e) { /* combination not offered */ }
+    let s = { subs: {} };
+    try { s = E.resolve(id, variants || [], { db: app.db, glutenFree: g }); } catch (e) { /* combination not offered */ }
     subsCache.set(k, s);
   }
   return subsCache.get(k);
 }
 export const ingNoun = (i, form) => E.nounOf(app.db, i, form, app.lang);
-const slots = (txt, id, variants, gf) => E.renderSlots(txt, versionSubs(id, variants, gf), ingNoun);
-/** Dish name of a version (variants optional; gf defaults to the profile's gluten-free setting). */
-export const recipeName = (id, variants, gf) => slots(RT(`r.${id}.name`, (app.db.recipes[id] || {}).name_tpl || id), id, variants, gf);
+const slots = (txt, id, variants, gf) => E.renderSlots(txt, versionInfo(id, variants, gf).subs, ingNoun);
+/** Dish name of a version (variants optional; gf defaults to the profile's gluten-free setting). A gluten-free or
+ *  switch name (recipe name_by) replaces the plain one when it applies. */
+export function recipeName(id, variants, gf) {
+  const x = versionInfo(id, variants, gf);
+  const key = x.nameKey || `r.${id}.name`;
+  return slots(RT(key, x.nameTpl ?? (app.db.recipes[id] || {}).name_tpl ?? id), id, variants, gf);
+}
 export const recipeDesc = (id) => RT(`r.${id}.desc`, (app.db.recipes[id] || {}).description || "");
 export function variantLabel(id, vid, variants, gf) {
   const v = ((app.db.recipes[id] || {}).variants || []).find((x) => x.id === vid);
-  return slots(RT(`r.${id}.v.${vid}.label`, (v && v.label_tpl) || vid), id, variants || [vid], gf);
+  const x = versionInfo(id, variants || [vid], gf);
+  const key = (x.labelKeys || {})[vid] || `r.${id}.v.${vid}.label`;
+  return slots(RT(key, (x.labelTpls || {})[vid] ?? ((v && v.label_tpl) || vid)), id, variants || [vid], gf);
 }
+/** The owner excluded this dish for gluten-free profiles (shown as "not available gluten-free"). */
+export const gfExcluded = (id) => E.gfExcluded(id, { db: app.db });
 export const versionText = (id, variants, gf) => (variants || []).map((v) => variantLabel(id, v, variants, gf)).join(" · ");
 /** Ingredient name: UI dictionary (the live site's translations), then the database, then the id. */
 export function ingName(id) {

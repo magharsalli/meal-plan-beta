@@ -139,3 +139,23 @@ original method and time; the phase-2 prep templates (quinoa: rinse + 15 min sim
 
 Names: `tn_couscous_express` keeps "couscous" with a millet/corn couscous switch, "... with quinoa" with quinoa (gluten-free default); `tn_bsissa` gluten-free name "Bsissa (barley-free)" / fr "Bsissa (sans orge)"; `fr_cassoulet` vg label in gluten-free "Smoked tofu" / fr "Tofu fumé".
 Exclusion = not a generator candidate nor a swap candidate for gluten_free profiles; the recipe page says "not available gluten-free".
+
+## 5. Implemented (phase 2, 2026-12-17)
+
+All rows of section 4 are in the recipe sources (`by` overrides keyed `<ingredient>:<substitute>`, recipe `gf_alt`,
+`gf_exclude`, `name_by`, variant `label_by`; see tools/recipes/SCHEMA.md). Choices the table left open, made by the
+nightly run (easy to change):
+- Full names keep the side dish: "Chorba with quinoa + carrot-mint fromage blanc", "Tajine malsouqa (crustless) with
+  spinach & a green salad", "Bsissa (barley-free) with fromage blanc & dates"; French as given, completed the same way.
+- `it_mushroom_farrotto` gluten-free is also renamed "Mushroom risotto with egg" (no fr yet). Risotto method split
+  as the dish already was: rice par-cooked 12 min on Sunday (cooled fast), finished 6-7 min with the stock at meal time
+  (~18-19 min in total, creamy).
+- `ar_mujaddara`: the bulgur -> quinoa switch also gets its own text (quinoa, 15 min); `tn_chorba_frik` veg/vg (bulgur)
+  and `tn_lentil_salad`/`tn_lentil_courgette` (bulgur added to the lentils) get quinoa texts (15 min before the end).
+- `us_pot_pie` potato top uses the filo grams (25 g potato per portion, thin slices); `tn_malsouqa` crustless drops
+  the brick (about 75 kcal less per portion).
+- `cn_dan_dan` / `cn_sesame_noodles`: bok choy / edamame cooked in the same boiling water after the rice noodles are
+  lifted out.
+- `it_pumpkin_gnocchi`: `gf_gnocchi` (Schär, per 100 g: 177 kcal, 2.5 g protein, 38 g carbs, 0.7 g fat, 2.5 g fibre).
+- `tests/fixtures/gf_text_exceptions.json` now lists only the 4 owner-chosen names that keep a gluten word
+  ("pasta", "makarouna", "bsissa"); excluded dishes are skipped by the scan and checked by a dedicated test.

@@ -1005,6 +1005,7 @@
  "v2.addon.other": "تنويع",
  "v2.rec.your_version": "النسخة المناسبة لملفك",
  "v2.rec.not_for_you": "لا توجد نسخة تناسب ملفك",
+ "v2.rec.gf_excluded": "غير متوفر بدون غلوتين: هذا الطبق لا يُقترح للملفات الخالية من الغلوتين.",
  "v2.rec.per_serving": "لكل حصة",
  "v2.rec.ingredients": "المكونات",
  "v2.rec.servings": "الحصص",

@@ -1897,7 +1897,29 @@
        "at": 0.8,
        "text": "Add the bok choy to the noodles."
       }
-     ]
+     ],
+     "by": {
+      "wheat_noodles:rice_noodles": {
+       "text": "Cook the rice noodles in the boiling water as the packet says, usually 3 to 5 minutes, until just soft.",
+       "active": 1,
+       "passive": 4,
+       "end_text": "Check the rice noodles: they should be soft but still springy.",
+       "doneness": true,
+       "checks": [],
+       "add": [
+        {
+         "id": "s2b",
+         "text": "Blanch the halved bok choy in the same boiling water for a minute, then lift it out.",
+         "active": 2,
+         "passive": 0,
+         "equip": "hob",
+         "after": [
+          "s2_then"
+         ]
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s2_then",
@@ -1907,7 +1929,12 @@
      "passive": 0,
      "after": [
       "s2"
-     ]
+     ],
+     "by": {
+      "wheat_noodles:rice_noodles": {
+       "text": "Lift the rice noodles out of the water, rinse them under cold water and drain well."
+      }
+     }
     },
     {
      "id": "s3",
@@ -1958,7 +1985,14 @@
       "s6"
      ],
      "end_text": "Everything has cooled: divide it between boxes, with the sauce on the side.",
-     "doneness": false
+     "doneness": false,
+     "by": {
+      "wheat_noodles:rice_noodles": {
+       "after_add": [
+        "s2b"
+       ]
+      }
+     }
     },
     {
      "id": "s7_box",
@@ -2488,7 +2522,40 @@
        "at": 0.4,
        "text": "Add the edamame to the noodles."
       }
-     ]
+     ],
+     "by": {
+      "wheat_noodles:rice_noodles": {
+       "text": "Cook the rice noodles in the boiling water as the packet says, until just soft.",
+       "active": 1,
+       "passive": 4,
+       "end_text": "Check the rice noodles: they should be soft but still springy.",
+       "doneness": true,
+       "checks": [],
+       "add": [
+        {
+         "id": "s3e",
+         "text": "Cook the edamame in the same boiling water.",
+         "active": 1,
+         "passive": 3,
+         "equip": "hob",
+         "after": [
+          "s3_then"
+         ],
+         "end_text": "The edamame are cooked: drain them.",
+         "doneness": false
+        },
+        {
+         "id": "s3e_then",
+         "text": "Drain the edamame and rinse them under cold water.",
+         "active": 1,
+         "passive": 0,
+         "after": [
+          "s3e"
+         ]
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s3_then",
@@ -2498,7 +2565,12 @@
      "passive": 0,
      "after": [
       "s3"
-     ]
+     ],
+     "by": {
+      "wheat_noodles:rice_noodles": {
+       "text": "Lift the rice noodles out of the water, rinse them under cold water and drain well."
+      }
+     }
     },
     {
      "id": "s4",
@@ -2549,7 +2621,14 @@
       "s4",
       "s5",
       "s6_then"
-     ]
+     ],
+     "by": {
+      "wheat_noodles:rice_noodles": {
+       "after_add": [
+        "s3e_then"
+       ]
+      }
+     }
     },
     {
      "id": "s8",
@@ -3619,12 +3698,22 @@
       "s5": {
        "text": "Add the fish balls, fish, cabbage leaves and edamame and simmer gently until the fish flakes.",
        "end_text": "Check the fish: it should flake.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "fish_balls:white_fish": {
+         "text": "Add the fish, cabbage leaves and edamame and simmer gently until the fish flakes.",
+         "end_text": "Check the fish: it should flake.",
+         "doneness": true
+        }
+       }
       },
       "s5_then": {
        "text": "Add the noodles.",
        "active": 1
       }
+     },
+     "label_by": {
+      "fish_balls:white_fish": "Fish"
      }
     }
    ]
@@ -4110,7 +4199,8 @@
       }
      }
     }
-   ]
+   ],
+   "gf_exclude": true
   },
   {
    "id": "cn_dry_fried_beans",

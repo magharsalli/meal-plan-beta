@@ -2687,7 +2687,7 @@
   "flags": [
    "gluten"
   ],
-  "gf_alt": "potato"
+  "gf_alt": "gf_gnocchi"
  },
  "potato": {
   "name": "Potatoes",
@@ -4284,6 +4284,22 @@
    "gluten"
   ],
   "gf_alt": "chickpea_flour"
+ },
+ "gf_gnocchi": {
+  "name": "Gluten-free gnocchi",
+  "noun": {
+   "en": {
+    "sg": "gluten-free gnocchi"
+   }
+  },
+  "aisle": "grains",
+  "kcal": 177.0,
+  "p": 2.5,
+  "c": 38.0,
+  "f": 0.7,
+  "fib": 2.5,
+  "flags": [],
+  "gf_alt": null
  },
  "risotto_rice": {
   "name": "Risotto rice (arborio), dry",

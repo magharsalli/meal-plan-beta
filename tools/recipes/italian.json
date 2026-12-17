@@ -2756,7 +2756,12 @@
       "s5_box"
      ],
      "end_text": "The soup is simmering: add the {pasta}.",
-     "doneness": false
+     "doneness": false,
+     "by": {
+      "pasta:gf_pasta": {
+       "end_text": "The soup is hot: keep it on low."
+      }
+     }
     },
     {
      "id": "s7",
@@ -2775,7 +2780,35 @@
        "every": 3,
        "text": "Give the pasta a stir."
       }
-     ]
+     ],
+     "by": {
+      "pasta:gf_pasta": {
+       "text": "Cook the gluten-free pasta in a small pan of boiling salted water for the time on the packet, stirring now and then.",
+       "active": 1,
+       "passive": 12,
+       "end_text": "Check the gluten-free pasta: it should be al dente.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 4,
+         "text": "Give the gluten-free pasta a stir."
+        }
+       ],
+       "after": [],
+       "add": [
+        {
+         "id": "s7_then",
+         "text": "Drain the gluten-free pasta and stir it into the soup.",
+         "active": 1,
+         "passive": 0,
+         "after": [
+          "s7",
+          "s6"
+         ]
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s8",
@@ -2807,7 +2840,10 @@
       }
      }
     }
-   ]
+   ],
+   "name_by": {
+    "pasta:gf_pasta": "Pasta e ceci (gluten-free pasta)"
+   }
   },
   {
    "id": "it_minestrone",
@@ -2940,7 +2976,12 @@
       "s4_box"
      ],
      "end_text": "The soup is simmering: add the {pasta}.",
-     "doneness": false
+     "doneness": false,
+     "by": {
+      "pasta:gf_pasta": {
+       "end_text": "The soup is hot: pour it into a bowl."
+      }
+     }
     },
     {
      "id": "s6",
@@ -2953,7 +2994,29 @@
       "s5"
      ],
      "end_text": "Check the pasta: it should be al dente.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "pasta:gf_pasta": {
+       "text": "Cook the gluten-free pasta in a small pan of boiling salted water for the time on the packet.",
+       "active": 1,
+       "passive": 12,
+       "end_text": "Check the gluten-free pasta: it should be just tender.",
+       "doneness": true,
+       "after": [],
+       "add": [
+        {
+         "id": "s6_then",
+         "text": "Drain the gluten-free pasta and add it to the bowl of soup.",
+         "active": 1,
+         "passive": 0,
+         "after": [
+          "s6",
+          "s5"
+         ]
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s7",
@@ -3279,7 +3342,22 @@
       "s2_box"
      ],
      "end_text": "Check the farrotto: it should be creamy.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "farro:risotto_rice": {
+       "text": "Add the risotto rice and the stock dissolved in a little hot water and simmer, stirring often, until creamy and just tender.",
+       "active": 2,
+       "passive": 6,
+       "end_text": "Check the risotto: it should be creamy and just tender.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 3,
+         "text": "Stir the risotto."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s6",
@@ -3405,15 +3483,36 @@
        "text": "Add the farro, pour in the wine and let it bubble away, then add the stock dissolved in a little hot water and cook until creamy.",
        "passive": 4,
        "end_text": "Check the farrotto: it should be creamy.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "farro:risotto_rice": {
+         "text": "Add the risotto rice, pour in the wine and let it bubble away, then add the stock dissolved in a little hot water and simmer, stirring often, until creamy.",
+         "active": 2,
+         "passive": 7,
+         "end_text": "Check the risotto: it should be creamy and just tender.",
+         "doneness": true,
+         "checks": [
+          {
+           "every": 3,
+           "text": "Stir the risotto."
+          }
+         ]
+        }
+       }
       }
      }
     }
-   ]
+   ],
+   "gf_alt": {
+    "farro": "risotto_rice"
+   },
+   "name_by": {
+    "farro:risotto_rice": "Mushroom risotto with egg"
+   }
   },
   {
    "id": "it_pumpkin_gnocchi",
-   "name": "Pumpkin & sage gnocchi with white beans",
+   "name": "Pumpkin & sage {gnocchi} with white beans",
    "desc": "Pan-crisped gnocchi with roasted squash, white beans, cavolo nero, sage and parmesan; skyr with cinnamon for dessert. Mild.",
    "slot": "dinner",
    "season": "winter",
@@ -3535,7 +3634,7 @@
     {
      "id": "s6",
      "phase": "serve",
-     "text": "Crisp the gnocchi in the rest of the oil with the sage leaves in a non-stick pan over medium-high heat.",
+     "text": "Crisp the {gnocchi} in the rest of the oil with the sage leaves in a non-stick pan over medium-high heat.",
      "active": 5,
      "passive": 0,
      "equip": "hob",

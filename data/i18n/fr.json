@@ -955,6 +955,7 @@
  "v2.addon.other": "Variante",
  "v2.rec.your_version": "Version pour votre profil",
  "v2.rec.not_for_you": "aucune version ne convient à votre profil",
+ "v2.rec.gf_excluded": "Non disponible sans gluten : ce plat n'est pas proposé aux profils sans gluten.",
  "v2.rec.per_serving": "Par portion",
  "v2.rec.ingredients": "Ingrédients",
  "v2.rec.servings": "Portions",

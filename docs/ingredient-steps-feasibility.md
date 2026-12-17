@@ -209,6 +209,20 @@ ingredient (couscous, makarouna, brik, dan dan noodles), and the fr/ar gender an
 
 ## 5. Recommendation and phases
 
+**Status (phase 2 done, Dec 2026).** `tools/recipes/preps.json` holds 29 prep templates (bulgur, quinoa, couscous,
+millet and corn couscous, freekeh, farro, basmati/brown/risotto rice, pasta and gluten-free pasta, wheat and rice
+noodles, canned and dry chickpeas, lentils, tofu press/sear, smoked tofu, TVP soak, brick and rice-paper sheets,
+bread and gluten-free bread toast, oats and gluten-free oats, gnocchi and gluten-free gnocchi), the offered switches
+(bulgur -> quinoa, couscous -> millet/corn couscous, canned -> dry chickpeas at 0.4 g dry per g cooked) and one auto
+rule (dry chickpeas: overnight soak + 75 min simmer inserted before every step naming chickpeas, in 74 versions). 20
+standalone prep steps reference a template (`prep`), and the owner's section-4 decisions in
+`docs/gluten-free-integrated-cases.md` are per-substitution overrides (`by`, recipe `gf_alt`, `gf_exclude`,
+`name_by`, `label_by`). Without a swap all 452 versions keep byte-identical texts and identical minutes/dependencies
+(`tests/fixtures/slots_head.json`, `steps_head.json`); Python/JS parity covers gluten-free, two switch sets and both.
+Gluten words left in gluten-free versions: only the 4 names the owner chose ("Pasta e ceci (gluten-free pasta)",
+"Bsissa (barley-free) ...", "Spicy makarouna ... (gluten-free pasta)" x2); 3 dishes are excluded. Phase 3 (cross-dish
+merge in weekBatchGuide, `prep_key`) is next; the expanded steps don't carry `prep_key` yet.
+
 **Status (phase 1 done, Dec 2026).** Every ingredient has a sentence noun (`noun.en`, forms `pl`/`crumbs`/pasta
 shapes/`adj`; text_i18n `i.<id>.n[.<form>]` for fr/ar later). One substitution layer in Python `resolve_full` and JS
 `resolve` (variant 1 -> 1 replace, user `switches`, gluten-free `gf_alt`) records `subs` and renders slots in step

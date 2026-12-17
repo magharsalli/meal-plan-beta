@@ -231,7 +231,41 @@ test("every ingredient has an English sentence noun", () => {
   assert(!miss.length, miss.join(", "));
 });
 
-// ------------------------------------------------------------------ (e) prep templates
+// ------------------------------------------------------------------ (e) owner's gluten-free decisions + templates
+const EXCLUDED = ["cn_wonton_soup", "tn_brik_carrot", "tn_brik_salad"];
+test("gluten-free exclusions: exactly the owner's dishes, never picked for gluten-free profiles", () => {
+  const ex = db.list.filter((r) => E.gfExcluded(r)).map((r) => r.id).sort();
+  assert(J(ex) === J([...EXCLUDED].sort()), `excluded ${J(ex)}`);
+  for (const id of EXCLUDED) {
+    const r = db.recipes[id];
+    for (const slot of [r.slot, ...r.also_slots]) {
+      assert(E.pickVersion(id, { diet: "omnivore", gluten_free: true, pork: true, alcohol: true }, slot, r.season === "all" ? "winter" : r.season) === null, `${id} picked gluten-free`);
+    }
+    assert(E.pickVersion(id, { diet: "omnivore", pork: true, alcohol: true }, r.slot, r.season === "all" ? "winter" : r.season) !== null, `${id} lost for non gluten-free`);
+  }
+  for (const lang of ["en", "fr", "ar"]) {
+    const s = JSON.parse(fs.readFileSync(path.join(ROOT, `data/i18n/${lang}.json`), "utf8"));
+    assert(s["v2.rec.gf_excluded"], `v2.rec.gf_excluded missing in ${lang}`);
+  }
+});
+test("owner decisions: gluten-free names, labels and substitutes", () => {
+  const N = (id, v = []) => E.resolve(id, v, { glutenFree: true });
+  const want = { it_pasta_e_ceci: "Pasta e ceci (gluten-free pasta)", tn_chorba_frik: "Chorba with quinoa + carrot-mint fromage blanc",
+    tn_malsouqa: "Tajine malsouqa (crustless) with spinach & a green salad", us_pot_pie: "Chicken pot pie (potato top)",
+    tn_makarouna_broccoli: "Spicy makarouna with broccoli (gluten-free pasta)", tn_couscous_express: "Express lamb with quinoa",
+    tn_bsissa: "Bsissa (barley-free) with fromage blanc & dates", it_pumpkin_gnocchi: "Pumpkin & sage gluten-free gnocchi with white beans" };
+  for (const [id, n] of Object.entries(want)) assert(N(id).name === n, `${id}: ${N(id).name}`);
+  assert(N("cn_napa_hotpot", ["p"]).labels.p === "Fish", "napa p label");
+  assert(N("fr_cassoulet", ["vg"]).labels.vg === "Smoked tofu", "cassoulet vg label");
+  assert(N("tn_couscous_express", ["fish"]).labels.fish === "Fish with quinoa (Sfax style)", "couscous fish label");
+  assert(N("ar_harira").ingredients.some(([i]) => i === "rice") && N("ar_mujaddara").ingredients.some(([i]) => i === "rice"), "rice");
+  assert(N("it_mushroom_farrotto").ingredients.some(([i]) => i === "risotto_rice"), "risotto rice");
+  assert(!N("tn_malsouqa").ingredients.some(([i]) => i === "brick" || i === "rice_paper"), "crustless malsouqa");
+  assert(N("it_pumpkin_gnocchi").ingredients.some(([i]) => i === "gf_gnocchi"), "gf gnocchi");
+  // millet couscous keeps the dish name; quinoa (gluten-free default) renames it
+  const m = E.resolve("tn_couscous_express", [], { switches: { couscous: "millet_couscous" }, glutenFree: true });
+  assert(m.name === "Express lamb couscous" && m.steps.find((s) => s.id === "s8").text.includes("millet couscous"), m.name);
+});
 test("prep templates follow the resolved ingredient; no swap keeps the recipe's own step", () => {
   const q = E.resolve("ar_kofta_tomato", [], { glutenFree: true }).steps;
   const b9 = q.find((s) => s.id === "b9");

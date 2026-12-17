@@ -929,7 +929,22 @@
       "b4"
      ],
      "end_text": "Check the vermicelli: it should be soft.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "pasta:rice": {
+       "text": "Add the chickpeas and the rinsed rice and simmer, stirring now and then, until the rice is tender.",
+       "active": 2,
+       "passive": 15,
+       "end_text": "Check the rice: it should be tender.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 5,
+         "text": "Stir the harira so the rice doesn't stick."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "b6",
@@ -1054,11 +1069,29 @@
         "b4"
        ],
        "end_text": "Check the vermicelli: it should be soft.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "pasta:rice": {
+         "text": "Add the chickpeas, tofu and rinsed rice and simmer, stirring now and then, until the rice is tender.",
+         "active": 2,
+         "passive": 15,
+         "end_text": "Check the rice: it should be tender.",
+         "doneness": true,
+         "checks": [
+          {
+           "every": 5,
+           "text": "Stir the harira so the rice doesn't stick."
+          }
+         ]
+        }
+       }
       }
      }
     }
-   ]
+   ],
+   "gf_alt": {
+    "pasta": "rice"
+   }
   },
   {
    "id": "ar_chicken_tagine",
@@ -2887,7 +2920,23 @@
       "b3"
      ],
      "end_text": "Check the bulgur: the water should be absorbed. Then fold in half the onions.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "bulgur:rice": {
+       "text": "Pour off the lentil water to a finger above the lentils, add the rinsed rice and cinnamon, cover and cook on low until the rice is tender; fold in half the onions, top with the rest.",
+       "active": 2,
+       "passive": 18,
+       "end_text": "Check the rice: it should be tender and the water absorbed. Then fold in half the onions.",
+       "doneness": true
+      },
+      "bulgur:quinoa": {
+       "text": "Pour off the lentil water to a finger above the lentils, add the rinsed quinoa and cinnamon, cover and cook on low until it is tender; fold in half the onions, top with the rest.",
+       "active": 2,
+       "passive": 15,
+       "end_text": "Check the quinoa: it should be tender and the water absorbed. Then fold in half the onions.",
+       "doneness": true
+      }
+     }
     },
     {
      "id": "b5",
@@ -2952,7 +3001,10 @@
       }
      }
     }
-   ]
+   ],
+   "gf_alt": {
+    "bulgur": "rice"
+   }
   },
   {
    "id": "ar_falafel_bowl",

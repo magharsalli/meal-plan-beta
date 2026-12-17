@@ -192,7 +192,10 @@
       }
      }
     }
-   ]
+   ],
+   "name_by": {
+    "bsissa_flour:chickpea_flour": "Bsissa (barley-free) with fromage blanc & dates"
+   }
   },
   {
    "id": "tn_tofu_scramble",
@@ -705,7 +708,24 @@
        "every": 10,
        "text": "Give the chorba a stir."
       }
-     ]
+     ],
+     "by": {
+      "freekeh:quinoa": {
+       "text": "Add the crumbled stock cube (half the usual amount) and about 450 ml water per portion, cover and simmer until the lamb is tender, stirring now and then.",
+       "end_text": "Check the lamb and quinoa: they should be tender.",
+       "doneness": true,
+       "checks": [
+        {
+         "every": 10,
+         "text": "Give the chorba a stir."
+        },
+        {
+         "at": 0.75,
+         "text": "Add the rinsed quinoa now, for the last 15 minutes."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s6",
@@ -815,7 +835,24 @@
          "every": 7,
          "text": "Give the chorba a stir."
         }
-       ]
+       ],
+       "by": {
+        "freekeh:quinoa|bulgur:quinoa": {
+         "text": "Rinse the lentils and add them with the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
+         "end_text": "Check the lentils and quinoa: they should be soft.",
+         "doneness": true,
+         "checks": [
+          {
+           "every": 7,
+           "text": "Give the chorba a stir."
+          },
+          {
+           "at": 0.5,
+           "text": "Add the rinsed quinoa now, for the last 15 minutes."
+          }
+         ]
+        }
+       }
       }
      },
      "remove_steps": [
@@ -865,7 +902,24 @@
          "every": 7,
          "text": "Give the chorba a stir."
         }
-       ]
+       ],
+       "by": {
+        "freekeh:quinoa|bulgur:quinoa": {
+         "text": "Rinse the lentils and add them with the TVP, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
+         "end_text": "Check the lentils and quinoa: they should be soft.",
+         "doneness": true,
+         "checks": [
+          {
+           "every": 7,
+           "text": "Give the chorba a stir."
+          },
+          {
+           "at": 0.5,
+           "text": "Add the rinsed quinoa now, for the last 15 minutes."
+          }
+         ]
+        }
+       }
       },
       "s9": {
        "text": "Grate the carrot into the soy yogurt with the dried mint and a pinch of salt."
@@ -901,7 +955,24 @@
          "every": 7,
          "text": "Give the chorba a stir."
         }
-       ]
+       ],
+       "by": {
+        "freekeh:quinoa": {
+         "text": "Add the crumbled stock cube (half the usual amount) and about 450 ml water per portion, cover and simmer until the chicken is tender, stirring now and then.",
+         "end_text": "Check the chorba: the chicken and quinoa should be tender.",
+         "doneness": true,
+         "checks": [
+          {
+           "every": 7,
+           "text": "Give the chorba a stir."
+          },
+          {
+           "at": 0.57,
+           "text": "Add the rinsed quinoa now, for the last 15 minutes."
+          }
+         ]
+        }
+       }
       }
      }
     },
@@ -936,7 +1007,10 @@
      ]
     }
    ],
-   "note": "Port of lu_chorba (variant veg) + di_chorba_mild (variants veg + mild together)."
+   "note": "Port of lu_chorba (variant veg) + di_chorba_mild (variants veg + mild together).",
+   "name_by": {
+    "freekeh:quinoa|bulgur:quinoa": "Chorba with quinoa + carrot-mint fromage blanc"
+   }
   },
   {
    "id": "tn_ojja_spinach",
@@ -1566,12 +1640,25 @@
        "at": 0.6,
        "text": "Add the broccoli to the pasta."
       }
-     ]
+     ],
+     "by": {
+      "pasta:gf_pasta": {
+       "text": "Cook the gluten-free pasta for the time on the packet, adding the broccoli for the last 4 minutes.",
+       "end_text": "The gluten-free pasta and broccoli are cooked.",
+       "doneness": false,
+       "checks": [
+        {
+         "at": 0.6,
+         "text": "Add the broccoli to the gluten-free pasta."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s7_then",
      "phase": "serve",
-     "text": "Drain the pasta and broccoli.",
+     "text": "Drain the {pasta} and broccoli.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -1754,7 +1841,10 @@
      }
     }
    ],
-   "note": "Port of di_makarouna_w + tvp_mince (variant veg, TVP mode: the lentil+tofu mode is 708 kcal)."
+   "note": "Port of di_makarouna_w + tvp_mince (variant veg, TVP mode: the lentil+tofu mode is 708 kcal).",
+   "name_by": {
+    "pasta:gf_pasta": "Spicy makarouna with broccoli (gluten-free pasta)"
+   }
   },
   {
    "id": "tn_brik_carrot",
@@ -2007,7 +2097,8 @@
      }
     }
    ],
-   "note": "Port of di_brik_w (variant veg_tofu)."
+   "note": "Port of di_brik_w (variant veg_tofu).",
+   "gf_exclude": true
   },
   {
    "id": "tn_couscous_express",
@@ -2244,7 +2335,10 @@
      },
      "remove_steps": [
       "s2"
-     ]
+     ],
+     "label_by": {
+      "couscous:quinoa": "Fish with quinoa (Sfax style)"
+     }
     },
     {
      "id": "vg",
@@ -2304,7 +2398,10 @@
      ]
     }
    ],
-   "note": "Port of di_couscous_w + couscous_broth (variant vg; tofu trimmed 200 -> 160 g so it fits 680 kcal)."
+   "note": "Port of di_couscous_w + couscous_broth (variant vg; tofu trimmed 200 -> 160 g so it fits 680 kcal).",
+   "name_by": {
+    "couscous:quinoa": "Express lamb with quinoa"
+   }
   },
   {
    "id": "tn_bulgur_bowl_w",
@@ -4790,12 +4887,25 @@
        "at": 0.7,
        "text": "Add the courgette to the pasta."
       }
-     ]
+     ],
+     "by": {
+      "pasta:gf_pasta": {
+       "text": "Cook the gluten-free pasta for the time on the packet, adding the sliced courgette for the last 3 minutes.",
+       "end_text": "The gluten-free pasta and courgette are cooked.",
+       "doneness": false,
+       "checks": [
+        {
+         "at": 0.7,
+         "text": "Add the courgette to the gluten-free pasta."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s7_then",
      "phase": "serve",
-     "text": "Drain the pasta and courgette.",
+     "text": "Drain the {pasta} and courgette.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -4994,7 +5104,10 @@
      }
     }
    ],
-   "note": "Port of di_makarouna_s + tvp_mince (variant veg, Super U lentil+tofu mode)."
+   "note": "Port of di_makarouna_s + tvp_mince (variant veg, Super U lentil+tofu mode).",
+   "name_by": {
+    "pasta:gf_pasta": "Spicy makarouna with courgette (gluten-free pasta)"
+   }
   },
   {
    "id": "tn_brik_salad",
@@ -5256,7 +5369,8 @@
      }
     }
    ],
-   "note": "Port of di_brik_s (variant veg_tofu)."
+   "note": "Port of di_brik_s (variant veg_tofu).",
+   "gf_exclude": true
   },
   {
    "id": "tn_couscous_salad",
@@ -5521,7 +5635,20 @@
        "at": 0.6,
        "text": "Add the {bulgur} to the lentils."
       }
-     ]
+     ],
+     "by": {
+      "bulgur:quinoa": {
+       "text": "Rinse the lentils and simmer them in salted water until just tender, adding the rinsed quinoa for the last 15 minutes.",
+       "end_text": "Check the lentils and quinoa: they should be just tender. Then drain them.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.25,
+         "text": "Add the rinsed quinoa to the lentils."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s2",
@@ -5939,7 +6066,20 @@
        "at": 0.6,
        "text": "Add the {bulgur} to the lentils."
       }
-     ]
+     ],
+     "by": {
+      "bulgur:quinoa": {
+       "text": "Rinse the lentils and simmer them in salted water until just tender, adding the rinsed quinoa for the last 15 minutes.",
+       "end_text": "Check the lentils and quinoa: they should be just tender. Then drain them.",
+       "doneness": true,
+       "checks": [
+        {
+         "at": 0.25,
+         "text": "Add the rinsed quinoa to the lentils."
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s2",
@@ -6224,7 +6364,14 @@
        "passive": 20,
        "equip": "hob",
        "end_text": "The lentils and {bulgur} are ready: drain them.",
-       "doneness": false
+       "doneness": false,
+       "by": {
+        "bulgur:quinoa": {
+         "text": "Simmer the lentils in plenty of water until just tender and drain; simmer the rinsed quinoa in a second pan of salted water for 15 minutes.",
+         "end_text": "The lentils and quinoa are ready: drain them.",
+         "doneness": false
+        }
+       }
       },
       "s4": {
        "text": "Mix the lentils and {bulgur} with the crumbled tofu, onion, parsley, egg, paprika, cumin and salt."
@@ -6269,7 +6416,16 @@
        "text": "Soak the TVP and the {bulgur} together in boiling water for 10 minutes.",
        "end_text": "The TVP and {bulgur} have soaked.",
        "doneness": false,
-       "active": 1
+       "active": 1,
+       "by": {
+        "bulgur:quinoa": {
+         "text": "Soak the TVP in boiling water for 10 minutes; simmer the rinsed quinoa in a small pan of salted water for 15 minutes.",
+         "passive": 15,
+         "equip": "hob",
+         "end_text": "The TVP and quinoa are ready.",
+         "doneness": false
+        }
+       }
       },
       "s4": {
        "text": "Mix them with the onion, parsley, chickpea flour, paprika, cumin and salt.",
@@ -7305,7 +7461,13 @@
      "text": "Line an oiled dish with overlapping {brick.pl}, letting them hang over the edges, and brush them with a little more of the oil.",
      "active": 4,
      "passive": 0,
-     "after": []
+     "after": [],
+     "by": {
+      "brick:none": {
+       "text": "Oil the baking dish well with a little of the oil.",
+       "active": 1
+      }
+     }
     },
     {
      "id": "s6",
@@ -7331,7 +7493,14 @@
       "s6"
      ],
      "end_text": "Check the malsouqa: it should be set and golden.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "brick:none": {
+       "text": "Pour into the oiled dish, sprinkle with the rest of the cheese and bake until set and golden.",
+       "end_text": "Check the malsouqa: it should be set and golden.",
+       "doneness": true
+      }
+     }
     },
     {
      "id": "s8",
@@ -7471,7 +7640,14 @@
       "s7": {
        "text": "Pour into the dish, fold the overhanging brick over the top and bake until set and golden.",
        "end_text": "Check the malsouqa: it should be set and golden.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "brick:none": {
+         "text": "Pour into the oiled dish and bake until set and golden.",
+         "end_text": "Check the malsouqa: it should be set and golden.",
+         "doneness": true
+        }
+       }
       },
       "s11": {
        "text": "Dessert: soy yogurt with cinnamon."
@@ -7479,7 +7655,13 @@
      }
     }
    ],
-   "note": "Port of w_quiche + wb_quiche (default = current)."
+   "note": "Port of w_quiche + wb_quiche (default = current).",
+   "gf_alt": {
+    "brick": null
+   },
+   "name_by": {
+    "brick:none": "Tajine malsouqa (crustless) with spinach & a green salad"
+   }
   },
   {
    "id": "tn_sea_bream_mechouia",

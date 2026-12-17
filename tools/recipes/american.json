@@ -1950,7 +1950,13 @@
      "passive": 0,
      "after": [
       "s5b"
-     ]
+     ],
+     "by": {
+      "filo:potato": {
+       "text": "Pour the filling into a baking dish, top with very thin overlapping slices of potato and brush them with the rest of the oil.",
+       "active": 7
+      }
+     }
     },
     {
      "id": "s7",
@@ -1964,7 +1970,15 @@
       "s6"
      ],
      "end_text": "Check the pie: the filo should be golden.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "filo:potato": {
+       "text": "Bake until the potato top is golden and tender.",
+       "passive": 30,
+       "end_text": "Check the pie: the potato top should be golden and tender.",
+       "doneness": true
+      }
+     }
     },
     {
      "id": "s8",
@@ -2087,7 +2101,13 @@
       }
      ]
     }
-   ]
+   ],
+   "gf_alt": {
+    "filo": "potato"
+   },
+   "name_by": {
+    "filo:potato": "Chicken pot pie (potato top)"
+   }
   },
   {
    "id": "us_jambalaya",
@@ -3467,7 +3487,14 @@
        "at": 0.55,
        "text": "Add the broccoli to the pan."
       }
-     ]
+     ],
+     "by": {
+      "pasta:gf_pasta": {
+       "text": "Cook the gluten-free macaroni for the time on the packet, adding the broccoli for the last 4 minutes.",
+       "end_text": "The gluten-free macaroni and broccoli are cooked: drain them.",
+       "doneness": false
+      }
+     }
     },
     {
      "id": "s3",
@@ -3683,7 +3710,15 @@
       "s5_box"
      ],
      "end_text": "The soup is boiling: add the {wheat_noodles} and peas.",
-     "doneness": false
+     "doneness": false,
+     "by": {
+      "wheat_noodles:rice_noodles": {
+       "text": "Bring a portion of soup to the boil with the peas and simmer until the peas are tender.",
+       "passive": 8,
+       "end_text": "Check the peas: they should be tender.",
+       "doneness": true
+      }
+     }
     },
     {
      "id": "s7",
@@ -3696,7 +3731,30 @@
       "s6"
      ],
      "end_text": "Check the noodles: they should be tender.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "wheat_noodles:rice_noodles": {
+       "text": "Soak the rice noodles in just-boiled water until soft, as the packet says.",
+       "active": 1,
+       "passive": 8,
+       "equip": null,
+       "after": [],
+       "end_text": "Check the rice noodles: they should be soft.",
+       "doneness": true,
+       "add": [
+        {
+         "id": "s7_then",
+         "text": "Drain the rice noodles into a bowl and ladle the hot soup over them.",
+         "active": 1,
+         "passive": 0,
+         "after": [
+          "s7",
+          "s6"
+         ]
+        }
+       ]
+      }
+     }
     },
     {
      "id": "s8",
