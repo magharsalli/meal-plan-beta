@@ -13,7 +13,11 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = sys.argv[1] if len(sys.argv) > 1 else "beta"
+args = [a for a in sys.argv[1:] if not a.startswith("--root")]
+root_i = sys.argv.index("--root") if "--root" in sys.argv else None
+if root_i is not None and root_i + 1 < len(sys.argv):
+    ROOT = sys.argv[root_i + 1]
+V = args[0] if args else "beta"
 
 
 def rw(path, fn):
@@ -39,6 +43,7 @@ def page(s):
 
 
 m = sum(rw(p, page) for p in html)
+os.makedirs(ROOT, exist_ok=True)
 with open(os.path.join(ROOT, "robots.txt"), "w") as f:
     f.write("User-agent: *\nDisallow: /\n")
 store = open(os.path.join(ROOT, "assets", "v2", "store.js"), encoding="utf-8").read()

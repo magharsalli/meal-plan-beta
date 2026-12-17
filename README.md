@@ -14,4 +14,18 @@ a priced shopping list, recipe pages and a voice cooking mode. FR/EN/AR.
 
 Local preview: `python -m http.server 8000` then open http://localhost:8000
 
+## CI and deploy (GitHub Actions)
+
+`.github/workflows/ci.yml` runs on every push and pull request: recipe validation (Python), the
+four node test suites (engine, cooking, v2, slots), then a rebuild that must produce the same
+`data/recipes.json`. It needs no secrets and no network.
+
+`.github/workflows/deploy.yml` is **manual** (`workflow_dispatch`): target (beta or live), a version
+label and a dry-run flag (default on). It runs the same gate first, builds the site and pushes it.
+Needs secrets in this repo: `BETA_PAT` (fine-grained token with Contents: read/write on
+`magharsalli/meal-plan-beta`) and, for a live deploy, `LIVE_PAT` on the repo that hosts the live site.
+Nothing is published automatically.
+
+Locally, the same gate: `bash ci.sh` (Python validation, the four suites, deterministic rebuild).
+
 Tests: `node tests/engine.test.mjs`, `node tests/cooking.test.mjs`, `node tests/v2.test.mjs`.
