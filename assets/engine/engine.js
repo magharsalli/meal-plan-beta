@@ -47,7 +47,7 @@ export function loadSnapshot(json) {
       description: r.description, slot: r.slot,
       also_slots: r.also_slots || [], season: r.season, batch: r.batch, keeps_days: r.keeps_days,
       freezes: !!r.freezes, cook_servings: r.cook_servings || 1, flags: r.taste_flags || [],
-      diet_specific: r.diet_specific, default_diet: r.default_diet, order: n,
+      diet_specific: r.diet_specific, default_diet: r.default_diet, order: n, swap: r.swap || null,
       ingredients: [], steps: [], variants: [] };
     recipes[r.id] = x; list.push(x);
   });
@@ -64,6 +64,9 @@ export function loadSnapshot(json) {
     if (s.end_text) o.end_text = s.end_text;
     if (s.doneness) o.doneness = true;
     if (s.checks && s.checks.length) o.checks = s.checks.map((c) => ({ ...c }));
+    // ingredient-linked steps: prep template reference and per-substitution overrides (expandSteps)
+    if (s.prep) o.prep = { ...s.prep };
+    if (s.by_sub) o.by = clone(s.by_sub);
     recipes[s.recipe_id].steps.push(o);
   }
   for (const v of json.variant) {
@@ -72,7 +75,10 @@ export function loadSnapshot(json) {
   }
   const macroRef = {};
   for (const m of json.recipe_macro || []) macroRef[`${m.recipe_id}|${m.variant_id}`] = m;
-  const db = { __indexed: true, ing, nouns, recipes, list, macroRef, cuisines: json.cuisine || [] };
+  // ingredient prep templates, switch factors, auto rules (tools/recipes/preps.json, shipped as meta "preps")
+  const pm = (json.meta || []).find((m) => m.key === "preps");
+  const preps = pm ? JSON.parse(pm.value) : {};
+  const db = { __indexed: true, ing, nouns, recipes, list, macroRef, preps, cuisines: json.cuisine || [] };
   CURRENT = db;
   return db;
 }
@@ -108,7 +114,7 @@ export function renderSlots(text, subs = {}, noun) {
   if (!text || text.indexOf("{") < 0) return text;
   return text.replace(SLOT, (m, i, form, lit) => {
     const t = has(subs, i) ? subs[i] : i;
-    if (t === i) return lit !== undefined ? lit : noun(i, form);
+    if (t === i || t === null) return lit !== undefined ? lit : noun(i, form);
     const s = noun(t, form), up = (c) => !!c && c !== c.toLowerCase();
     // sentence-initial literal ("Bulgur, ...") -> capitalised noun; not for proper nouns ("Shaoxing wine")
     return lit && up(lit[0]) && !up(noun(i, form)[0]) ? s[0].toUpperCase() + s.slice(1) : s;
@@ -134,26 +140,141 @@ function renderStep(s, subs, noun) {
 export function resolve(recipeId, variantIds = [], opts = {}) {
   const db = getDb(opts);
   const r = getRecipe(recipeId, db);
+  const P = db.preps || {};
   const vids = variantIds == null ? [] : Array.isArray(variantIds) ? variantIds : [variantIds];
   let ings = r.ingredients.map((x) => [x[0], x[1]]);
   let steps = r.steps.map((s) => clone(s));
   const prior = [], subs = {};
   for (const vid of vids) if (vid) { [ings, steps] = applyVariant(r, vid, ings, steps, prior, subs); prior.push(vid); }
+  const vsubs = { ...subs };
   for (const [old, neu] of Object.entries(opts.switches || {})) {
-    if (ings.some((x) => x[0] === old)) { ings = ings.map(([i, g]) => (i === old ? [neu, g] : [i, g])); addSub(subs, old, neu); }
+    if (ings.some((x) => x[0] === old)) {
+      const f = ((P.switch_to || {})[old] || {})[neu] ?? 1;
+      ings = ings.map(([i, g]) => (i === old ? [neu, f !== 1 ? round1(g * f) : g] : [i, g]));
+      addSub(subs, old, neu);
+    }
   }
   if (opts.glutenFree) {
-    ings = ings.map(([i, g]) => {
+    const ralt = (r.swap && r.swap.gf_alt) || {};
+    const out = [];
+    for (const [i, g] of ings) {
       const x = db.ing[i];
-      if (x && x.flags.includes("gluten") && x.gf_alt) { addSub(subs, i, x.gf_alt); return [x.gf_alt, g]; }
-      return [i, g];
-    });
+      if (x && x.flags.includes("gluten") && (has(ralt, i) || x.gf_alt)) {
+        const alt = has(ralt, i) ? ralt[i] : x.gf_alt;
+        addSub(subs, i, alt);
+        if (alt !== null) out.push([alt, g]);
+      } else out.push([i, g]);
+    }
+    ings = out;
   }
+  if (JSON.stringify(Object.entries(subs)) !== JSON.stringify(Object.entries(vsubs))) steps = expandSteps(steps, subs, vsubs, P);
   const noun = (i, form) => nounOf(db, i, form, opts.lang || "en");
-  for (const s of steps) renderStep(s, subs, noun);
-  const labels = {};
-  for (const vid of vids) if (vid) labels[vid] = renderSlots((r.variants.find((v) => v.id === vid) || {}).label_tpl ?? "", subs, noun);
-  return { ingredients: ings, steps, subs, name: renderSlots(r.name_tpl ?? r.name, subs, noun), labels };
+  for (const s of steps) { delete s.prep; delete s.by; renderStep(s, subs, noun); }
+  let nameKey = `r.${r.id}.name`, name = r.name_tpl ?? r.name;
+  for (const [k, t] of Object.entries((r.swap && r.swap.name_by) || {})) {
+    if (subActive(k, subs, vsubs)) { nameKey = `r.${r.id}.name.by.${k}`; name = t; break; }
+  }
+  const labels = {}, labelKeys = {}, labelTpls = {};
+  for (const vid of vids) if (vid) {
+    const v = r.variants.find((x) => x.id === vid) || {};
+    let lk = `r.${r.id}.v.${vid}.label`, lt = v.label_tpl ?? "";
+    for (const [k, t] of Object.entries(v.label_by || {})) {
+      if (subActive(k, subs, vsubs)) { lk = `r.${r.id}.v.${vid}.label.by.${k}`; lt = t; break; }
+    }
+    labels[vid] = renderSlots(lt, subs, noun); labelKeys[vid] = lk; labelTpls[vid] = lt;
+  }
+  // nameKey / labelKeys: text_i18n keys of the name and labels used (a gluten-free or switch name when one applies)
+  return { ingredients: ings, steps, subs, name: renderSlots(name, subs, noun), labels, nameKey, nameTpl: name, labelKeys, labelTpls };
+}
+
+// ------------------------------------------------------------------ ingredient prep templates (python expand_steps)
+const PART_FIELDS = ["text", "active", "passive", "equip", "end_text", "doneness", "checks", "overnight"];
+/** "a:b" (alternatives joined by "|", b = "none" when a is dropped): active when the switches / gluten-free swap
+ *  of this version turned a (as written or as a variant made it) into b. */
+export function subActive(key, subs, vsubs) {
+  for (const alt of key.split("|")) {
+    const n = alt.indexOf(":");
+    const a = n < 0 ? alt : alt.slice(0, n);
+    let b = n < 0 ? "" : alt.slice(n + 1);
+    if (b === "none") b = null;
+    if (has(subs, a) && subs[a] === b && (has(vsubs, a) ? vsubs[a] : a) !== b) return true;
+  }
+  return false;
+}
+function part(s, p, cool = false) {
+  for (const k of PART_FIELDS) {
+    if (k === "active" || k === "passive") s[k] = p[k] ?? 0;
+    else if (has(p, k)) s[k] = k === "checks" ? p[k].map((c) => ({ ...c })) : p[k];
+    else delete s[k];
+  }
+  if (cool && p.text_cool) s.text = p.text_cool;
+  return s;
+}
+function expandSteps(steps, subs, vsubs, P) {
+  const T = P.templates || {}, MAP = P.ing || {};
+  const ids = new Set(steps.map((s) => s.id));
+  const thenOver = {}, remap = {};
+  let out = [];
+  for (const s0 of steps) {
+    const s = clone(s0);
+    const prep = s.prep, by = s.by;
+    delete s.prep; delete s.by;
+    const before = [], after = [];
+    if (has(thenOver, s.id)) part(s, thenOver[s.id][0], thenOver[s.id][1]);
+    if (prep) {
+      const x1 = has(vsubs, prep.of) ? vsubs[prep.of] : prep.of, x2 = has(subs, prep.of) ? subs[prep.of] : prep.of;
+      const tid = x2 !== x1 && x2 !== null ? (MAP[x2] || {})[prep.use] : null;
+      if (tid) {
+        const t = T[tid];
+        part(s, prep.boil && t.main_boil ? t.main_boil : t.main);
+        if (t.pre) {
+          const pid = s.id + "_pre";
+          before.push(part({ id: pid, phase: s.phase, after: [...(s.after || [])] }, t.pre));
+          s.after = [...(s.after || []), pid];
+        }
+        if (t.then && prep.then !== false) {
+          const tid2 = s.id + "_then";
+          if (ids.has(tid2)) thenOver[tid2] = [t.then, !!prep.cool];
+          else { after.push(part({ id: tid2, phase: s.phase, after: [s.id] }, t.then, !!prep.cool)); remap[s.id] = tid2; }
+        }
+      }
+    }
+    for (const [key, ov] of Object.entries(by || {})) {
+      if (!subActive(key, subs, vsubs)) continue;
+      for (const [k, v] of Object.entries(ov)) {
+        if (k === "add") {
+          for (const a0 of v) {
+            const a = { ...clone(a0), phase: a0.phase ?? s.phase };
+            after.push(a);
+            if (a.id === s.id + "_then") remap[s.id] = a.id;
+          }
+        } else if (k === "after_add") {
+          const cur = s.after || [];
+          s.after = [...cur, ...v.filter((d) => !cur.includes(d))];
+        } else s[k] = clone(v);
+      }
+    }
+    out.push(...before, s, ...after);
+  }
+  if (Object.keys(remap).length) {
+    const neu = new Set(out.map((x) => x.id)), targets = new Set(Object.values(remap));
+    for (const s of out) {
+      if (s.after && s.after.length && !targets.has(s.id)) s.after = s.after.map((d) => (has(remap, d) && neu.has(remap[d]) ? remap[d] : d));
+    }
+  }
+  for (const rule of P.auto || []) {
+    const f = rule.from, to = rule.to;
+    if (subs[f] !== to || (has(vsubs, f) ? vsubs[f] : f) === to || steps.some((s0) => (s0.prep || {}).of === f)) continue;
+    const t = T[MAP[to][rule.use]], base = rule.id, add = [];
+    if (t.pre) add.push(part({ id: base + "_pre", phase: "batch", after: [] }, t.pre));
+    add.push(part({ id: base, phase: "batch", after: t.pre ? [base + "_pre"] : [] }, t.main));
+    let last = base;
+    if (t.then) { add.push(part({ id: base + "_then", phase: "batch", after: [base] }, t.then)); last = base + "_then"; }
+    const rx = new RegExp(rule.match, "i");
+    for (const s of out) if (!s.overnight && rx.test(s.text || "") && !(s.after || []).includes(last)) s.after = [...(s.after || []), last];
+    out = [...add, ...out];
+  }
+  return out;
 }
 
 function applyVariant(r, vid, ings0, steps0, prior = [], subs = null) {
@@ -430,6 +551,12 @@ export function phaseMinutes(steps, phase) {
 }
 
 // ------------------------------------------------------------------ version choice
+/** True when the owner excluded the dish for gluten-free profiles (recipe `gf_exclude`, snapshot recipe.swap). */
+export function gfExcluded(r, opts = {}) {
+  const x = typeof r === "string" ? getRecipe(r, getDb(opts)) : r;
+  return !!(x && x.swap && x.swap.gf_exclude);
+}
+
 /** Forbidden ingredient flags/ids for a user. */
 export function forbiddenFor(prefs) {
   const f = new Set(FORBID[prefs.diet || "omnivore"]);
@@ -513,6 +640,7 @@ export function proteinTarget(p = {}) {
 export function pickVersion(recipe, prefs, slot, season = prefs.season, opts = {}) {
   const db = getDb(opts);
   const r = getRecipe(recipe, db);
+  if (prefs.gluten_free && gfExcluded(r)) return null;   // owner: dish not offered to gluten-free profiles
   const diet = prefs.diet || "omnivore";
   const versions = [null, ...r.variants.filter((v) => DIET_VARIANT_TYPES.has(v.type)).map((v) => v.id)];
   const infos = [];

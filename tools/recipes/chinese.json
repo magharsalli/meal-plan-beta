@@ -1611,7 +1611,12 @@
      "passive": 15,
      "after": [],
      "end_text": "Check the bulgur: it should be tender.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "bulgur",
+      "use": "cook",
+      "cool": true
+     }
     },
     {
      "id": "s1_then",

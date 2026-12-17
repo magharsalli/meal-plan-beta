@@ -680,7 +680,12 @@
      "equip": "hob",
      "after": [],
      "end_text": "Check the {pasta.macaroni}: it should be al dente.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "pasta",
+      "use": "cook",
+      "boil": true
+     }
     },
     {
      "id": "b3_then",
@@ -1538,7 +1543,11 @@
      "equip": "hob",
      "after": [],
      "end_text": "Check the {bulgur}: the water should be absorbed.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "bulgur",
+      "use": "cook"
+     }
     },
     {
      "id": "b9_then",
@@ -4011,7 +4020,12 @@
      "passive": 20,
      "after": [],
      "end_text": "The {bulgur} has softened.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "bulgur",
+      "use": "cook",
+      "cool": true
+     }
     },
     {
      "id": "b1_then",

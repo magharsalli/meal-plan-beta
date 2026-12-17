@@ -130,6 +130,30 @@ Step `text`, `end_text`, `checks[].text`, the recipe `name` and variant `label`s
   `docs/gluten-free-integrated-cases.md` and allowed by `tests/fixtures/gf_text_exceptions.json`; any other gluten
   word left in a gluten-free version fails the test. `--show <id> [variant] --gf` prints the gluten-free version.
 
+## Prep templates and per-substitution overrides (switches, gluten-free)
+Templates live in `tools/recipes/preps.json` (`templates`, `ing` = {ingredient: {use: template}}, `switch_to` = the
+ingredient switches offered with their gram factor, e.g. canned -> dry chickpeas 0.4, and `auto` rules). They apply only
+when a user switch or the gluten-free swap changes the ingredient; **without a swap every step stays exactly as written**
+(tests: `slots_head.json` texts + `steps_head.json` minutes/deps).
+- `"prep": {"of": "bulgur", "use": "cook", "cool": true}` on a standalone prep step: when bulgur becomes quinoa, the step
+  takes the `quinoa_cook` template (text, minutes, equipment, end_text, doneness, checks). A template's `then` part
+  overrides the recipe's `<id>_then` step or is inserted (later steps then wait for `<id>_then`); `pre` becomes
+  `<id>_pre`; `cool` picks the then-text that spreads the food out to cool; `"then": false` skips the then part;
+  `"boil": true` picks `main_boil` (the step also brings the water to the boil).
+- `"by": {"pasta:gf_pasta": {fields..., "add": [steps], "after_add": [ids]}}` on any step (also inside a variant's step
+  override): field overrides for one substitution, for steps where the ingredient is cooked inside the dish. Key
+  `a:b` (alternatives `a:b|c:d`; `b` = `none` when a recipe drops the ingredient) is active when the user's switches or
+  the gluten-free swap turned `a` into `b` (variant replaces alone never trigger it). A variant that rewrites the text
+  of a step with text `by`s must carry its own `by` (validator error). An added step `<id>_then` takes over the
+  dependents of `<id>`.
+- Recipe level: `"gf_alt": {"pasta": "rice"}` (gluten-free substitute for this dish, `null` = drop the ingredient),
+  `"gf_exclude": true` (never offered to gluten-free profiles; the recipe page says "not available gluten-free"),
+  `"name_by": {"pasta:gf_pasta": "..."}`; variant `"label_by"`. Translations: `r.<id>.name.by.<key>`,
+  `r.<id>.v.<v>.label.by.<key>`, `r.<id>.s.<sid>.by.<key>` (tools/recipes/i18n/fr.json), templates `p.<template>.<part>`.
+- The validator resolves every version under the gluten-free swap and each offered switch (alone and + gluten-free)
+  and errors when a prep step's offered substitute has no template. Python `recipes_build.expand_steps` and JS
+  `engine.expandSteps` are identical (tests/slots.test.mjs parity).
+
 ## Variants
 ```json
 {"id": "vg", "type": "vegan", "label": "Lentil ragù",

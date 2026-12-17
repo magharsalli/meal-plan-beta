@@ -74,7 +74,11 @@
      "passive": 3,
      "after": [],
      "end_text": "Check the toast: it should be crisp. Then spread it.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "bread",
+      "use": "toast"
+     }
     },
     {
      "id": "s4",

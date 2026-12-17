@@ -35,6 +35,27 @@ const combos = (r) => {
 };
 const tryResolve = (rid, c, opts) => { try { return E.resolve(rid, c, opts); } catch (e) { return null; } };
 const stepTexts = (steps) => Object.fromEntries(steps.map((s) => [s.id, [s.text, s.end_text ?? null, (s.checks || []).map((k) => k.text)]]));
+const stepFields = (s) => [s.id, s.phase, s.active, s.passive, s.equip ?? null, s.after || [], !!s.overnight, !!s.with_prev, !!s.doneness, s.checks || []];
+const MIN = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/fixtures/steps_head.json"), "utf8"));
+let pyParity = 0;
+
+// ------------------------------------------------------------------ (a2) golden minutes: no swap = HEAD step fields
+// (tests/fixtures/steps_head.json, generated before the phase-2 prep templates: phase, active/passive minutes,
+// equipment, dependencies, overnight, with_prev, doneness, reminder timing)
+for (const r of db.list) {
+  for (const c of combos(r)) {
+    const res = tryResolve(r.id, c);
+    if (!res) continue;
+    const key = c.join("+") || "default";
+    test(`golden minutes ${r.id}/${key}`, () => {
+      const want = (MIN[r.id] || {})[key];
+      assert(want, "version missing from the minutes fixture");
+      const got = res.steps.map((s) => [s.id, s.phase, s.active, s.passive, s.equip ?? null, s.after || [], !!s.overnight, !!s.with_prev,
+        !!s.doneness, (s.checks || []).map((k) => [k.at ?? null, k.every ?? null])]);
+      assert(J(got) === J(want), `${J(got).slice(0, 300)} vs ${J(want).slice(0, 300)}`);
+    });
+  }
+}
 
 // ------------------------------------------------------------------ (a) golden: no swap = HEAD texts
 let goldenVersions = 0;
@@ -63,12 +84,15 @@ for (const r of db.list) {
 }
 
 // ------------------------------------------------------------------ (b) Python parity (gluten-free, switches)
+// sw = arbitrary switches (composition with gf_alt); sw2 = the switches offered in tools/recipes/preps.json switch_to
 const SWITCHES = { bulgur: "couscous", soy_sauce: "tamari", chickpea: "chickpea_dry" };
+const SWITCHES2 = { bulgur: "quinoa", couscous: "millet_couscous", chickpea: "chickpea_dry" };
+const swOf = (mode) => (mode.startsWith("sw2") ? SWITCHES2 : mode.startsWith("sw") ? SWITCHES : undefined);
 const PY = `
 import json, sys
 sys.path.insert(0, sys.argv[1])
 import recipes_build as rb
-sw = json.loads(sys.argv[2])
+sws = json.loads(sys.argv[2])
 out = []
 for f in rb.cuisine_files():
     x = json.load(open(f, encoding="utf-8"))
@@ -78,26 +102,29 @@ for f in rb.cuisine_files():
         dv = [v for v in vs if v["type"] not in rb.ADDON]
         combos += [[d["id"], a["id"]] for a in vs if a["type"] in rb.ADDON for d in dv]
         for c in combos:
-            for mode in ("gf", "sw", "sw+gf"):
+            for mode in ("gf", "sw", "sw+gf", "sw2", "sw2+gf"):
                 try:
-                    v = rb.resolve_full(r, c, gluten_free="gf" in mode, switches=sw if "sw" in mode else None)
+                    v = rb.resolve_full(r, c, gluten_free="gf" in mode, switches=sws.get(mode.split("+")[0]))
                 except KeyError:
                     continue
                 out.append({"r": r["id"], "v": c, "mode": mode, "ings": v["ings"], "subs": v["subs"], "name": v["name"],
-                            "labels": v["labels"],
+                            "labels": v["labels"], "name_key": v["name_key"], "label_keys": v["label_keys"],
+                            "steps": [[s["id"], s["phase"], s["active"], s["passive"], s.get("equip"), s.get("after", []),
+                                       bool(s.get("overnight")), bool(s.get("with_prev")), bool(s.get("doneness")),
+                                       s.get("checks") or []] for s in v["steps"]],
                             "texts": {s["id"]: [s["text"], s.get("end_text"), [k["text"] for k in s.get("checks") or []]] for s in v["steps"]}})
 print(json.dumps(out))
 `;
 let py = null;
 for (const exe of ["python", "python3"]) {
-  const r = spawnSync(exe, ["-", path.join(ROOT, "tools"), J(SWITCHES)], { input: PY, encoding: "utf8", maxBuffer: 256 << 20,
+  const r = spawnSync(exe, ["-", path.join(ROOT, "tools"), J({ sw: SWITCHES, sw2: SWITCHES2 })], { input: PY, encoding: "utf8", maxBuffer: 256 << 20,
     env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
   if (r.status === 0) { py = JSON.parse(r.stdout); break; }
 }
 if (py) {
   for (const x of py) {
     test(`python parity ${x.mode} ${x.r}/${x.v.join("+") || "default"}`, () => {
-      const res = E.resolve(x.r, x.v, { glutenFree: x.mode.includes("gf"), switches: x.mode.includes("sw") ? SWITCHES : undefined });
+      const res = E.resolve(x.r, x.v, { glutenFree: x.mode.includes("gf"), switches: swOf(x.mode) });
       assert(J(res.ingredients) === J(x.ings), `ingredients ${J(res.ingredients)} vs ${J(x.ings)}`);
       assert(J(Object.entries(res.subs).sort()) === J(Object.entries(x.subs).sort()), `subs ${J(res.subs)} vs ${J(x.subs)}`);
       assert(res.name === x.name, `name ${J(res.name)} vs ${J(x.name)}`);
@@ -105,8 +132,13 @@ if (py) {
       const got = stepTexts(res.steps);
       for (const sid of Object.keys(x.texts)) assert(J(got[sid]) === J(x.texts[sid]), `${sid}: ${J(got[sid])} vs ${J(x.texts[sid])}`);
       assert(Object.keys(got).length === Object.keys(x.texts).length, "step count");
+      // phase 2: expanded steps (templates, `by` overrides, auto dry-chickpea steps) identical in order and fields
+      const fields = res.steps.map(stepFields);
+      for (let n = 0; n < x.steps.length; n++) assert(J(fields[n]) === J(x.steps[n]), `step #${n}: ${J(fields[n])} vs ${J(x.steps[n])}`);
+      assert(res.nameKey === x.name_key && J(res.labelKeys) === J(x.label_keys), `keys ${res.nameKey} vs ${x.name_key}`);
     });
   }
+  pyParity = py.length;
 } else {
   console.log("note: python not found, gluten-free/switch parity skipped");
 }
@@ -126,6 +158,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const seen = new Set();
 let gfVersions = 0, gfTexts = 0, gfChanged = 0;
 for (const r of db.list) {
+  if (E.gfExcluded(r)) continue;   // not offered to gluten-free profiles (checked in (e))
   for (const c of combos(r)) {
     const plain = tryResolve(r.id, c);
     if (!plain) continue;
@@ -136,11 +169,12 @@ for (const r of db.list) {
     test(`gluten-free texts ${r.id}/${key}`, () => {
       const g = E.resolve(r.id, c, { glutenFree: true });
       const items = [["name", g.name, plain.name], ...c.map((v) => [`label.${v}`, g.labels[v], plain.labels[v]])];
-      g.steps.forEach((s, n) => {
-        const p = plain.steps[n];
+      const pby = Object.fromEntries(plain.steps.map((s) => [s.id, s]));
+      g.steps.forEach((s) => {
+        const p = pby[s.id] || {};   // steps added by a template or a `by` override have no plain counterpart
         items.push([s.id, s.text, p.text]);
         if (s.end_text) items.push([s.id, s.end_text, p.end_text]);
-        (s.checks || []).forEach((k, m) => items.push([s.id, k.text, p.checks[m].text]));
+        (s.checks || []).forEach((k, m) => items.push([s.id, k.text, ((p.checks || [])[m] || {}).text]));
       });
       const bad = [];
       for (const [where, txt, before] of items) {
@@ -197,10 +231,45 @@ test("every ingredient has an English sentence noun", () => {
   assert(!miss.length, miss.join(", "));
 });
 
+// ------------------------------------------------------------------ (e) prep templates
+test("prep templates follow the resolved ingredient; no swap keeps the recipe's own step", () => {
+  const q = E.resolve("ar_kofta_tomato", [], { glutenFree: true }).steps;
+  const b9 = q.find((s) => s.id === "b9");
+  assert(b9.text.startsWith("Rinse the quinoa") && b9.passive === 15 && b9.equip === "hob", J(b9));
+  assert(q.find((s) => s.id === "b9_then").text.includes("quinoa"), "then part overrides the existing _then step");
+  const cs = E.resolve("tn_couscous_salad", [], { glutenFree: true }).steps;
+  assert(cs.find((s) => s.id === "s1_then") && cs.find((s) => s.id === "s5").after.includes("s1_then"), "inserted then part, dependents remapped");
+  const d = E.resolve("tn_lablabi", [], { switches: { chickpea: "chickpea_dry" } });
+  const pre = d.steps.find((s) => s.id === "cpd_pre");
+  assert(pre && pre.overnight && d.steps.find((s) => s.id === "cpd").passive === 75, "dry chickpeas: overnight soak + simmer");
+  assert(d.steps.some((s) => s.id !== "cpd_then" && (s.after || []).includes("cpd_then")), "chickpea steps wait for the cooked chickpeas");
+  assert(d.ingredients.find(([i]) => i === "chickpea_dry")[1] < db.recipes.tn_lablabi.ingredients.find(([i]) => i === "chickpea")[1], "dry weight");
+  const plain = E.resolve("ar_kofta_tomato", []);
+  assert(!plain.steps.some((s) => "prep" in s || "by" in s), "prep/by never leak into resolved steps");
+});
+test("every offered substitution of a prep step has a template (validator rule, JS side)", () => {
+  const P = db.preps, bad = [];
+  for (const r of db.list) {
+    const ralt = (r.swap && r.swap.gf_alt) || {};
+    const gfOf = (i) => (db.ing[i] && db.ing[i].flags.includes("gluten") ? (i in ralt ? ralt[i] : db.ing[i].gf_alt) : i);
+    for (const s of r.steps) {
+      if (!s.prep) continue;
+      const sw = Object.keys((P.switch_to || {})[s.prep.of] || {});
+      for (const y of new Set([gfOf(s.prep.of), ...sw, ...sw.map(gfOf)])) {
+        if (y && y !== s.prep.of && !((P.ing[y] || {})[s.prep.use])) bad.push(`${r.id}/${s.id}: ${y}.${s.prep.use}`);
+      }
+    }
+  }
+  assert(!bad.length, bad.join(", "));
+  assert(Object.keys(P.templates).length >= 25, `only ${Object.keys(P.templates).length} templates`);
+});
+
 console.log(`golden: ${goldenVersions} versions without a swap identical to the pre-slot texts`);
 console.log(`gluten-free: ${gfVersions} versions, ${gfTexts} texts scanned, ${gfChanged} renamed; exceptions still open: ${seen.size} ` +
   `(${Object.values(EXC).filter((x) => x.kind === "integrated-technique").length} integrated-technique, ` +
-  `${Object.values(EXC).filter((x) => x.kind === "dish-name").length} dish names)`);
+  `${Object.values(EXC).filter((x) => x.kind === "dish-name").length} dish names, ` +
+  `${Object.values(EXC).filter((x) => x.kind === "owner-name").length} gluten-free names chosen by the owner); ` +
+  `excluded for gluten-free: ${db.list.filter((r) => E.gfExcluded(r)).length} dishes; python parity versions: ${pyParity}`);
 for (const f of fails.slice(0, 30)) console.log("FAIL", f);
 console.log(`${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

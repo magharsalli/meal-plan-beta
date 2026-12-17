@@ -56,7 +56,11 @@
      "passive": 3,
      "after": [],
      "end_text": "The toast is ready: spread the tofu ricotta on it.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "bread",
+      "use": "toast"
+     }
     },
     {
      "id": "s2",
@@ -1220,7 +1224,11 @@
      "equip": "hob",
      "after": [],
      "end_text": "Check the {farro}: it should be tender but still chewy.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "farro",
+      "use": "cook"
+     }
     },
     {
      "id": "s1_then",
@@ -1528,7 +1536,11 @@
      "passive": 2,
      "after": [],
      "end_text": "The toast is ready: tear it into a bowl.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "bread",
+      "use": "toast"
+     }
     },
     {
      "id": "s8",
@@ -2118,7 +2130,12 @@
       "s1"
      ],
      "end_text": "Check the {pasta}: when it's al dente, drain it and rinse it under cold water.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "pasta",
+      "use": "cook",
+      "cool": true
+     }
     },
     {
      "id": "s3",
@@ -3078,7 +3095,12 @@
       "s1"
      ],
      "end_text": "Check the {pasta.spaghetti}: when it's al dente, drain it.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "pasta",
+      "use": "cook",
+      "then": false
+     }
     },
     {
      "id": "s5",
@@ -3188,7 +3210,11 @@
      "equip": "hob",
      "after": [],
      "end_text": "Check the {farro}: it should be tender but still chewy.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "farro",
+      "use": "cook"
+     }
     },
     {
      "id": "s1_then",
@@ -3777,7 +3803,11 @@
      "equip": "hob",
      "after": [],
      "end_text": "Check the {farro}: it should be tender but still chewy.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "farro",
+      "use": "cook"
+     }
     },
     {
      "id": "s1_then",
@@ -3963,7 +3993,11 @@
      "equip": "hob",
      "after": [],
      "end_text": "Check the {farro}: it should be tender but still chewy.",
-     "doneness": true
+     "doneness": true,
+     "prep": {
+      "of": "farro",
+      "use": "cook"
+     }
     },
     {
      "id": "s1_then",

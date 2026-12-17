@@ -2175,7 +2175,11 @@
      "passive": 8,
      "after": [],
      "end_text": "The {couscous} has swelled: fluff it with a fork.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "couscous",
+      "use": "cook"
+     }
     },
     {
      "id": "s9",
@@ -2401,7 +2405,12 @@
      "passive": 15,
      "after": [],
      "end_text": "The {bulgur} has swelled.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "bulgur",
+      "use": "cook",
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
@@ -2813,7 +2822,12 @@
      "passive": 15,
      "after": [],
      "end_text": "The {bulgur} has swelled.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "bulgur",
+      "use": "cook",
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
@@ -3448,7 +3462,12 @@
      "passive": 15,
      "after": [],
      "end_text": "The {bulgur} has swelled.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "bulgur",
+      "use": "cook",
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
@@ -5318,7 +5337,12 @@
      "passive": 10,
      "after": [],
      "end_text": "The couscous has swelled: fluff it with a fork and let it cool.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "couscous",
+      "use": "cook",
+      "cool": true
+     }
     },
     {
      "id": "s2",
@@ -6339,7 +6363,12 @@
      "passive": 15,
      "after": [],
      "end_text": "The {bulgur} has swelled.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "bulgur",
+      "use": "cook",
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
@@ -7585,7 +7614,11 @@
      "passive": 15,
      "after": [],
      "end_text": "The {bulgur} has swelled.",
-     "doneness": false
+     "doneness": false,
+     "prep": {
+      "of": "bulgur",
+      "use": "cook"
+     }
     },
     {
      "id": "s6_then",

@@ -92,6 +92,14 @@ create table if not exists text_i18n (
 
 create table if not exists meta (key text primary key, value text);
 
+-- ingredient-linked steps (phase 2, docs/ingredient-steps-feasibility.md); idempotent for existing projects.
+-- recipe.swap = {gf_alt: {id: id|null}, gf_exclude: bool, name_by: {"a:b": name}}; step.prep = {of, use, cool?, then?,
+-- boil?} (template of the resolved ingredient); step.by_sub = the step's `by` = {"a:b": {field overrides, add: [steps],
+-- after_add: [ids]}}; the templates themselves ship as meta key 'preps' (tools/recipes/preps.json).
+alter table recipe add column if not exists swap jsonb;
+alter table step add column if not exists prep jsonb;
+alter table step add column if not exists by_sub jsonb;
+
 -- read-only public access (anon key in the browser); no insert/update/delete policies => only service_role writes
 do $$
 declare t text;

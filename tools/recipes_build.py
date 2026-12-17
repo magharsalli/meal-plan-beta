@@ -43,7 +43,7 @@ def load_ing():
 
 
 def cuisine_files():
-    return sorted(f for f in glob.glob(os.path.join(RDIR, "*.json")) if not f.endswith("ingredients.json"))
+    return sorted(f for f in glob.glob(os.path.join(RDIR, "*.json")) if not f.endswith(("ingredients.json", "preps.json")))
 
 
 # ------------------------------------------------------------------ variants
@@ -86,7 +86,7 @@ def fill_slots(text, subs, ING=None):
     def rep(m):
         i, form, lit = m.groups()
         t = subs.get(i, i)
-        if t == i:
+        if t == i or t is None:   # not swapped (or dropped: its steps are rewritten by a `by` override)
             return lit if lit is not None else noun(i, form, ING=ING)
         s = noun(t, form, ING=ING)
         # sentence-initial literal ("Bulgur, ...") -> capitalised noun; not for proper nouns ("Shaoxing wine")
@@ -113,34 +113,176 @@ def render_step(s, subs, ING=None):
     return s
 
 
-def resolve_full(r, vid=None, gluten_free=False, switches=None, ING=None):
-    """One version: {ings, steps, subs, name, labels}. subs = {original id: resolved id} for every ingredient swapped
-    in this version (variant replace 1 -> 1, switches {id: id}, gluten-free gf_alt), used to render the slots of
-    step texts / end_text / checks, the dish name and the labels of the applied variants."""
+_PREPS_CACHE = []
+
+
+def preps_table():
+    """tools/recipes/preps.json: ingredient prep templates (phase 2 of docs/ingredient-steps-feasibility.md).
+    {templates: {tid: {main, pre?, then?, main_boil?}}, ing: {ingredient: {use: tid}}, switch_to: {id: {id: factor}},
+     auto: [{from, to, use, id, match}]}"""
+    if not _PREPS_CACHE:
+        p = os.path.join(RDIR, "preps.json")
+        _PREPS_CACHE.append(json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {})
+    return _PREPS_CACHE[0]
+
+
+PART_FIELDS = ("text", "active", "passive", "equip", "end_text", "doneness", "checks", "overnight")
+
+
+def sub_active(key, subs, vsubs):
+    """A `by` / `name_by` / `label_by` key "a:b" (alternatives joined by "|"; b = "none" when a is dropped) is active
+    when this version's switches or gluten-free swap turned a (as written, or as a variant made it) into b."""
+    for alt in key.split("|"):
+        a, _, b = alt.partition(":")
+        b = None if b == "none" else b
+        if a in subs and subs[a] == b and vsubs.get(a, a) != b:
+            return True
+    return False
+
+
+def _part(s, p, cool=False):
+    """Replace a step's method fields by a template part (fields the part doesn't set are removed)."""
+    for k in PART_FIELDS:
+        if k in ("active", "passive"):
+            s[k] = p.get(k, 0)
+        elif k in p:
+            s[k] = [dict(c) for c in p[k]] if k == "checks" else p[k]
+        else:
+            s.pop(k, None)
+    if cool and p.get("text_cool"):
+        s["text"] = p["text_cool"]
+    return s
+
+
+def expand_steps(steps, subs, vsubs, PREPS=None):
+    """Ingredient-linked steps: a step `prep: {of, use, cool?, then?, boil?}` takes the template of the RESOLVED
+    ingredient when a switch / gluten-free swap changed it (no swap: the recipe's own fields, unchanged); a step
+    `by: {"a:b": {fields..., add: [steps], after_add: [ids]}}` overrides fields for that substitution. A template's
+    `pre` part becomes <id>_pre (main waits for it), its `then` part overrides <id>_then or is inserted after the
+    step (dependents of the step then wait for <id>_then). `auto` rules insert a template (dry chickpeas) when no
+    step references the swapped ingredient."""
+    PREPS = PREPS if PREPS is not None else preps_table()
+    T, MAP = PREPS.get("templates", {}), PREPS.get("ing", {})
+    ids = {s["id"] for s in steps}
+    then_over, remap, out = {}, {}, []
+    for s0 in steps:
+        s = dict(s0)
+        prep, by = s.pop("prep", None), s.pop("by", None)
+        before, after = [], []
+        if s["id"] in then_over:
+            _part(s, then_over[s["id"]][0], then_over[s["id"]][1])
+        if prep:
+            x1, x2 = vsubs.get(prep["of"], prep["of"]), subs.get(prep["of"], prep["of"])
+            tid = MAP.get(x2, {}).get(prep["use"]) if x2 != x1 and x2 is not None else None
+            if tid:
+                t = T[tid]
+                _part(s, t["main_boil"] if prep.get("boil") and "main_boil" in t else t["main"])
+                if "pre" in t:
+                    pid = s["id"] + "_pre"
+                    before.append(_part({"id": pid, "phase": s["phase"], "after": list(s.get("after", []))}, t["pre"]))
+                    s["after"] = list(s.get("after", [])) + [pid]
+                if "then" in t and prep.get("then", True):
+                    tid2 = s["id"] + "_then"
+                    if tid2 in ids:
+                        then_over[tid2] = (t["then"], prep.get("cool"))
+                    else:
+                        after.append(_part({"id": tid2, "phase": s["phase"], "after": [s["id"]]}, t["then"], prep.get("cool")))
+                        remap[s["id"]] = tid2
+        for key, ov in (by or {}).items():
+            if not sub_active(key, subs, vsubs):
+                continue
+            for k, v in ov.items():
+                if k == "add":
+                    for a in v:
+                        a = dict(a, phase=a.get("phase", s["phase"]))
+                        after.append(a)
+                        if a["id"] == s["id"] + "_then":
+                            remap[s["id"]] = a["id"]
+                elif k == "after_add":
+                    s["after"] = list(s.get("after", [])) + [d for d in v if d not in s.get("after", [])]
+                else:
+                    s[k] = [dict(c) for c in v] if k == "checks" else (list(v) if isinstance(v, list) else v)
+        out += before + [s] + after
+    if remap:
+        new = {x["id"] for x in out}
+        for s in out:
+            if s.get("after") and s["id"] not in remap.values():
+                s["after"] = [remap.get(d, d) if remap.get(d) in new else d for d in s["after"]]
+    for rule in PREPS.get("auto", []):
+        f, to = rule["from"], rule["to"]
+        if subs.get(f) != to or vsubs.get(f, f) == to or any((s0.get("prep") or {}).get("of") == f for s0 in steps):
+            continue
+        t = T[MAP[to][rule["use"]]]
+        base = rule["id"]
+        add = []
+        if "pre" in t:
+            add.append(_part({"id": base + "_pre", "phase": "batch", "after": []}, t["pre"]))
+        add.append(_part({"id": base, "phase": "batch", "after": [base + "_pre"] if "pre" in t else []}, t["main"]))
+        last = base
+        if "then" in t:
+            add.append(_part({"id": base + "_then", "phase": "batch", "after": [base]}, t["then"]))
+            last = base + "_then"
+        rx = re.compile(rule["match"], re.I)
+        for s in out:
+            if not s.get("overnight") and rx.search(s.get("text", "")) and last not in s.get("after", []):
+                s["after"] = list(s.get("after", [])) + [last]
+        out = add + out
+    return out
+
+
+def resolve_full(r, vid=None, gluten_free=False, switches=None, ING=None, PREPS=None):
+    """One version: {ings, steps, subs, name, labels, name_key, label_keys}. subs = {original id: resolved id} for
+    every ingredient swapped in this version (variant replace 1 -> 1, switches {id: id}, gluten-free gf_alt; a
+    recipe's `gf_alt` overrides the ingredient's, null = drop it), used to render the slots of step texts / end_text
+    / checks, the dish name and the labels of the applied variants. Switches and the gluten-free swap also pick the
+    ingredient prep templates and the `by` / `name_by` / `label_by` overrides (expand_steps)."""
     ING = ING or ing_table()
+    PREPS = PREPS if PREPS is not None else preps_table()
     vids = list(vid) if isinstance(vid, (list, tuple)) else ([vid] if vid else [])
     ings, steps = [list(x) for x in r["ingredients"]], [dict(s) for s in r["steps"]]
     subs = {}
     for n, v in enumerate(vids):
         ings, steps = _apply(r, v, ings, steps, prior=vids[:n], subs=subs)
+    vsubs = dict(subs)
     for old, new in (switches or {}).items():
         if any(i == old for i, _ in ings):
-            ings = [[new, g] if i == old else [i, g] for i, g in ings]
+            f = PREPS.get("switch_to", {}).get(old, {}).get(new, 1)
+            ings = [[new, (round(g * f, 1) if f != 1 else g)] if i == old else [i, g] for i, g in ings]
             _sub(subs, old, new)
     if gluten_free:
-        out = []
+        out, ralt = [], r.get("gf_alt") or {}
         for i, g in ings:
             x = ING.get(i)
-            if x and "gluten" in x["flags"] and x.get("gf_alt"):
-                _sub(subs, i, x["gf_alt"])
-                out.append([x["gf_alt"], g])
+            if x and "gluten" in x["flags"] and (i in ralt or x.get("gf_alt")):
+                alt = ralt[i] if i in ralt else x["gf_alt"]
+                _sub(subs, i, alt)
+                if alt is not None:
+                    out.append([alt, g])
             else:
                 out.append([i, g])
         ings = out
+    if subs != vsubs:
+        steps = expand_steps(steps, subs, vsubs, PREPS)
     for s in steps:
+        s.pop("prep", None)
+        s.pop("by", None)
         render_step(s, subs, ING)
-    labels = {v: fill_slots(next(x for x in r.get("variants", []) if x["id"] == v).get("label", ""), subs, ING) for v in vids}
-    return {"ings": ings, "steps": steps, "subs": subs, "name": fill_slots(r["name"], subs, ING), "labels": labels}
+    name_key, name = f"r.{r['id']}.name", r["name"]
+    for k, t in (r.get("name_by") or {}).items():
+        if sub_active(k, subs, vsubs):
+            name_key, name = f"r.{r['id']}.name.by.{k}", t
+            break
+    labels, label_keys = {}, {}
+    for v in vids:
+        vv = next(x for x in r.get("variants", []) if x["id"] == v)
+        lk, lt = f"r.{r['id']}.v.{v}.label", vv.get("label", "")
+        for k, t in (vv.get("label_by") or {}).items():
+            if sub_active(k, subs, vsubs):
+                lk, lt = f"r.{r['id']}.v.{v}.label.by.{k}", t
+                break
+        labels[v], label_keys[v] = fill_slots(lt, subs, ING), lk
+    return {"ings": ings, "steps": steps, "subs": subs, "name": fill_slots(name, subs, ING), "labels": labels,
+            "name_key": name_key, "label_keys": label_keys}
 
 
 def step_overrides(v, prior=()):
@@ -550,6 +692,81 @@ def check_slots(rid, r, ING, errs):
             errs.append(f"{rid}/{where}: stray brace outside an {{ingredient}} slot")
 
 
+def check_swaps(rid, r, ING, errs, warns):
+    """Ingredient-linked steps: prep references, `by` keys, and every version under each OFFERED substitution
+    (gluten-free swap with the recipe's gf_alt, each switch of preps.json switch_to, each switch + gluten-free)
+    must resolve to valid steps; a prep step whose ingredient is swapped must find the substitute's template."""
+    P = preps_table()
+    T, MAP, SW = P.get("templates", {}), P.get("ing", {}), P.get("switch_to", {})
+    for tid, t in T.items():
+        for part, o in t.items():
+            check_voice(f"preps/{tid}", dict(o, id=part), errs)
+    for i, uses in MAP.items():
+        for u, tid in uses.items():
+            if tid not in T:
+                errs.append(f"preps.json: ing {i}.{u} -> unknown template {tid}")
+    ralt = r.get("gf_alt") or {}
+
+    def gf_of(i):
+        x = ING.get(i, {})
+        if "gluten" not in x.get("flags", []):
+            return i
+        return ralt[i] if i in ralt else x.get("gf_alt")
+
+    def check_by(tag, by):
+        for k in by or {}:
+            for alt in k.split("|"):
+                a, _, b = alt.partition(":")
+                if a not in ING or (b != "none" and b not in ING):
+                    errs.append(f"{tag}: by key {k!r} names an unknown ingredient")
+    base = {s["id"]: s for s in r.get("steps", [])}
+    for s in r.get("steps", []):
+        check_by(f"{rid}/{s['id']}", s.get("by"))
+        pr = s.get("prep")
+        if pr:
+            if set(pr) - {"of", "use", "cool", "then", "boil"}:
+                errs.append(f"{rid}/{s['id']}: prep has unknown keys {sorted(set(pr) - {'of', 'use', 'cool', 'then', 'boil'})}")
+            if pr.get("use") not in MAP.get(pr.get("of"), {}):
+                errs.append(f"{rid}/{s['id']}: prep {pr.get('of')}.{pr.get('use')} has no template in preps.json")
+            subs_offered = set(SW.get(pr["of"], {})) | {gf_of(pr["of"])}
+            subs_offered |= {gf_of(y) for y in SW.get(pr["of"], {})}
+            for y in sorted(x for x in subs_offered if x and x != pr["of"]):
+                if pr.get("use") not in MAP.get(y, {}):
+                    errs.append(f"{rid}/{s['id']}: offered substitute {y} of {pr['of']} has no '{pr.get('use')}' template in preps.json")
+    for v in r.get("variants", []):
+        for sid, o in list(v.get("steps", {}).items()) + [(sid, o) for ovs in v.get("steps_for", {}).values() for sid, o in ovs.items()]:
+            check_by(f"{rid}/{v['id']}/{sid}", o.get("by"))
+            b = (base.get(sid) or {}).get("by") or {}
+            if "text" in o and "by" not in o and any("text" in x for x in b.values()):
+                errs.append(f"{rid}/{v['id']}/{sid}: override rewrites the text of a step with per-substitution `by` texts: give it its own `by`")
+    vs = r.get("variants", [])
+    dv = [v for v in vs if v["type"] not in ADDON]
+    combos = [None] + [v["id"] for v in vs] + [[d["id"], a["id"]] for a in vs if a["type"] in ADDON for d in dv
+                                                  if not (a["type"] == "pork" and d["type"] in ("vegan", "vegetarian", "pescatarian"))]
+    for c in combos:
+        try:
+            plain = resolve_full(r, c, ING=ING)
+        except KeyError:
+            continue
+        modes = [] if r.get("gf_exclude") else [("gf", True, None)]
+        for old in sorted(SW):
+            if any(i == old for i, _ in plain["ings"]):
+                for new in SW[old]:
+                    modes += [(f"{old}>{new}", False, {old: new}), (f"{old}>{new}+gf", True, {old: new})]
+        for tagm, gf, sw in modes:
+            if gf and not sw and not any("gluten" in ING[i]["flags"] for i, _ in plain["ings"]):
+                continue
+            tag = f"{rid}/{'+'.join(c) if isinstance(c, list) else (c or 'default')} [{tagm}]"
+            v = resolve_full(r, c, gluten_free=gf, switches=sw, ING=ING)
+            check_steps(tag, v["steps"], errs)
+            for s in v["steps"]:
+                for t in [s.get("text"), s.get("end_text")] + [k.get("text") for k in s.get("checks") or []]:
+                    if t and ("{" in t or "}" in t):
+                        errs.append(f"{tag}/{s['id']}: unrendered slot in {t!r}")
+                if len(s.get("text", "")) > 200:
+                    warns.append(f"{tag}/{s['id']}: step text is {len(s['text'])} characters (> 200)")
+
+
 def check_file(path, ING, quiet=False):
     data = json.load(open(path, encoding="utf-8"))
     errs, warns, rows = [], [], []
@@ -578,6 +795,7 @@ def check_file(path, ING, quiet=False):
             if i not in ING:
                 errs.append(f"{rid}: unknown ingredient {i}")
         check_slots(rid, r, ING, errs)
+        check_swaps(rid, r, ING, errs, warns)
         vids = [None] + [v["id"] for v in r.get("variants", [])]
         for v in r.get("variants", []):
             if v.get("type") not in VTYPES:

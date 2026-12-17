@@ -54,6 +54,17 @@ def voice_texts(key, s):
     return out
 
 
+def by_texts(key, s):
+    """English rows for a step's per-substitution overrides: <key>.by.<a:b> (+ .end/.check.n) and added steps
+    <key>.by.<a:b>.add.<id>."""
+    out = []
+    for k, o in (s.get("by") or {}).items():
+        out += voice_texts(f"{key}.by.{k}", o)
+        for a in o.get("add", []):
+            out += voice_texts(f"{key}.by.{k}.add.{a['id']}", a)
+    return out
+
+
 def tables():
     ING, datas = load_all()
     T = {k: [] for k in ("cuisine", "ingredient", "recipe", "recipe_ingredient", "step", "variant", "recipe_macro", "text_i18n", "meta")}
@@ -73,9 +84,12 @@ def tables():
                                     slot=r["slot"], also_slots=r.get("also_slots", []), season=r["season"], batch=r["batch"],
                                     keeps_days=r.get("keeps_days"), freezes=bool(r.get("freezes")),
                                     cook_servings=r.get("cook_servings", 1), taste_flags=r.get("flags", []),
-                                    diet_specific=r.get("diet_specific"), default_diet=rb.diet_of(ings, ING)[0], note=r.get("note")))
+                                    diet_specific=r.get("diet_specific"), default_diet=rb.diet_of(ings, ING)[0], note=r.get("note"),
+                                    swap={k: r[k] for k in ("gf_alt", "gf_exclude", "name_by") if k in r} or None))
             T["text_i18n"] += [dict(key=f"r.{r['id']}.name", lang="en", text=r["name"]),
                                dict(key=f"r.{r['id']}.desc", lang="en", text=r.get("desc", ""))]
+            for k, t in (r.get("name_by") or {}).items():
+                T["text_i18n"].append(dict(key=f"r.{r['id']}.name.by.{k}", lang="en", text=t))
             for n, (i, g) in enumerate(r["ingredients"]):
                 T["recipe_ingredient"].append(dict(recipe_id=r["id"], pos=n, ingredient_id=i, grams=g))
             for n, s in enumerate(r["steps"]):
@@ -83,8 +97,8 @@ def tables():
                                       active_min=s["active"], passive_min=s["passive"], equip=s.get("equip"),
                                       overnight=bool(s.get("overnight")), after=s.get("after", []), with_prev=bool(s.get("with_prev")),
                                       end_text=s.get("end_text"), doneness=bool(s.get("doneness")),
-                                      checks=s.get("checks", [])))
-                T["text_i18n"] += voice_texts(f"r.{r['id']}.s.{s['id']}", s)
+                                      checks=s.get("checks", []), prep=s.get("prep"), by_sub=s.get("by")))
+                T["text_i18n"] += voice_texts(f"r.{r['id']}.s.{s['id']}", s) + by_texts(f"r.{r['id']}.s.{s['id']}", s)
             for vid in [None] + [v["id"] for v in r.get("variants", [])]:
                 vi, vs = rb.resolve(r, vid)
                 m = rb.macros(vi, ING)
@@ -94,17 +108,27 @@ def tables():
                                               carbs=m["c"], fat=m["f"], fibre=m["fib"], batch_min=tb, serve_min=tv))
                 if vid:
                     v = next(v for v in r["variants"] if v["id"] == vid)
-                    spec = {k: v[k] for k in ("replace", "add", "remove", "steps", "steps_for", "add_steps", "remove_steps") if k in v}
+                    spec = {k: v[k] for k in ("replace", "add", "remove", "steps", "steps_for", "add_steps", "remove_steps", "label_by") if k in v}
                     T["variant"].append(dict(recipe_id=r["id"], id=vid, type=v["type"], label=v.get("label", ""),
                                              diet=rb.diet_of(vi, ING)[0], spec=spec))
                     T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.label", lang="en", text=v.get("label", "")))
+                    for k, t in (v.get("label_by") or {}).items():
+                        T["text_i18n"].append(dict(key=f"r.{r['id']}.v.{vid}.label.by.{k}", lang="en", text=t))
                     for sid, o in v.get("steps", {}).items():
-                        T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.s.{sid}", o)
+                        T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.s.{sid}", o) + by_texts(f"r.{r['id']}.v.{vid}.s.{sid}", o)
                     for dv, ovs in v.get("steps_for", {}).items():   # add-on text combined with diet variant dv
                         for sid, o in ovs.items():
-                            T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.for.{dv}.s.{sid}", o)
+                            T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.for.{dv}.s.{sid}", o) + by_texts(f"r.{r['id']}.v.{vid}.for.{dv}.s.{sid}", o)
                     for s in v.get("add_steps", []):
-                        T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.s.{s['id']}", s)
+                        T["text_i18n"] += voice_texts(f"r.{r['id']}.v.{vid}.s.{s['id']}", s) + by_texts(f"r.{r['id']}.v.{vid}.s.{s['id']}", s)
+    # ingredient prep templates (tools/recipes/preps.json): shipped whole as meta "preps"; texts as p.<template>.<part>
+    P = rb.preps_table()
+    for tid, t in P.get("templates", {}).items():
+        for part, o in t.items():
+            T["text_i18n"] += voice_texts(f"p.{tid}.{part}", o)
+            if o.get("text_cool"):
+                T["text_i18n"].append(dict(key=f"p.{tid}.{part}.cool", lang="en", text=o["text_cool"]))
+    T["meta"].append(dict(key="preps", value=json.dumps(P, ensure_ascii=False, separators=(",", ":"))))
     # translations kept next to the sources: tools/recipes/i18n/<lang>.json  {key: text}
     for lang in ("fr", "ar"):
         p = os.path.join(rb.RDIR, "i18n", f"{lang}.json")

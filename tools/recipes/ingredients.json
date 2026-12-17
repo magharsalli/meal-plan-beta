@@ -4284,5 +4284,53 @@
    "gluten"
   ],
   "gf_alt": "chickpea_flour"
+ },
+ "risotto_rice": {
+  "name": "Risotto rice (arborio), dry",
+  "noun": {
+   "en": {
+    "sg": "risotto rice"
+   }
+  },
+  "aisle": "grains",
+  "kcal": 355.0,
+  "p": 6.6,
+  "c": 79.0,
+  "f": 0.6,
+  "fib": 1.4,
+  "flags": [],
+  "gf_alt": null
+ },
+ "millet_couscous": {
+  "name": "Millet couscous, dry",
+  "noun": {
+   "en": {
+    "sg": "millet couscous"
+   }
+  },
+  "aisle": "grains",
+  "kcal": 363.0,
+  "p": 10.0,
+  "c": 68.0,
+  "f": 3.6,
+  "fib": 4.5,
+  "flags": [],
+  "gf_alt": null
+ },
+ "corn_couscous": {
+  "name": "Corn couscous, dry",
+  "noun": {
+   "en": {
+    "sg": "corn couscous"
+   }
+  },
+  "aisle": "grains",
+  "kcal": 357.0,
+  "p": 7.9,
+  "c": 75.0,
+  "f": 1.7,
+  "fib": 3.5,
+  "flags": [],
+  "gf_alt": null
  }
 }

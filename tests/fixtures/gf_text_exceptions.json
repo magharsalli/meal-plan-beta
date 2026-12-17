@@ -34,30 +34,6 @@
   ],
   "text": "Drain the noodles and bok choy, rinse under cold water and drain well."
  },
- "cn_mapo_tofu|s1|bulgur": {
-  "kind": "integrated-technique",
-  "versions": [
-   "default",
-   "doubanjiang",
-   "m",
-   "m+doubanjiang",
-   "vg",
-   "vg+doubanjiang"
-  ],
-  "text": "Cover the bulgur with boiling salted water, put a lid on and leave until tender."
- },
- "cn_mapo_tofu|s1_then|bulgur": {
-  "kind": "integrated-technique",
-  "versions": [
-   "default",
-   "doubanjiang",
-   "m",
-   "m+doubanjiang",
-   "vg",
-   "vg+doubanjiang"
-  ],
-  "text": "Fluff the bulgur and let it cool."
- },
  "cn_napa_hotpot|label.p|fish_balls": {
   "kind": "dish-name",
   "versions": [
@@ -280,15 +256,6 @@
    "vg"
   ],
   "text": "Express lamb couscous"
- },
- "tn_couscous_salad|s1|couscous": {
-  "kind": "integrated-technique",
-  "versions": [
-   "chicken",
-   "default",
-   "vg"
-  ],
-  "text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous, cover for 5 minutes, fluff with a fork and let cool."
  },
  "tn_makarouna_broccoli|name|pasta": {
   "kind": "dish-name",

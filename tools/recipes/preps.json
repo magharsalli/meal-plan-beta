@@ -1,0 +1,174 @@
+{
+  "_doc": "Ingredient prep templates (docs/ingredient-steps-feasibility.md phase 2, tools/recipes/SCHEMA.md 'Prep templates'). A recipe step {prep: {of, use}} takes ing[<resolved ingredient>][use] when a switch or the gluten-free swap changed the ingredient; without a swap the recipe's own step is used unchanged. Parts: main (the step itself), pre (<id>_pre, before it), then (<id>_then: overrides the recipe's follow-up step or is inserted); text_cool is used when the step has cool: true; main_boil when it has boil: true. Texts are per ingredient (i18n keys p.<template>.<part>).",
+  "templates": {
+    "bulgur_cook": {
+      "main": {"text": "Pour boiling salted water over the bulgur, cover and leave for 15 minutes.", "active": 1, "passive": 15,
+               "end_text": "The bulgur has swelled.", "doneness": false},
+      "then": {"text": "Fluff the bulgur with a fork.", "text_cool": "Fluff the bulgur with a fork and spread it out to cool.", "active": 1}
+    },
+    "quinoa_cook": {
+      "main": {"text": "Rinse the quinoa well, then simmer it covered in twice its volume of salted water until the water is absorbed.", "active": 2, "passive": 15, "equip": "hob",
+               "end_text": "Check the quinoa: the water should be absorbed and the grains tender.", "doneness": true},
+      "then": {"text": "Take the quinoa off the heat and fluff it with a fork.", "text_cool": "Fluff the quinoa with a fork and spread it out to cool.", "active": 1}
+    },
+    "couscous_cook": {
+      "main": {"text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous and cover.", "active": 1, "passive": 8,
+               "end_text": "The couscous has swelled.", "doneness": false},
+      "then": {"text": "Fluff the couscous with a fork.", "text_cool": "Fluff the couscous with a fork and spread it out to cool.", "active": 1}
+    },
+    "millet_couscous_cook": {
+      "main": {"text": "Boil the kettle, pour one and a half times its volume of boiling salted water over the millet couscous and cover.", "active": 1, "passive": 10,
+               "end_text": "The millet couscous has swelled.", "doneness": false},
+      "then": {"text": "Fluff the millet couscous with a fork.", "text_cool": "Fluff the millet couscous with a fork and spread it out to cool.", "active": 1}
+    },
+    "corn_couscous_cook": {
+      "main": {"text": "Boil the kettle, pour an equal volume of boiling salted water over the corn couscous and cover.", "active": 1, "passive": 8,
+               "end_text": "The corn couscous has swelled.", "doneness": false},
+      "then": {"text": "Fluff the corn couscous with a fork, breaking up any lumps.", "text_cool": "Fluff the corn couscous with a fork, breaking up any lumps, and spread it out to cool.", "active": 1}
+    },
+    "freekeh_cook": {
+      "main": {"text": "Rinse the freekeh and simmer it in plenty of salted water until tender but still chewy.", "active": 1, "passive": 35, "equip": "hob",
+               "end_text": "Check the freekeh: it should be tender but still chewy.", "doneness": true},
+      "then": {"text": "Drain the freekeh.", "text_cool": "Drain the freekeh and spread it out to cool.", "active": 1}
+    },
+    "farro_cook": {
+      "main": {"text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy.", "active": 1, "passive": 25, "equip": "hob",
+               "end_text": "Check the farro: it should be tender but still chewy.", "doneness": true},
+      "then": {"text": "Drain the farro.", "text_cool": "Drain the farro and spread it out to cool.", "active": 1}
+    },
+    "rice_cook": {
+      "main": {"text": "Rinse the basmati rice, then simmer it covered in one and a half times its volume of salted water until the water is absorbed.", "active": 2, "passive": 12, "equip": "hob",
+               "end_text": "Check the rice: the water should be absorbed and the grains tender.", "doneness": true},
+      "then": {"text": "Fluff the rice with a fork.", "text_cool": "Fluff the rice with a fork and spread it out to cool fast.", "active": 1}
+    },
+    "brown_rice_cook": {
+      "main": {"text": "Rinse the brown rice and simmer it in plenty of salted water until tender.", "active": 1, "passive": 30, "equip": "hob",
+               "end_text": "Check the brown rice: it should be tender.", "doneness": true},
+      "then": {"text": "Drain the brown rice.", "text_cool": "Drain the brown rice and spread it out to cool fast.", "active": 1}
+    },
+    "risotto_rice_cook": {
+      "main": {"text": "Simmer the risotto rice in plenty of salted water until it is almost cooked but still firm in the centre.", "active": 1, "passive": 12, "equip": "hob",
+               "end_text": "Check the risotto rice: it should still be firm in the centre.", "doneness": true},
+      "then": {"text": "Drain the risotto rice.", "text_cool": "Drain the risotto rice and spread it out to cool fast.", "active": 1}
+    },
+    "pasta_cook": {
+      "main": {"text": "Cook the pasta in a large pan of boiling salted water until al dente.", "active": 1, "passive": 10, "equip": "hob",
+               "end_text": "Check the pasta: it should be al dente.", "doneness": true},
+      "main_boil": {"text": "Bring a pan of salted water to the boil and cook the pasta until al dente.", "active": 1, "passive": 20, "equip": "hob",
+               "end_text": "Check the pasta: it should be al dente.", "doneness": true},
+      "then": {"text": "Drain the pasta.", "text_cool": "Drain the pasta, rinse it under cold water and drain well.", "active": 1}
+    },
+    "gf_pasta_cook": {
+      "main": {"text": "Cook the gluten-free pasta in plenty of boiling salted water for the time on the packet, stirring in the first minutes so it doesn't stick.", "active": 2, "passive": 10, "equip": "hob",
+               "end_text": "Check the gluten-free pasta: it should be just al dente, not soft.", "doneness": true},
+      "main_boil": {"text": "Bring a large pan of salted water to the boil and cook the gluten-free pasta for the time on the packet, stirring in the first minutes.", "active": 2, "passive": 20, "equip": "hob",
+               "end_text": "Check the gluten-free pasta: it should be just al dente, not soft.", "doneness": true},
+      "then": {"text": "Drain the gluten-free pasta and rinse it briefly with hot water.", "text_cool": "Drain the gluten-free pasta, rinse it under cold water and drain well.", "active": 1}
+    },
+    "wheat_noodles_cook": {
+      "main": {"text": "Cook the noodles in boiling water until just tender.", "active": 1, "passive": 5, "equip": "hob",
+               "end_text": "Check the noodles: they should be just tender.", "doneness": true},
+      "then": {"text": "Drain the noodles, rinse under cold water and drain well.", "active": 1}
+    },
+    "rice_noodles_cook": {
+      "main": {"text": "Soak the rice noodles in just-boiled water until soft, as the packet says.", "active": 1, "passive": 8,
+               "end_text": "Check the rice noodles: they should be soft but still springy.", "doneness": true},
+      "then": {"text": "Drain the rice noodles, rinse under cold water and drain well.", "active": 1}
+    },
+    "chickpea_ready": {
+      "main": {"text": "Drain and rinse the chickpeas.", "active": 1, "passive": 0}
+    },
+    "chickpea_dry_ready": {
+      "pre": {"text": "Rinse the dried chickpeas and soak them overnight in plenty of cold water.", "active": 2, "passive": 600, "overnight": true,
+              "end_text": "Next morning: drain the soaked chickpeas."},
+      "main": {"text": "Drain the soaked chickpeas, cover them with fresh water and simmer until tender.", "active": 2, "passive": 75, "equip": "hob",
+               "end_text": "Check the chickpeas: they should crush easily between your fingers.", "doneness": true,
+               "checks": [{"every": 25, "text": "Top up the chickpeas with hot water if needed."}]},
+      "then": {"text": "Drain the chickpeas: keep them in the fridge for up to 3 days and freeze the rest in portions.", "text_cool": "Drain the chickpeas and let them cool: fridge for up to 3 days, freezer for the rest.", "active": 2}
+    },
+    "lentil_cook": {
+      "main": {"text": "Rinse the lentils and simmer them in plenty of water until just tender.", "active": 1, "passive": 20, "equip": "hob",
+               "end_text": "Check the lentils: they should be just tender.", "doneness": true},
+      "then": {"text": "Drain the lentils.", "text_cool": "Drain the lentils and spread them out to cool.", "active": 1}
+    },
+    "tofu_press": {
+      "main": {"text": "Wrap the tofu in a clean tea towel and press it under a heavy pan.", "active": 1, "passive": 15,
+               "end_text": "The tofu is pressed: cut it.", "doneness": false}
+    },
+    "tofu_sear": {
+      "main": {"text": "Cut the tofu into cubes and brown them in a non-stick pan over high heat, turning, until golden.", "active": 8, "passive": 0, "equip": "hob"}
+    },
+    "smoked_tofu_sear": {
+      "main": {"text": "Slice the smoked tofu and brown it in a non-stick pan for 2 minutes a side.", "active": 5, "passive": 0, "equip": "hob"}
+    },
+    "tvp_soak": {
+      "main": {"text": "Cover the TVP with boiling salted water and leave it to soak.", "active": 1, "passive": 10,
+               "end_text": "The TVP has soaked.", "doneness": false},
+      "then": {"text": "Squeeze the TVP dry.", "active": 1}
+    },
+    "brick_sheet": {
+      "main": {"text": "Lay out the brick sheets and keep them under a damp tea towel so they don't dry out.", "active": 1, "passive": 0}
+    },
+    "rice_paper_sheet": {
+      "main": {"text": "Dip each rice paper sheet in warm water for a few seconds until just pliable and lay it on a damp tea towel.", "active": 4, "passive": 0}
+    },
+    "bread_toast": {
+      "main": {"text": "Toast the bread until crisp.", "active": 1, "passive": 3,
+               "end_text": "Check the toast: it should be crisp.", "doneness": true}
+    },
+    "gf_bread_toast": {
+      "main": {"text": "Toast the gluten-free bread until crisp and golden; give it a minute or two longer than usual.", "active": 1, "passive": 5,
+               "end_text": "Check the gluten-free toast: it should be crisp and golden.", "doneness": true}
+    },
+    "oats_cook": {
+      "main": {"text": "Simmer the oats with the liquid, stirring, until creamy.", "active": 5, "passive": 0, "equip": "hob"}
+    },
+    "gf_oats_cook": {
+      "main": {"text": "Simmer the gluten-free oats with the liquid, stirring, until creamy; add a splash more liquid if they thicken too much.", "active": 5, "passive": 0, "equip": "hob"}
+    },
+    "gnocchi_crisp": {
+      "main": {"text": "Crisp the gnocchi in a non-stick pan with a little oil over medium-high heat, turning now and then.", "active": 5, "passive": 0, "equip": "hob"}
+    },
+    "gf_gnocchi_crisp": {
+      "main": {"text": "Crisp the gluten-free gnocchi in a non-stick pan with a little oil over medium heat, turning gently: they are softer than wheat gnocchi.", "active": 6, "passive": 0, "equip": "hob"}
+    }
+  },
+  "ing": {
+    "bulgur": {"cook": "bulgur_cook"},
+    "quinoa": {"cook": "quinoa_cook"},
+    "couscous": {"cook": "couscous_cook"},
+    "millet_couscous": {"cook": "millet_couscous_cook"},
+    "corn_couscous": {"cook": "corn_couscous_cook"},
+    "freekeh": {"cook": "freekeh_cook"},
+    "farro": {"cook": "farro_cook"},
+    "rice": {"cook": "rice_cook"},
+    "brown_rice": {"cook": "brown_rice_cook"},
+    "risotto_rice": {"cook": "risotto_rice_cook"},
+    "pasta": {"cook": "pasta_cook"},
+    "gf_pasta": {"cook": "gf_pasta_cook"},
+    "wheat_noodles": {"cook": "wheat_noodles_cook"},
+    "rice_noodles": {"cook": "rice_noodles_cook"},
+    "chickpea": {"ready": "chickpea_ready"},
+    "chickpea_dry": {"ready": "chickpea_dry_ready"},
+    "lentil": {"cook": "lentil_cook"},
+    "tofu": {"press": "tofu_press", "sear": "tofu_sear"},
+    "smoked_tofu": {"sear": "smoked_tofu_sear"},
+    "tvp": {"soak": "tvp_soak"},
+    "brick": {"sheet": "brick_sheet"},
+    "rice_paper": {"sheet": "rice_paper_sheet"},
+    "bread": {"toast": "bread_toast"},
+    "gf_bread": {"toast": "gf_bread_toast"},
+    "oats": {"cook": "oats_cook"},
+    "gf_oats": {"cook": "gf_oats_cook"},
+    "gnocchi": {"crisp": "gnocchi_crisp"},
+    "gf_gnocchi": {"crisp": "gf_gnocchi_crisp"}
+  },
+  "switch_to": {
+    "bulgur": {"quinoa": 1},
+    "couscous": {"millet_couscous": 1, "corn_couscous": 1},
+    "chickpea": {"chickpea_dry": 0.4}
+  },
+  "auto": [
+    {"from": "chickpea", "to": "chickpea_dry", "use": "ready", "id": "cpd", "match": "chickpeas?(?![ -]flour)"}
+  ]
+}
