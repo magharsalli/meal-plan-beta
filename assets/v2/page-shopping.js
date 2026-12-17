@@ -1,9 +1,9 @@
 // Shopping list of the (edited) week from the database, priced with the price source (data/prices.json,
 // Super U). Ingredients without a price are listed with "price not yet available"; the total is partial.
-import { app, boot, T, esc, $, $$, ingName, fmtN, fmtQty, fmtEur, fmtPieces, fmtDate, seasonIcon } from "./core.js";
-import { currentWeek, usedPrefs } from "./week.js";
-import { shoppingList, pricesJsonSource, CYCLE_WEEKS, AISLES } from "./shopping.js";
-import { store } from "./store.js";
+import { app, boot, T, esc, $, $$, ingName, fmtN, fmtQty, fmtEur, fmtPieces, fmtDate, seasonIcon } from "./core.js?v=e439de1";
+import { currentWeek, usedPrefs } from "./week.js?v=e439de1";
+import { shoppingList, pricesJsonSource, CYCLE_WEEKS, AISLES } from "./shopping.js?v=e439de1";
+import { store } from "./store.js?v=e439de1";
 
 async function render(main, redraw) {
   main.innerHTML = `<h1>${esc(T("shop.title"))} ${seasonIcon()}</h1><p class="muted" role="status">${esc(T("v2.plan.generating"))}</p>`;

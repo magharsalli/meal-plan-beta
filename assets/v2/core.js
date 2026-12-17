@@ -2,11 +2,11 @@
 // header/nav/footer. UI strings come from data/i18n/<lang>.json (same mechanism as the live site);
 // recipe texts come from the snapshot's text_i18n rows by key (r.<id>.name, r.<id>.desc, ...), with
 // English fallback, so fr/ar recipe translations can be added to the database later.
-import * as E from "../engine/engine.js";
-import { buildTexts } from "../engine/cooking.js";
-import { store } from "./store.js";
-import { loadState, saveState } from "./profile.js";
-import { createAuth } from "./auth.js";
+import * as E from "../engine/engine.js?v=e439de1";
+import { buildTexts } from "../engine/cooking.js?v=e439de1";
+import { store } from "./store.js?v=e439de1";
+import { loadState, saveState } from "./profile.js?v=e439de1";
+import { createAuth } from "./auth.js?v=e439de1";
 
 export const LANGS = { fr: "fr-FR", en: "en-GB", ar: "ar-TN" };
 export const qs = new URLSearchParams(globalThis.location ? location.search : "");

@@ -4,10 +4,10 @@
 // (settings.js renderSettings). Sessions are saved in localStorage PREFIX + "cook.<def.id>" after every
 // tick and action, so leaving or reloading the page offers "Resume" for the same recipe/version/phase
 // (or the same week). The player itself is assets/engine/cooking.js (pure state machine).
-import * as C from "../engine/cooking.js";
-import { createVoice, createWakeLock, speechSupport } from "../engine/voice.js";
-import { loadSettings, renderSettings, effectiveLang } from "../engine/settings.js";
-import { PREFIX } from "./store.js";
+import * as C from "../engine/cooking.js?v=e439de1";
+import { createVoice, createWakeLock, speechSupport } from "../engine/voice.js?v=e439de1";
+import { loadSettings, renderSettings, effectiveLang } from "../engine/settings.js?v=e439de1";
+import { PREFIX } from "./store.js?v=e439de1";
 
 const UI = {
   en: { done: "Done", quit: "Stop", settings: "Settings", close: "Close", waiting: "Nothing to do right now: waiting.",

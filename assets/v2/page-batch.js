@@ -1,11 +1,11 @@
 // Sunday guide: engine.weekBatchGuide of the (edited) week, ticks, storage table, voice guide (cook-view.js, in this page).
-import * as E from "../engine/engine.js";
-import { app, boot, T, esc, $, $$, recipeName, stepText, dayName, slotName, fmtN, link, seasonIcon } from "./core.js";
-import { phrase, weekSession } from "../engine/cooking.js";
-import { openCook, isCooking, savedSession, discardSession, cookLabel } from "./cook-view.js";
-import { currentWeek, usedPrefs } from "./week.js";
-import { editCount, weekWarnings } from "./plan.js";
-import { store } from "./store.js";
+import * as E from "../engine/engine.js?v=e439de1";
+import { app, boot, T, esc, $, $$, recipeName, stepText, dayName, slotName, fmtN, link, seasonIcon } from "./core.js?v=e439de1";
+import { phrase, weekSession } from "../engine/cooking.js?v=e439de1";
+import { openCook, isCooking, savedSession, discardSession, cookLabel } from "./cook-view.js?v=e439de1";
+import { currentWeek, usedPrefs } from "./week.js?v=e439de1";
+import { editCount, weekWarnings } from "./plan.js?v=e439de1";
+import { store } from "./store.js?v=e439de1";
 
 const clock = (m) => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")}`;
 

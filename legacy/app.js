@@ -11,8 +11,8 @@
   // ------------------------------------------------------------------ state
   const qs = new URLSearchParams(location.search);
   const store = {
-    get(k, d) { try { const v = localStorage.getItem("mp." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem("mp." + k, JSON.stringify(v)); } catch (e) {} },
+    get(k, d) { try { const v = localStorage.getItem("mpb." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("mpb." + k, JSON.stringify(v)); } catch (e) {} },
   };
   function defaultSeason() { const m = new Date().getMonth() + 1; return (m >= 5 && m <= 9) ? "summer" : "winter"; }
   function defaultLang() {
@@ -43,7 +43,7 @@
   if (store.get("src2", null) === "asian" && !("tofu" in state.isw) && !("tvp" in state.isw)) {
     state.isw.tofu = "asian"; state.isw.tvp = "tvp"; store.set("isw", state.isw);
   }
-  try { localStorage.removeItem("mp.src2"); } catch (e) {}
+  try { localStorage.removeItem("mpb.src2"); } catch (e) {}
 
   let DATA, PRICES, STR = {}, STR_EN = {};
 

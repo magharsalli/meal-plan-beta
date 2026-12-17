@@ -1,6 +1,6 @@
 // Recipe page logic (pure): version choices, URL -> version, resolved view with scheduled steps.
-import { scratchSteps } from "../engine/cooking.js";
-import * as E from "../engine/engine.js";
+import { scratchSteps } from "../engine/cooking.js?v=e439de1";
+import * as E from "../engine/engine.js?v=e439de1";
 
 /** {diets: [{id|null, diet}], addons: [{id, type, label}], glutenSwap} for a recipe. */
 export function versionChoices(db, r) {

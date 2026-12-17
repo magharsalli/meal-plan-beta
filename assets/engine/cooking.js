@@ -18,8 +18,8 @@
 // only when it is over (on time) before the next part starts. A late cook: the next part waits for Done
 // and then comes first.
 // Docs: docs/cooking.md.
-import * as E from "./engine.js";
-import { PREFIX } from "../v2/store.js";   // localStorage prefix (sessions: PREFIX + "cook.<id>")
+import * as E from "./engine.js?v=e439de1";
+import { PREFIX } from "../v2/store.js?v=e439de1";   // localStorage prefix (sessions: PREFIX + "cook.<id>")
 
 export const MS = 60000;
 export const REMINDER = {
@@ -287,7 +287,7 @@ function equipFree(e, occ) {
 const isPreheat = (s, P) => !s.with_prev && s.active === 0 && (s.equip || "").startsWith("oven") && (P.succ[s.id] || []).length > 0;
 const mins = (m) => Math.round(m * MS);
 
-/** New session state (plain JSON, persisted as localStorage 'mp.cook.<def.id>'). */
+/** New session state (plain JSON, persisted as localStorage 'mpb.cook.<def.id>'). */
 export function newState(def, t0) {
   const st = {};
   for (const s of def.steps) st[s.id] = { s: "pending" };

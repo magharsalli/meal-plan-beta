@@ -1,8 +1,8 @@
 // Meal plan logic for the pages: generated week (cached), edited week, cell details, warnings.
 // Pure except the optional cache store. Uses the engine/generator only.
-import * as E from "../engine/engine.js";
-import * as G from "../engine/generator.js";
-import { generationKey, weekKeyFor } from "./profile.js";
+import * as E from "../engine/engine.js?v=e439de1";
+import * as G from "../engine/generator.js?v=e439de1";
+import { generationKey, weekKeyFor } from "./profile.js?v=e439de1";
 
 export const SLOT_ORDER = ["breakfast", "lunch", "snack", "dinner"];
 export const GEN_CACHE_MAX = 8;

@@ -1,13 +1,13 @@
 // Recipe page from the database: version picker (diet variants + add-ons + gluten-free), servings,
 // scaled ingredients, scheduled batch / meal-time steps ("Meanwhile"), macros, favourite, voice cooking.
-import * as E from "../engine/engine.js";
+import * as E from "../engine/engine.js?v=e439de1";
 import { app, boot, T, esc, $, $$, save, recipeName, recipeDesc, variantLabel, ingName, stepText, cuisineName, slotName,
-  fmtN, fmtQty, pcBadge, nutrRow, FLAG_IC, link } from "./core.js";
-import { phrase, recipeSession } from "../engine/cooking.js";
-import { openCook, isCooking, savedSession, discardSession, cookLabel } from "./cook-view.js";
-import { toggleFavourite } from "./profile.js";
-import { store } from "./store.js";
-import { versionChoices, parseVersion, recipeView } from "./recipe-logic.js";
+  fmtN, fmtQty, pcBadge, nutrRow, FLAG_IC, link } from "./core.js?v=e439de1";
+import { phrase, recipeSession } from "../engine/cooking.js?v=e439de1";
+import { openCook, isCooking, savedSession, discardSession, cookLabel } from "./cook-view.js?v=e439de1";
+import { toggleFavourite } from "./profile.js?v=e439de1";
+import { store } from "./store.js?v=e439de1";
+import { versionChoices, parseVersion, recipeView } from "./recipe-logic.js?v=e439de1";
 
 // version box: collapsed unless the user opens it or changes the version on this page (kept across redraws)
 let pickOpen = null;

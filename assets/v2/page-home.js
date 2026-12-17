@@ -1,8 +1,8 @@
 // Home page: what the site does, the profile in one line, today's meals and the week's averages.
-import * as G from "../engine/generator.js";
-import { app, boot, T, esc, recipeName, versionText, slotName, dayName, cuisineName, nutrRow, link, seasonIcon } from "./core.js";
-import { currentWeek, usedPrefs } from "./week.js";
-import { SLOT_ORDER } from "./plan.js";
+import * as G from "../engine/generator.js?v=e439de1";
+import { app, boot, T, esc, recipeName, versionText, slotName, dayName, cuisineName, nutrRow, link, seasonIcon } from "./core.js?v=e439de1";
+import { currentWeek, usedPrefs } from "./week.js?v=e439de1";
+import { SLOT_ORDER } from "./plan.js?v=e439de1";
 
 async function render(main) {
   const P = G.normalizePrefs(app.st.profile);

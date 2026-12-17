@@ -6,7 +6,7 @@
 //   { id, label, scrapedAt, storeUrl, productFor(ingredientId) -> product | null }
 //   product = { name, url, price_eur, pack_g, shelf_weeks, yield_factor, source, estimated, tip }
 // Ingredients without a product are listed with "price not yet available" and make the total partial.
-import * as E from "../engine/engine.js";
+import * as E from "../engine/engine.js?v=e439de1";
 
 export const CYCLE_WEEKS = 12;
 export const AISLES = ["produce", "dairy", "protein", "meat", "fish", "grains", "frozen", "pantry", "spices"];

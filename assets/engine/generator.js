@@ -45,7 +45,7 @@
 import {
   loadSnapshot, pickVersion, eggsOf, weekBatchGuide, keepsOk, dayOffset, resolve, macros, DAYS, SLOTS,
   calorieMax, proteinTarget, CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL,
-} from "./engine.js";
+} from "./engine.js?v=e439de1";
 
 export { CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL };
 export const DEFAULTS = {

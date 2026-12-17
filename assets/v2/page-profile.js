@@ -1,7 +1,7 @@
 // Profile / onboarding page: preferences -> generator prefs; saving regenerates the week.
-import { app, boot, T, esc, $, $$, save, recipeName, cuisineName, slotName, fmtN } from "./core.js";
-import { CUISINES, DIET_CHOICES, MEALS, KCAL_DEFAULT, PROTEIN_DEFAULT, KCAL_MAX_LIMIT, PROTEIN_RANGE, kcalFloor, kcalFloorParts, clampKcalInput, prefsFromForm, formFromPrefs, effectiveTargets, generationKey, toggleFavourite } from "./profile.js";
-import { editCount } from "./plan.js";
+import { app, boot, T, esc, $, $$, save, recipeName, cuisineName, slotName, fmtN } from "./core.js?v=e439de1";
+import { CUISINES, DIET_CHOICES, MEALS, KCAL_DEFAULT, PROTEIN_DEFAULT, KCAL_MAX_LIMIT, PROTEIN_RANGE, kcalFloor, kcalFloorParts, clampKcalInput, prefsFromForm, formFromPrefs, effectiveTargets, generationKey, toggleFavourite } from "./profile.js?v=e439de1";
+import { editCount } from "./plan.js?v=e439de1";
 
 function readForm(f) {
   const fd = new FormData(f);

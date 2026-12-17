@@ -1,6 +1,6 @@
 // localStorage wrapper. EVERY key of the site (pages, cook mode, settings) is built from PREFIX:
 // the beta deployment rewrites this one line to "mpb." so beta and live data never mix.
-export const PREFIX = "mp.";
+export const PREFIX = "mpb.";
 
 const ls = () => { try { return globalThis.localStorage || null; } catch (e) { return null; } };
 
