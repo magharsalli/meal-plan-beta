@@ -153,6 +153,10 @@ when a user switch or the gluten-free swap changes the ingredient; **without a s
 - The validator resolves every version under the gluten-free swap and each offered switch (alone and + gluten-free)
   and errors when a prep step's offered substitute has no template. Python `recipes_build.expand_steps` and JS
   `engine.expandSteps` are identical (tests/slots.test.mjs parity).
+- Expanded template main steps carry `prep_key` (template id; `<tid>:boil` for `main_boil`; not set when a `by`
+  override rewrote the text). The weekly Sunday guide merges equal keys across dishes (phase 3, docs/cooking.md
+  "Merged preps"); preps.json `merge_scales` lists the templates whose merged hands-on time grows by 1 min per extra
+  dish (rinsing, draining, wrapping); the others keep the longest part's minutes.
 
 ## Variants
 ```json

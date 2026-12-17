@@ -103,6 +103,15 @@ lines and no generic "about N minutes left" reminders; only the `end_text`s, the
 = 26 ends + 10 starts + 5 checks). Steps with a wait are read with their time and the dish name in
 front ("Koshari: Rinse the lentils and simmer them ... — ~25 min"); a pause says once what it waits for.
 
+**Merged preps (phase 3).** Batch steps expanded from the same prep template in several dishes (`prep_key`, only
+after a gluten-free swap or a switch) are ONE step `prep:<key>` in the guide (`engine.mergePrepSteps`, python
+`merge_prep_steps`): template text + "In one go: 105 g quinoa (70 g for A, 35 g for B).", active = longest part
+(+1 min per extra dish for preps.json `merge_scales` templates), passive = longest part, one equipment slot, one
+end_text; each dish's follow-up waits for it. Only templates with a wait and steps with no upstream step in the
+session are merged (overnight soaks stay per dish). The card and the spoken line name every dish
+("A · B: ..."); in fr/ar the line uses the template's translation `p.<template>.main` plus the `one_go` phrase when
+that key exists, else English. batch.html shows one line with a chip per dish. `SESSION_V` 4.
+
 ## 3. How it stays equal to the engine
 
 The player is the engine's list scheduler run online: at each moment it applies the same choice to

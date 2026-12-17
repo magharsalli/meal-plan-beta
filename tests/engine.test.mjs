@@ -479,6 +479,61 @@ for (const s of SEASONS) {
 }
 function applyEditsSafe(wk, s) { return G.applyEdits(wk, EDITS, s); }
 
+// phase 3: preps merged across dishes in the Sunday guide (engine.mergePrepSteps = python merge_prep_steps)
+const PY_MERGE = `
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import recipes_build as rb
+out = []
+for st in json.loads(sys.stdin.readline()):
+    m, merges, exc = rb.merge_prep_steps(st)
+    eve, main = rb.split_phase(m, "batch")
+    sc, tot = rb.schedule(main) if main else ([], 0)
+    out.append({"steps": [[s["id"], s["text"], s["active"], s["passive"], s.get("after", []), s.get("recipes")] for s in m],
+                "items": [[o["id"], o["start"], o["end"]] for o in sc], "total": tot, "excluded": exc, "n": len(merges)})
+print(json.dumps(out))
+`;
+{
+  const GF = { ...UP, gluten_free: true };
+  const cases = SEASONS.flatMap((s) => [applyEditsSafe(gen[s], s), gen[s]]);
+  const raw = cases.map((w) => E.weekBatchGuide(w, GF, { withSteps: true, mergePreps: false }).steps);
+  let pm = null;
+  for (const exe of ["python", "python3"]) {
+    const r = spawnSync(exe, ["-", path.join(ROOT, "tools")], { input: PY_MERGE.replace("sys.stdin.readline()", JSON.stringify(JSON.stringify(raw))),
+      encoding: "utf8", maxBuffer: 64 << 20, env: { ...process.env, PYTHONDONTWRITEBYTECODE: "1" } });
+    if (r.status === 0) { pm = JSON.parse(r.stdout); break; }
+  }
+  test("merged Sunday guide: python merge_prep_steps = engine mergePrepSteps (test_ayoub weeks, gluten-free)", () => {
+    assert(pm, "python merge case did not run");
+    let merged = 0;
+    cases.forEach((w, n) => {
+      const g = E.weekBatchGuide(w, GF, { withSteps: true });
+      const js = g.steps.map((s) => [s.id, s.text, s.active, s.passive, s.after || [], s.recipes ?? null]);
+      assert(JSON.stringify(js) === JSON.stringify(pm[n].steps), `case ${n}: steps differ`);
+      const sc = E.schedule(E.splitPhase(g.steps, "batch").main);
+      assert(JSON.stringify(sc.items.map((o) => [o.id, o.start, o.end])) === JSON.stringify(pm[n].items), `case ${n}: schedule differs`);
+      assert(g.total === pm[n].total && g.mergeExcluded === pm[n].excluded && g.merges.length === pm[n].n, `case ${n}: totals`);
+      merged += g.merges.length;
+    });
+    assert(merged > 0, "no merge exercised");
+  });
+  test("test_ayoub winter Sunday guide: no swap = no merge; gluten-free = one quinoa pot for two dishes", () => {
+    const mine = applyEditsSafe(gen.winter, "winter");
+    const a = E.weekBatchGuide(mine, UP, { withSteps: true }), b = E.weekBatchGuide(mine, UP, { withSteps: true, mergePreps: false });
+    assert(!a.merges.length && JSON.stringify(a.timeline) === JSON.stringify(b.timeline), "his own week changed");
+    const g = E.weekBatchGuide(mine, GF, { withSteps: true }), u = E.weekBatchGuide(mine, GF, { withSteps: true, mergePreps: false });
+    assert(g.merges.length === 1 && g.merges[0].key === "quinoa_cook", `merges ${JSON.stringify(g.merges)}`);
+    const m = g.steps.find((s) => s.id === "prep:quinoa_cook");
+    assert(m && m.recipes.length === 2 && /In one go: \d+ g quinoa \(\d+ g for .+, \d+ g for .+\)\.$/.test(m.text), m && m.text);
+    assert(m.active === Math.max(...g.merges[0].parts_active) + 1 && m.passive === 15 && m.equip === "hob", "merged minutes");
+    const partIds = new Set(m.merged.map((p) => `${p.recipe}:${p.step}`));
+    assert(!g.steps.some((s) => partIds.has(s.id) || (s.after || []).some((d) => partIds.has(d))), "a part or a dependency on a part is left");
+    for (const p of m.merged) assert(g.steps.some((s) => s.id === `${p.recipe}:${p.step}_then` && s.after.includes(m.id)), `${p.recipe} then-step waits for the merged pot`);
+    assert(g.timeline.length === u.timeline.length - 1 && g.total <= u.total, `steps ${u.timeline.length}->${g.timeline.length}, ${u.total}->${g.total}`);
+    assert(JSON.stringify(g.portions) === JSON.stringify(u.portions), "portions changed");
+  });
+}
+
 test("test_ayoub: edited week = his plan exactly; fridge warnings only where a switch goes past fridge life", () => {
   for (const s of SEASONS) {
     const mine = G.applyEdits(gen[s], EDITS, s);

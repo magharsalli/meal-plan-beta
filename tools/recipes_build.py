@@ -12,7 +12,7 @@ Usage:
                                                                      (variant may be a combination: vg+alc;
                                                                      --gf = gluten-free version)
 """
-import glob, json, os, re, sqlite3, sys
+import glob, json, math, os, re, sqlite3, sys
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -169,6 +169,7 @@ def expand_steps(steps, subs, vsubs, PREPS=None):
         s = dict(s0)
         prep, by = s.pop("prep", None), s.pop("by", None)
         before, after = [], []
+        keyed = None
         if s["id"] in then_over:
             _part(s, then_over[s["id"]][0], then_over[s["id"]][1])
         if prep:
@@ -176,7 +177,9 @@ def expand_steps(steps, subs, vsubs, PREPS=None):
             tid = MAP.get(x2, {}).get(prep["use"]) if x2 != x1 and x2 is not None else None
             if tid:
                 t = T[tid]
-                _part(s, t["main_boil"] if prep.get("boil") and "main_boil" in t else t["main"])
+                boil = bool(prep.get("boil") and "main_boil" in t)
+                _part(s, t["main_boil"] if boil else t["main"])
+                keyed = ((t["main_boil"] if boil else t["main"])["text"], tid + (":boil" if boil else ""))
                 if "pre" in t:
                     pid = s["id"] + "_pre"
                     before.append(_part({"id": pid, "phase": s["phase"], "after": list(s.get("after", []))}, t["pre"]))
@@ -202,6 +205,8 @@ def expand_steps(steps, subs, vsubs, PREPS=None):
                     s["after"] = list(s.get("after", [])) + [d for d in v if d not in s.get("after", [])]
                 else:
                     s[k] = [dict(c) for c in v] if k == "checks" else (list(v) if isinstance(v, list) else v)
+        if keyed and s.get("text") == keyed[0]:
+            s["prep_key"] = keyed[1]     # phase 3: the Sunday guide merges equal keys across dishes
         out += before + [s] + after
     if remap:
         new = {x["id"] for x in out}
@@ -218,6 +223,7 @@ def expand_steps(steps, subs, vsubs, PREPS=None):
         if "pre" in t:
             add.append(_part({"id": base + "_pre", "phase": "batch", "after": []}, t["pre"]))
         add.append(_part({"id": base, "phase": "batch", "after": [base + "_pre"] if "pre" in t else []}, t["main"]))
+        add[-1]["prep_key"] = MAP[to][rule["use"]]
         last = base
         if "then" in t:
             add.append(_part({"id": base + "_then", "phase": "batch", "after": [base]}, t["then"]))
@@ -564,6 +570,107 @@ def split_phase(steps, phase):
 def phase_minutes(steps, phase):
     eve, main = split_phase(steps, phase)
     return (schedule(main)[1] if main else 0), (schedule(eve)[1] if eve else 0)
+
+
+def _gram_str(x):
+    return str(int(math.floor(x + 0.5)))
+
+
+def merge_prep_steps(steps, PREPS=None):
+    """Phase 3 (docs/ingredient-steps-feasibility.md): in the weekly Sunday guide, batch steps expanded from the
+    same prep template (`prep_key`) in different dishes become ONE step. Input = the guide's namespaced batch steps,
+    a template step carrying prep_key, prep_g (grams of the resolved ingredient for the servings cooked), prep_noun
+    and dish (rendered dish name). Rules (identical in engine.js mergePrepSteps):
+    - only non-overnight batch steps whose template has a wait (passive > 0: one pot / kettle / press shared);
+      pure hands-on templates (sear, dip sheets, drain a can) stay per dish;
+    - only steps with no upstream dependency inside the Sunday session (dependencies on overnight soaks are kept
+      and unioned; the soaks themselves stay per dish, as today), so a merge can never create a cycle; steps with
+      such dependencies are counted in `excluded`;
+    - text = the template text + "In one go: <total> g <noun> (<g> g for <dish>, ...)."; active = max of the
+      parts + 1 per extra dish when the template is in preps.json `merge_scales` (hands-on work that handles the
+      food itself: rinsing, draining, wrapping), else max of the parts; passive = max of the parts; equip,
+      end_text, doneness and checks once (first part); dependents of every part wait for the merged step.
+    Returns (steps, merges, excluded)."""
+    PREPS = PREPS if PREPS is not None else preps_table()
+    T, scales = PREPS.get("templates", {}), set(PREPS.get("merge_scales", []))
+    by = {s["id"]: s for s in steps}
+    main_ids = {s["id"] for s in steps if s.get("phase") == "batch" and not s.get("overnight")}
+    groups, order, cand = {}, [], {}
+    for s in steps:
+        k = s.get("prep_key")
+        if not k or s["id"] not in main_ids or s.get("prep_g") is None or not (s.get("passive") or 0) > 0:
+            continue
+        if k.split(":")[0] not in T:
+            continue
+        cand.setdefault(k, []).append(s)
+    excluded = 0
+    for k, lst in cand.items():
+        free = [s for s in lst if not any(d in main_ids for d in s.get("after", []))]
+        if len(lst) > 1:
+            excluded += len(lst) - len(free)
+        if len(free) > 1:
+            groups[k] = free
+            order.append(k)
+    if not groups:
+        return list(steps), [], excluded
+    remap, merged_at, merges = {}, {}, []
+    for k in order:
+        parts = groups[k]
+        p0 = parts[0]
+        tid = k.split(":")[0]
+        mid = "prep:" + k
+        dishes = []
+        for p in parts:
+            d = next((x for x in dishes if x[0] == p["dish"]), None)
+            if d:
+                d[1] += p["prep_g"]
+            else:
+                dishes.append([p["dish"], p["prep_g"]])
+        tot = sum(p["prep_g"] for p in parts)
+        split = ", ".join(f"{_gram_str(g)} g for {d}" for d, g in dishes)
+        text = f"{p0['text']} In one go: {_gram_str(tot)} g {p0.get('prep_noun') or ''} ({split})."
+        act = max(p.get("active") or 0 for p in parts) + ((len(parts) - 1) if tid in scales else 0)
+        after = []
+        for p in parts:
+            for d in p.get("after", []):
+                if d not in after:
+                    after.append(d)
+        m = {"id": mid, "phase": "batch", "text": text, "active": act,
+             "passive": max(p.get("passive") or 0 for p in parts), "after": after}
+        for f in ("equip", "end_text", "doneness", "checks"):
+            if f in p0:
+                m[f] = p0[f]
+        recipes = []
+        for p in parts:
+            if p["recipe"] not in recipes:
+                recipes.append(p["recipe"])
+        m.update({"recipe": p0["recipe"], "step_id": p0["step_id"], "servings": sum(p["servings"] for p in parts),
+                  "recipes": recipes, "prep_key": k, "prep_g": tot, "prep_ing": p0.get("prep_ing"),
+                  "prep_noun": p0.get("prep_noun"),
+                  "text_key": f"p.{tid}.{'main_boil' if k.endswith(':boil') else 'main'}",
+                  "merged": [{"recipe": p["recipe"], "step": p["step_id"], "dish": p["dish"], "grams": p["prep_g"]}
+                             for p in parts]})
+        for p in parts:
+            remap[p["id"]] = mid
+        merged_at[p0["id"]] = m
+        merges.append({"key": k, "id": mid, "parts": m["merged"], "active": act, "passive": m["passive"],
+                       "parts_active": [p.get("active") or 0 for p in parts]})
+    out = []
+    for s in steps:
+        if s["id"] in merged_at:
+            out.append(merged_at[s["id"]])
+        elif s["id"] in remap:
+            continue
+        else:
+            if any(d in remap for d in s.get("after", [])):
+                aft = []
+                for d in s["after"]:
+                    d = remap.get(d, d)
+                    if d not in aft:
+                        aft.append(d)
+                s = dict(s, after=aft)
+            out.append(s)
+    return out, merges, excluded
 
 
 def render(sched):

@@ -168,6 +168,8 @@
     "couscous": {"millet_couscous": 1, "corn_couscous": 1},
     "chickpea": {"chickpea_dry": 0.4}
   },
+  "_merge_doc": "Phase 3: the weekly Sunday guide merges batch steps of the same template (prep_key) across dishes when the template waits (passive > 0) and the step has no upstream step in the Sunday session. Merged active = max of the parts, + 1 per extra dish for the templates listed in merge_scales (the hands-on part handles the food itself: rinsing, draining, wrapping); other templates (pour boiling water, drop in the pot) keep the max.",
+  "merge_scales": ["quinoa_cook", "freekeh_cook", "farro_cook", "rice_cook", "brown_rice_cook", "lentil_cook", "chickpea_dry_ready", "tofu_press", "bread_toast", "gf_bread_toast"],
   "auto": [
     {"from": "chickpea", "to": "chickpea_dry", "use": "ready", "id": "cpd", "match": "chickpeas?(?![ -]flour)"}
   ]

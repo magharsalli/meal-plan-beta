@@ -35,7 +35,7 @@ const combos = (r) => {
 };
 const tryResolve = (rid, c, opts) => { try { return E.resolve(rid, c, opts); } catch (e) { return null; } };
 const stepTexts = (steps) => Object.fromEntries(steps.map((s) => [s.id, [s.text, s.end_text ?? null, (s.checks || []).map((k) => k.text)]]));
-const stepFields = (s) => [s.id, s.phase, s.active, s.passive, s.equip ?? null, s.after || [], !!s.overnight, !!s.with_prev, !!s.doneness, s.checks || []];
+const stepFields = (s) => [s.id, s.phase, s.active, s.passive, s.equip ?? null, s.after || [], !!s.overnight, !!s.with_prev, !!s.doneness, s.checks || [], s.prep_key ?? null];
 const MIN = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/fixtures/steps_head.json"), "utf8"));
 let pyParity = 0;
 
@@ -111,7 +111,7 @@ for f in rb.cuisine_files():
                             "labels": v["labels"], "name_key": v["name_key"], "label_keys": v["label_keys"],
                             "steps": [[s["id"], s["phase"], s["active"], s["passive"], s.get("equip"), s.get("after", []),
                                        bool(s.get("overnight")), bool(s.get("with_prev")), bool(s.get("doneness")),
-                                       s.get("checks") or []] for s in v["steps"]],
+                                       s.get("checks") or [], s.get("prep_key")] for s in v["steps"]],
                             "texts": {s["id"]: [s["text"], s.get("end_text"), [k["text"] for k in s.get("checks") or []]] for s in v["steps"]}})
 print(json.dumps(out))
 `;

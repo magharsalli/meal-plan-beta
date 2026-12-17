@@ -24,7 +24,7 @@ async function render(main, redraw) {
     return o.meanwhile && !/^(meanwhile|while)/i.test(o.text) ? (t === o.text ? E.renderLine(o) : phrase(app.lang, "meanwhile") + t) : t;
   };
   const li = (o, k) => `<li class="${ticks[k] ? "done" : ""}"><label><input type="checkbox" data-k="${esc(k)}" ${ticks[k] ? "checked" : ""}>
-    <span class="clock">${clock(o.start)}</span> <span><a class="chip" href="${link("recipe.html", { id: o.recipe })}">${esc(recipeName(o.recipe))}</a> ${esc(txt(o))}
+    <span class="clock">${clock(o.start)}</span> <span>${(o.recipes || [o.recipe]).map((rid) => `<a class="chip" href="${link("recipe.html", { id: rid })}">${esc(recipeName(rid))}</a>`).join(" ")} ${esc(txt(o))}
     ${o.passive ? `<span class="muted small">(${esc(T("v2.rec.wait", { n: fmtN(o.passive) }))}${o.equip ? " · " + esc(o.equip.replace("oven:", "🔥 ") + (o.equip.startsWith("oven") ? " °C" : "")) : ""})</span>` : ""}</span></label></li>`;
   const cells = (l) => l.map((x) => `${dayName(E.DAYS.indexOf(x.day))} ${slotName(x.slot).toLowerCase()}`).join(", ");
   const nEd = editCount(app.st.edits, app.season);

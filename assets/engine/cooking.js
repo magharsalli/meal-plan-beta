@@ -39,6 +39,8 @@ export const PHRASES = {
     with_time: "{x} — {t} min",
     waiting: "Nothing to do for now: waiting for {x} — {n} min left.",
     flip: "Turn it over.", time_up: "Time's up.",
+    // a Sunday-guide step merged across dishes (engine.mergePrepSteps): template text + this line
+    one_go: "In one go: {g} g {n} ({split}).", for_dish: "{g} g for {x}",
   },
   fr: {
     meanwhile: "Pendant ce temps, ", back_to: "On reprend : {x}", left: "{x} : encore environ {n} {min}.",
@@ -47,6 +49,7 @@ export const PHRASES = {
     with_time: "{x} — {t} min",
     waiting: "Rien à faire pour l'instant : on attend {x} — encore {n} min.",
     flip: "Retournez.", time_up: "Temps écoulé.",
+    one_go: "En une fois : {g} g de {n} ({split}).", for_dish: "{g} g pour {x}",
   },
   ar: {
     meanwhile: "في الأثناء، ", back_to: "نعود إلى: {x}", left: "{x}: بقي حوالي {n} {min}.",
@@ -55,6 +58,7 @@ export const PHRASES = {
     with_time: "{x} — {t} د",
     waiting: "لا شيء الآن: ننتظر {x} — بقي {n} د.",
     flip: "اقلبه.", time_up: "انتهى الوقت.",
+    one_go: "دفعة واحدة: {g} غ {n} ({split}).", for_dish: "{g} غ لـ {x}",
   },
 };
 export function phrase(lang, key, vars = {}) {
@@ -181,8 +185,12 @@ function finishDef(def, main, evening, db, names = {}) {
   // dish name of the version cooked ({ingredient} slots rendered: gluten-free / variant swaps)
   const nameOf = (rid) => (names[rid] && names[rid].name) || (db.recipes[rid] || {}).name || "";
   def.subs = Object.fromEntries(Object.entries(names).map(([rid, x]) => [rid, x.subs || {}]));
+  // a prep merged across dishes (engine.mergePrepSteps): one step, every dish named
+  const mergedOf = (s) => (s.merged ? { recipes: [...s.recipes], recipeNames: s.recipes.map(nameOf), text_key: s.text_key,
+    prep_ing: s.prep_ing, merged: s.merged.map((p) => ({ ...p })) } : {});
   def.steps = main.map((s, n) => ({ ...pick(s), order: n, recipe: s.recipe || def.recipe,
-    recipeName: nameOf(s.recipe || def.recipe), ...(s.id in nb ? { notBefore: nb[s.id] } : {}) }));
+    recipeName: s.merged ? s.recipes.map(nameOf).join(" · ") : nameOf(s.recipe || def.recipe), ...mergedOf(s),
+    ...(s.id in nb ? { notBefore: nb[s.id] } : {}) }));
   def.evening = evening.map((s) => ({ ...pick(s), recipe: s.recipe || def.recipe,
     recipeName: nameOf(s.recipe || def.recipe) }));
   def.plannedTotal = sched.total;
@@ -231,7 +239,7 @@ export function scratchSteps(steps) {
  *  with the same equipment limits. plan = 7 day objects {slot: {recipe, variants}}. */
 export function weekSession(plan, prefs = {}, opts = {}) {
   const db = opts.db;
-  const g = E.weekBatchGuide(plan, prefs, { db, withSteps: true });
+  const g = E.weekBatchGuide(plan, prefs, { db, withSteps: true, mergePreps: opts.mergePreps });
   const { evening, main } = E.splitPhase(g.steps, "batch");
   const names = {};   // first planned version of each dish: its rendered name ({ingredient} slots)
   for (const day of Array.isArray(plan) ? plan : plan.days) {
@@ -319,6 +327,10 @@ export function createPlayer(def, deps = {}) {
     return x ? { text: x, lang } : { text: en || "", lang: "en" };
   };
   const recipeName = (s) => {
+    if (s.recipes && s.recipes.length > 1) {   // merged prep: every dish, in this language when translated
+      const xs = s.recipes.map((rid, i) => recipeName({ recipe: rid, recipeName: (s.recipeNames || [])[i] || rid }));
+      return { text: xs.map((x) => x.text).join(" · "), lang: xs.every((x) => x.lang === lang) ? lang : "en" };
+    }
     // translated name (raw template: fill its {ingredient} slots with this version's swaps, nouns in `lang`);
     // English = the engine-rendered s.recipeName
     let x = lang !== "en" && texts && texts.key(`r.${s.recipe}.name`, lang);
@@ -334,8 +346,24 @@ export function createPlayer(def, deps = {}) {
   // Not for overnight steps (evening list).
   const rmin = (x) => Math.max(1, Math.round(x));
   const timeOf = (s) => (s.passive > 0 && !s.overnight ? (s.doneness ? "~" : "") + rmin(s.passive) : null);
+  // merged prep: the template's translation (p.<template>.main) + "In one go: ..." in this language; else English
+  const stepTr = (s) => {
+    const base = s.merged && lang !== "en" && texts && texts.key(s.text_key, lang);
+    if (!base) return tr(s.text);
+    const noun = texts.key(`i.${s.prep_ing}.n`, lang) || texts.key(`i.${s.prep_ing}.n`, "en") || s.prep_ing;
+    const g = (x) => String(Math.floor(x + 0.5));
+    const dishes = [];
+    for (const p of s.merged) {
+      const d = dishes.find((x) => x[0] === p.recipe);
+      if (d) d[1] += p.grams; else dishes.push([p.recipe, p.grams, p.dish]);
+    }
+    let tot = 0;
+    for (const p of s.merged) tot += p.grams;
+    const split = dishes.map(([rid, gr, dish]) => phrase(lang, "for_dish", { g: g(gr), x: recipeName({ recipe: rid, recipeName: dish }).text })).join(", ");
+    return { text: `${base} ${phrase(lang, "one_go", { g: g(tot), n: noun, split })}`, lang };
+  };
   function stepLine(s, meanwhile) {
-    const t = tr(s.text);
+    const t = stepTr(s);
     let txt = t.text;
     if (meanwhile && !/^(meanwhile|while|pendant|في الأثناء)/i.test(txt)) {
       txt = phrase(t.lang, "meanwhile") + (t.lang === "en" || t.lang === "fr" ? txt[0].toLowerCase() + txt.slice(1) : txt);
@@ -366,7 +394,7 @@ export function createPlayer(def, deps = {}) {
     const en = tr(s.end_text).lang === "en" ? waitSubject(s.end_text) : null;
     // other languages: the dish name until recipe texts are translated (owner: "on attend la chorba")
     if (lang !== "en") return recipeName(s).text;
-    let x = en ? en[0].toLowerCase() + en.slice(1) : shortText(tr(s.text).text);
+    let x = en ? en[0].toLowerCase() + en.slice(1) : shortText(stepTr(s).text);
     if (def.multi) x += " (" + recipeName(s).text + ")";
     return x;
   }
@@ -659,7 +687,7 @@ export function createPlayer(def, deps = {}) {
     // not in the merged Sunday guide, where the dish name in front of each line is enough)
     if (ended && !noChoose && S.cur && S.cur === before && !sim && !def.multi) {
       const s = P.by[S.cur];
-      const u = tr(s.text);
+      const u = stepTr(s);
       say("resume", s, { text: phrase(u.lang, "back_to", { x: shortText(u.text) }), lang: u.lang }, t);
     }
   }
@@ -775,9 +803,9 @@ export function createPlayer(def, deps = {}) {
       const timers = [];
       for (const s of def.steps) {
         const x = S.st[s.id];
-        if (x.s === "bg") timers.push({ id: s.id, label: shortText(tr(s.text).text), recipe: recipeName(s).text,
+        if (x.s === "bg") timers.push({ id: s.id, label: shortText(stepTr(s).text), recipe: recipeName(s).text,
           endsAt: x.end, remainingMs: Math.max(0, x.end - now), totalMs: x.end - x.bgStart, doneness: s.doneness, own: true });
-        else if (x.s === "sched") timers.push({ id: s.id, label: shortText(tr(s.text).text), recipe: recipeName(s).text,
+        else if (x.s === "sched") timers.push({ id: s.id, label: shortText(stepTr(s).text), recipe: recipeName(s).text,
           startsAt: x.at, remainingMs: Math.max(0, x.at - now), upcoming: true });
       }
       timers.sort((a, b) => a.remainingMs - b.remainingMs);
@@ -796,7 +824,7 @@ export function createPlayer(def, deps = {}) {
         // the pause: what we are waiting for (the running wait a pending step needs that ends first)
         waiting: w ? { id: w.id, label: waitLabel(w), recipe: recipeName(w).text, remainingMs: Math.max(0, S.st[w.id].end - now),
           text: waitingLine(w, now).text } : null,
-        offers: S.offers.map((o) => ({ id: o.id, label: shortText(tr(P.by[o.id].text).text), recipe: recipeName(P.by[o.id]).text })),
+        offers: S.offers.map((o) => ({ id: o.id, label: shortText(stepTr(P.by[o.id]).text), recipe: recipeName(P.by[o.id]).text })),
         evening: def.evening.map((s) => ({ id: s.id, recipe: recipeName(s).text, text: tr(s.text).text,
           end_text: s.end_text ? tr(s.end_text).text : null })),
         done: def.steps.filter((s) => S.st[s.id].s === "done").length, total: def.steps.length,
@@ -813,5 +841,5 @@ export function restorePlayer(saved, deps = {}) {
   return createPlayer(saved.def, { ...deps, state: saved.state });
 }
 // saved-session format; sessions saved with an older format are discarded (their step list is outdated)
-export const SESSION_V = 3;   // 3: preheats are steps started on Done
+export const SESSION_V = 4;   // 3: preheats are steps started on Done; 4: preps merged across dishes (prep:<key> steps)
 export const storageKey = (def) => PREFIX + "cook." + def.id;

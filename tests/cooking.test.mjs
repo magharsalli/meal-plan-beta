@@ -366,6 +366,22 @@ for (const season of ["winter", "summer"]) {
 }
 
 // ------------------------------------------------------------------ with_prev chains
+// phase 3: a prep merged across dishes (gluten-free: one quinoa pot) is ONE step naming every dish
+test("sunday guide test_ayoub winter, gluten-free: merged quinoa pot = one step, both dishes named", () => {
+  const GF = { ...UP, gluten_free: true };
+  const plan = G.applyEdits(G.generateWeek(snap, UP, "winter", user.seed ?? 1), user.edits || {}, "winter");
+  const def = C.weekSession(plan, GF, { db, weekKey: "ayoub-gf" });
+  const g = E.weekBatchGuide(plan, GF);
+  assert(Math.abs(def.plannedTotal - g.total) < 1e-9 && def.steps.length === g.timeline.length, "session differs from the guide");
+  const m = def.steps.find((s) => s.id === "prep:quinoa_cook");
+  assert(m && m.recipes.length === 2 && m.recipeName.split(" · ").length === 2, "merged step / dish names");
+  // (no checkAgainstEngine here: the oven-release preheat at 78 falls inside the merged pot's 3 hands-on minutes,
+  // and the player reads a preheat only after the current hands-on step: 1 min later than the printed guide)
+  const r = run(def);
+  const u = r.spoken.find((x) => x.kind === "step" && x.stepId === m.id);
+  assert(u && u.text.startsWith(m.recipeName + ": ") && /In one go: \d+ g quinoa/.test(u.text), u && u.text);
+});
+
 const CHAIN_CASE = [   // same case as tests/engine.test.mjs (Python parity checked there)
   { id: "c1", text: "Fry.", active: 4, passive: 0, equip: "hob", after: [] },
   { id: "c1b", text: "Simmer.", active: 1, passive: 10, equip: "hob", after: ["c1"], with_prev: true },

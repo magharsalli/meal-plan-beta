@@ -209,6 +209,22 @@ ingredient (couscous, makarouna, brik, dan dan noodles), and the fr/ar gender an
 
 ## 5. Recommendation and phases
 
+**Status (phase 3 done, Dec 2026).** Template-expanded steps carry `prep_key` (the template id, `pasta_cook:boil`
+for the boil form; the auto dry-chickpea simmer too), identical in Python `expand_steps` and JS `expandSteps`.
+`weekBatchGuide` merges Sunday-session batch steps with the same key across dishes (`engine.mergePrepSteps` =
+`recipes_build.merge_prep_steps`, parity-tested): only templates with a wait (passive > 0), only steps without an
+upstream step in the session (overnight soaks stay per dish, as before); text = template text + "In one go: 105 g
+quinoa (70 g for ..., 35 g for ...)", active = max of the parts + 1 per extra dish for the templates listed in
+preps.json `merge_scales`, passive = max, equipment/end_text/checks once, dependents wait for the merged step;
+batch.html and the voice week session show one step with every dish named. **Measured gain is negligible**: keys
+exist only when a gluten-free swap (or a switch) expands a template, and the guide applies no switches yet, so
+test_ayoub's own weeks are unchanged (winter 161 min / 62 steps, summer edited 134 min / 52 steps); with
+gluten-free on the same dishes one quinoa pot merges per season (163 -> 162 and 136 -> 135 min, one step fewer);
+20 random weeks (seeds 5000-5019, half gluten-free): 1 merge, 0.05 min saved on average. Two pots simmer in
+parallel already, so a merge saves at most the duplicated hands-on minute. The real gain would need the recipes'
+own grain/legume steps (brown rice in 35 recipes) keyed too, without a swap: an owner decision (it changes the
+merged step's wording vs the recipe's own text).
+
 **Status (phase 2 done, Dec 2026).** `tools/recipes/preps.json` holds 29 prep templates (bulgur, quinoa, couscous,
 millet and corn couscous, freekeh, farro, basmati/brown/risotto rice, pasta and gluten-free pasta, wheat and rice
 noodles, canned and dry chickpeas, lentils, tofu press/sear, smoked tofu, TVP soak, brick and rice-paper sheets,
@@ -221,7 +237,7 @@ standalone prep steps reference a template (`prep`), and the owner's section-4 d
 (`tests/fixtures/slots_head.json`, `steps_head.json`); Python/JS parity covers gluten-free, two switch sets and both.
 Gluten words left in gluten-free versions: only the 4 names the owner chose ("Pasta e ceci (gluten-free pasta)",
 "Bsissa (barley-free) ...", "Spicy makarouna ... (gluten-free pasta)" x2); 3 dishes are excluded. Phase 3 (cross-dish
-merge in weekBatchGuide, `prep_key`) is next; the expanded steps don't carry `prep_key` yet.
+merge in weekBatchGuide, `prep_key`): see above.
 
 **Status (phase 1 done, Dec 2026).** Every ingredient has a sentence noun (`noun.en`, forms `pl`/`crumbs`/pasta
 shapes/`adj`; text_i18n `i.<id>.n[.<form>]` for fr/ar later). One substitution layer in Python `resolve_full` and JS

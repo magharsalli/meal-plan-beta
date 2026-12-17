@@ -220,13 +220,16 @@ function expandSteps(steps, subs, vsubs, P) {
     const prep = s.prep, by = s.by;
     delete s.prep; delete s.by;
     const before = [], after = [];
+    let keyed = null;
     if (has(thenOver, s.id)) part(s, thenOver[s.id][0], thenOver[s.id][1]);
     if (prep) {
       const x1 = has(vsubs, prep.of) ? vsubs[prep.of] : prep.of, x2 = has(subs, prep.of) ? subs[prep.of] : prep.of;
       const tid = x2 !== x1 && x2 !== null ? (MAP[x2] || {})[prep.use] : null;
       if (tid) {
         const t = T[tid];
-        part(s, prep.boil && t.main_boil ? t.main_boil : t.main);
+        const boil = !!(prep.boil && t.main_boil);
+        part(s, boil ? t.main_boil : t.main);
+        keyed = [(boil ? t.main_boil : t.main).text, tid + (boil ? ":boil" : "")];
         if (t.pre) {
           const pid = s.id + "_pre";
           before.push(part({ id: pid, phase: s.phase, after: [...(s.after || [])] }, t.pre));
@@ -254,6 +257,7 @@ function expandSteps(steps, subs, vsubs, P) {
         } else s[k] = clone(v);
       }
     }
+    if (keyed && s.text === keyed[0]) s.prep_key = keyed[1];   // phase 3: the Sunday guide merges equal keys across dishes
     out.push(...before, s, ...after);
   }
   if (Object.keys(remap).length) {
@@ -268,6 +272,7 @@ function expandSteps(steps, subs, vsubs, P) {
     const t = T[MAP[to][rule.use]], base = rule.id, add = [];
     if (t.pre) add.push(part({ id: base + "_pre", phase: "batch", after: [] }, t.pre));
     add.push(part({ id: base, phase: "batch", after: t.pre ? [base + "_pre"] : [] }, t.main));
+    add[add.length - 1].prep_key = MAP[to][rule.use];
     let last = base;
     if (t.then) { add.push(part({ id: base + "_then", phase: "batch", after: [base] }, t.then)); last = base + "_then"; }
     const rx = new RegExp(rule.match, "i");
@@ -692,6 +697,82 @@ export function pickVersion(recipe, prefs, slot, season = prefs.season, opts = {
 // ------------------------------------------------------------------ weekly batch guide
 const round10 = (x) => Math.round(x * 10) / 10;
 
+/** Ingredient of a prep_key ("quinoa_cook", "pasta_cook:boil"): the preps.json `ing` entry using that template. */
+export function prepIngOf(db, key) {
+  const tid = String(key).split(":")[0], MAP = (db.preps || {}).ing || {};
+  for (const [i, uses] of Object.entries(MAP)) if (Object.values(uses).includes(tid)) return i;
+  return null;
+}
+const gramStr = (x) => String(Math.floor(x + 0.5));
+
+/** Phase 3 (docs/ingredient-steps-feasibility.md, python recipes_build.merge_prep_steps, identical): batch steps
+ *  expanded from the same prep template (prep_key) in different dishes of the week become ONE step.
+ *  - only non-overnight batch steps whose template waits (passive > 0: one pot / kettle / press shared);
+ *  - only steps with no dependency inside the Sunday session (overnight-soak dependencies are unioned, the soaks
+ *    stay per dish as today): no cycle possible; steps left out for that reason are counted in `excluded`;
+ *  - text = template text + "In one go: <total> g <noun> (<g> g for <dish>, ...)."; active = max of the parts
+ *    + 1 per extra dish when the template is in preps.json merge_scales (rinsing, draining, wrapping), else the
+ *    max; passive = max; equip / end_text / doneness / checks once; dependents wait for the merged step.
+ *  Returns {steps, merges, excluded}. */
+export function mergePrepSteps(steps, preps = {}) {
+  const T = preps.templates || {}, scales = new Set(preps.merge_scales || []);
+  const mainIds = new Set(steps.filter((s) => s.phase === "batch" && !s.overnight).map((s) => s.id));
+  const cand = new Map();
+  for (const s of steps) {
+    const k = s.prep_key;
+    if (!k || !mainIds.has(s.id) || s.prep_g == null || !((s.passive || 0) > 0) || !has(T, k.split(":")[0])) continue;
+    if (!cand.has(k)) cand.set(k, []);
+    cand.get(k).push(s);
+  }
+  let excluded = 0;
+  const groups = new Map();
+  for (const [k, lst] of cand) {
+    const free = lst.filter((s) => !(s.after || []).some((d) => mainIds.has(d)));
+    if (lst.length > 1) excluded += lst.length - free.length;
+    if (free.length > 1) groups.set(k, free);
+  }
+  if (!groups.size) return { steps: [...steps], merges: [], excluded };
+  const remap = {}, mergedAt = {}, merges = [];
+  for (const [k, parts] of groups) {
+    const p0 = parts[0], tid = k.split(":")[0], mid = "prep:" + k;
+    const dishes = [];
+    for (const p of parts) {
+      const d = dishes.find((x) => x[0] === p.dish);
+      if (d) d[1] += p.prep_g; else dishes.push([p.dish, p.prep_g]);
+    }
+    let tot = 0;
+    for (const p of parts) tot += p.prep_g;
+    const split = dishes.map(([d, g]) => `${gramStr(g)} g for ${d}`).join(", ");
+    const text = `${p0.text} In one go: ${gramStr(tot)} g ${p0.prep_noun || ""} (${split}).`;
+    const act = Math.max(...parts.map((p) => p.active || 0)) + (scales.has(tid) ? parts.length - 1 : 0);
+    const after = [];
+    for (const p of parts) for (const d of p.after || []) if (!after.includes(d)) after.push(d);
+    const m = { id: mid, phase: "batch", text, active: act, passive: Math.max(...parts.map((p) => p.passive || 0)), after };
+    for (const f of ["equip", "end_text", "doneness", "checks"]) if (has(p0, f)) m[f] = p0[f];
+    const recipes = [];
+    for (const p of parts) if (!recipes.includes(p.recipe)) recipes.push(p.recipe);
+    let servings = 0;
+    for (const p of parts) servings += p.servings;
+    Object.assign(m, { recipe: p0.recipe, step_id: p0.step_id, servings, recipes, prep_key: k, prep_g: tot,
+      prep_ing: p0.prep_ing ?? null, prep_noun: p0.prep_noun ?? null, text_key: `p.${tid}.${k.endsWith(":boil") ? "main_boil" : "main"}`,
+      merged: parts.map((p) => ({ recipe: p.recipe, step: p.step_id, dish: p.dish, grams: p.prep_g })) });
+    for (const p of parts) remap[p.id] = mid;
+    mergedAt[p0.id] = m;
+    merges.push({ key: k, id: mid, parts: m.merged, active: act, passive: m.passive, parts_active: parts.map((p) => p.active || 0) });
+  }
+  const out = [];
+  for (const s of steps) {
+    if (has(mergedAt, s.id)) out.push(mergedAt[s.id]);
+    else if (has(remap, s.id)) continue;
+    else if ((s.after || []).some((d) => has(remap, d))) {
+      const aft = [];
+      for (const d0 of s.after) { const d = has(remap, d0) ? remap[d0] : d0; if (!aft.includes(d)) aft.push(d); }
+      out.push({ ...s, after: aft });
+    } else out.push(s);
+  }
+  return { steps: out, merges, excluded };
+}
+
 /** Merge the batch-phase steps of every recipe of the week into one Sunday guide.
  *  plan: 7 day objects {slot: {recipe, variants}} (Sunday..Saturday).
  *  Servings = times the recipe is eaten in the week. Versions of the same recipe share identical
@@ -716,7 +797,8 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
       if (keepsOk(r, dayOffset(di, prefs), prefs) !== "top_up") e.servings += 1;
     }
   });
-  const all = [], portions = [], warnings = [], topUp = [];
+  let all = [];
+  const portions = [], warnings = [], topUp = [];
   for (const [rid, vers] of groups) {
     const r = db.recipes[rid];
     const nodes = [], bySig = new Map(), idCount = {};
@@ -731,6 +813,10 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
       }
       const { steps } = res;
       const bs = steps.filter((s) => s.phase === "batch");
+      const gOf = (key) => {   // grams per serving of a prep template's ingredient in this version
+        const i = prepIngOf(db, key);
+        return i == null ? null : res.ingredients.filter((x) => x[0] === i).reduce((t, x) => t + x[1], 0);
+      };
       const idmap = {};
       for (const s of bs) {
         const sig = JSON.stringify(s);
@@ -738,10 +824,11 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
         if (!node) {
           idCount[s.id] = (idCount[s.id] || 0) + 1;
           const nid = `${rid}:${s.id}` + (idCount[s.id] > 1 ? `~${idCount[s.id]}` : "");
-          node = { nid, step: s, servings: 0, links: [] };
+          node = { nid, step: s, servings: 0, links: [], dish: res.name, g: s.prep_key ? 0 : null };
           bySig.set(sig, node); nodes.push(node);
         }
         node.servings += v.servings;
+        if (node.g != null) { const g = gOf(s.prep_key); node.g = g == null || !g ? null : node.g + g * v.servings; }
         idmap[s.id] = node.nid;
         node.links.push({ idmapRef: idmap, after: s.after || [] });
       }
@@ -754,6 +841,10 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
       for (const l of n.links) for (const d of l.after) if (l.idmapRef[d]) after.add(l.idmapRef[d]);
       const s = { ...n.step, id: n.nid, after: [...after], recipe: rid, step_id: n.step.id, servings: n.servings };
       if (n.servings > cs) s.active = round10((s.active || 0) * Math.sqrt(n.servings / cs));
+      if (s.prep_key && n.g != null) {
+        s.prep_g = round10(n.g); s.dish = n.dish; s.prep_ing = prepIngOf(db, s.prep_key);
+        s.prep_noun = nounOf(db, s.prep_ing, null, "en");
+      }
       all.push(s);
     }
     // portioning: from day 5 (offset >= 4) to the freezer
@@ -779,14 +870,17 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
       topUp.push(...st.map((s) => ({ recipe: rid, step: s.id, text: s.text, active: s.active || 0, servings: topped.length })));
     }
   }
+  // phase 3: one pot for the same prep template across dishes (opts.mergePreps === false: the unmerged guide)
+  let merges = [], mergeExcluded = 0;
+  if (opts.mergePreps !== false) ({ steps: all, merges, excluded: mergeExcluded } = mergePrepSteps(all, db.preps));
   const { evening, main } = splitPhase(all, "batch");
   const sm = main.length ? schedule(main) : { items: [], total: 0 };
   const se = evening.length ? schedule(evening) : { items: [], total: 0 };
   const fmt = (o) => ({ start: o.start, end: o.end, recipe: o.recipe, step: o.step_id, text: o.text,
     line: renderLine(o), meanwhile: o.meanwhile, active: o.active || 0, passive: o.passive || 0,
-    equip: o.equip || null, servings: o.servings });
+    equip: o.equip || null, servings: o.servings, ...(o.recipes ? { recipes: o.recipes, merged: o.merged } : {}) });
   return { evening: se.items.map(fmt), eveningTotal: se.total, timeline: sm.items.map(fmt), total: sm.total,
-    portions, warnings, topUp: topUp.length ? { day: prefs.midweek_top_up, steps: topUp } : null,
+    portions, warnings, merges, mergeExcluded, topUp: topUp.length ? { day: prefs.midweek_top_up, steps: topUp } : null,
     // opts.withSteps: the merged, namespaced batch steps themselves (voice cooking player, cooking.js)
     ...(opts.withSteps ? { steps: all } : {}) };
 }
