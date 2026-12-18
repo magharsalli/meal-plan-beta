@@ -642,17 +642,17 @@ for (const s of SEASONS) {
 }
 
 // ------------------------------------------------------------------ (c) random preference sets
-function rng(seed) {
-  let s = seed >>> 0;
-  return () => { s = (Math.imul(s ^ (s >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0; s ^= s >>> 12; return (s >>> 0) / 4294967296; };
-}
-const CUISINES = snap.cuisine.map((c) => c.id);
-const MEALSETS = [["breakfast", "lunch", "snack", "dinner"], ["breakfast", "lunch", "dinner"], ["lunch", "dinner"],
-  ["breakfast", "lunch", "snack", "dinner"], ["lunch", "snack", "dinner"]];
+// Deterministic across machines: one fixed seed per case (FUZZ_SEEDS in tools/fuzz_cases.mjs),
+// drawn with a seeded mulberry32 PRNG (no Math.random), generated with a named search budget.
+// Expected outcomes are recorded in tests/fixtures/fuzz_expected.json (generated once by a scratch
+// script); the tests only compare against them.
+const FUZZ = await import(pathToFileURL(path.join(ROOT, "tools/fuzz_cases.mjs")).href);
+const SEARCH_NODE_BUDGET = FUZZ.SEARCH_NODE_BUDGET;
+const fuzzExpected = JSON.parse(fs.readFileSync(path.join(ROOT, "tests/fixtures/fuzz_expected.json"), "utf8"));
 // Exhaustive check that NO week keeps every day under the calorie maximum (the rules of checkWeek:
 // per-slot caps, eggs, storage, never one dish twice a day; no pins). Day combos under the maximum,
 // then a depth-first search over the 7 days. {decided, found, nodes}.
-function noWeekUnder(prefs, season, budget = 3e6) {
+function noWeekUnder(prefs, season, budget = FUZZ.EXHAUSTIVE_NODE_BUDGET) {
   const P = G.normalizePrefs(prefs);
   const cand = G.candidates(db, P, season);
   const caps = Object.fromEntries(P.meals.map((s) => [s, G.slotCap(P, s, cand[s].length)]));
@@ -714,29 +714,24 @@ test("random preference set #2 (1577 kcal, 3 meals) is above its floor and has n
   assert(r.over_max && r.report.days_over > 0 && r.report.max_over > 0, "least-over week not reported");
 });
 
-for (let k = 0; k < 12; k++) {
-  const R = rng(1000 + k);
-  const pick = (a) => a[Math.floor(R() * a.length)];
-  const nc = 1 + Math.floor(R() * 3);
-  const cuisines = [...CUISINES].sort(() => R() - 0.5).slice(0, nc).sort();
-  const prefs = {
-    cuisines, diet: pick(["omnivore", "pescatarian", "vegetarian", "vegan"]), gluten_free: R() < 0.3,
-    pork: R() < 0.4, alcohol: R() < 0.4, mild_dinners: R() < 0.5, meals: pick(MEALSETS), batch_day: "sunday",
-    eggs_per_week_max: pick([0, 4, 7, 14]), protein_style: pick(["classic", "high_protein"]),
-    slow_carbs: k % 4 === 2,          // not drawn from R(): keeps the other random choices unchanged
-  };
-  const season = pick(["winter", "summer"]);
-  // a sensible target for these meals: the average kcal of the candidates of each slot, +-3 %
-  let cand = G.candidates(db, prefs, season);
-  // slow_carbs can leave a slot empty for some cuisine/diet mixes (no breakfast <= 40 g net carbs): the
-  // generator then throws "no breakfast recipe fits"; the random set simply drops slow_carbs there
-  if (prefs.slow_carbs && prefs.meals.some((s) => !cand[s].length)) { prefs.slow_carbs = false; cand = G.candidates(db, prefs, season); }
-  let kc = 0;
-  for (const s of prefs.meals) kc += cand[s].reduce((t, c) => t + c.macros.kcal, 0) / Math.max(1, cand[s].length);
-  prefs.kcal_target = Math.round(kc * (0.97 + 0.06 * R()));
-  const seed = 1 + Math.floor(R() * 1000);
+for (const [label, seed] of Object.entries(FUZZ.FUZZ_SEEDS)) {
+  const k = Number(label.split("#")[1]) - 1;
+  const { prefs, season, spec } = FUZZ.drawCase(seed, k);
   test(`random #${k + 1} ${season} ${JSON.stringify(prefs)}`, () => {
+    const entry = fuzzExpected[label];
+    assert(entry && entry.seed === seed, `fixture missing or mismatched for ${label}`);
+    assert(JSON.stringify(spec) === JSON.stringify(entry.spec), `drawn spec drifted from the fixture for ${label}`);
     const det = G.generateWeekDetailed(snap, prefs, season, seed);
+    assert(det.nodes <= SEARCH_NODE_BUDGET, `searched ${det.nodes} nodes > budget ${SEARCH_NODE_BUDGET}`);
+    const rep = det.report;
+    const mean_kcal = Math.round((rep.days.reduce((t, d) => t + d.kcal, 0) / 7) * 10) / 10;
+    const status = det.over_max ? "no_week_fits" : "ok";
+    assert(status === entry.status, `status ${status} != ${entry.status}`);
+    assert(rep.kcal_max === entry.kcal_max, `kcal_max ${rep.kcal_max} != ${entry.kcal_max}`);
+    assert(rep.days_over === entry.days_over, `days_over ${rep.days_over} != ${entry.days_over}`);
+    assert(rep.max_over === entry.max_over, `max_over ${rep.max_over} != ${entry.max_over}`);
+    assert(rep.total_over === entry.total_over, `total_over ${rep.total_over} != ${entry.total_over}`);
+    assert(mean_kcal === entry.mean_kcal, `mean_kcal ${mean_kcal} != ${entry.mean_kcal}`);
     const a = det.days;
     const b = G.generateWeek(snap, prefs, season, seed);
     assert(JSON.stringify(a) === JSON.stringify(b), "not deterministic for a seed");
@@ -747,14 +742,13 @@ for (let k = 0; k < 12; k++) {
     const over = errs.filter((e) => / kcal over the \d+ kcal maximum$/.test(e));
     const other = errs.filter((e) => !over.includes(e));
     assert(!other.length, other.join("; "));
-    const rep = det.report;
     assert(det.over_max === over.length > 0 && rep.days_over === over.length, `overshoot not reported: ${over.length} days over, report ${rep.days_over}`);
     if (over.length) {
       assert(rep.max_over > 0 && rep.max_over <= G.OVER_STEPS[G.OVER_STEPS.length - 2], `max_over ${rep.max_over}`);
       const ex = noWeekUnder(prefs, season);
       assert(ex.decided, `could not decide in ${ex.nodes} nodes whether a week under ${rep.kcal_max} kcal exists`);
       assert(!ex.found, `a week with every day under ${rep.kcal_max} kcal exists: ${ex.found}`);
-      console.log(`  random #${k + 1}: no week fits ${rep.kcal_max} kcal (exhaustive, ${ex.nodes} nodes); least-over week: ${rep.days_over} days over, max +${rep.max_over} kcal`);
+      console.log(`  ${label}: no week fits ${rep.kcal_max} kcal (exhaustive, ${ex.nodes} nodes); least-over week: ${rep.days_over} days over, max +${rep.max_over} kcal`);
     }
     const g = E.weekBatchGuide(a, prefs);
     assert(!E.handsOnOverlaps(g.timeline).length && !E.handsOnOverlaps(g.evening).length, "hands-on overlap");
@@ -762,7 +756,7 @@ for (let k = 0; k < 12; k++) {
     assert(!g.warnings.length, g.warnings.join("; "));
     for (const day of a) for (const s of prefs.meals) {
       const r = db.recipes[day[s].recipe];
-      assert(cuisines.includes(r.cuisine), `cuisine ${r.cuisine}`);
+      assert(prefs.cuisines.includes(r.cuisine), `cuisine ${r.cuisine}`);
     }
   });
 }
