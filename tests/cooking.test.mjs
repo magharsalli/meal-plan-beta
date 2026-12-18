@@ -325,7 +325,7 @@ for (const season of ["winter", "summer"]) {
     // same order and starts as the guide timeline
     def.planned.forEach((pl, i) => {
       const t = g.timeline[i];
-      assert(pl.id === `${t.recipe}:${t.step}` || pl.id.startsWith(`${t.recipe}:${t.step}~`), `order ${pl.id} vs ${t.recipe}:${t.step}`);
+      assert(pl.id === t.id || pl.id.startsWith(`${t.id}~`), `order ${pl.id} vs ${t.id}`);
       assert(Math.abs(pl.start - t.start) < 1e-9, `${pl.id} start ${pl.start} vs ${t.start}`);
     });
     assert(new Set(def.steps.map((s) => s.recipe)).size > 3, "merged guide should span several dishes");

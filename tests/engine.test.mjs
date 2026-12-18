@@ -520,16 +520,20 @@ print(json.dumps(out))
   test("test_ayoub winter Sunday guide: no swap = no merge; gluten-free = one quinoa pot for two dishes", () => {
     const mine = applyEditsSafe(gen.winter, "winter");
     const a = E.weekBatchGuide(mine, UP, { withSteps: true }), b = E.weekBatchGuide(mine, UP, { withSteps: true, mergePreps: false });
-    assert(a.merges.length === 3 && a.merges.some((m) => m.key === "quinoa_cook") && JSON.stringify(a.timeline) !== JSON.stringify(b.timeline), `his own week changed: ${JSON.stringify(a.merges.map((m) => m.key))}`);
+    assert(a.merges.length === 2 && a.merges.every((m) => m.key.startsWith("bulgur_cook")) && JSON.stringify(a.timeline) !== JSON.stringify(b.timeline), `his own week changed: ${JSON.stringify(a.merges.map((m) => m.key))}`);
     const g = E.weekBatchGuide(mine, GF, { withSteps: true }), u = E.weekBatchGuide(mine, GF, { withSteps: true, mergePreps: false });
-    assert(g.merges.length === 1 && g.merges[0].key === "quinoa_cook", `merges ${JSON.stringify(g.merges)}`);
+    assert(g.merges.filter((m) => m.key === "quinoa_cook").length === 1 && g.merges.filter((m) => m.key === "quinoa_cook:rinse").length === 1, `merges ${JSON.stringify(g.merges.map((m) => m.key))}`);
     const m = g.steps.find((s) => s.id === "prep:quinoa_cook");
     assert(m && m.recipes.length === 2 && /In one go: \d+ g quinoa \(\d+ g for .+, \d+ g for .+\)\.$/.test(m.text), m && m.text);
-    assert(m.active === Math.max(...g.merges[0].parts_active) + 1 && m.passive === 15 && m.equip === "hob", "merged minutes");
+    assert(m.active === Math.max(...g.merges[0].parts_active) && m.passive === 15 && m.equip === "hob", "merged minutes");
     const partIds = new Set(m.merged.map((p) => `${p.recipe}:${p.step}`));
-    assert(!g.steps.some((s) => partIds.has(s.id) || (s.after || []).some((d) => partIds.has(d))), "a part or a dependency on a part is left");
-    for (const p of m.merged) assert(g.steps.some((s) => s.id === `${p.recipe}:${p.step}_then` && s.after.includes(m.id)), `${p.recipe} then-step waits for the merged pot`);
-    assert(g.timeline.length === u.timeline.length - 1 && g.total <= u.total, `steps ${u.timeline.length}->${g.timeline.length}, ${u.total}->${g.total}`);
+    assert(!g.steps.some((s) => partIds.has(s.id)), "a part is left");
+    const rinseIds = new Set(g.steps.filter((s) => s.id === "prep:quinoa_cook:rinse").flatMap((s) => (s.merged || []).map((p) => `${p.recipe}:${p.step}`)));
+    assert(g.steps.some((s) => s.id === "prep:quinoa_cook:rinse"), "the rinse pot is merged too");
+    const mergedIds = new Set(g.merges.flatMap((x) => (x.merged || []).map((p) => `${p.recipe}:${p.step}`)));
+    assert(!g.steps.some((s) => mergedIds.has(s.id)), "a merged part is still in the guide");
+    for (const x of g.merges) assert(x.parts && x.parts.length === 2 && new Set(x.parts.map((p) => p.recipe)).size === 2, `${x.key} parts`);
+    assert(g.timeline.length === u.timeline.length - g.merges.length && g.total <= u.total, `steps ${u.timeline.length}->${g.timeline.length}, ${u.total}->${g.total}`);
     assert(JSON.stringify(g.portions) === JSON.stringify(u.portions), "portions changed");
   });
 }

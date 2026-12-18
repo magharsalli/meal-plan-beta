@@ -240,6 +240,7 @@ export function scratchSteps(steps) {
 export function weekSession(plan, prefs = {}, opts = {}) {
   const db = opts.db;
   const g = E.weekBatchGuide(plan, prefs, { db, withSteps: true, mergePreps: opts.mergePreps });
+  // the player schedules the same (merged) guide, so its plan matches the printed guide
   const { evening, main } = E.splitPhase(g.steps, "batch");
   const names = {};   // first planned version of each dish: its rendered name ({ingredient} slots)
   for (const day of Array.isArray(plan) ? plan : plan.days) {

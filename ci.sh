@@ -6,7 +6,9 @@ node tests/engine.test.mjs
 node tests/cooking.test.mjs
 node tests/v2.test.mjs
 node tests/slots.test.mjs
-cp data/recipes.json /tmp/before.json
+SCRATCH="$LOCALAPPDATA/hermes/cache/scratch"
+mkdir -p "$SCRATCH"
+cp data/recipes.json "$SCRATCH/before.json"
 python tools/recipes_build.py --build
-node tools/check_deterministic.mjs /tmp/before.json data/recipes.json
+node tools/check_deterministic.mjs "$SCRATCH/before.json" data/recipes.json
 echo "CI ok"

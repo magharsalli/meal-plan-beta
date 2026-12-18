@@ -909,7 +909,7 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
   const { evening, main } = splitPhase(all, "batch");
   const sm = main.length ? schedule(main) : { items: [], total: 0 };
   const se = evening.length ? schedule(evening) : { items: [], total: 0 };
-  const fmt = (o) => ({ start: o.start, end: o.end, recipe: o.recipe, step: o.step_id, text: o.text,
+  const fmt = (o) => ({ id: o.id, start: o.start, end: o.end, recipe: o.recipe, step: o.step_id, text: o.text,
     line: renderLine(o), meanwhile: o.meanwhile, active: o.active || 0, passive: o.passive || 0,
     equip: o.equip || null, servings: o.servings, ...(o.recipes ? { recipes: o.recipes, merged: o.merged } : {}) });
   return { evening: se.items.map(fmt), eveningTotal: se.total, timeline: sm.items.map(fmt), total: sm.total,
