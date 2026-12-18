@@ -1,8 +1,8 @@
 # Meal plan — multi-cuisine batch cooking (branch `recipes-db`)
 
-Static site (GitHub Pages, no build step): a weekly meal plan generated in the browser from the
-recipe database (7 cuisines, 168 recipes), with drag-and-drop editing, a Sunday batch-cooking guide,
-a priced shopping list, recipe pages and a voice cooking mode. FR/EN/AR.
+Static site (GitHub Pages): a weekly meal plan generated in the browser from the recipe database
+(7 cuisines, 168 recipes), with drag-and-drop editing, a Sunday batch-cooking guide, a priced
+shopping list, recipe pages and a voice cooking mode. FR/EN/AR.
 
 - `data/recipes.json` — recipe database snapshot (`tools/supabase_sync.py --snapshot`); the site reads only this for recipes
 - `assets/engine/` — engine (versions, macros, scheduler, Sunday guide), generator, voice cooking
@@ -16,16 +16,22 @@ Local preview: `python -m http.server 8000` then open http://localhost:8000
 
 ## CI and deploy (GitHub Actions)
 
-`.github/workflows/ci.yml` runs on every push and pull request: recipe validation (Python), the
-four node test suites (engine, cooking, v2, slots), then a rebuild that must produce the same
-`data/recipes.json`. It needs no secrets and no network.
+`ci.yml` runs on the **beta repo** (`magharsalli/meal-plan-beta`), branch `recipes-db`, on push,
+pull request and `workflow_dispatch`. The live repo is never touched (`origin.pushurl` is disabled
+by design — owner said beta only).
 
-`.github/workflows/deploy.yml` is **manual** (`workflow_dispatch`): target (beta or live), a version
-label and a dry-run flag (default on). It runs the same gate first, builds the site and pushes it.
-Needs secrets in this repo: `BETA_PAT` (fine-grained token with Contents: read/write on
-`magharsalli/meal-plan-beta`) and, for a live deploy, `LIVE_PAT` on the repo that hosts the live site.
-Nothing is published automatically.
+- **test** job: `python tools/recipes_build.py --check-all`, the four node suites
+  (engine / cooking / v2 / slots), then a rebuild that must produce the same `data/recipes.json`
+  (build timestamp ignored — `tools/check_deterministic.mjs`). No secrets, no network.
+- **deploy** job (runs after a green test, push to `recipes-db` only): builds the beta transform
+  (`mpb.` prefix, noindex, `BETA ·` title, robots.txt, cache-bust `?v=<sha>`) into a temp dir and
+  publishes it with `configure-pages` / `upload-pages-artifact` / `deploy-pages`. No PAT, no `live`
+  target. A failed run keeps the last site up instead of 404-ing.
 
-Locally, the same gate: `bash ci.sh` (Python validation, the four suites, deterministic rebuild).
+So every push to the beta `recipes-db` branch auto-deploys the beta after tests pass. The runner is
+pinned to Node 26 / Python 3.14 to match the local environment (Node 22 changed two random-fuzz
+generator results).
 
-Tests: `node tests/engine.test.mjs`, `node tests/cooking.test.mjs`, `node tests/v2.test.mjs`.
+Locally, the same test gate: `bash ci.sh`.
+
+Tests: `node tests/engine.test.mjs`, `node tests/cooking.test.mjs`, `node tests/v2.test.mjs`, `node tests/slots.test.mjs`.
