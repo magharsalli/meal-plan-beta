@@ -2,11 +2,11 @@
 // header/nav/footer. UI strings come from data/i18n/<lang>.json (same mechanism as the live site);
 // recipe texts come from the snapshot's text_i18n rows by key (r.<id>.name, r.<id>.desc, ...), with
 // English fallback, so fr/ar recipe translations can be added to the database later.
-import * as E from "../engine/engine.js";
-import { buildTexts } from "../engine/cooking.js";
-import { store } from "./store.js";
-import { loadState, saveState } from "./profile.js";
-import { createAuth } from "./auth.js";
+import * as E from "../engine/engine.js?v=beta";
+import { buildTexts } from "../engine/cooking.js?v=beta";
+import { store } from "./store.js?v=beta";
+import { loadState, saveState } from "./profile.js?v=beta";
+import { createAuth } from "./auth.js?v=beta";
 
 export const LANGS = { fr: "fr-FR", en: "en-GB", ar: "ar-TN" };
 export const qs = new URLSearchParams(globalThis.location ? location.search : "");
@@ -66,10 +66,11 @@ export function RT(key, fallback = "") {
 const subsCache = new Map();
 function versionInfo(id, variants, gf) {
   const g = gf == null ? !!(app.st && app.st.profile && app.st.profile.gluten_free) : !!gf;
-  const k = `${id}|${(variants || []).join("+")}|${g ? 1 : 0}`;
+  const sw = (app.st && app.st.profile && app.st.profile.switches) || undefined;   // the user's ingredient switches
+  const k = `${id}|${(variants || []).join("+")}|${g ? 1 : 0}|${JSON.stringify(sw || {})}`;
   if (!subsCache.has(k)) {
     let s = { subs: {} };
-    try { s = E.resolve(id, variants || [], { db: app.db, glutenFree: g }); } catch (e) { /* combination not offered */ }
+    try { s = E.resolve(id, variants || [], { db: app.db, glutenFree: g, switches: sw }); } catch (e) { /* combination not offered */ }
     subsCache.set(k, s);
   }
   return subsCache.get(k);

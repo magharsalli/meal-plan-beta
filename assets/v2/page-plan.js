@@ -1,11 +1,11 @@
 // Meal plan page: generated week + edits; drag-and-drop moves (pointer events, touch via the ⠿ handle),
 // "move to…" keyboard fallback, dish selector (favourites first, fridge warnings), favourites, resets.
-import * as E from "../engine/engine.js";
-import * as G from "../engine/generator.js";
-import { app, boot, T, esc, $, $$, save, recipeName, versionText, cuisineName, slotName, dayName, fmtN, nutrRow, FLAG_IC, link, seasonIcon } from "./core.js";
-import { currentWeek, usedPrefs, seedFor } from "./week.js";
-import { weekWarnings, cellStorage, editCount, moveTargets, SLOT_ORDER } from "./plan.js";
-import { toggleFavourite, weekKeyFor, effectiveTargets } from "./profile.js";
+import * as E from "../engine/engine.js?v=beta";
+import * as G from "../engine/generator.js?v=beta";
+import { app, boot, T, esc, $, $$, save, recipeName, versionText, cuisineName, slotName, dayName, fmtN, nutrRow, FLAG_IC, link, seasonIcon } from "./core.js?v=beta";
+import { currentWeek, usedPrefs, seedFor } from "./week.js?v=beta";
+import { weekWarnings, cellStorage, editCount, moveTargets, SLOT_ORDER } from "./plan.js?v=beta";
+import { toggleFavourite, weekKeyFor, effectiveTargets } from "./profile.js?v=beta";
 
 const ST_IC = { fresh: "⚡", fridge: "🍲", freezer: "🧊", top_up: "🔁", warn: "⚠️" };
 let ctx = null;   // {gen, week, prefs, season, weekKey}

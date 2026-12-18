@@ -576,18 +576,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -804,18 +810,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -1031,18 +1043,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2042,18 +2060,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2316,18 +2340,24 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s3_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2589,18 +2619,24 @@
     {
      "id": "s3",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s3_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2990,18 +3026,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -3435,18 +3477,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -4296,18 +4344,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -4667,18 +4721,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -4874,18 +4934,24 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice and spread it out on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [

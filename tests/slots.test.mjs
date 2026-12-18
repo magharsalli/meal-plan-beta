@@ -268,8 +268,10 @@ test("owner decisions: gluten-free names, labels and substitutes", () => {
 });
 test("prep templates follow the resolved ingredient; no swap keeps the recipe's own step", () => {
   const q = E.resolve("ar_kofta_tomato", [], { glutenFree: true }).steps;
-  const b9 = q.find((s) => s.id === "b9");
-  assert(b9.text.startsWith("Rinse the quinoa") && b9.passive === 15 && b9.equip === "hob", J(b9));
+  const b9 = q.find((s) => s.id === "b9"), b9r = q.find((s) => s.id === "b9_rinse");
+  assert(b9.text.startsWith("Simmer the quinoa") && b9.passive === 15 && b9.active === 1 && b9.equip === "hob", J(b9));
+  assert(b9r && b9r.text === "Rinse the quinoa in a sieve." && b9r.active === 1 && b9r.passive === 0 && b9.after.includes("b9_rinse"), "rinse split: own hands-on step, the pot waits for it");
+  assert(b9r.prep_key === "quinoa_cook:rinse" && b9.prep_key === "quinoa_cook" && q.find((s) => s.id === "b9_then").prep_key === "quinoa_cook:then", "rinse/main/then keys");
   assert(q.find((s) => s.id === "b9_then").text.includes("quinoa"), "then part overrides the existing _then step");
   const cs = E.resolve("tn_couscous_salad", [], { glutenFree: true }).steps;
   assert(cs.find((s) => s.id === "s1_then") && cs.find((s) => s.id === "s5").after.includes("s1_then"), "inserted then part, dependents remapped");
@@ -280,6 +282,30 @@ test("prep templates follow the resolved ingredient; no swap keeps the recipe's 
   assert(d.ingredients.find(([i]) => i === "chickpea_dry")[1] < db.recipes.tn_lablabi.ingredients.find(([i]) => i === "chickpea")[1], "dry weight");
   const plain = E.resolve("ar_kofta_tomato", []);
   assert(!plain.steps.some((s) => "prep" in s || "by" in s), "prep/by never leak into resolved steps");
+});
+test("own grain/legume steps (prep.own) always take their template and carry a prep_key, without a swap", () => {
+  const own = [];
+  for (const r of db.list) for (const s of r.steps) if (s.prep && s.prep.own) own.push([r.id, s]);
+  assert(own.length >= 50, `only ${own.length} own prep steps`);
+  for (const [rid, s0] of own) {
+    if (s0.phase !== "batch") throw new Error(`${rid}/${s0.id}: own prep outside the batch phase`);
+    const st = E.resolve(rid, []).steps, s = st.find((x) => x.id === s0.id);
+    if (!s) continue;   // removed by no default variant: never
+    const tid = db.preps.ing[s0.prep.of][s0.prep.use], t = db.preps.templates[tid];
+    const main = s0.prep.boil && t.main_boil ? t.main_boil : t.main;
+    assert(s.text === main.text && s.active === main.active && s.passive === main.passive && s.prep_key, `${rid}/${s.id}: ${J(s)}`);
+    if (t.rinse) assert(st.some((x) => x.id === s.id + "_rinse" && x.text === t.rinse.text) && s.after.includes(s.id + "_rinse"), `${rid}/${s.id}: rinse`);
+  }
+  const brown = own.filter(([, s]) => s.prep.of === "brown_rice").length;
+  assert(brown >= 30, `brown rice own steps: ${brown}`);
+});
+test("no template bundles rinsing into a waiting step (rinse = its own hands-on part)", () => {
+  for (const [tid, t] of Object.entries(db.preps.templates)) {
+    for (const [p, o] of Object.entries(t)) {
+      if ((o.passive || 0) > 0 && !o.overnight) assert(!/\brinse/i.test(o.text), `${tid}.${p}: ${o.text}`);
+      if (p === "rinse") assert(o.active === 1 && !(o.passive > 0) && t.main && t.main.active <= 1, `${tid}.rinse minutes`);
+    }
+  }
 });
 test("every offered substitution of a prep step has a template (validator rule, JS side)", () => {
   const P = db.preps, bad = [];

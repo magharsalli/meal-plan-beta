@@ -520,7 +520,7 @@ print(json.dumps(out))
   test("test_ayoub winter Sunday guide: no swap = no merge; gluten-free = one quinoa pot for two dishes", () => {
     const mine = applyEditsSafe(gen.winter, "winter");
     const a = E.weekBatchGuide(mine, UP, { withSteps: true }), b = E.weekBatchGuide(mine, UP, { withSteps: true, mergePreps: false });
-    assert(!a.merges.length && JSON.stringify(a.timeline) === JSON.stringify(b.timeline), "his own week changed");
+    assert(a.merges.length === 3 && a.merges.some((m) => m.key === "quinoa_cook") && JSON.stringify(a.timeline) !== JSON.stringify(b.timeline), `his own week changed: ${JSON.stringify(a.merges.map((m) => m.key))}`);
     const g = E.weekBatchGuide(mine, GF, { withSteps: true }), u = E.weekBatchGuide(mine, GF, { withSteps: true, mergePreps: false });
     assert(g.merges.length === 1 && g.merges[0].key === "quinoa_cook", `merges ${JSON.stringify(g.merges)}`);
     const m = g.steps.find((s) => s.id === "prep:quinoa_cook");

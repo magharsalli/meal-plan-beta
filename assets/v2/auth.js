@@ -6,7 +6,7 @@
 //     `profile` and `plan_edit` (db/schema.sql, row-level security: own rows only).
 //   * First sign-in merge rule: if the account has no profile yet, the local guest data is uploaded;
 //     otherwise the account's data replaces the local data (the local copy is kept under "guest_backup").
-import * as CFG from "./config.js";
+import * as CFG from "./config.js?v=beta";
 
 export function authConfigured(cfg = CFG) { return !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY); }
 

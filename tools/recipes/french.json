@@ -1108,18 +1108,24 @@
     {
      "id": "s5",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
-     "passive": 25,
+     "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s5_then",
      "phase": "batch",
-     "text": "Drain the rice and spread on a tray to cool quickly.",
+     "text": "Drain the brown rice and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2553,18 +2559,24 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Rinse the quinoa and simmer it until tender.",
+     "text": "Simmer the quinoa covered in twice its volume of salted water until the water is absorbed.",
      "active": 1,
      "passive": 15,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the quinoa: it should be tender.",
-     "doneness": true
+     "end_text": "Check the quinoa: the water should be absorbed and the grains tender.",
+     "doneness": true,
+     "prep": {
+      "of": "quinoa",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s6_then",
      "phase": "batch",
-     "text": "Drain the quinoa and spread out to cool quickly.",
+     "text": "Fluff the quinoa with a fork and spread it out to cool.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -4436,18 +4448,24 @@
     {
      "id": "s4",
      "phase": "batch",
-     "text": "Rinse the quinoa and simmer it until tender.",
+     "text": "Simmer the quinoa covered in twice its volume of salted water until the water is absorbed.",
      "active": 1,
      "passive": 15,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the quinoa: it should be tender.",
-     "doneness": true
+     "end_text": "Check the quinoa: the water should be absorbed and the grains tender.",
+     "doneness": true,
+     "prep": {
+      "of": "quinoa",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "s4_then",
      "phase": "batch",
-     "text": "Drain the quinoa and spread out to cool quickly.",
+     "text": "Fluff the quinoa with a fork and spread it out to cool.",
      "active": 1,
      "passive": 0,
      "after": [

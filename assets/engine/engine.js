@@ -167,7 +167,7 @@ export function resolve(recipeId, variantIds = [], opts = {}) {
     }
     ings = out;
   }
-  if (JSON.stringify(Object.entries(subs)) !== JSON.stringify(Object.entries(vsubs))) steps = expandSteps(steps, subs, vsubs, P);
+  if (JSON.stringify(Object.entries(subs)) !== JSON.stringify(Object.entries(vsubs)) || steps.some((s) => s.prep && s.prep.own)) steps = expandSteps(steps, subs, vsubs, P);
   const noun = (i, form) => nounOf(db, i, form, opts.lang || "en");
   for (const s of steps) { delete s.prep; delete s.by; renderStep(s, subs, noun); }
   let nameKey = `r.${r.id}.name`, name = r.name_tpl ?? r.name;
@@ -221,24 +221,40 @@ function expandSteps(steps, subs, vsubs, P) {
     delete s.prep; delete s.by;
     const before = [], after = [];
     let keyed = null;
-    if (has(thenOver, s.id)) part(s, thenOver[s.id][0], thenOver[s.id][1]);
+    if (has(thenOver, s.id)) {
+      const [tp, cool, tk] = thenOver[s.id];
+      part(s, tp, cool);
+      keyed = [[tp.text, tp.text_cool ?? null], tk];
+    }
     if (prep) {
       const x1 = has(vsubs, prep.of) ? vsubs[prep.of] : prep.of, x2 = has(subs, prep.of) ? subs[prep.of] : prep.of;
-      const tid = x2 !== x1 && x2 !== null ? (MAP[x2] || {})[prep.use] : null;
+      // own: the recipe's own standalone grain/legume step always takes its (resolved) ingredient's template
+      const tid = x2 !== null && (x2 !== x1 || prep.own) ? (MAP[x2] || {})[prep.use] : null;
       if (tid) {
         const t = T[tid];
         const boil = !!(prep.boil && t.main_boil);
         part(s, boil ? t.main_boil : t.main);
-        keyed = [(boil ? t.main_boil : t.main).text, tid + (boil ? ":boil" : "")];
+        keyed = [[(boil ? t.main_boil : t.main).text], tid + (boil ? ":boil" : "")];
         if (t.pre) {
           const pid = s.id + "_pre";
           before.push(part({ id: pid, phase: s.phase, after: [...(s.after || [])] }, t.pre));
           s.after = [...(s.after || []), pid];
         }
+        if (t.rinse) {   // rinsing = its own short hands-on step; the cooking step waits for it
+          const rid = s.id + "_rinse";
+          const rs = part({ id: rid, phase: s.phase, after: [...(s.after || [])] }, t.rinse);
+          rs.prep_key = tid + ":rinse";
+          before.push(rs);
+          s.after = [...(s.after || []), rid];
+        }
         if (t.then && prep.then !== false) {
           const tid2 = s.id + "_then";
-          if (ids.has(tid2)) thenOver[tid2] = [t.then, !!prep.cool];
-          else { after.push(part({ id: tid2, phase: s.phase, after: [s.id] }, t.then, !!prep.cool)); remap[s.id] = tid2; }
+          if (ids.has(tid2)) thenOver[tid2] = [t.then, !!prep.cool, tid + ":then"];
+          else {
+            const th = part({ id: tid2, phase: s.phase, after: [s.id] }, t.then, !!prep.cool);
+            th.prep_key = tid + ":then";
+            after.push(th); remap[s.id] = tid2;
+          }
         }
       }
     }
@@ -257,7 +273,8 @@ function expandSteps(steps, subs, vsubs, P) {
         } else s[k] = clone(v);
       }
     }
-    if (keyed && s.text === keyed[0]) s.prep_key = keyed[1];   // phase 3: the Sunday guide merges equal keys across dishes
+    if (keyed && keyed[0].includes(s.text)) s.prep_key = keyed[1];   // phase 3: the Sunday guide merges equal keys across dishes
+    else if (keyed) delete s.prep_key;
     out.push(...before, s, ...after);
   }
   if (Object.keys(remap).length) {
@@ -274,7 +291,7 @@ function expandSteps(steps, subs, vsubs, P) {
     add.push(part({ id: base, phase: "batch", after: t.pre ? [base + "_pre"] : [] }, t.main));
     add[add.length - 1].prep_key = MAP[to][rule.use];
     let last = base;
-    if (t.then) { add.push(part({ id: base + "_then", phase: "batch", after: [base] }, t.then)); last = base + "_then"; }
+    if (t.then) { add.push(part({ id: base + "_then", phase: "batch", after: [base] }, t.then)); add[add.length - 1].prep_key = MAP[to][rule.use] + ":then"; last = base + "_then"; }
     const rx = new RegExp(rule.match, "i");
     for (const s of out) if (!s.overnight && rx.test(s.text || "") && !(s.after || []).includes(last)) s.after = [...(s.after || []), last];
     out = [...add, ...out];
@@ -572,7 +589,7 @@ export function forbiddenFor(prefs) {
 
 function versionInfo(r, variants, prefs, db) {
   let res;
-  try { res = resolve(r, variants, { glutenFree: !!prefs.gluten_free, db }); } catch (e) { return null; }
+  try { res = resolve(r, variants, { glutenFree: !!prefs.gluten_free, switches: prefs.switches, db }); } catch (e) { return null; }
   const { diet, flags } = dietOf(res.ingredients, { db });
   return { variants, ingredients: res.ingredients, steps: res.steps, diet, flags, macros: macros(res.ingredients, { db }) };
 }
@@ -715,51 +732,67 @@ const gramStr = (x) => String(Math.floor(x + 0.5));
  *    max; passive = max; equip / end_text / doneness / checks once; dependents wait for the merged step.
  *  Returns {steps, merges, excluded}. */
 export function mergePrepSteps(steps, preps = {}) {
+  // rinse split: keys <tid> / <tid>:boil (main), <tid>:rinse, <tid>:then; merged in that order (rinse, main, then);
+  // a step whose every in-session upstream step was merged counts as free (a pot after its merged rinse)
   const T = preps.templates || {}, scales = new Set(preps.merge_scales || []);
   const mainIds = new Set(steps.filter((s) => s.phase === "batch" && !s.overnight).map((s) => s.id));
+  const kind = (k) => (k.endsWith(":rinse") ? 0 : k.endsWith(":then") ? 2 : 1);
   const cand = new Map();
   for (const s of steps) {
     const k = s.prep_key;
-    if (!k || !mainIds.has(s.id) || s.prep_g == null || !((s.passive || 0) > 0) || !has(T, k.split(":")[0])) continue;
+    if (!k || !mainIds.has(s.id) || s.prep_g == null || !has(T, k.split(":")[0])) continue;
+    if (kind(k) === 1 && !((s.passive || 0) > 0)) continue;
     if (!cand.has(k)) cand.set(k, []);
     cand.get(k).push(s);
   }
   let excluded = 0;
-  const groups = new Map();
-  for (const [k, lst] of cand) {
-    const free = lst.filter((s) => !(s.after || []).some((d) => mainIds.has(d)));
-    if (lst.length > 1) excluded += lst.length - free.length;
-    if (free.length > 1) groups.set(k, free);
-  }
-  if (!groups.size) return { steps: [...steps], merges: [], excluded };
   const remap = {}, mergedAt = {}, merges = [];
-  for (const [k, parts] of groups) {
-    const p0 = parts[0], tid = k.split(":")[0], mid = "prep:" + k;
-    const dishes = [];
-    for (const p of parts) {
-      const d = dishes.find((x) => x[0] === p.dish);
-      if (d) d[1] += p.prep_g; else dishes.push([p.dish, p.prep_g]);
+  for (const kd of [0, 1, 2]) {
+    for (const [k, lst] of cand) {
+      if (kind(k) !== kd) continue;
+      let free = lst.filter((s) => (s.after || []).every((d) => !mainIds.has(d) || has(remap, d)));
+      if (kd === 2) {   // a drain / fluff merges only after one merged pot
+        const tgt = free.map((s) => JSON.stringify([...new Set((s.after || []).filter((d) => mainIds.has(d)).map((d) => remap[d]))].sort()));
+        free = free.length && tgt[0] !== "[]" ? free.filter((s, i) => tgt[i] === tgt[0]) : [];
+      }
+      if (lst.length > 1 && kd < 2) excluded += lst.length - free.length;
+      if (free.length < 2) continue;
+      const parts = free;
+      const p0 = parts[0], tid = k.split(":")[0], mid = "prep:" + k;
+      const dishes = [];
+      for (const p of parts) {
+        const d = dishes.find((x) => x[0] === p.dish);
+        if (d) d[1] += p.prep_g; else dishes.push([p.dish, p.prep_g]);
+      }
+      let tot = 0;
+      for (const p of parts) tot += p.prep_g;
+      const split = dishes.map(([d, g]) => `${gramStr(g)} g for ${d}`).join(", ");
+      let base = p0.text, prt = k.endsWith(":boil") ? "main_boil" : "main";
+      if (kd === 0) prt = "rinse";
+      else if (kd === 2) {
+        const tc = (T[tid].then || {}).text_cool;
+        const cool = !!tc && parts.some((p) => p.text === tc);
+        [base, prt] = cool ? [tc, "then.cool"] : [T[tid].then.text, "then"];
+      }
+      const text = `${base} In one go: ${gramStr(tot)} g ${p0.prep_noun || ""} (${split}).`;
+      const act = Math.max(...parts.map((p) => p.active || 0)) + (scales.has(k) || scales.has(tid) ? parts.length - 1 : 0);
+      const after = [];
+      for (const p of parts) for (const d0 of p.after || []) { const d = has(remap, d0) ? remap[d0] : d0; if (!after.includes(d)) after.push(d); }
+      const m = { id: mid, phase: "batch", text, active: act, passive: Math.max(...parts.map((p) => p.passive || 0)), after };
+      for (const f of ["equip", "end_text", "doneness", "checks"]) if (has(p0, f)) m[f] = p0[f];
+      const recipes = [];
+      for (const p of parts) if (!recipes.includes(p.recipe)) recipes.push(p.recipe);
+      let servings = 0;
+      for (const p of parts) servings += p.servings;
+      Object.assign(m, { recipe: p0.recipe, step_id: p0.step_id, servings, recipes, prep_key: k, prep_g: tot,
+        prep_ing: p0.prep_ing ?? null, prep_noun: p0.prep_noun ?? null, text_key: `p.${tid}.${prt}`,
+        merged: parts.map((p) => ({ recipe: p.recipe, step: p.step_id, dish: p.dish, grams: p.prep_g })) });
+      for (const p of parts) remap[p.id] = mid;
+      mergedAt[p0.id] = m;
+      merges.push({ key: k, id: mid, parts: m.merged, active: act, passive: m.passive, parts_active: parts.map((p) => p.active || 0) });
     }
-    let tot = 0;
-    for (const p of parts) tot += p.prep_g;
-    const split = dishes.map(([d, g]) => `${gramStr(g)} g for ${d}`).join(", ");
-    const text = `${p0.text} In one go: ${gramStr(tot)} g ${p0.prep_noun || ""} (${split}).`;
-    const act = Math.max(...parts.map((p) => p.active || 0)) + (scales.has(tid) ? parts.length - 1 : 0);
-    const after = [];
-    for (const p of parts) for (const d of p.after || []) if (!after.includes(d)) after.push(d);
-    const m = { id: mid, phase: "batch", text, active: act, passive: Math.max(...parts.map((p) => p.passive || 0)), after };
-    for (const f of ["equip", "end_text", "doneness", "checks"]) if (has(p0, f)) m[f] = p0[f];
-    const recipes = [];
-    for (const p of parts) if (!recipes.includes(p.recipe)) recipes.push(p.recipe);
-    let servings = 0;
-    for (const p of parts) servings += p.servings;
-    Object.assign(m, { recipe: p0.recipe, step_id: p0.step_id, servings, recipes, prep_key: k, prep_g: tot,
-      prep_ing: p0.prep_ing ?? null, prep_noun: p0.prep_noun ?? null, text_key: `p.${tid}.${k.endsWith(":boil") ? "main_boil" : "main"}`,
-      merged: parts.map((p) => ({ recipe: p.recipe, step: p.step_id, dish: p.dish, grams: p.prep_g })) });
-    for (const p of parts) remap[p.id] = mid;
-    mergedAt[p0.id] = m;
-    merges.push({ key: k, id: mid, parts: m.merged, active: act, passive: m.passive, parts_active: parts.map((p) => p.active || 0) });
   }
+  if (!merges.length) return { steps: [...steps], merges: [], excluded };
   const out = [];
   for (const s of steps) {
     if (has(mergedAt, s.id)) out.push(mergedAt[s.id]);
@@ -805,10 +838,10 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
     const perVersion = [];
     for (const [, v] of vers) {
       if (!v.servings) continue;              // every portion of this version comes from the top-up
-      const ck = `${rid}|${v.variants.join("+")}|${prefs.gluten_free ? 1 : 0}`;
+      const ck = `${rid}|${v.variants.join("+")}|${prefs.gluten_free ? 1 : 0}|${JSON.stringify(prefs.switches || {})}`;
       let res = opts.cache && opts.cache.get(ck);
       if (!res) {
-        res = resolve(r, v.variants, { glutenFree: !!prefs.gluten_free, db });
+        res = resolve(r, v.variants, { glutenFree: !!prefs.gluten_free, switches: prefs.switches, db });   // same resolution as the recipe page
         if (opts.cache) opts.cache.set(ck, res);
       }
       const { steps } = res;
@@ -866,7 +899,7 @@ export function weekBatchGuide(plan, prefs = {}, opts = {}) {
     portions.push({ recipe: rid, name: r.name, servings: eaten.length, fridge, freezer, top_up: topped });
     if (topped.length) {
       const v0 = [...vers.values()][0];
-      const st = resolve(r, v0.variants, { glutenFree: !!prefs.gluten_free, db }).steps.filter((s) => s.phase === "batch");
+      const st = resolve(r, v0.variants, { glutenFree: !!prefs.gluten_free, switches: prefs.switches, db }).steps.filter((s) => s.phase === "batch");
       topUp.push(...st.map((s) => ({ recipe: rid, step: s.id, text: s.text, active: s.active || 0, servings: topped.length })));
     }
   }

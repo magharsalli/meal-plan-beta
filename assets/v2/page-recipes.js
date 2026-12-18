@@ -1,10 +1,10 @@
 // Recipes browser: all recipes of the database, filterable by cuisine, slot, season, text and
 // compatibility with the profile (a version exists for the user's diet and restrictions).
-import * as E from "../engine/engine.js";
-import { app, boot, T, esc, $, $$, recipeName, recipeDesc, versionText, cuisineName, slotName, fmtN, FLAG_IC, link } from "./core.js";
-import { CUISINES } from "./profile.js";
-import { store } from "./store.js";
-import { filterRecipes } from "./recipe-logic.js";
+import * as E from "../engine/engine.js?v=beta";
+import { app, boot, T, esc, $, $$, recipeName, recipeDesc, versionText, cuisineName, slotName, fmtN, FLAG_IC, link } from "./core.js?v=beta";
+import { CUISINES } from "./profile.js?v=beta";
+import { store } from "./store.js?v=beta";
+import { filterRecipes } from "./recipe-logic.js?v=beta";
 
 function render(main, redraw) {
   const f = { cuisine: "all", slot: "all", season: app.season, compat: true, q: "", ...(store.get("recipeFilter", null) || {}) };

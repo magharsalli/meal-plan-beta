@@ -2497,22 +2497,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes.",
+     "text": "Pour boiling salted water over the {bulgur}, cover and leave for 15 minutes.",
      "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled.",
+     "end_text": "The bulgur has swelled.",
      "doneness": false,
      "prep": {
       "of": "bulgur",
       "use": "cook",
-      "cool": true
+      "cool": true,
+      "own": true
      }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Fluff the {bulgur} with a fork and spread out to cool.",
+     "text": "Fluff the {bulgur} with a fork and spread it out to cool.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2914,22 +2915,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes.",
+     "text": "Pour boiling salted water over the {bulgur}, cover and leave for 15 minutes.",
      "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled.",
+     "end_text": "The bulgur has swelled.",
      "doneness": false,
      "prep": {
       "of": "bulgur",
       "use": "cook",
-      "cool": true
+      "cool": true,
+      "own": true
      }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Fluff the {bulgur} with a fork and spread out to cool.",
+     "text": "Fluff the {bulgur} with a fork and spread it out to cool.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -3554,22 +3556,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes.",
+     "text": "Pour boiling salted water over the {bulgur}, cover and leave for 15 minutes.",
      "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled.",
+     "end_text": "The bulgur has swelled.",
      "doneness": false,
      "prep": {
       "of": "bulgur",
       "use": "cook",
-      "cool": true
+      "cool": true,
+      "own": true
      }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Fluff the {bulgur} with a fork and spread out to cool.",
+     "text": "Fluff the {bulgur} with a fork and spread it out to cool.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -4142,7 +4145,13 @@
        "active": 1,
        "passive": 20,
        "end_text": "Check the lentils: they should be just tender.",
-       "doneness": true
+       "doneness": true,
+       "equip": "hob",
+       "prep": {
+        "of": "lentil",
+        "use": "cook",
+        "own": true
+       }
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then add the crumbled tofu, tomato paste, paprika, coriander and half the cumin and cook for 2 minutes.",
@@ -4206,7 +4215,13 @@
        "active": 1,
        "passive": 20,
        "end_text": "Check the lentils: they should be just tender.",
-       "doneness": true
+       "doneness": true,
+       "equip": "hob",
+       "prep": {
+        "of": "lentil",
+        "use": "cook",
+        "own": true
+       }
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, then add the crumbled tofu, tomato paste, paprika, coriander and half the cumin and cook for 2 minutes.",
@@ -5019,7 +5034,13 @@
        "active": 1,
        "passive": 20,
        "end_text": "Check the lentils: they should be just tender.",
-       "doneness": true
+       "doneness": true,
+       "equip": "hob",
+       "prep": {
+        "of": "lentil",
+        "use": "cook",
+        "own": true
+       }
       },
       "s3": {
        "text": "Fry the onion and garlic in the oil for 4 minutes, add the crumbled tofu and brown it for 5 minutes, then stir in the tomato paste, cumin, caraway and paprika for 1 minute (no harissa yet).",
@@ -6514,22 +6535,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Pour boiling water over the {bulgur} with a pinch of the salt, cover and leave for 15 minutes.",
+     "text": "Pour boiling salted water over the {bulgur}, cover and leave for 15 minutes.",
      "active": 1,
      "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has swelled.",
+     "end_text": "The bulgur has swelled.",
      "doneness": false,
      "prep": {
       "of": "bulgur",
       "use": "cook",
-      "cool": true
+      "cool": true,
+      "own": true
      }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Fluff the {bulgur} with a fork and spread out to cool.",
+     "text": "Fluff the {bulgur} with a fork and spread it out to cool.",
      "active": 1,
      "passive": 0,
      "after": [

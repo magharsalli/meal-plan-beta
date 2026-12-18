@@ -1,7 +1,7 @@
-// Voice cooking settings, stored in localStorage PREFIX + "settings" ("mp.settings"; PREFIX lives in
+// Voice cooking settings, stored in localStorage PREFIX + "settings" ("mpb.settings"; PREFIX lives in
 // assets/v2/store.js, the one constant the beta deployment rewrites).
 // loadSettings/saveSettings work without a DOM; renderSettings(el) draws the settings form.
-import { PREFIX } from "../v2/store.js";
+import { PREFIX } from "../v2/store.js?v=beta";
 
 export const SETTINGS_KEY = PREFIX + "settings";
 export const DEFAULTS = Object.freeze({

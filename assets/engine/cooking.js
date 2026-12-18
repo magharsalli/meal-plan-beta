@@ -18,8 +18,8 @@
 // only when it is over (on time) before the next part starts. A late cook: the next part waits for Done
 // and then comes first.
 // Docs: docs/cooking.md.
-import * as E from "./engine.js";
-import { PREFIX } from "../v2/store.js";   // localStorage prefix (sessions: PREFIX + "cook.<id>")
+import * as E from "./engine.js?v=beta";
+import { PREFIX } from "../v2/store.js?v=beta";   // localStorage prefix (sessions: PREFIX + "cook.<id>")
 
 export const MS = 60000;
 export const REMINDER = {
@@ -203,7 +203,7 @@ export function recipeSession(recipeId, variants = [], phase = "batch", opts = {
   const db = opts.db;
   const r = db.recipes[recipeId];
   if (!r) throw new Error(`unknown recipe ${recipeId}`);
-  const res = E.resolve(recipeId, variants, { db, glutenFree: !!opts.glutenFree });
+  const res = E.resolve(recipeId, variants, { db, glutenFree: !!opts.glutenFree, switches: opts.switches });
   const { evening, main } = E.splitPhase(phase === "scratch" ? scratchSteps(res.steps) : res.steps, phase);
   return finishDef({ id: `${recipeId}|${(variants || []).join("+") || "default"}|${phase}`, kind: "recipe",
     recipe: recipeId, variants: [...(variants || [])], phase, title: res.name, multi: false }, main, evening, db,
@@ -245,7 +245,7 @@ export function weekSession(plan, prefs = {}, opts = {}) {
   for (const day of Array.isArray(plan) ? plan : plan.days) {
     for (const m of Object.values(day || {})) {
       if (!m || !m.recipe || names[m.recipe] || !db.recipes[m.recipe]) continue;
-      try { const x = E.resolve(m.recipe, m.variants || [], { db, glutenFree: !!prefs.gluten_free }); names[m.recipe] = { name: x.name, subs: x.subs }; } catch (e) { /* not offered */ }
+      try { const x = E.resolve(m.recipe, m.variants || [], { db, glutenFree: !!prefs.gluten_free, switches: prefs.switches }); names[m.recipe] = { name: x.name, subs: x.subs }; } catch (e) { /* not offered */ }
     }
   }
   const def = finishDef({ id: `week-${opts.weekKey || "current"}`, kind: "week", title: opts.title || "Sunday batch",
@@ -295,7 +295,7 @@ function equipFree(e, occ) {
 const isPreheat = (s, P) => !s.with_prev && s.active === 0 && (s.equip || "").startsWith("oven") && (P.succ[s.id] || []).length > 0;
 const mins = (m) => Math.round(m * MS);
 
-/** New session state (plain JSON, persisted as localStorage 'mp.cook.<def.id>'). */
+/** New session state (plain JSON, persisted as localStorage 'mpb.cook.<def.id>'). */
 export function newState(def, t0) {
   const st = {};
   for (const s of def.steps) st[s.id] = { s: "pending" };

@@ -1,99 +1,84 @@
 {
-  "_doc": "Ingredient prep templates (docs/ingredient-steps-feasibility.md phase 2, tools/recipes/SCHEMA.md 'Prep templates'). A recipe step {prep: {of, use}} takes ing[<resolved ingredient>][use] when a switch or the gluten-free swap changed the ingredient; without a swap the recipe's own step is used unchanged. Parts: main (the step itself), pre (<id>_pre, before it), then (<id>_then: overrides the recipe's follow-up step or is inserted); text_cool is used when the step has cool: true; main_boil when it has boil: true. Texts are per ingredient (i18n keys p.<template>.<part>).",
+  "_doc": "Ingredient prep templates (docs/ingredient-steps-feasibility.md phase 2, tools/recipes/SCHEMA.md 'Prep templates'). A recipe step {prep: {of, use}} takes ing[<resolved ingredient>][use] when a switch or the gluten-free swap changed the ingredient; without a swap the recipe's own step is used unchanged, unless the step says own: true (the recipe's own standalone grain/legume step: the template always applies, so it carries a prep_key and merges in the Sunday guide). Parts: main (the step itself), rinse (<id>_rinse, a short hands-on rinse before main: main waits for it and its passive minutes are the cooking time only), pre (<id>_pre, before it), then (<id>_then: overrides the recipe's follow-up step or is inserted); text_cool is used when the step has cool: true; main_boil when it has boil: true. Texts are per ingredient (i18n keys p.<template>.<part>).",
   "templates": {
     "bulgur_cook": {
-      "main": {"text": "Pour boiling salted water over the bulgur, cover and leave for 15 minutes.", "active": 1, "passive": 15,
-               "end_text": "The bulgur has swelled.", "doneness": false},
+      "main": {"text": "Pour boiling salted water over the bulgur, cover and leave for 15 minutes.", "active": 1, "passive": 15, "end_text": "The bulgur has swelled.", "doneness": false},
       "then": {"text": "Fluff the bulgur with a fork.", "text_cool": "Fluff the bulgur with a fork and spread it out to cool.", "active": 1}
     },
     "quinoa_cook": {
-      "main": {"text": "Rinse the quinoa well, then simmer it covered in twice its volume of salted water until the water is absorbed.", "active": 2, "passive": 15, "equip": "hob",
-               "end_text": "Check the quinoa: the water should be absorbed and the grains tender.", "doneness": true},
+      "rinse": {"text": "Rinse the quinoa in a sieve.", "active": 1, "passive": 0},
+      "main": {"text": "Simmer the quinoa covered in twice its volume of salted water until the water is absorbed.", "active": 1, "passive": 15, "equip": "hob", "end_text": "Check the quinoa: the water should be absorbed and the grains tender.", "doneness": true},
       "then": {"text": "Take the quinoa off the heat and fluff it with a fork.", "text_cool": "Fluff the quinoa with a fork and spread it out to cool.", "active": 1}
     },
     "couscous_cook": {
-      "main": {"text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous and cover.", "active": 1, "passive": 8,
-               "end_text": "The couscous has swelled.", "doneness": false},
+      "main": {"text": "Boil the kettle, pour an equal volume of boiling salted water over the couscous and cover.", "active": 1, "passive": 8, "end_text": "The couscous has swelled.", "doneness": false},
       "then": {"text": "Fluff the couscous with a fork.", "text_cool": "Fluff the couscous with a fork and spread it out to cool.", "active": 1}
     },
     "millet_couscous_cook": {
-      "main": {"text": "Boil the kettle, pour one and a half times its volume of boiling salted water over the millet couscous and cover.", "active": 1, "passive": 10,
-               "end_text": "The millet couscous has swelled.", "doneness": false},
+      "main": {"text": "Boil the kettle, pour one and a half times its volume of boiling salted water over the millet couscous and cover.", "active": 1, "passive": 10, "end_text": "The millet couscous has swelled.", "doneness": false},
       "then": {"text": "Fluff the millet couscous with a fork.", "text_cool": "Fluff the millet couscous with a fork and spread it out to cool.", "active": 1}
     },
     "corn_couscous_cook": {
-      "main": {"text": "Boil the kettle, pour an equal volume of boiling salted water over the corn couscous and cover.", "active": 1, "passive": 8,
-               "end_text": "The corn couscous has swelled.", "doneness": false},
+      "main": {"text": "Boil the kettle, pour an equal volume of boiling salted water over the corn couscous and cover.", "active": 1, "passive": 8, "end_text": "The corn couscous has swelled.", "doneness": false},
       "then": {"text": "Fluff the corn couscous with a fork, breaking up any lumps.", "text_cool": "Fluff the corn couscous with a fork, breaking up any lumps, and spread it out to cool.", "active": 1}
     },
     "freekeh_cook": {
-      "main": {"text": "Rinse the freekeh and simmer it in plenty of salted water until tender but still chewy.", "active": 1, "passive": 35, "equip": "hob",
-               "end_text": "Check the freekeh: it should be tender but still chewy.", "doneness": true},
+      "rinse": {"text": "Rinse the freekeh in a sieve.", "active": 1, "passive": 0},
+      "main": {"text": "Simmer the freekeh in plenty of salted water until tender but still chewy.", "active": 1, "passive": 35, "equip": "hob", "end_text": "Check the freekeh: it should be tender but still chewy.", "doneness": true},
       "then": {"text": "Drain the freekeh.", "text_cool": "Drain the freekeh and spread it out to cool.", "active": 1}
     },
     "farro_cook": {
-      "main": {"text": "Rinse the farro, cover with plenty of salted water and simmer until tender but still chewy.", "active": 1, "passive": 25, "equip": "hob",
-               "end_text": "Check the farro: it should be tender but still chewy.", "doneness": true},
+      "rinse": {"text": "Rinse the farro in a sieve.", "active": 1, "passive": 0},
+      "main": {"text": "Cover the farro with plenty of salted water and simmer until tender but still chewy.", "active": 1, "passive": 25, "equip": "hob", "end_text": "Check the farro: it should be tender but still chewy.", "doneness": true},
       "then": {"text": "Drain the farro.", "text_cool": "Drain the farro and spread it out to cool.", "active": 1}
     },
     "rice_cook": {
-      "main": {"text": "Rinse the basmati rice, then simmer it covered in one and a half times its volume of salted water until the water is absorbed.", "active": 2, "passive": 12, "equip": "hob",
-               "end_text": "Check the rice: the water should be absorbed and the grains tender.", "doneness": true},
+      "rinse": {"text": "Rinse the basmati rice in a sieve.", "active": 1, "passive": 0},
+      "main": {"text": "Simmer the basmati rice covered in one and a half times its volume of salted water until the water is absorbed.", "active": 1, "passive": 12, "equip": "hob", "end_text": "Check the rice: the water should be absorbed and the grains tender.", "doneness": true},
       "then": {"text": "Fluff the rice with a fork.", "text_cool": "Fluff the rice with a fork and spread it out to cool fast.", "active": 1}
     },
     "brown_rice_cook": {
-      "main": {"text": "Rinse the brown rice and simmer it in plenty of salted water until tender.", "active": 1, "passive": 30, "equip": "hob",
-               "end_text": "Check the brown rice: it should be tender.", "doneness": true},
+      "rinse": {"text": "Rinse the brown rice in a sieve.", "active": 1, "passive": 0},
+      "main": {"text": "Simmer the brown rice in plenty of salted water until tender.", "active": 1, "passive": 30, "equip": "hob", "end_text": "Check the brown rice: it should be tender.", "doneness": true},
       "then": {"text": "Drain the brown rice.", "text_cool": "Drain the brown rice and spread it out to cool fast.", "active": 1}
     },
     "risotto_rice_cook": {
-      "main": {"text": "Simmer the risotto rice in plenty of salted water until it is almost cooked but still firm in the centre.", "active": 1, "passive": 12, "equip": "hob",
-               "end_text": "Check the risotto rice: it should still be firm in the centre.", "doneness": true},
+      "main": {"text": "Simmer the risotto rice in plenty of salted water until it is almost cooked but still firm in the centre.", "active": 1, "passive": 12, "equip": "hob", "end_text": "Check the risotto rice: it should still be firm in the centre.", "doneness": true},
       "then": {"text": "Drain the risotto rice.", "text_cool": "Drain the risotto rice and spread it out to cool fast.", "active": 1}
     },
     "pasta_cook": {
-      "main": {"text": "Cook the pasta in a large pan of boiling salted water until al dente.", "active": 1, "passive": 10, "equip": "hob",
-               "end_text": "Check the pasta: it should be al dente.", "doneness": true},
-      "main_boil": {"text": "Bring a pan of salted water to the boil and cook the pasta until al dente.", "active": 1, "passive": 20, "equip": "hob",
-               "end_text": "Check the pasta: it should be al dente.", "doneness": true},
+      "main": {"text": "Cook the pasta in a large pan of boiling salted water until al dente.", "active": 1, "passive": 10, "equip": "hob", "end_text": "Check the pasta: it should be al dente.", "doneness": true},
+      "main_boil": {"text": "Bring a pan of salted water to the boil and cook the pasta until al dente.", "active": 1, "passive": 20, "equip": "hob", "end_text": "Check the pasta: it should be al dente.", "doneness": true},
       "then": {"text": "Drain the pasta.", "text_cool": "Drain the pasta, rinse it under cold water and drain well.", "active": 1}
     },
     "gf_pasta_cook": {
-      "main": {"text": "Cook the gluten-free pasta in plenty of boiling salted water for the time on the packet, stirring in the first minutes so it doesn't stick.", "active": 2, "passive": 10, "equip": "hob",
-               "end_text": "Check the gluten-free pasta: it should be just al dente, not soft.", "doneness": true},
-      "main_boil": {"text": "Bring a large pan of salted water to the boil and cook the gluten-free pasta for the time on the packet, stirring in the first minutes.", "active": 2, "passive": 20, "equip": "hob",
-               "end_text": "Check the gluten-free pasta: it should be just al dente, not soft.", "doneness": true},
+      "main": {"text": "Cook the gluten-free pasta in plenty of boiling salted water for the time on the packet, stirring in the first minutes so it doesn't stick.", "active": 2, "passive": 10, "equip": "hob", "end_text": "Check the gluten-free pasta: it should be just al dente, not soft.", "doneness": true},
+      "main_boil": {"text": "Bring a large pan of salted water to the boil and cook the gluten-free pasta for the time on the packet, stirring in the first minutes.", "active": 2, "passive": 20, "equip": "hob", "end_text": "Check the gluten-free pasta: it should be just al dente, not soft.", "doneness": true},
       "then": {"text": "Drain the gluten-free pasta and rinse it briefly with hot water.", "text_cool": "Drain the gluten-free pasta, rinse it under cold water and drain well.", "active": 1}
     },
     "wheat_noodles_cook": {
-      "main": {"text": "Cook the noodles in boiling water until just tender.", "active": 1, "passive": 5, "equip": "hob",
-               "end_text": "Check the noodles: they should be just tender.", "doneness": true},
+      "main": {"text": "Cook the noodles in boiling water until just tender.", "active": 1, "passive": 5, "equip": "hob", "end_text": "Check the noodles: they should be just tender.", "doneness": true},
       "then": {"text": "Drain the noodles, rinse under cold water and drain well.", "active": 1}
     },
     "rice_noodles_cook": {
-      "main": {"text": "Soak the rice noodles in just-boiled water until soft, as the packet says.", "active": 1, "passive": 8,
-               "end_text": "Check the rice noodles: they should be soft but still springy.", "doneness": true},
+      "main": {"text": "Soak the rice noodles in just-boiled water until soft, as the packet says.", "active": 1, "passive": 8, "end_text": "Check the rice noodles: they should be soft but still springy.", "doneness": true},
       "then": {"text": "Drain the rice noodles, rinse under cold water and drain well.", "active": 1}
     },
     "chickpea_ready": {
       "main": {"text": "Drain and rinse the chickpeas.", "active": 1, "passive": 0}
     },
     "chickpea_dry_ready": {
-      "pre": {"text": "Rinse the dried chickpeas and soak them overnight in plenty of cold water.", "active": 2, "passive": 600, "overnight": true,
-              "end_text": "Next morning: drain the soaked chickpeas."},
-      "main": {"text": "Drain the soaked chickpeas, cover them with fresh water and simmer until tender.", "active": 2, "passive": 75, "equip": "hob",
-               "end_text": "Check the chickpeas: they should crush easily between your fingers.", "doneness": true,
-               "checks": [{"every": 25, "text": "Top up the chickpeas with hot water if needed."}]},
+      "pre": {"text": "Rinse the dried chickpeas and soak them overnight in plenty of cold water.", "active": 2, "passive": 600, "overnight": true, "end_text": "Next morning: drain the soaked chickpeas."},
+      "main": {"text": "Drain the soaked chickpeas, cover them with fresh water and simmer until tender.", "active": 2, "passive": 75, "equip": "hob", "end_text": "Check the chickpeas: they should crush easily between your fingers.", "doneness": true, "checks": [{"every": 25, "text": "Top up the chickpeas with hot water if needed."}]},
       "then": {"text": "Drain the chickpeas: keep them in the fridge for up to 3 days and freeze the rest in portions.", "text_cool": "Drain the chickpeas and let them cool: fridge for up to 3 days, freezer for the rest.", "active": 2}
     },
     "lentil_cook": {
-      "main": {"text": "Rinse the lentils and simmer them in plenty of water until just tender.", "active": 1, "passive": 20, "equip": "hob",
-               "end_text": "Check the lentils: they should be just tender.", "doneness": true},
+      "rinse": {"text": "Rinse the lentils in a sieve.", "active": 1, "passive": 0},
+      "main": {"text": "Simmer the lentils in plenty of water until just tender.", "active": 1, "passive": 20, "equip": "hob", "end_text": "Check the lentils: they should be just tender.", "doneness": true},
       "then": {"text": "Drain the lentils.", "text_cool": "Drain the lentils and spread them out to cool.", "active": 1}
     },
     "tofu_press": {
-      "main": {"text": "Wrap the tofu in a clean tea towel and press it under a heavy pan.", "active": 1, "passive": 15,
-               "end_text": "The tofu is pressed: cut it.", "doneness": false}
+      "main": {"text": "Wrap the tofu in a clean tea towel and press it under a heavy pan.", "active": 1, "passive": 15, "end_text": "The tofu is pressed: cut it.", "doneness": false}
     },
     "tofu_sear": {
       "main": {"text": "Cut the tofu into cubes and brown them in a non-stick pan over high heat, turning, until golden.", "active": 8, "passive": 0, "equip": "hob"}
@@ -102,8 +87,7 @@
       "main": {"text": "Slice the smoked tofu and brown it in a non-stick pan for 2 minutes a side.", "active": 5, "passive": 0, "equip": "hob"}
     },
     "tvp_soak": {
-      "main": {"text": "Cover the TVP with boiling salted water and leave it to soak.", "active": 1, "passive": 10,
-               "end_text": "The TVP has soaked.", "doneness": false},
+      "main": {"text": "Cover the TVP with boiling salted water and leave it to soak.", "active": 1, "passive": 10, "end_text": "The TVP has soaked.", "doneness": false},
       "then": {"text": "Squeeze the TVP dry.", "active": 1}
     },
     "brick_sheet": {
@@ -113,12 +97,10 @@
       "main": {"text": "Dip each rice paper sheet in warm water for a few seconds until just pliable and lay it on a damp tea towel.", "active": 4, "passive": 0}
     },
     "bread_toast": {
-      "main": {"text": "Toast the bread until crisp.", "active": 1, "passive": 3,
-               "end_text": "Check the toast: it should be crisp.", "doneness": true}
+      "main": {"text": "Toast the bread until crisp.", "active": 1, "passive": 3, "end_text": "Check the toast: it should be crisp.", "doneness": true}
     },
     "gf_bread_toast": {
-      "main": {"text": "Toast the gluten-free bread until crisp and golden; give it a minute or two longer than usual.", "active": 1, "passive": 5,
-               "end_text": "Check the gluten-free toast: it should be crisp and golden.", "doneness": true}
+      "main": {"text": "Toast the gluten-free bread until crisp and golden; give it a minute or two longer than usual.", "active": 1, "passive": 5, "end_text": "Check the gluten-free toast: it should be crisp and golden.", "doneness": true}
     },
     "oats_cook": {
       "main": {"text": "Simmer the oats with the liquid, stirring, until creamy.", "active": 5, "passive": 0, "equip": "hob"}
@@ -168,8 +150,8 @@
     "couscous": {"millet_couscous": 1, "corn_couscous": 1},
     "chickpea": {"chickpea_dry": 0.4}
   },
-  "_merge_doc": "Phase 3: the weekly Sunday guide merges batch steps of the same template (prep_key) across dishes when the template waits (passive > 0) and the step has no upstream step in the Sunday session. Merged active = max of the parts, + 1 per extra dish for the templates listed in merge_scales (the hands-on part handles the food itself: rinsing, draining, wrapping); other templates (pour boiling water, drop in the pot) keep the max.",
-  "merge_scales": ["quinoa_cook", "freekeh_cook", "farro_cook", "rice_cook", "brown_rice_cook", "lentil_cook", "chickpea_dry_ready", "tofu_press", "bread_toast", "gf_bread_toast"],
+  "_merge_doc": "Phase 3: the weekly Sunday guide merges batch steps of the same template part (prep_key: <tid>, <tid>:boil, <tid>:rinse, <tid>:then) across dishes. Main parts merge when the template waits (passive > 0); rinse parts always; then parts (drain/fluff) when their main merged (cool text when any dish cools). A step merges only when each of its upstream steps in the Sunday session was merged itself (a main after its merged rinse). Merged active = max of the parts, + 1 per extra dish for the keys/templates listed in merge_scales (the hands-on part handles the food itself: rinsing, draining a soak, wrapping); others (starting a pot, pouring boiling water, draining one pot) keep the max.",
+  "merge_scales": ["quinoa_cook:rinse", "freekeh_cook:rinse", "farro_cook:rinse", "rice_cook:rinse", "brown_rice_cook:rinse", "lentil_cook:rinse", "chickpea_dry_ready", "tofu_press", "bread_toast", "gf_bread_toast"],
   "auto": [
     {"from": "chickpea", "to": "chickpea_dry", "use": "ready", "id": "cpd", "match": "chickpeas?(?![ -]flour)"}
   ]

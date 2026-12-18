@@ -1,8 +1,8 @@
 // Meal plan logic for the pages: generated week (cached), edited week, cell details, warnings.
 // Pure except the optional cache store. Uses the engine/generator only.
-import * as E from "../engine/engine.js";
-import * as G from "../engine/generator.js";
-import { generationKey, weekKeyFor } from "./profile.js";
+import * as E from "../engine/engine.js?v=beta";
+import * as G from "../engine/generator.js?v=beta";
+import { generationKey, weekKeyFor } from "./profile.js?v=beta";
 
 export const SLOT_ORDER = ["breakfast", "lunch", "snack", "dinner"];
 export const GEN_CACHE_MAX = 8;
@@ -84,7 +84,7 @@ export function weekWarnings(db, prefs, week) {
 
 /** Macros of one cell (resolved version, gluten-free swap when chosen). */
 export function cellMacros(db, prefs, m) {
-  return E.macros(E.resolve(m.recipe, m.variants || [], { db, glutenFree: !!prefs.gluten_free }).ingredients, { db });
+  return E.macros(E.resolve(m.recipe, m.variants || [], { db, glutenFree: !!prefs.gluten_free, switches: prefs.switches }).ingredients, { db });
 }
 
 /** Cells of the week that the dish of `from` may be dropped on, with the move mode. */

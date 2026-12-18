@@ -700,18 +700,23 @@
     {
      "id": "s6",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true
+     }
     },
     {
      "id": "s6_then",
      "phase": "batch",
-     "text": "Drain the rice.",
+     "text": "Drain the brown rice.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -1227,18 +1232,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it in plenty of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the rice.",
+     "text": "Drain the brown rice.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2059,12 +2069,17 @@
      ],
      "steps": {
       "s2": {
-       "text": "Rinse the lentils and simmer them in plenty of water until just tender.",
+       "text": "Simmer the lentils in plenty of water until just tender.",
        "active": 1,
        "passive": 20,
        "equip": "hob",
        "end_text": "Check the lentils: they should be just tender.",
-       "doneness": true
+       "doneness": true,
+       "prep": {
+        "of": "lentil",
+        "use": "cook",
+        "own": true
+       }
       },
       "s3": {
        "text": "Soften the onion, leek, carrot and celery in half the oil in a large pan."
@@ -2695,18 +2710,23 @@
     {
      "id": "s1",
      "phase": "batch",
-     "text": "Rinse the quinoa and simmer it in salted water until the tails show.",
+     "text": "Simmer the quinoa covered in twice its volume of salted water until the water is absorbed.",
      "active": 1,
      "passive": 15,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the quinoa: the little tails should show.",
-     "doneness": true
+     "end_text": "Check the quinoa: the water should be absorbed and the grains tender.",
+     "doneness": true,
+     "prep": {
+      "of": "quinoa",
+      "use": "cook",
+      "own": true
+     }
     },
     {
      "id": "s1_then",
      "phase": "batch",
-     "text": "Drain the quinoa.",
+     "text": "Take the quinoa off the heat and fluff it with a fork.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -3366,11 +3386,17 @@
      },
      "steps": {
       "s2": {
-       "text": "Rinse the lentils and simmer them in plenty of water until just tender.",
+       "text": "Simmer the lentils in plenty of water until just tender.",
        "active": 1,
        "passive": 20,
        "end_text": "Check the lentils: they should be just tender.",
-       "doneness": true
+       "doneness": true,
+       "equip": "hob",
+       "prep": {
+        "of": "lentil",
+        "use": "cook",
+        "own": true
+       }
       },
       "s3": {
        "text": "Soften the vegetables in the oil in a large pan.",

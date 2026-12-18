@@ -171,25 +171,36 @@ def expand_steps(steps, subs, vsubs, PREPS=None):
         before, after = [], []
         keyed = None
         if s["id"] in then_over:
-            _part(s, then_over[s["id"]][0], then_over[s["id"]][1])
+            tp, cool, tk = then_over[s["id"]]
+            _part(s, tp, cool)
+            keyed = ((tp["text"], tp.get("text_cool")), tk)
         if prep:
             x1, x2 = vsubs.get(prep["of"], prep["of"]), subs.get(prep["of"], prep["of"])
-            tid = MAP.get(x2, {}).get(prep["use"]) if x2 != x1 and x2 is not None else None
+            # own: the recipe's own standalone grain/legume step always takes its (resolved) ingredient's template
+            tid = MAP.get(x2, {}).get(prep["use"]) if x2 is not None and (x2 != x1 or prep.get("own")) else None
             if tid:
                 t = T[tid]
                 boil = bool(prep.get("boil") and "main_boil" in t)
                 _part(s, t["main_boil"] if boil else t["main"])
-                keyed = ((t["main_boil"] if boil else t["main"])["text"], tid + (":boil" if boil else ""))
+                keyed = (((t["main_boil"] if boil else t["main"])["text"],), tid + (":boil" if boil else ""))
                 if "pre" in t:
                     pid = s["id"] + "_pre"
                     before.append(_part({"id": pid, "phase": s["phase"], "after": list(s.get("after", []))}, t["pre"]))
                     s["after"] = list(s.get("after", [])) + [pid]
+                if "rinse" in t:     # rinsing = its own short hands-on step; the cooking step waits for it
+                    rid_ = s["id"] + "_rinse"
+                    rs = _part({"id": rid_, "phase": s["phase"], "after": list(s.get("after", []))}, t["rinse"])
+                    rs["prep_key"] = tid + ":rinse"
+                    before.append(rs)
+                    s["after"] = list(s.get("after", [])) + [rid_]
                 if "then" in t and prep.get("then", True):
                     tid2 = s["id"] + "_then"
                     if tid2 in ids:
-                        then_over[tid2] = (t["then"], prep.get("cool"))
+                        then_over[tid2] = (t["then"], prep.get("cool"), tid + ":then")
                     else:
-                        after.append(_part({"id": tid2, "phase": s["phase"], "after": [s["id"]]}, t["then"], prep.get("cool")))
+                        th = _part({"id": tid2, "phase": s["phase"], "after": [s["id"]]}, t["then"], prep.get("cool"))
+                        th["prep_key"] = tid + ":then"
+                        after.append(th)
                         remap[s["id"]] = tid2
         for key, ov in (by or {}).items():
             if not sub_active(key, subs, vsubs):
@@ -205,8 +216,10 @@ def expand_steps(steps, subs, vsubs, PREPS=None):
                     s["after"] = list(s.get("after", [])) + [d for d in v if d not in s.get("after", [])]
                 else:
                     s[k] = [dict(c) for c in v] if k == "checks" else (list(v) if isinstance(v, list) else v)
-        if keyed and s.get("text") == keyed[0]:
+        if keyed and s.get("text") in keyed[0]:
             s["prep_key"] = keyed[1]     # phase 3: the Sunday guide merges equal keys across dishes
+        elif keyed:
+            s.pop("prep_key", None)
         out += before + [s] + after
     if remap:
         new = {x["id"] for x in out}
@@ -227,6 +240,7 @@ def expand_steps(steps, subs, vsubs, PREPS=None):
         last = base
         if "then" in t:
             add.append(_part({"id": base + "_then", "phase": "batch", "after": [base]}, t["then"]))
+            add[-1]["prep_key"] = MAP[to][rule["use"]] + ":then"
             last = base + "_then"
         rx = re.compile(rule["match"], re.I)
         for s in out:
@@ -267,7 +281,7 @@ def resolve_full(r, vid=None, gluten_free=False, switches=None, ING=None, PREPS=
             else:
                 out.append([i, g])
         ings = out
-    if subs != vsubs:
+    if subs != vsubs or any((s.get("prep") or {}).get("own") for s in steps):
         steps = expand_steps(steps, subs, vsubs, PREPS)
     for s in steps:
         s.pop("prep", None)
@@ -591,70 +605,90 @@ def merge_prep_steps(steps, PREPS=None):
       food itself: rinsing, draining, wrapping), else max of the parts; passive = max of the parts; equip,
       end_text, doneness and checks once (first part); dependents of every part wait for the merged step.
     Returns (steps, merges, excluded)."""
+    # Rinse split (preps.json `rinse` parts): keys are <tid> (main), <tid>:boil, <tid>:rinse and <tid>:then. Rinse
+    # parts merge without a wait; then parts (drain / fluff) merge when their pot did, with the cool text when any
+    # dish cools; a step whose every in-session upstream step was merged (a pot after its merged rinse) counts as
+    # free. Groups are merged in the order rinse, main, then.
     PREPS = PREPS if PREPS is not None else preps_table()
     T, scales = PREPS.get("templates", {}), set(PREPS.get("merge_scales", []))
-    by = {s["id"]: s for s in steps}
     main_ids = {s["id"] for s in steps if s.get("phase") == "batch" and not s.get("overnight")}
-    groups, order, cand = {}, [], {}
+
+    def kind(k):
+        return 0 if k.endswith(":rinse") else 2 if k.endswith(":then") else 1
+    cand = {}
     for s in steps:
         k = s.get("prep_key")
-        if not k or s["id"] not in main_ids or s.get("prep_g") is None or not (s.get("passive") or 0) > 0:
+        if not k or s["id"] not in main_ids or s.get("prep_g") is None:
+            continue
+        if kind(k) == 1 and not (s.get("passive") or 0) > 0:
             continue
         if k.split(":")[0] not in T:
             continue
         cand.setdefault(k, []).append(s)
     excluded = 0
-    for k, lst in cand.items():
-        free = [s for s in lst if not any(d in main_ids for d in s.get("after", []))]
-        if len(lst) > 1:
-            excluded += len(lst) - len(free)
-        if len(free) > 1:
-            groups[k] = free
-            order.append(k)
-    if not groups:
-        return list(steps), [], excluded
     remap, merged_at, merges = {}, {}, []
-    for k in order:
-        parts = groups[k]
-        p0 = parts[0]
-        tid = k.split(":")[0]
-        mid = "prep:" + k
-        dishes = []
-        for p in parts:
-            d = next((x for x in dishes if x[0] == p["dish"]), None)
-            if d:
-                d[1] += p["prep_g"]
-            else:
-                dishes.append([p["dish"], p["prep_g"]])
-        tot = sum(p["prep_g"] for p in parts)
-        split = ", ".join(f"{_gram_str(g)} g for {d}" for d, g in dishes)
-        text = f"{p0['text']} In one go: {_gram_str(tot)} g {p0.get('prep_noun') or ''} ({split})."
-        act = max(p.get("active") or 0 for p in parts) + ((len(parts) - 1) if tid in scales else 0)
-        after = []
-        for p in parts:
-            for d in p.get("after", []):
-                if d not in after:
-                    after.append(d)
-        m = {"id": mid, "phase": "batch", "text": text, "active": act,
-             "passive": max(p.get("passive") or 0 for p in parts), "after": after}
-        for f in ("equip", "end_text", "doneness", "checks"):
-            if f in p0:
-                m[f] = p0[f]
-        recipes = []
-        for p in parts:
-            if p["recipe"] not in recipes:
-                recipes.append(p["recipe"])
-        m.update({"recipe": p0["recipe"], "step_id": p0["step_id"], "servings": sum(p["servings"] for p in parts),
-                  "recipes": recipes, "prep_key": k, "prep_g": tot, "prep_ing": p0.get("prep_ing"),
-                  "prep_noun": p0.get("prep_noun"),
-                  "text_key": f"p.{tid}.{'main_boil' if k.endswith(':boil') else 'main'}",
-                  "merged": [{"recipe": p["recipe"], "step": p["step_id"], "dish": p["dish"], "grams": p["prep_g"]}
-                             for p in parts]})
-        for p in parts:
-            remap[p["id"]] = mid
-        merged_at[p0["id"]] = m
-        merges.append({"key": k, "id": mid, "parts": m["merged"], "active": act, "passive": m["passive"],
-                       "parts_active": [p.get("active") or 0 for p in parts]})
+    for kd in (0, 1, 2):
+        for k, lst in cand.items():
+            if kind(k) != kd:
+                continue
+            free = [s for s in lst if all(d in remap for d in s.get("after", []) if d in main_ids)]
+            if kd == 2:   # a drain / fluff merges only after one merged pot
+                tgt = [sorted({remap[d] for d in s.get("after", []) if d in main_ids}) for s in free]
+                free = [s for s, t in zip(free, tgt) if t and t == tgt[0]] if free and tgt[0] else []
+            if len(lst) > 1 and kd < 2:
+                excluded += len(lst) - len(free)
+            if len(free) < 2:
+                continue
+            parts = free
+            p0 = parts[0]
+            tid = k.split(":")[0]
+            mid = "prep:" + k
+            dishes = []
+            for p in parts:
+                d = next((x for x in dishes if x[0] == p["dish"]), None)
+                if d:
+                    d[1] += p["prep_g"]
+                else:
+                    dishes.append([p["dish"], p["prep_g"]])
+            tot = sum(p["prep_g"] for p in parts)
+            split = ", ".join(f"{_gram_str(g)} g for {d}" for d, g in dishes)
+            base, part = p0["text"], "main_boil" if k.endswith(":boil") else "main"
+            if kd == 0:
+                part = "rinse"
+            elif kd == 2:
+                tc = T[tid].get("then", {}).get("text_cool")
+                cool = bool(tc) and any(p["text"] == tc for p in parts)
+                base, part = (tc, "then.cool") if cool else (T[tid]["then"]["text"], "then")
+            text = f"{base} In one go: {_gram_str(tot)} g {p0.get('prep_noun') or ''} ({split})."
+            act = max(p.get("active") or 0 for p in parts) + ((len(parts) - 1) if (k in scales or tid in scales) else 0)
+            after = []
+            for p in parts:
+                for d in p.get("after", []):
+                    d = remap.get(d, d)
+                    if d not in after:
+                        after.append(d)
+            m = {"id": mid, "phase": "batch", "text": text, "active": act,
+                 "passive": max(p.get("passive") or 0 for p in parts), "after": after}
+            for f in ("equip", "end_text", "doneness", "checks"):
+                if f in p0:
+                    m[f] = p0[f]
+            recipes = []
+            for p in parts:
+                if p["recipe"] not in recipes:
+                    recipes.append(p["recipe"])
+            m.update({"recipe": p0["recipe"], "step_id": p0["step_id"], "servings": sum(p["servings"] for p in parts),
+                      "recipes": recipes, "prep_key": k, "prep_g": tot, "prep_ing": p0.get("prep_ing"),
+                      "prep_noun": p0.get("prep_noun"),
+                      "text_key": f"p.{tid}.{part}",
+                      "merged": [{"recipe": p["recipe"], "step": p["step_id"], "dish": p["dish"], "grams": p["prep_g"]}
+                                 for p in parts]})
+            for p in parts:
+                remap[p["id"]] = mid
+            merged_at[p0["id"]] = m
+            merges.append({"key": k, "id": mid, "parts": m["merged"], "active": act, "passive": m["passive"],
+                           "parts_active": [p.get("active") or 0 for p in parts]})
+    if not merges:
+        return list(steps), [], excluded
     out = []
     for s in steps:
         if s["id"] in merged_at:
@@ -831,8 +865,8 @@ def check_swaps(rid, r, ING, errs, warns):
         check_by(f"{rid}/{s['id']}", s.get("by"))
         pr = s.get("prep")
         if pr:
-            if set(pr) - {"of", "use", "cool", "then", "boil"}:
-                errs.append(f"{rid}/{s['id']}: prep has unknown keys {sorted(set(pr) - {'of', 'use', 'cool', 'then', 'boil'})}")
+            if set(pr) - {"of", "use", "cool", "then", "boil", "own"}:
+                errs.append(f"{rid}/{s['id']}: prep has unknown keys {sorted(set(pr) - {'of', 'use', 'cool', 'then', 'boil', 'own'})}")
             if pr.get("use") not in MAP.get(pr.get("of"), {}):
                 errs.append(f"{rid}/{s['id']}: prep {pr.get('of')}.{pr.get('use')} has no template in preps.json")
             subs_offered = set(SW.get(pr["of"], {})) | {gf_of(pr["of"])}

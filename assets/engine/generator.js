@@ -45,7 +45,7 @@
 import {
   loadSnapshot, pickVersion, eggsOf, weekBatchGuide, keepsOk, dayOffset, resolve, macros, DAYS, SLOTS,
   calorieMax, proteinTarget, CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL,
-} from "./engine.js";
+} from "./engine.js?v=beta";
 
 export { CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL };
 export const DEFAULTS = {
@@ -155,6 +155,7 @@ export function normalizePrefs(p = {}) {
     slow_carbs: !!p.slow_carbs,
     breakfast_carbs_max_g: p.breakfast_carbs_max_g ?? SLOW_CARBS.breakfast_carbs_max_g,
     favourite_dishes: p.favourite_dishes || [],      // dish selector only, never read by generation
+    switches: p.switches || {},                      // ingredient switches {id: id} (preps.json switch_to): recipe page, Sunday guide, shopping
   };
 }
 
@@ -790,7 +791,7 @@ export function weekNutrition(snapshot, prefs, week) {
     for (const slot of SLOTS) {
       const m = day[slot];
       if (!m) continue;
-      const x = macros(resolve(m.recipe, m.variants || [], { glutenFree: !!prefs.gluten_free, db }).ingredients, { db });
+      const x = macros(resolve(m.recipe, m.variants || [], { glutenFree: !!prefs.gluten_free, switches: prefs.switches, db }).ingredients, { db });
       for (const k of Object.keys(t)) t[k] += x[k];
     }
     return t;

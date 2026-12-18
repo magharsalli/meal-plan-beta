@@ -1,6 +1,6 @@
 // Recipe page logic (pure): version choices, URL -> version, resolved view with scheduled steps.
-import { scratchSteps } from "../engine/cooking.js";
-import * as E from "../engine/engine.js";
+import { scratchSteps } from "../engine/cooking.js?v=beta";
+import * as E from "../engine/engine.js?v=beta";
 
 /** {diets: [{id|null, diet}], addons: [{id, type, label}], glutenSwap} for a recipe. */
 export function versionChoices(db, r) {
@@ -27,10 +27,11 @@ export function parseVersion(db, r, params, prefs, slot, season) {
   const addons = r.variants.filter((v) => E.ADDON_TYPES.has(v.type) && ids.includes(v.id)).map((v) => v.id);
   const gq = get("gf");
   const gluten_free = gq == null ? !!prefs.gluten_free : gq === "1";
-  return { diet, addons, variants: [...(diet ? [diet] : []), ...addons], gluten_free, picked };
+  return { diet, addons, variants: [...(diet ? [diet] : []), ...addons], gluten_free, switches: prefs.switches, picked };
 }
 
-const tryResolve = (db, r, variants, gf) => { try { return E.resolve(r.id, variants, { db, glutenFree: gf }); } catch (e) { return null; } };
+let SW;   // the user's ingredient switches (profile `switches`), set by recipeView from sel.switches
+const tryResolve = (db, r, variants, gf) => { try { return E.resolve(r.id, variants, { db, glutenFree: gf, switches: SW }); } catch (e) { return null; } };
 
 /** Recipes browser filter: {cuisine, slot, season, compat, q} -> rows {r, v (the profile's version or null)}. */
 export function filterRecipes(db, prefs, f, nameOf = (r) => r.name) {
@@ -50,6 +51,7 @@ export function filterRecipes(db, prefs, f, nameOf = (r) => r.name) {
 
 /** {ingredients, macros, flags, phases: {batch|serve: {items, total, evening}}, allowed(dietId), addonOk(id), error}. */
 export function recipeView(db, r, sel) {
+  SW = sel.switches;
   let variants = sel.variants, res = tryResolve(db, r, variants, sel.gluten_free), error = null;
   if (!res) { error = "This combination is not available; showing the default."; variants = []; res = tryResolve(db, r, [], sel.gluten_free); }
   const phases = {};

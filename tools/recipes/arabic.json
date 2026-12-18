@@ -642,13 +642,18 @@
     {
      "id": "b1",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them in plenty of water until tender but whole.",
+     "text": "Simmer the lentils in plenty of water until just tender.",
      "active": 1,
-     "passive": 25,
+     "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the lentils: they should be tender but whole.",
-     "doneness": true
+     "end_text": "Check the lentils: they should be just tender.",
+     "doneness": true,
+     "prep": {
+      "of": "lentil",
+      "use": "cook",
+      "own": true
+     }
     },
     {
      "id": "b1_then",
@@ -663,34 +668,40 @@
     {
      "id": "b2",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered with twice its volume of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true
+     }
     },
     {
      "id": "b3",
      "phase": "batch",
-     "text": "Bring a pan of salted water to the boil and cook the {pasta.macaroni} until al dente.",
+     "text": "Bring a pan of salted water to the boil and cook the {pasta} until al dente.",
      "active": 1,
      "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the {pasta.macaroni}: it should be al dente.",
+     "end_text": "Check the pasta: it should be al dente.",
      "doneness": true,
      "prep": {
       "of": "pasta",
       "use": "cook",
-      "boil": true
+      "boil": true,
+      "own": true
      }
     },
     {
      "id": "b3_then",
      "phase": "batch",
-     "text": "Drain the {pasta.macaroni}.",
+     "text": "Drain the {pasta}.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -1570,22 +1581,22 @@
     {
      "id": "b9",
      "phase": "batch",
-     "text": "Simmer the {bulgur} covered with twice its volume of salted water until the water is absorbed.",
+     "text": "Pour boiling salted water over the {bulgur}, cover and leave for 15 minutes.",
      "active": 1,
      "passive": 15,
-     "equip": "hob",
      "after": [],
-     "end_text": "Check the {bulgur}: the water should be absorbed.",
-     "doneness": true,
+     "end_text": "The bulgur has swelled.",
+     "doneness": false,
      "prep": {
       "of": "bulgur",
-      "use": "cook"
+      "use": "cook",
+      "own": true
      }
     },
     {
      "id": "b9_then",
      "phase": "batch",
-     "text": "Fluff the {bulgur}.",
+     "text": "Fluff the {bulgur} with a fork.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2106,18 +2117,24 @@
     {
      "id": "b2",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it covered with its volume and a half of salted water.",
+     "text": "Simmer the basmati rice covered in one and a half times its volume of salted water until the water is absorbed.",
      "active": 1,
-     "passive": 20,
+     "passive": 12,
      "equip": "hob",
      "after": [],
-     "end_text": "The rice is cooked.",
-     "doneness": false
+     "end_text": "Check the rice: the water should be absorbed and the grains tender.",
+     "doneness": true,
+     "prep": {
+      "of": "rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "b2_then",
      "phase": "batch",
-     "text": "Spread the rice out to cool fast.",
+     "text": "Fluff the rice with a fork and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -2705,18 +2722,24 @@
     {
      "id": "b6",
      "phase": "batch",
-     "text": "Rinse the rice and simmer it covered with its volume and a half of salted water.",
+     "text": "Simmer the basmati rice covered in one and a half times its volume of salted water until the water is absorbed.",
      "active": 1,
-     "passive": 20,
+     "passive": 12,
      "equip": "hob",
      "after": [],
-     "end_text": "The rice is cooked.",
-     "doneness": false
+     "end_text": "Check the rice: the water should be absorbed and the grains tender.",
+     "doneness": true,
+     "prep": {
+      "of": "rice",
+      "use": "cook",
+      "own": true,
+      "cool": true
+     }
     },
     {
      "id": "b6_then",
      "phase": "batch",
-     "text": "Spread the rice out to cool fast.",
+     "text": "Fluff the rice with a fork and spread it out to cool fast.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -3157,13 +3180,18 @@
     {
      "id": "b6",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them in salted water until tender.",
+     "text": "Simmer the lentils in plenty of water until just tender.",
      "active": 1,
-     "passive": 25,
+     "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the lentils: they should be tender.",
-     "doneness": true
+     "end_text": "Check the lentils: they should be just tender.",
+     "doneness": true,
+     "prep": {
+      "of": "lentil",
+      "use": "cook",
+      "own": true
+     }
     },
     {
      "id": "b6_then",
@@ -3469,13 +3497,18 @@
     {
      "id": "b1",
      "phase": "batch",
-     "text": "Rinse the brown rice and simmer it covered with twice its volume of salted water until tender.",
+     "text": "Simmer the brown rice in plenty of salted water until tender.",
      "active": 1,
      "passive": 30,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the rice: it should be tender.",
-     "doneness": true
+     "end_text": "Check the brown rice: it should be tender.",
+     "doneness": true,
+     "prep": {
+      "of": "brown_rice",
+      "use": "cook",
+      "own": true
+     }
     },
     {
      "id": "b2",
@@ -4067,22 +4100,23 @@
     {
      "id": "b1",
      "phase": "batch",
-     "text": "Cover the {bulgur} with boiling water and leave to soften.",
+     "text": "Pour boiling salted water over the {bulgur}, cover and leave for 15 minutes.",
      "active": 1,
-     "passive": 20,
+     "passive": 15,
      "after": [],
-     "end_text": "The {bulgur} has softened.",
+     "end_text": "The bulgur has swelled.",
      "doneness": false,
      "prep": {
       "of": "bulgur",
       "use": "cook",
-      "cool": true
+      "cool": true,
+      "own": true
      }
     },
     {
      "id": "b1_then",
      "phase": "batch",
-     "text": "Drain the {bulgur} and squeeze it well.",
+     "text": "Fluff the {bulgur} with a fork and spread it out to cool.",
      "active": 1,
      "passive": 0,
      "after": [
@@ -4249,13 +4283,18 @@
     {
      "id": "b3",
      "phase": "batch",
-     "text": "Rinse the lentils and simmer them in salted water until tender.",
+     "text": "Simmer the lentils in plenty of water until just tender.",
      "active": 1,
-     "passive": 25,
+     "passive": 20,
      "equip": "hob",
      "after": [],
-     "end_text": "Check the lentils: they should be tender.",
-     "doneness": true
+     "end_text": "Check the lentils: they should be just tender.",
+     "doneness": true,
+     "prep": {
+      "of": "lentil",
+      "use": "cook",
+      "own": true
+     }
     },
     {
      "id": "b3_then",

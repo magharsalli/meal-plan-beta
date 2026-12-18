@@ -1,13 +1,13 @@
 // Recipe page from the database: version picker (diet variants + add-ons + gluten-free), servings,
 // scaled ingredients, scheduled batch / meal-time steps ("Meanwhile"), macros, favourite, voice cooking.
-import * as E from "../engine/engine.js";
+import * as E from "../engine/engine.js?v=beta";
 import { app, boot, T, esc, $, $$, save, recipeName, recipeDesc, variantLabel, ingName, stepText, cuisineName, slotName,
-  fmtN, fmtQty, pcBadge, nutrRow, FLAG_IC, link } from "./core.js";
-import { phrase, recipeSession } from "../engine/cooking.js";
-import { openCook, isCooking, savedSession, discardSession, cookLabel } from "./cook-view.js";
-import { toggleFavourite } from "./profile.js";
-import { store } from "./store.js";
-import { versionChoices, parseVersion, recipeView } from "./recipe-logic.js";
+  fmtN, fmtQty, pcBadge, nutrRow, FLAG_IC, link } from "./core.js?v=beta";
+import { phrase, recipeSession } from "../engine/cooking.js?v=beta";
+import { openCook, isCooking, savedSession, discardSession, cookLabel } from "./cook-view.js?v=beta";
+import { toggleFavourite } from "./profile.js?v=beta";
+import { store } from "./store.js?v=beta";
+import { versionChoices, parseVersion, recipeView } from "./recipe-logic.js?v=beta";
 
 // version box: collapsed unless the user opens it or changes the version on this page (kept across redraws)
 let pickOpen = null;
@@ -102,7 +102,7 @@ function render(main, redraw) {
   $("#fav", main).addEventListener("click", () => { app.st.profile = toggleFavourite(app.st.profile, r.id); save(); redraw(); });
   $$("[data-cook]", main).forEach((b) => b.addEventListener("click", () => {
     const ph = b.dataset.cook;
-    const def = recipeSession(r.id, sel.variants, ph, { db, glutenFree: !!sel.gluten_free });
+    const def = recipeSession(r.id, sel.variants, ph, { db, glutenFree: !!sel.gluten_free, switches: sel.switches });
     openCook(main, def, { texts: app.texts, onExit: redraw });
   }));
   $$("[data-discard]", main).forEach((b) => b.addEventListener("click", () => { discardSession(sessionId(b.dataset.discard)); redraw(); }));

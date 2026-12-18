@@ -6,7 +6,7 @@
 //   { id, label, scrapedAt, storeUrl, productFor(ingredientId) -> product | null }
 //   product = { name, url, price_eur, pack_g, shelf_weeks, yield_factor, source, estimated, tip }
 // Ingredients without a product are listed with "price not yet available" and make the total partial.
-import * as E from "../engine/engine.js";
+import * as E from "../engine/engine.js?v=beta";
 
 export const CYCLE_WEEKS = 12;
 export const AISLES = ["produce", "dairy", "protein", "meat", "fish", "grains", "frozen", "pantry", "spices"];
@@ -20,7 +20,7 @@ export function weekNeed(db, prefs, week) {
     for (const slot of E.SLOTS) {
       const m = day && day[slot];
       if (!m) continue;
-      const { ingredients } = E.resolve(m.recipe, m.variants || [], { db, glutenFree: !!prefs.gluten_free });
+      const { ingredients } = E.resolve(m.recipe, m.variants || [], { db, glutenFree: !!prefs.gluten_free, switches: prefs.switches });
       for (const [i, g] of ingredients) need[i] = (need[i] || 0) + g;
     }
   }

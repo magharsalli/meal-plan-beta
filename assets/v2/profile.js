@@ -1,7 +1,7 @@
 // User profile: onboarding form <-> generator preferences, and the saved state (profile, favourites,
 // edits, seeds) in localStorage. Pure functions except loadState/save* (which take a store).
 // No health data: everything is phrased as dietary preferences and restrictions.
-import { normalizePrefs, CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL } from "../engine/generator.js";
+import { normalizePrefs, CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL } from "../engine/generator.js?v=beta";
 
 export { kcalFloor, KCAL_FLOOR_PER_MEAL };
 export const CUISINES = ["tunisian", "italian", "chinese", "french", "american", "indian", "arabic"];
