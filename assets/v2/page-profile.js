@@ -130,7 +130,7 @@ function render(main, redraw) {
       return;
     }
     let prefs;
-    try { prefs = prefsFromForm(readForm(f), db, { favourite_dishes: app.st.profile.favourite_dishes }); }
+    try { prefs = prefsFromForm(readForm(f), db, { favourite_dishes: app.st.profile.favourite_dishes, switches: app.st.profile.switches }); }
     catch (err) { $("#pmsg").textContent = err.message; return; }
     if (!prefs.meals.length) { $("#pmsg").textContent = T("v2.prof.need_meal"); return; }
     const changed = generationKey(prefs) !== generationKey(app.st.profile);

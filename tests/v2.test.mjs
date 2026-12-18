@@ -391,8 +391,9 @@ await test("auth: edits <-> rows, first sign-in merge rule", () => {
   assert(eq(AU.rowsToEdits(rows), AY.edits), "round trip");
   const local = { profile: AYP, edits: AY.edits, seeds: { winter: 2 }, onboarded: true };
   assert(AU.mergeOnSignIn({ profile: null, edits: [] }, local).action === "upload", "empty account -> upload local");
-  const m = AU.mergeOnSignIn({ profile: { prefs: AU.profilePayload({ profile: { diet: "vegan" }, seeds: { summer: 4 }, onboarded: true }) }, edits: rows }, local);
-  assert(m.action === "download" && m.state.profile.diet === "vegan" && m.state.seeds.summer === 4 && m.state.onboarded && eq(m.state.edits, AY.edits) && !("_seeds" in m.state.profile), "account data wins");
+  const pay = AU.profilePayload({ profile: { diet: "vegan", switches: { egg: "tofu" } }, seeds: { summer: 4 }, onboarded: true });
+  const m = AU.mergeOnSignIn({ profile: { prefs: pay.prefs, switches: pay.switches }, edits: rows }, local);
+  assert(m.action === "download" && m.state.profile.diet === "vegan" && eq(m.state.profile.switches, { egg: "tofu" }) && m.state.seeds.summer === 4 && m.state.onboarded && eq(m.state.edits, AY.edits) && !("_seeds" in m.state.profile) && !("_onboarded" in m.state.profile), "account data wins");
 });
 
 await test("auth configured (fake Supabase client): session restore uploads guest data to an empty account", async () => {
@@ -445,8 +446,26 @@ await test("auth: returning account (profile exists) stays on its page and downl
 await test("schema: profile + plan_edit tables with own-rows RLS", () => {
   const sql = fs.readFileSync(path.join(ROOT, "db/schema.sql"), "utf8");
   assert(/create table if not exists profile \(\s*user_id\s+uuid primary key references auth\.users/i.test(sql), "profile table");
+  assert(/alter table profile add column if not exists switches jsonb/i.test(sql), "profile.switches column");
   assert(/create table if not exists plan_edit/i.test(sql) && /primary key \(user_id, week_key, cell\)/i.test(sql), "plan_edit table");
   assert((sql.match(/auth\.uid\(\) = user_id/g) || []).length >= 2, "own rows policies");
+});
+
+await test("ingredient switch egg -> tofu reaches the generated week (persisted profile)", () => {
+  const mem = ST.memoryStorage(), s = ST.makeStore(mem);
+  PR.saveState(s, { profile: { ...AYP, switches: { egg: "tofu" } }, edits: {}, seeds: { winter: 1, summer: 1 }, onboarded: true });
+  const st = PR.loadState(s, {});
+  assert(eq(st.profile.switches, { egg: "tofu" }), "switches persisted under the profile key");
+  const gen = G.generateWeekDetailed(db, st.profile, "winter", 1);
+  assert(gen.days, "week generated");
+  const bfs = gen.days.map((d) => d.breakfast).filter(Boolean);
+  assert(bfs.length === 7, "7 breakfasts");
+  for (const b of bfs) {
+    const ids = E.resolve(b.recipe, b.variants || [], { db, switches: st.profile.switches }).ingredients.map(([i]) => i);
+    assert(!ids.includes("egg"), `${b.recipe}: breakfast still uses egg`);
+  }
+  const anyTofu = bfs.some((b) => E.resolve(b.recipe, b.variants || [], { db, switches: st.profile.switches }).ingredients.some(([i]) => i === "tofu"));
+  assert(anyTofu, "at least one breakfast uses tofu");
 });
 
 // ------------------------------------------------------------------ recipe page logic + browser
@@ -517,7 +536,7 @@ await test("i18n: every UI key used by assets/v2 exists in en, fr and ar", () =>
     for (const m of s.matchAll(/\bT\(\s*"([^"]+)"/g)) if (!m[1].endsWith(".") && !m[1].endsWith("_")) keys.add(m[1]);
     for (const m of s.matchAll(/\bT\(\s*[\w.]+\s*\?\s*"([^"]+)"\s*:\s*"([^"]+)"/g)) { keys.add(m[1]); keys.add(m[2]); }
   }
-  const dyn = { "v2.nav.": ["home", "profile", "plan", "recipes", "batch", "shopping", "cook"], "v2.auth.signin.": ["google", "facebook"],
+  const dyn = { "v2.nav.": ["home", "profile", "ingredients", "plan", "recipes", "batch", "shopping", "cook"], "v2.auth.signin.": ["google", "facebook"],
     "cuisine.": PR.CUISINES, "slot.": PR.MEALS, "day.": ["0", "1", "2", "3", "4", "5", "6"], "v2.diet.": PR.DIET_CHOICES,
     "v2.prof.": ["pork", "alcohol", "mild_dinners", "slow_carbs", "pork.help", "alcohol.help", "mild_dinners.help", "slow_carbs.help", "gluten_free", "low_calorie"],
     "v2.store.": ["fresh", "fridge", "freezer", "top_up", "warn"], "v2.plan.mode_": ["swap", "place"], "v2.rec.phase.": ["batch", "serve", "scratch"],
@@ -550,7 +569,7 @@ await test("syntax: every module and cook.html's inline module (node --check)", 
   const src = html.split('<script type="module">')[1].split("</script>")[0];
   const r = spawnSync(process.execPath, ["--input-type=module", "--check"], { input: src, encoding: "utf8" });
   assert(r.status === 0, "cook.html: " + r.stderr);
-  for (const p of ["index", "profile", "plan", "recipes", "recipe", "batch", "shopping"]) {
+  for (const p of ["index", "profile", "ingredients", "plan", "recipes", "recipe", "batch", "shopping"]) {
     const h = fs.readFileSync(path.join(ROOT, p + ".html"), "utf8");
     const m = /src="assets\/v2\/(page-[a-z]+\.js)/.exec(h);
     assert(m && fs.existsSync(path.join(ROOT, "assets/v2", m[1])), `${p}.html module`);

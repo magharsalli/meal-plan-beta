@@ -173,7 +173,7 @@ export const link = (page, params) => { const s = new URLSearchParams(params || 
 export const seasonIcon = () => (app.season === "winter" ? "❄️" : "☀️");
 
 // ------------------------------------------------------------------ shell
-const NAV = [["index.html", "home"], ["profile.html", "profile"], ["plan.html", "plan"], ["recipes.html", "recipes"],
+const NAV = [["index.html", "home"], ["profile.html", "profile"], ["ingredients.html", "ingredients"], ["plan.html", "plan"], ["recipes.html", "recipes"],
   ["batch.html", "batch"], ["shopping.html", "shopping"]];   // voice cooking: inside recipe.html / batch.html
 
 function header(page, rerender) {

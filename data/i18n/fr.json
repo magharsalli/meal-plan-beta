@@ -1003,5 +1003,16 @@
  "v2.home.accounts": "Comptes",
  "v2.home.accounts.off": "La connexion avec Google arrive bientôt. En attendant, votre profil, vos favoris et vos modifications sont enregistrés dans ce navigateur uniquement.",
  "v2.home.accounts.on": "Connectez-vous avec Google pour retrouver votre profil, vos favoris et vos modifications sur tous vos appareils.",
- "v2.shop.total": "Total de la semaine"
+ "v2.shop.total": "Total de la semaine",
+ "v2.nav.ingredients": "Ingrédients",
+ "v2.ing.title": "Mes ingrédients",
+ "v2.ing.intro": "Choisissez un substitut pour ces ingrédients. Votre choix s'applique partout : recettes, menu de la semaine, guide du dimanche et liste de courses. Il est enregistré avec votre profil.",
+ "v2.ing.none": "Garder l'original",
+ "v2.ing.effect": "{x} g de {target} pour {y} g de {source}",
+ "v2.ing.protein_matched": "à protéines égales",
+ "v2.ing.save": "Enregistrer mes ingrédients",
+ "v2.ing.saved": "Enregistré : la semaine, le guide du dimanche et la liste de courses suivent vos choix.",
+ "v2.ing.confirm_reset": "Ces choix modifient la semaine générée : vos {n} changements du menu seront effacés. Continuer ?",
+ "v2.ing.hint.rice_vinegar": "diluer 1:1 avec de l'eau",
+ "v2.ing.hint.zaatar": "ajoutez sésame/sumac si vous en avez"
 }

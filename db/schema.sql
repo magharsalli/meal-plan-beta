@@ -121,6 +121,9 @@ create table if not exists profile (
   updated_at timestamptz not null default now()
 );
 
+-- per-account ingredient switches (My ingredients page): {source ingredient id: target id}, absent = no switch
+alter table profile add column if not exists switches jsonb not null default '{}';
+
 -- The user's changes to the generated week: week_key = season ("winter" / "summer"), cell = "<day>.<slot>".
 create table if not exists plan_edit (
   user_id  uuid not null references auth.users on delete cascade,

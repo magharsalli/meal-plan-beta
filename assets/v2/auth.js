@@ -23,13 +23,20 @@ export function rowsToEdits(rows) {
   return out;
 }
 
-/** Stored profile row payload: {prefs, seeds, onboarded} in profile.prefs (jsonb). */
-export const profilePayload = (st) => ({ ...st.profile, _seeds: st.seeds || {}, _onboarded: !!st.onboarded });
+/** Stored profile row payload: {prefs, switches} -> profile.prefs jsonb + profile.switches jsonb.
+ *  `switches` ({source id: target id}, absent = no switch) lives in its own column, out of prefs. */
+export function profilePayload(st) {
+  const p = { ...(st.profile || {}) };
+  const switches = p.switches && typeof p.switches === "object" ? { ...p.switches } : {};
+  delete p.switches;
+  return { prefs: { ...p, _seeds: st.seeds || {}, _onboarded: !!st.onboarded }, switches };
+}
 export function stateFromRemote(profileRow, editRows) {
   const p = { ...(profileRow.prefs || {}) };
   const seeds = p._seeds || {}, onboarded = !!p._onboarded;
   delete p._seeds; delete p._onboarded;
-  return { profile: p, seeds, onboarded, edits: rowsToEdits(editRows) };
+  const switches = profileRow.switches && typeof profileRow.switches === "object" ? profileRow.switches : {};
+  return { profile: { ...p, switches }, seeds, onboarded, edits: rowsToEdits(editRows) };
 }
 
 /** First sign-in merge: remote = {profile: row | null, edits: rows}. Returns {action, state}:
@@ -75,7 +82,7 @@ export function createAuth(deps = {}) {
 
   async function fetchRemote(uid) {
     const c = await getClient();
-    const p = await c.from("profile").select("prefs, updated_at").eq("user_id", uid).maybeSingle();
+    const p = await c.from("profile").select("prefs, switches, updated_at").eq("user_id", uid).maybeSingle();
     if (p.error) throw p.error;
     const e = await c.from("plan_edit").select("week_key, cell, recipe, variants").eq("user_id", uid);
     if (e.error) throw e.error;
@@ -84,7 +91,8 @@ export function createAuth(deps = {}) {
 
   async function upload(uid, st) {
     const c = await getClient();
-    const r1 = await c.from("profile").upsert({ user_id: uid, prefs: profilePayload(st), updated_at: new Date().toISOString() });
+    const payload = profilePayload(st);
+    const r1 = await c.from("profile").upsert({ user_id: uid, prefs: payload.prefs, switches: payload.switches, updated_at: new Date().toISOString() });
     if (r1.error) throw r1.error;
     const r2 = await c.from("plan_edit").delete().eq("user_id", uid);
     if (r2.error) throw r2.error;

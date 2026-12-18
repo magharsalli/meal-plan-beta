@@ -70,6 +70,7 @@ export function prefsFromForm(form = {}, db = null, keep = {}) {
     meals,
     batch_day: "sunday",
     favourite_dishes: [...(keep.favourite_dishes || form.favourite_dishes || [])],
+    switches: { ...(keep.switches || form.switches || {}) },
   };
   // vegan users: dairy/egg-free anyway; pork/alcohol stay as chosen (they only add add-on versions)
   return p;

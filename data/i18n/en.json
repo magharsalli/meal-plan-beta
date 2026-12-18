@@ -1002,5 +1002,16 @@
  "v2.home.accounts": "Accounts",
  "v2.home.accounts.off": "Sign-in with Google is coming soon. Until then your profile, favourites and changes are saved in this browser only.",
  "v2.home.accounts.on": "Sign in with Google to keep your profile, favourites and changes on all your devices.",
- "v2.shop.total": "Total this week"
+ "v2.shop.total": "Total this week",
+ "v2.nav.ingredients": "Ingredients",
+ "v2.ing.title": "My ingredients",
+ "v2.ing.intro": "Pick a stand-in for any of these ingredients. Your choice applies everywhere: recipes, the weekly plan, the Sunday guide and the shopping list. It is saved with your profile.",
+ "v2.ing.none": "Keep the original",
+ "v2.ing.effect": "{x} g {target} per {y} g {source}",
+ "v2.ing.protein_matched": "protein-matched",
+ "v2.ing.save": "Save my ingredients",
+ "v2.ing.saved": "Saved: the week, the Sunday guide and the shopping list now follow your choices.",
+ "v2.ing.confirm_reset": "These choices change the generated week: your {n} changes to the meal plan will be cleared. Continue?",
+ "v2.ing.hint.rice_vinegar": "thin 1:1 with water",
+ "v2.ing.hint.zaatar": "add sesame/sumac if you have them"
 }
