@@ -10,5 +10,6 @@ SCRATCH="$LOCALAPPDATA/hermes/cache/scratch"
 mkdir -p "$SCRATCH"
 cp data/recipes.json "$SCRATCH/before.json"
 python tools/recipes_build.py --build
+python tools/supabase_sync.py --snapshot
 node tools/check_deterministic.mjs "$SCRATCH/before.json" data/recipes.json
 echo "CI ok"

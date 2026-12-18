@@ -2,7 +2,7 @@ name: ci
 
 on:
   push:
-    branches: [recipes-db]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -42,15 +42,20 @@ jobs:
         run: |
           cp data/recipes.json "$RUNNER_TEMP/before.json"
           python tools/recipes_build.py --build
+          python tools/supabase_sync.py --snapshot
           node tools/check_deterministic.mjs "$RUNNER_TEMP/before.json" data/recipes.json
 
   deploy:
     needs: test
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/recipes-db'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
+      contents: read
       pages: write
       id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
