@@ -2,6 +2,7 @@ name: ci
 
 on:
   push:
+    branches: [recipes-db]
   pull_request:
   workflow_dispatch:
 
@@ -30,15 +31,49 @@ jobs:
       - name: Recipe data validation
         run: python tools/recipes_build.py --check-all
 
-      - name: Tests (node)
+      - name: Tests
         run: |
           node tests/engine.test.mjs
           node tests/cooking.test.mjs
           node tests/v2.test.mjs
           node tests/slots.test.mjs
 
-      - name: Build the recipe database (deterministic output)
+      - name: Rebuild the database and check it is deterministic
         run: |
           cp data/recipes.json "$RUNNER_TEMP/before.json"
           python tools/recipes_build.py --build
           node tools/check_deterministic.mjs "$RUNNER_TEMP/before.json" data/recipes.json
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/recipes-db'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the beta site
+        run: |
+          SITE="$RUNNER_TEMP/site"
+          mkdir -p "$SITE"
+          rsync -a --exclude .git --exclude .github --exclude tests --exclude tools --exclude db --exclude '*.db' ./ "$SITE"/
+          python tools/beta_transform.py "${GITHUB_SHA::8}" --root "$SITE"
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

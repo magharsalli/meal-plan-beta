@@ -10,8 +10,12 @@
 import fs from "fs";
 import path from "path";
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
-const V = process.argv[2];
+const args = process.argv.slice(2);
+const rootIdx = args.indexOf("--root");
+const ROOT = rootIdx >= 0 && args[rootIdx + 1]
+  ? path.resolve(args[rootIdx + 1])
+  : path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..");
+const V = [...args].reverse().find((a) => !a.startsWith("--"));
 if (!V || !/^[\w.-]+$/.test(V)) { console.error("usage: node tools/cache_bust.mjs <version>"); process.exit(1); }
 
 const strip = (u) => u.replace(/\?v=[^"'`]*$/, "");

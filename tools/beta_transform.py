@@ -12,7 +12,8 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(SCRIPT_DIR)
 args = [a for a in sys.argv[1:] if not a.startswith("--root")]
 root_i = sys.argv.index("--root") if "--root" in sys.argv else None
 if root_i is not None and root_i + 1 < len(sys.argv):
@@ -49,4 +50,4 @@ with open(os.path.join(ROOT, "robots.txt"), "w") as f:
 store = open(os.path.join(ROOT, "assets", "v2", "store.js"), encoding="utf-8").read()
 assert 'PREFIX = "mpb."' in store, "storage prefix not rewritten"
 print(f"beta_transform: prefix in {n} files, {m} pages marked")
-subprocess.run(["node", os.path.join(ROOT, "tools", "cache_bust.mjs"), V], check=True)
+subprocess.run(["node", os.path.join(SCRIPT_DIR, "cache_bust.mjs"), "--root", ROOT, V], check=True)

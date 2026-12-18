@@ -1,8 +1,10 @@
-// CI: rebuilding the recipe database must not change the data, except the build timestamp
+// CI: rebuilding the recipe database must not change the data, except the build timestamp.
+// data/recipes.json keeps it as a meta entry {"key":"built_at","value":"..."}, so strip that entry
+// from both sides before comparing.
 import fs from "fs";
 const norm = (p) => {
   const d = JSON.parse(fs.readFileSync(p, "utf8"));
-  delete d.built_at;
+  if (Array.isArray(d.meta)) d.meta = d.meta.filter((m) => m && m.key !== "built_at");
   return JSON.stringify(d);
 };
 const a = norm(process.argv[2]);
