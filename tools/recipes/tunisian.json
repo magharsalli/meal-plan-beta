@@ -843,38 +843,42 @@
        "text": "Soften the diced vegetables, leek and garlic in the oil in a large pot for 5 minutes, stirring."
       },
       "s5": {
-       "text": "Rinse the lentils and add them with the {bulgur}, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
+       "text": "Add the drained lentils with the {bulgur}, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; cover and simmer until the {bulgur} is tender, stirring now and then.",
        "active": 3,
-       "passive": 30,
-       "end_text": "Check the lentils: they should be soft.",
+       "passive": 10,
+       "end_text": "Check the chorba: the lentils should be tender and the {bulgur} soft.",
        "doneness": true,
        "checks": [
         {
-         "every": 7,
+         "every": 5,
          "text": "Give the chorba a stir."
         }
        ],
        "by": {
         "freekeh:quinoa|bulgur:quinoa": {
-         "text": "Rinse the lentils and add them with the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
-         "end_text": "Check the lentils and quinoa: they should be soft.",
-         "doneness": true,
-         "checks": [
-          {
-           "every": 7,
-           "text": "Give the chorba a stir."
-          },
-          {
-           "at": 0.5,
-           "text": "Add the rinsed quinoa now, for the last 15 minutes."
-          }
-         ]
+         "passive": 15
         }
-       }
+       },
+       "after": [
+        "s4",
+        "s0_then"
+       ]
       }
      },
      "remove_steps": [
       "s2"
+     ],
+     "add_steps": [
+      {
+       "id": "s0",
+       "phase": "batch",
+       "after": [],
+       "prep": {
+        "of": "lentil",
+        "use": "cook",
+        "own": true
+       }
+      }
      ]
     },
     {
@@ -910,34 +914,26 @@
        "text": "Soften the diced vegetables, leek and garlic in the oil in a large pot for 5 minutes, stirring."
       },
       "s5": {
-       "text": "Rinse the lentils and add them with the TVP, the {bulgur}, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
+       "text": "Add the drained lentils with the TVP, the {bulgur}, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; cover and simmer until tender, stirring now and then.",
        "active": 3,
-       "passive": 30,
-       "end_text": "Check the lentils: they should be soft.",
+       "passive": 10,
+       "end_text": "Check the chorba: the lentils should be tender and the {bulgur} soft.",
        "doneness": true,
        "checks": [
         {
-         "every": 7,
+         "every": 5,
          "text": "Give the chorba a stir."
         }
        ],
        "by": {
         "freekeh:quinoa|bulgur:quinoa": {
-         "text": "Rinse the lentils and add them with the TVP, the crumbled stock cube (half the usual amount) and about 450 ml water per portion; simmer until the lentils are soft, stirring now and then.",
-         "end_text": "Check the lentils and quinoa: they should be soft.",
-         "doneness": true,
-         "checks": [
-          {
-           "every": 7,
-           "text": "Give the chorba a stir."
-          },
-          {
-           "at": 0.5,
-           "text": "Add the rinsed quinoa now, for the last 15 minutes."
-          }
-         ]
+         "passive": 15
         }
-       }
+       },
+       "after": [
+        "s4",
+        "s0_then"
+       ]
       },
       "s9": {
        "text": "Grate the carrot into the soy yogurt with the dried mint and a pinch of salt."
@@ -945,6 +941,18 @@
      },
      "remove_steps": [
       "s2"
+     ],
+     "add_steps": [
+      {
+       "id": "s0",
+       "phase": "batch",
+       "after": [],
+       "prep": {
+        "of": "lentil",
+        "use": "cook",
+        "own": true
+       }
+      }
      ]
     },
     {

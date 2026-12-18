@@ -129,7 +129,7 @@ original method and time; the phase-2 prep templates (quinoa: rinse + 15 min sim
 | 10 | `it_pumpkin_gnocchi` | New ingredient `gf_gnocchi` (gluten-free gnocchi, supermarket) as gnocchi's gf_alt, same method |
 | 11 | `tn_brik_carrot`, `tn_brik_salad` | EXCLUDED for gluten-free profiles |
 | 12 | `tn_malsouqa` | Crustless bake (no sheets, oiled dish); name "Tajine malsouqa (crustless)" / fr "Tajine malsouqa sans feuilles" |
-| 13 | `tn_chorba_frik` | Quinoa added for the last 15 min of the simmer; name "Chorba with quinoa" / fr "Chorba au quinoa" |
+| 13 | `tn_chorba_frik` | veg/vg: lentils cooked first, quinoa added at the combine step and simmered 15 min; default/chicken: quinoa for the last 15 min of the simmer; name "Chorba with quinoa" / fr "Chorba au quinoa" |
 | 14 | `tn_makarouna_broccoli`, `tn_makarouna_courgette` | Gluten-free pasta at packet time, vegetables for the same last minutes; name + "(gluten-free pasta)" / fr "(pâtes sans gluten)" |
 | 15 | `us_mac_cheese` | Gluten-free macaroni at packet time, broccoli last 4 min |
 | 16 | `us_chicken_noodle_soup` | Rice noodles soaked separately, added per bowl when reheating |

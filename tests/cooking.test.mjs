@@ -136,10 +136,15 @@ function checkAgainstEngine(def, r, label) {
   for (const pl of def.planned) {
     const s = def.steps.find((x) => x.id === pl.id), x = S.st[pl.id];
     // a preheat is a step read in order, its timer started on Done: at its planned start, or earlier (at the
-    // last Done before it) when the cook would be on a hands-on step at that minute; never later
+    // last Done before it) when the cook would be on a hands-on step at that minute; when the oven is still
+    // at another temperature at its planned minute it is read at the next Done (up to 1 min later, owner
+    // accepted ~1 min behind the printed guide)
     const st = (x.start - S.t0) / MS, en = (x.end - S.t0) / MS;
     if (pre.has(s.id)) {
-      assert(x.start - S.t0 <= ms(pl.start) + 5 && eq(x.end - x.start, ms(s.passive)), `${label} ${pl.id}: preheat ${st}-${en} vs ${pl.start}-${pl.end}`);
+      // read at its planned start, or earlier at the last Done; when the planned minute falls inside a hands-on
+      // step while the oven is still at another temperature (or a merged pot), the cook reads it at the next
+      // Done: up to 1 min later (owner accepted ~1 min behind the printed guide)
+      assert(x.start - S.t0 <= ms(pl.start) + ms(1) && eq(x.end - x.start, ms(s.passive)), `${label} ${pl.id}: preheat ${st}-${en} vs ${pl.start}-${pl.end}`);
       const rd = r.spoken.filter((u) => u.kind === "step" && u.stepId === s.id);
       assert(rd.length === 1 && eq(rd[0].at, x.start - S.t0), `${label} ${s.id}: preheat read ${rd.length}x`);
       assert(!r.spoken.some((u) => u.kind === "start" && u.stepId === s.id), `${label} ${s.id}: preheat started by itself`);

@@ -517,10 +517,12 @@ print(json.dumps(out))
     });
     assert(merged > 0, "no merge exercised");
   });
-  test("test_ayoub winter Sunday guide: no swap = no merge; gluten-free = one quinoa pot for two dishes", () => {
+  test("test_ayoub winter Sunday guide: no swap = lentil + bulgur pots merged; gluten-free = one quinoa pot for two dishes", () => {
     const mine = applyEditsSafe(gen.winter, "winter");
     const a = E.weekBatchGuide(mine, UP, { withSteps: true }), b = E.weekBatchGuide(mine, UP, { withSteps: true, mergePreps: false });
-    assert(a.merges.length === 2 && a.merges.every((m) => m.key.startsWith("bulgur_cook")) && JSON.stringify(a.timeline) !== JSON.stringify(b.timeline), `his own week changed: ${JSON.stringify(a.merges.map((m) => m.key))}`);
+    const ak = a.merges.map((m) => m.key).sort();
+    assert(JSON.stringify(ak) === JSON.stringify(["bulgur_cook", "bulgur_cook:then", "lentil_cook", "lentil_cook:rinse", "lentil_cook:then"])
+      && JSON.stringify(a.timeline) !== JSON.stringify(b.timeline), `his own week changed: ${JSON.stringify(ak)}`);
     const g = E.weekBatchGuide(mine, GF, { withSteps: true }), u = E.weekBatchGuide(mine, GF, { withSteps: true, mergePreps: false });
     assert(g.merges.filter((m) => m.key === "quinoa_cook").length === 1 && g.merges.filter((m) => m.key === "quinoa_cook:rinse").length === 1, `merges ${JSON.stringify(g.merges.map((m) => m.key))}`);
     const m = g.steps.find((s) => s.id === "prep:quinoa_cook");
