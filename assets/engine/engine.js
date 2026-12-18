@@ -147,11 +147,19 @@ export function resolve(recipeId, variantIds = [], opts = {}) {
   const prior = [], subs = {};
   for (const vid of vids) if (vid) { [ings, steps] = applyVariant(r, vid, ings, steps, prior, subs); prior.push(vid); }
   const vsubs = { ...subs };
+  const switchedTo = new Set();
   for (const [old, neu] of Object.entries(opts.switches || {})) {
+    if (((r.swap && r.swap.switch_exclude) || []).includes(old) || switchedTo.has(old)) continue;
     if (ings.some((x) => x[0] === old)) {
       const f = ((P.switch_to || {})[old] || {})[neu] ?? 1;
-      ings = ings.map(([i, g]) => (i === old ? [neu, f !== 1 ? round1(g * f) : g] : [i, g]));
+      if (f === "protein") {   // protein-matched swap (tofu <-> egg): grams = protein-equal amount, to 5 g
+        const po = db.ing[old].p, pn = db.ing[neu].p;
+        ings = ings.map(([i, g]) => (i === old ? [neu, round5(g * po / pn)] : [i, g]));
+      } else {
+        ings = ings.map(([i, g]) => (i === old ? [neu, f !== 1 ? round1(g * f) : g] : [i, g]));
+      }
       addSub(subs, old, neu);
+      switchedTo.add(neu);
     }
   }
   if (opts.glutenFree) {
@@ -338,6 +346,9 @@ export function round1(x) {
   }
   return Number(x.toFixed(1));
 }
+
+/** Nearest 5 g, half up (identical to recipes_build.round5). */
+export const round5 = (x) => Math.floor(x / 5 + 0.5) * 5;
 
 export function macros(ings, opts = {}) {
   const db = getDb(opts);

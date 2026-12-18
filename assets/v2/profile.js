@@ -53,7 +53,6 @@ export function prefsFromForm(form = {}, db = null, keep = {}) {
   const kcal = num(form.kcal_max);
   const prot = num(form.protein_target_g);
   const lowCal = bool(form.low_calorie), highProt = bool(form.high_protein);
-  const eggs = num(form.eggs_per_week_max);
   const p = {
     cuisines,
     extra_recipes: extras,
@@ -72,7 +71,6 @@ export function prefsFromForm(form = {}, db = null, keep = {}) {
     batch_day: "sunday",
     favourite_dishes: [...(keep.favourite_dishes || form.favourite_dishes || [])],
   };
-  if (eggs != null && eggs >= 0) p.eggs_per_week_max = Math.round(eggs);
   // vegan users: dairy/egg-free anyway; pork/alcohol stay as chosen (they only add add-on versions)
   return p;
 }
@@ -92,15 +90,14 @@ export function formFromPrefs(prefs = {}) {
     meals: [...P.meals],
     kcal_max: P.kcal_max != null && P.kcal_max !== KCAL_DEFAULT ? P.kcal_max : "",
     protein_target_g: P.protein_target_g != null && P.protein_target_g !== PROTEIN_DEFAULT ? P.protein_target_g : "",
-    eggs_per_week_max: prefs.eggs_per_week_max ?? "",
     favourite_dishes: [...P.favourite_dishes],
   };
 }
 
-/** The generator's numbers for display: {kcal_max, protein_target_g, eggs} (null = not set). */
+/** The generator's numbers for display: {kcal_max, protein_target_g} (null = not set). */
 export function effectiveTargets(prefs) {
   const P = normalizePrefs(prefs);
-  return { kcal_max: P.kcal_max, protein_target_g: P.protein_target_g, eggs: P.eggs_per_week_max >= 99 ? null : P.eggs_per_week_max };
+  return { kcal_max: P.kcal_max, protein_target_g: P.protein_target_g };
 }
 
 /** Add/remove a favourite (returns new prefs). */

@@ -56,16 +56,16 @@ await test("one localStorage prefix for the site, settings and cooking sessions"
 // ------------------------------------------------------------------ onboarding -> prefs
 await test("onboarding form -> prefs normalisation", () => {
   const p = PR.prefsFromForm({ cuisines: ["italian", "klingon", "tunisian"], diet: "none", gluten_free: "on", low_calorie: "on", pork: "on",
-    mild_dinners: "on", kcal_max: "5000", protein_target_g: "", eggs_per_week_max: "", extra_recipes: ["cn_mapo_tofu", "it_minestrone", "nope"] }, db);
+    mild_dinners: "on", kcal_max: "5000", protein_target_g: "", extra_recipes: ["cn_mapo_tofu", "it_minestrone", "nope"] }, db);
   assert(eq(p.cuisines, ["tunisian", "italian"]), "cuisines filtered and ordered: " + p.cuisines);
   assert(p.diet === "omnivore" && p.gluten_free && p.low_calorie && p.pork && !p.alcohol && p.mild_dinners && !p.slow_carbs, "flags");
-  assert(p.kcal_max === 3500 && p.protein_target_g === null && !p.high_protein && !("eggs_per_week_max" in p), "numbers: " + JSON.stringify(p));
+  assert(p.kcal_max === 3500 && p.protein_target_g === null && !p.high_protein, "numbers: " + JSON.stringify(p));
   assert(!("kcal_target" in p) && !("protein_min_g" in p), "legacy fields written");
   assert(eq(p.extra_recipes, ["cn_mapo_tofu"]), "extras: unknown and selected-cuisine dishes dropped: " + p.extra_recipes);
   assert(eq(p.meals, ["breakfast", "lunch", "snack", "dinner"]), "meals default");
   // boxes ticked without numbers = the defaults (1800 kcal max, 100 g target); numbers clamp
-  const v = PR.prefsFromForm({ diet: ["vegan"], eggs_per_week_max: "10", low_calorie: "on", high_protein: "on", kcal_max: "", protein_target_g: "" });
-  assert(v.diet === "vegan" && v.eggs_per_week_max === 10 && v.kcal_max === 1800 && v.protein_target_g === 100 && eq(v.cuisines, []), "vegan form " + JSON.stringify(v));
+  const v = PR.prefsFromForm({ diet: ["vegan"], low_calorie: "on", high_protein: "on", kcal_max: "", protein_target_g: "" });
+  assert(v.diet === "vegan" && v.kcal_max === 1800 && v.protein_target_g === 100 && eq(v.cuisines, []), "vegan form " + JSON.stringify(v));
   const h = PR.prefsFromForm({ high_protein: "on", protein_target_g: "400", low_calorie: "", kcal_max: "1600" });
   assert(h.protein_target_g === 250 && h.kcal_max === null && !h.low_calorie, "unticked box ignores its number; protein clamp " + JSON.stringify(h));
   let threw = false;
@@ -102,7 +102,7 @@ await test("calorie floor from the meals: kcalFloor, form clamp, UI clamp helper
 
 await test("owner profile survives form round trip (same generated week key)", () => {
   const f = PR.formFromPrefs(AYP);
-  assert(f.diet === "vegetarian" && f.low_calorie && f.kcal_max === 1850 && f.high_protein && f.protein_target_g === 130 && f.eggs_per_week_max === 14, "form values " + JSON.stringify(f));
+  assert(f.diet === "vegetarian" && f.low_calorie && f.kcal_max === 1850 && f.high_protein && f.protein_target_g === 130, "form values " + JSON.stringify(f));
   const back = PR.prefsFromForm(f, db, { favourite_dishes: AYP.favourite_dishes });
   assert(back.kcal_max === 1850 && back.protein_target_g === 130, "numbers back");
   assert(PR.generationKey(back) === PR.generationKey(AYP), "generation key changed by the round trip");
@@ -322,7 +322,7 @@ await test("generated week cache (store) and genKey", () => {
   assert(PL.getCache(s, k) && PL.genKey({ ...AYP, favourite_dishes: ["x"] }, "winter", 1, "x") === k, "cache key ignores favourites");
   assert(PL.genKey(AYP, "winter", 2, "x") !== k && PL.genKey(AYP, "summer", 1, "x") !== k, "seed/season in key");
   // calories never make an error: an impossible maximum gives the least-over week (cached as such)
-  const over = PL.generatedWeek(db, { cuisines: ["tunisian"], diet: "vegan", eggs_per_week_max: 0, kcal_max: 1200 }, "winter", 1, { store: s });
+  const over = PL.generatedWeek(db, { cuisines: ["tunisian"], diet: "vegan", kcal_max: 1200 }, "winter", 1, { store: s });
   assert(over.days && over.over_max && !over.error && over.kcal_max === 1450, "impossible maximum: " + JSON.stringify({ ...over, days: !!over.days }));
   // a real rule error (a pinned dish that does not exist) is reported and cached
   const bad = PL.generatedWeek(db, { cuisines: ["tunisian"], pins: [{ day: "monday", slot: "lunch", recipe: "no_such_dish" }] }, "winter", 1, { store: s });

@@ -23,7 +23,6 @@
   "kcal_max": 1850,
   "high_protein": true,
   "protein_target_g": 130,
-  "eggs_per_week_max": 14,
   "favourite_dishes": [],
   "_doc": {
    "cuisines": "Only Tunisian dishes: the live plan is the Tunisian menu.",
@@ -40,7 +39,6 @@
    "kcal_max": "1850 kcal/day maximum (hard): every generated day at or under 1850, as close to it as the dishes allow.",
    "high_protein": "High protein ticked with a custom target (Advanced settings).",
    "protein_target_g": "130 g protein a day target: days below it are strongly penalised (never an error) and reported.",
-   "eggs_per_week_max": "At most 14 eggs a week.",
    "favourite_dishes": "Dishes of his hand-made plan that the generator did not pick: offered first in the dish selector. They never change the generated week. Derived by tests/engine.test.mjs (--update-ayoub)."
   }
  },

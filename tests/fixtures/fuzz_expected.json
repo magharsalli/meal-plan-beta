@@ -19,18 +19,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 7,
-      "protein_style": "classic",
+      "protein_style": "high_protein",
       "slow_carbs": false,
-      "kcal_target": 1775,
-      "season": "summer"
+      "kcal_target": 1833,
+      "season": "winter"
     },
     "status": "ok",
-    "kcal_max": 1775,
+    "kcal_max": 1833,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1759.1,
+    "mean_kcal": 1798.3,
     "nodes": 28
   },
   "random #2": {
@@ -50,18 +49,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 7,
-      "protein_style": "classic",
+      "protein_style": "high_protein",
       "slow_carbs": false,
-      "kcal_target": 1332,
+      "kcal_target": 1335,
       "season": "winter"
     },
     "status": "ok",
-    "kcal_max": 1332,
+    "kcal_max": 1335,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1319.4,
+    "mean_kcal": 1324,
     "nodes": 21
   },
   "random #3": {
@@ -82,18 +80,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 0,
-      "protein_style": "high_protein",
+      "protein_style": "classic",
       "slow_carbs": true,
-      "kcal_target": 1362,
-      "season": "winter"
+      "kcal_target": 1369,
+      "season": "summer"
     },
     "status": "ok",
-    "kcal_max": 1362,
+    "kcal_max": 1369,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1354.7,
+    "mean_kcal": 1359,
     "nodes": 21
   },
   "random #4": {
@@ -114,19 +111,18 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 0,
       "protein_style": "classic",
       "slow_carbs": false,
-      "kcal_target": 1443,
-      "season": "summer"
+      "kcal_target": 1474,
+      "season": "winter"
     },
     "status": "ok",
-    "kcal_max": 1443,
+    "kcal_max": 1474,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1431.7,
-    "nodes": 204
+    "mean_kcal": 1458.7,
+    "nodes": 21
   },
   "random #5": {
     "seed": 2004,
@@ -146,18 +142,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 0,
       "protein_style": "classic",
       "slow_carbs": false,
-      "kcal_target": 1482,
-      "season": "summer"
+      "kcal_target": 1414,
+      "season": "winter"
     },
     "status": "ok",
-    "kcal_max": 1482,
+    "kcal_max": 1414,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1441.3,
+    "mean_kcal": 1390.8,
     "nodes": 21
   },
   "random #6": {
@@ -178,19 +173,18 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 4,
-      "protein_style": "high_protein",
+      "protein_style": "classic",
       "slow_carbs": false,
-      "kcal_target": 1441,
-      "season": "winter"
+      "kcal_target": 1377,
+      "season": "summer"
     },
     "status": "ok",
-    "kcal_max": 1441,
+    "kcal_max": 1377,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1406.7,
-    "nodes": 21
+    "mean_kcal": 1367.4,
+    "nodes": 95
   },
   "random #7": {
     "seed": 1006,
@@ -209,18 +203,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 4,
       "protein_style": "classic",
       "slow_carbs": true,
-      "kcal_target": 1234,
-      "season": "summer"
+      "kcal_target": 1272,
+      "season": "winter"
     },
     "status": "ok",
-    "kcal_max": 1234,
+    "kcal_max": 1272,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1226.6,
+    "mean_kcal": 1244.2,
     "nodes": 14
   },
   "random #8": {
@@ -243,19 +236,18 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 0,
       "protein_style": "classic",
       "slow_carbs": false,
-      "kcal_target": 1396,
-      "season": "summer"
+      "kcal_target": 1812,
+      "season": "winter"
     },
-    "status": "no_week_fits",
-    "kcal_max": 1450,
-    "days_over": 7,
-    "max_over": 198.8,
-    "total_over": 1250.6,
-    "mean_kcal": 1628.7,
-    "nodes": 914
+    "status": "ok",
+    "kcal_max": 1812,
+    "days_over": 0,
+    "max_over": 0,
+    "total_over": 0,
+    "mean_kcal": 1790.1,
+    "nodes": 28
   },
   "random #9": {
     "seed": 1008,
@@ -276,18 +268,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 7,
       "protein_style": "high_protein",
       "slow_carbs": false,
-      "kcal_target": 1584,
-      "season": "winter"
+      "kcal_target": 1585,
+      "season": "summer"
     },
     "status": "ok",
-    "kcal_max": 1584,
+    "kcal_max": 1585,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1580.4,
+    "mean_kcal": 1564.1,
     "nodes": 21
   },
   "random #10": {
@@ -309,18 +300,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 14,
-      "protein_style": "classic",
+      "protein_style": "high_protein",
       "slow_carbs": false,
-      "kcal_target": 1669,
-      "season": "summer"
+      "kcal_target": 1697,
+      "season": "winter"
     },
     "status": "ok",
-    "kcal_max": 1669,
+    "kcal_max": 1697,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1659.6,
+    "mean_kcal": 1681.4,
     "nodes": 21
   },
   "random #11": {
@@ -340,18 +330,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 7,
-      "protein_style": "classic",
+      "protein_style": "high_protein",
       "slow_carbs": true,
-      "kcal_target": 1174,
+      "kcal_target": 1202,
       "season": "winter"
     },
     "status": "ok",
-    "kcal_max": 1174,
+    "kcal_max": 1202,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1142.4,
+    "mean_kcal": 1152.8,
     "nodes": 14
   },
   "random #12": {
@@ -373,18 +362,17 @@
         "dinner"
       ],
       "batch_day": "sunday",
-      "eggs_per_week_max": 4,
       "protein_style": "classic",
       "slow_carbs": false,
-      "kcal_target": 1343,
-      "season": "summer"
+      "kcal_target": 1393,
+      "season": "winter"
     },
     "status": "ok",
-    "kcal_max": 1343,
+    "kcal_max": 1393,
     "days_over": 0,
     "max_over": 0,
     "total_over": 0,
-    "mean_kcal": 1329,
+    "mean_kcal": 1374.5,
     "nodes": 21
   }
 }

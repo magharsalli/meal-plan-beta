@@ -3474,6 +3474,25 @@
   ],
   "gf_alt": "gf_doubanjiang"
  },
+ "gochujang": {
+  "name": "Gochujang (Korean chilli paste)",
+  "noun": {
+   "en": {
+    "sg": "gochujang"
+   }
+  },
+  "aisle": "pantry",
+  "kcal": 194,
+  "p": 5,
+  "c": 40,
+  "f": 1,
+  "fib": 2,
+  "flags": [
+   "soy"
+  ],
+  "gf_alt": null,
+  "source": "USDA FoodData Central, gochujang per 100 g (approx.; gochujang varies by brand)"
+ },
  "black_bean_sauce": {
   "name": "Fermented black-bean sauce",
   "noun": {
@@ -3563,6 +3582,23 @@
   "fib": 0.0,
   "flags": [],
   "gf_alt": null
+ },
+ "balsamic_vinegar": {
+  "name": "Balsamic vinegar",
+  "noun": {
+   "en": {
+    "sg": "balsamic vinegar"
+   }
+  },
+  "aisle": "pantry",
+  "kcal": 88,
+  "p": 0.5,
+  "c": 17,
+  "f": 0,
+  "fib": 0,
+  "flags": [],
+  "gf_alt": null,
+  "source": "USDA FoodData Central, balsamic vinegar per 100 g"
  },
  "tamarind": {
   "name": "Tamarind paste",

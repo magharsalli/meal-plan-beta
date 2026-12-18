@@ -78,7 +78,6 @@ export function drawCase(seed, k) {
     mild_dinners: R() < 0.5,
     meals: pick(MEALSETS),
     batch_day: "sunday",
-    eggs_per_week_max: pick([0, 4, 7, 14]),
     protein_style: pick(["classic", "high_protein"]),
     slow_carbs: k % 4 === 2,                   // not drawn from R(): keeps the other draws stable
   };
@@ -103,7 +102,6 @@ export function drawCase(seed, k) {
     mild_dinners: prefs.mild_dinners,
     meals: prefs.meals,
     batch_day: prefs.batch_day,
-    eggs_per_week_max: prefs.eggs_per_week_max,
     protein_style: prefs.protein_style,
     slow_carbs: prefs.slow_carbs,
     kcal_target: prefs.kcal_target,

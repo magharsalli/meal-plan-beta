@@ -113,6 +113,11 @@
     },
     "gf_gnocchi_crisp": {
       "main": {"text": "Crisp the gluten-free gnocchi in a non-stick pan with a little oil over medium heat, turning gently: they are softer than wheat gnocchi.", "active": 6, "passive": 0, "equip": "hob"}
+    },
+    "legume_pasta_cook": {
+      "main": {"text": "Cook the legume pasta in plenty of boiling salted water for the time on the packet, stirring in the first minutes so it doesn't stick.", "active": 2, "passive": 10, "equip": "hob", "end_text": "Check the legume pasta: it should be just tender, not mushy.", "doneness": true},
+      "main_boil": {"text": "Bring a large pan of salted water to the boil and cook the legume pasta for the time on the packet, stirring in the first minutes.", "active": 2, "passive": 20, "equip": "hob", "end_text": "Check the legume pasta: it should be just tender, not mushy.", "doneness": true},
+      "then": {"text": "Drain the legume pasta and rinse it briefly with hot water.", "text_cool": "Drain the legume pasta, rinse it under cold water and drain well.", "active": 1}
     }
   },
   "ing": {
@@ -143,12 +148,26 @@
     "oats": {"cook": "oats_cook"},
     "gf_oats": {"cook": "gf_oats_cook"},
     "gnocchi": {"crisp": "gnocchi_crisp"},
-    "gf_gnocchi": {"crisp": "gf_gnocchi_crisp"}
+    "gf_gnocchi": {"crisp": "gf_gnocchi_crisp"},
+    "legume_pasta": {"cook": "legume_pasta_cook"}
   },
   "switch_to": {
     "bulgur": {"quinoa": 1},
     "couscous": {"millet_couscous": 1, "corn_couscous": 1},
-    "chickpea": {"chickpea_dry": 0.4}
+    "chickpea": {"chickpea_dry": 0.4},
+    "labneh": {"fromage_blanc": 1, "greek_yogurt": 1},
+    "zaatar": {"oregano": 1},
+    "freekeh": {"bulgur": 1, "farro": 1},
+    "shaoxing": {"dry_sherry": 1, "stock": 1},
+    "rice_vinegar": {"balsamic_vinegar": 1},
+    "doubanjiang": {"gochujang": 1},
+    "tamarind": {"tomato_paste": 1},
+    "tomato_paste": {"tamarind": 1},
+    "paneer": {"tofu": 1},
+    "pasta": {"legume_pasta": 1},
+    "gf_pasta": {"legume_pasta": 1},
+    "egg": {"tofu": "protein"},
+    "tofu": {"egg": "protein"}
   },
   "_merge_doc": "Phase 3: the weekly Sunday guide merges batch steps of the same template part (prep_key: <tid>, <tid>:boil, <tid>:rinse, <tid>:then) across dishes. Main parts merge when the template waits (passive > 0); rinse parts always; then parts (drain/fluff) when their main merged (cool text when any dish cools). A step merges only when each of its upstream steps in the Sunday session was merged itself (a main after its merged rinse). Merged active = max of the parts, + 1 per extra dish for the keys/templates listed in merge_scales (the hands-on part handles the food itself: rinsing, draining a soak, wrapping); others (starting a pot, pouring boiling water, draining one pot) keep the max.",
   "merge_scales": ["quinoa_cook:rinse", "freekeh_cook:rinse", "farro_cook:rinse", "rice_cook:rinse", "brown_rice_cook:rinse", "lentil_cook:rinse", "chickpea_dry_ready", "tofu_press", "bread_toast", "gf_bread_toast"],

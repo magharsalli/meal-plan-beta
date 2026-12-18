@@ -250,6 +250,11 @@ def expand_steps(steps, subs, vsubs, PREPS=None):
     return out
 
 
+def round5(x):
+    """Nearest 5 g, half up (identical to engine.js round5g)."""
+    return int(math.floor(x / 5.0 + 0.5)) * 5
+
+
 def resolve_full(r, vid=None, gluten_free=False, switches=None, ING=None, PREPS=None):
     """One version: {ings, steps, subs, name, labels, name_key, label_keys}. subs = {original id: resolved id} for
     every ingredient swapped in this version (variant replace 1 -> 1, switches {id: id}, gluten-free gf_alt; a
@@ -264,11 +269,19 @@ def resolve_full(r, vid=None, gluten_free=False, switches=None, ING=None, PREPS=
     for n, v in enumerate(vids):
         ings, steps = _apply(r, v, ings, steps, prior=vids[:n], subs=subs)
     vsubs = dict(subs)
+    switched_to = set()
     for old, new in (switches or {}).items():
+        if old in r.get("switch_exclude", []) or old in switched_to:
+            continue   # recipe excludes this switch, or it would re-swap a product of an earlier switch in the same call
         if any(i == old for i, _ in ings):
             f = PREPS.get("switch_to", {}).get(old, {}).get(new, 1)
-            ings = [[new, (round(g * f, 1) if f != 1 else g)] if i == old else [i, g] for i, g in ings]
+            if f == "protein":   # protein-matched swap (tofu <-> egg): grams = protein-equal amount, to 5 g
+                po, pn = ING[old]["p"], ING[new]["p"]
+                ings = [[new, round5(g * po / pn)] if i == old else [i, g] for i, g in ings]
+            else:
+                ings = [[new, (round(g * f, 1) if f != 1 else g)] if i == old else [i, g] for i, g in ings]
             _sub(subs, old, new)
+            switched_to.add(new)
     if gluten_free:
         out, ralt = [], r.get("gf_alt") or {}
         for i, g in ings:
@@ -891,6 +904,8 @@ def check_swaps(rid, r, ING, errs, warns):
             continue
         modes = [] if r.get("gf_exclude") else [("gf", True, None)]
         for old in sorted(SW):
+            if old in r.get("switch_exclude", []):
+                continue
             if any(i == old for i, _ in plain["ings"]):
                 for new in SW[old]:
                     modes += [(f"{old}>{new}", False, {old: new}), (f"{old}>{new}+gf", True, {old: new})]
@@ -900,6 +915,11 @@ def check_swaps(rid, r, ING, errs, warns):
             tag = f"{rid}/{'+'.join(c) if isinstance(c, list) else (c or 'default')} [{tagm}]"
             v = resolve_full(r, c, gluten_free=gf, switches=sw, ING=ING)
             check_steps(tag, v["steps"], errs)
+            if sw and sw.get("egg") == "tofu":
+                for s in v["steps"]:
+                    for t in [s.get("text"), s.get("end_text")] + [k.get("text") for k in s.get("checks") or []]:
+                        if t and re.search(r"(?:crack[^.!?]*egg|egg[^.!?]*crack)", t, re.I):
+                            errs.append(f"{tag}/{s['id']}: egg->tofu switch leaves 'crack' egg text: {t!r}")
             for s in v["steps"]:
                 for t in [s.get("text"), s.get("end_text")] + [k.get("text") for k in s.get("checks") or []]:
                     if t and ("{" in t or "}" in t):

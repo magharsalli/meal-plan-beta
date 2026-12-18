@@ -884,8 +884,6 @@
  "v2.prof.ps.classic": "Classic (as written)",
  "v2.prof.ps.high_protein": "Richest in protein",
  "v2.prof.meals": "Meals and targets",
- "v2.prof.eggs": "Max eggs per week (optional)",
- "v2.prof.eggs.none": "no limit",
  "v2.prof.extra": "Also include these dishes",
  "v2.prof.extra.help": "Dishes from cuisines you did not select that the planner may use, and that the dish selector offers.",
  "v2.prof.extra_all": "All cuisines are selected, so every dish can be planned.",

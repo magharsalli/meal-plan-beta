@@ -885,8 +885,6 @@
  "v2.prof.ps.classic": "Classique (telle qu'écrite)",
  "v2.prof.ps.high_protein": "La plus riche en protéines",
  "v2.prof.meals": "Repas et objectifs",
- "v2.prof.eggs": "Œufs max par semaine (facultatif)",
- "v2.prof.eggs.none": "sans limite",
  "v2.prof.extra": "Inclure aussi ces plats",
  "v2.prof.extra.help": "Des plats de cuisines non sélectionnées que le planificateur peut utiliser et que le sélecteur de plats propose.",
  "v2.prof.extra_all": "Toutes les cuisines sont sélectionnées : tous les plats peuvent être planifiés.",

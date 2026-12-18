@@ -26,7 +26,6 @@ batch and meal-time minutes, and the full step-by-step schedule.
 | `midweek_top_up` | an evening for a 5-minute top-up (see section 4) | none |
 | `kcal_max` | daily calorie maximum (hard): no day above it, each day as close below it as the dishes allow; never below the meals' floor (section 1b). Legacy `kcal_target` is read as `kcal_max` | none (1,800 with `low_calorie`) |
 | `high_protein`, `protein_target_g` | 'High protein' box: a daily protein TARGET (soft, strongly weighted, never an error). Legacy `protein_min_g` is read as the target | none (100 g with `high_protein`) |
-| `eggs_per_week_max` | weekly egg cap (one egg = 55 g) | none |
 | `protein_style` | `classic` (the dish as written) or `high_protein` (the richest-in-protein version) | classic |
 | `slow_carbs` | slow carbs: breakfasts capped in net carbs, legume dishes favoured over pasta and pastry (section 3) | false |
 | `breakfast_carbs_max_g` | the breakfast cap used by `slow_carbs` (net carbs per breakfast) | 40 g |
@@ -93,14 +92,12 @@ Worked example (Ayoub: vegetarian, high protein, mild dinners, winter):
 user's meals as `{recipe, variants}`.
 
 **Candidates.** For every meal slot: the recipes of the chosen cuisines that are written for that
-slot (or list it in `also_slots`), are in season (`all` or this season), are not disliked, have a
-version for this user (section 2), and could fit the egg cap on their own.
+slot (or list it in `also_slots`), are in season (`all` or this season), are not disliked, have a version for this user (section 2).
 
 **Hard rules (never broken).**
 * season, diet, gluten, pork/alcohol, avoided ingredients, mild dinners (through the version);
 * storage: a batch dish eaten more than `keeps_days` after the batch day must freeze (then the
   portions eaten from Thursday go to the freezer on Sunday), or be re-made on the top-up evening;
-* eggs per week <= `eggs_per_week_max`;
 * no day above `kcal_max` (when set; see section 1b for the least-over fallback);
 * a dish at most `max_repeats` times in one slot (default 2). When a slot simply has too few
   dishes to fill 7 days (two breakfasts, say) the cap rises to what is needed (2 dishes -> 4 each);
@@ -243,7 +240,7 @@ The generated week is the starting point; the user can then change **any meal**.
   Each comes with the version `pickVersion` picks (mild at dinner for `mild_dinners`) and flags
   `favourite`, `current`, `in_week` and **`fridge_warning`**: dishes eaten later than they keep are
   still offered (the user decides) but flagged, and listed after the ones that keep within each group.
-  Kcal, eggs and repeats are not checked: the nutrition shown follows the edit.
+  Kcal and repeats are not checked: the nutrition shown follows the edit.
 * **Fridge warnings.** `fridgeWarnings(snapshot, prefs, week)` lists every cell eaten past its dish's
   fridge life; the site shows a warning on that meal. The generator itself never produces one.
 * **Saved edits.** `edits = {weekKey: {"<day>.<slot>": {recipe, variants}}}`, e.g.
@@ -273,7 +270,7 @@ The generated week is the starting point; the user can then change **any meal**.
 
 `tools/recipes/test_users/test_ayoub.json` holds the live hand-made Tunisian plan (`expected_plan`,
 winter and summer, mapped to database ids and versions) and his profile: vegetarian, high protein,
-`slow_carbs`, mild dinners, at most 1,850 kcal a day (`kcal_max`), 130 g protein target, <= 14 eggs; no pins, no avoid list, no
+`slow_carbs`, mild dinners, at most 1,850 kcal a day (`kcal_max`), 130 g protein target; no pins, no avoid list, no
 top-up evening. His plan is rebuilt as **generated week + favourites + edits**:
 
 * `favourite_dishes` = every dish of `expected_plan` missing from the generated week of that season.

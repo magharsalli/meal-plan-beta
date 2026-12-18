@@ -10,7 +10,7 @@ function readForm(f) {
     gluten_free: fd.get("gluten_free"), low_calorie: fd.get("low_calorie"), high_protein: fd.get("high_protein"),
     pork: fd.get("pork"), alcohol: fd.get("alcohol"),
     mild_dinners: fd.get("mild_dinners"), slow_carbs: fd.get("slow_carbs"), protein_style: fd.get("protein_style"),
-    kcal_max: fd.get("kcal_max"), protein_target_g: fd.get("protein_target_g"), eggs_per_week_max: fd.get("eggs_per_week_max"),
+    kcal_max: fd.get("kcal_max"), protein_target_g: fd.get("protein_target_g"),
   };
 }
 
@@ -60,12 +60,11 @@ function render(main, redraw) {
         <div class="chips">${chk("low_calorie", "on", F.low_calorie, esc(T("v2.prof.low_calorie")))}${chk("high_protein", "on", F.high_protein, esc(T("v2.prof.high_protein")))}</div>
         <p class="muted small">${esc(T("v2.prof.low_calorie.help"))}</p>
         <p class="muted small">${esc(T("v2.prof.high_protein.help"))}</p>
-        <details class="adv" ${F.kcal_max !== "" || F.protein_target_g !== "" || F.eggs_per_week_max !== "" ? "open" : ""}><summary>${esc(T("v2.prof.advanced"))}</summary>
+        <details class="adv" ${F.kcal_max !== "" || F.protein_target_g !== "" ? "open" : ""}><summary>${esc(T("v2.prof.advanced"))}</summary>
           <p class="muted small">${esc(T("v2.prof.advanced.help"))}</p>
           <div class="nums">
             <label>${esc(T("v2.prof.kcal_max"))} <input type="number" name="kcal_max" min="${kcalFloor(F.meals)}" max="${KCAL_MAX_LIMIT}" step="10" value="${esc(F.kcal_max)}" placeholder="${KCAL_DEFAULT}" data-box="low_calorie" aria-describedby="kfloor"> <span class="muted small" id="kfloor">${esc(floorText(F.meals))}</span></label>
             <label>${esc(T("v2.prof.protein_target"))} <input type="number" name="protein_target_g" min="${PROTEIN_RANGE[0]}" max="${PROTEIN_RANGE[1]}" step="1" value="${esc(F.protein_target_g)}" placeholder="${PROTEIN_DEFAULT}" data-box="high_protein"></label>
-            <label>${esc(T("v2.prof.eggs"))} <input type="number" name="eggs_per_week_max" min="0" max="40" step="1" value="${esc(F.eggs_per_week_max)}" placeholder="${esc(T("v2.prof.eggs.none"))}"></label>
           </div></details>
         <p class="muted small" id="tgt" role="status">${esc(targetsText(tg))}</p></fieldset>
       <fieldset class="card"><legend>${esc(T("v2.prof.extra"))}</legend><p class="muted small">${esc(T("v2.prof.extra.help"))}</p>

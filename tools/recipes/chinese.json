@@ -113,7 +113,12 @@
       "s3_box"
      ],
      "end_text": "Check the congee: it should be bubbling. Then add the greens and eggs.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "egg:tofu": {
+       "end_text": "Check the congee: it should be bubbling. Then add the greens and tofu."
+      }
+     }
     },
     {
      "id": "s5",
@@ -135,7 +140,14 @@
       "s5"
      ],
      "end_text": "Check the eggs: the whites should be set.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "egg:tofu": {
+       "text": "Stir in the bok choy, peas, edamame and the tofu cut into cubes, cover and cook on low until the greens are tender and the tofu is hot.",
+       "end_text": "Check the congee: the greens should be tender and the tofu hot.",
+       "doneness": true
+      }
+     }
     },
     {
      "id": "s7",
@@ -166,7 +178,19 @@
        "text": "Stir in the bok choy, peas, edamame and the tofu cut into cubes, cover and cook on low until the greens are tender and the tofu is hot.",
        "passive": 4,
        "end_text": "Check the congee: the greens should be tender and the tofu hot.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Stir in the bok choy, peas, edamame and the tofu cut into cubes, cover and cook on low until the greens are tender and the tofu is hot.",
+         "end_text": "Check the congee: the greens should be tender and the tofu hot.",
+         "doneness": true
+        },
+        "tofu:egg": {
+         "text": "Stir in the bok choy, peas and edamame, crack in the eggs, cover and cook on low until the whites are set.",
+         "end_text": "Check the eggs: the whites should be set.",
+         "doneness": true
+        }
+       }
       }
      }
     },
@@ -191,7 +215,14 @@
        "text": "Stir in the bok choy, peas and edamame, lay the fish slices on top, cover and cook on low until the fish is opaque.",
        "passive": 4,
        "end_text": "Check the fish: it should be opaque.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Stir in the bok choy, peas and edamame, lay the fish slices on top, cover and cook on low until the fish is opaque.",
+         "end_text": "Check the fish: it should be opaque.",
+         "doneness": true
+        }
+       }
       }
      }
     },
@@ -222,7 +253,14 @@
       "s6": {
        "text": "Stir in the bok choy, peas and edamame, cover and cook on low until the greens are tender.",
        "end_text": "Check the greens: they should be tender.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Stir in the bok choy, peas and edamame, cover and cook on low until the greens are tender.",
+         "end_text": "Check the greens: they should be tender.",
+         "doneness": true
+        }
+       }
       },
       "s3": {
        "after": [
@@ -414,6 +452,7 @@
    "id": "cn_tea_eggs",
    "name": "Tea eggs",
    "desc": "Hard-boiled eggs steeped in a spiced tea and soy broth until marbled.",
+   "switch_exclude": ["egg"],
    "slot": "snack",
    "season": "all",
    "batch": "full",

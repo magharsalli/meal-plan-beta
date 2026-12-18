@@ -2659,7 +2659,12 @@
        "active": 1,
        "passive": 3,
        "end_text": "The ratatouille is hot: now add the eggs.",
-       "doneness": false
+       "doneness": false,
+       "by": {
+        "egg:tofu": {
+         "end_text": "The ratatouille is hot: now add the tofu."
+        }
+       }
       }
      },
      "add_steps": [
@@ -2673,7 +2678,12 @@
        "after": [
         "s9"
        ],
-       "with_prev": true
+       "with_prev": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Crumble the tofu over the ratatouille, cover and microwave in 30-second bursts, checking each time, until hot; tear over the basil."
+        }
+       }
       }
      ]
     },
@@ -4506,7 +4516,12 @@
       "s5_box"
      ],
      "end_text": "Check the piperade: it should be bubbling. Then crack in the eggs.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "egg:tofu": {
+       "end_text": "Check the piperade: it should be bubbling. Then crumble in the tofu."
+      }
+     }
     },
     {
      "id": "s7",
@@ -4519,7 +4534,14 @@
       "s6"
      ],
      "end_text": "Check the eggs: the whites should be set. Scatter with parsley.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "egg:tofu": {
+       "text": "Crumble the tofu into the pan and stir over medium heat until hot; scatter with parsley.",
+       "end_text": "The tofu is hot: scatter with parsley.",
+       "doneness": false
+      }
+     }
     },
     {
      "id": "s8",
@@ -4556,7 +4578,14 @@
          "at": 0.8,
          "text": "Lay the jambon de Bayonne on the piperade."
         }
-       ]
+       ],
+       "by": {
+        "egg:tofu": {
+         "text": "Crumble the tofu into the pan and stir over medium heat until hot; lay the jambon de Bayonne on top to warm for the last minute and scatter with parsley.",
+         "end_text": "The tofu is hot: scatter with parsley.",
+         "doneness": false
+        }
+       }
       }
      },
      "steps_for": {
@@ -4570,7 +4599,14 @@
           "at": 0.75,
           "text": "Lay the jambon de Bayonne on the piperade."
          }
-        ]
+        ],
+        "by": {
+         "egg:tofu": {
+          "text": "Add a portion of piperade to the chicken, cover and heat until bubbling; lay the jambon de Bayonne on top to warm for the last minute and scatter with parsley.",
+          "end_text": "Check the piperade: it should be bubbling. Scatter with parsley.",
+          "doneness": true
+         }
+        }
        }
       }
      }
@@ -4593,7 +4629,14 @@
        "active": 3,
        "passive": 2,
        "end_text": "The tofu is hot: scatter with parsley.",
-       "doneness": false
+       "doneness": false,
+       "by": {
+        "egg:tofu": {
+         "text": "Crumble the tofu into the pan and stir over medium heat until hot; scatter with parsley.",
+         "end_text": "The tofu is hot: scatter with parsley.",
+         "doneness": false
+        }
+       }
       }
      }
     },
@@ -4631,7 +4674,14 @@
         "s6"
        ],
        "end_text": "Check the piperade: it should be bubbling. Scatter with parsley.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Add a portion of piperade to the chicken, cover and heat until bubbling; scatter with parsley.",
+         "end_text": "Check the piperade: it should be bubbling. Scatter with parsley.",
+         "doneness": true
+        }
+       }
       }
      }
     }

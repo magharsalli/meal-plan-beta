@@ -667,27 +667,26 @@ function noWeekUnder(prefs, season, budget = FUZZ.EXHAUSTIVE_NODE_BUDGET) {
   rec(0, [], 0);
   const uses = new Map();
   let nodes = 0, found = null;
-  const dfs = (d, eggs, acc) => {
+  const dfs = (d, acc) => {
     if (++nodes > budget) return false;
     if (d === 7) { found = acc.map((cb) => cb.map((c) => c.id).join("+")).join(" / "); return true; }
     for (const cb of combos) {
-      let e = eggs, ok = true;
+      let ok = true;
       for (let si = 0; si < cb.length && ok; si++) {
         const c = cb[si];
         ok = (uses.get(si + c.id) || 0) < caps[P.meals[si]] && E.keepsOk(c.r, E.dayOffset(d, P), P);
-        e += c.eggs;
       }
-      if (!ok || e > P.eggs_per_week_max + 1e-9) continue;
+      if (!ok) continue;
       cb.forEach((c, si) => uses.set(si + c.id, (uses.get(si + c.id) || 0) + 1));
       acc.push(cb);
-      if (dfs(d + 1, e, acc)) return true;
+      if (dfs(d + 1, acc)) return true;
       acc.pop();
       cb.forEach((c, si) => uses.set(si + c.id, uses.get(si + c.id) - 1));
       if (nodes > budget) return false;
     }
     return false;
   };
-  dfs(0, 0, []);
+  dfs(0, []);
   return { decided: !!found || nodes <= budget, found, nodes };
 }
 
@@ -706,7 +705,7 @@ test("calorie floor: kcalFloor(meals) bounds the daily maximum (normalizePrefs r
 });
 test("random preference set #2 (1577 kcal, 3 meals) is above its floor and has no week under it (exhaustive)", () => {
   const p = { cuisines: ["arabic"], diet: "vegetarian", gluten_free: true, pork: true, alcohol: true, mild_dinners: true,
-    meals: ["breakfast", "lunch", "dinner"], batch_day: "sunday", eggs_per_week_max: 7, protein_style: "classic", slow_carbs: false, kcal_target: 1577 };
+    meals: ["breakfast", "lunch", "dinner"], batch_day: "sunday", protein_style: "classic", slow_carbs: false, kcal_target: 1577 };
   assert(G.normalizePrefs(p).kcal_max === 1577 && G.kcalFloor(p.meals) === 1300, "floor");
   const ex = noWeekUnder(p, "winter");
   assert(ex.decided && !ex.found, `exhaustive: ${JSON.stringify(ex)}`);

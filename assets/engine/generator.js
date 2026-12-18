@@ -43,7 +43,7 @@
 //   weekReport() gives the per-day overshoot, gap and protein shortfall.
 // extra_recipes: dishes of other cuisines treated as if their cuisine were chosen.
 import {
-  loadSnapshot, pickVersion, eggsOf, weekBatchGuide, keepsOk, dayOffset, resolve, macros, DAYS, SLOTS,
+  loadSnapshot, pickVersion, weekBatchGuide, keepsOk, dayOffset, resolve, macros, DAYS, SLOTS,
   calorieMax, proteinTarget, CALORIE_DEFAULTS, kcalFloor, KCAL_FLOOR_PER_MEAL,
 } from "./engine.js?v=beta";
 
@@ -146,7 +146,6 @@ export function normalizePrefs(p = {}) {
     meals,
     batch_day: p.batch_day || "sunday",
     midweek_top_up: p.midweek_top_up || null,
-    eggs_per_week_max: p.eggs_per_week_max ?? 99,
     protein_style: p.protein_style || "classic",
     liked: p.liked || [],
     disliked: p.disliked || [],
@@ -198,7 +197,6 @@ export function candidates(db, prefs, season) {
       if (!v) continue;
       if (v.macros.c > carbCap(P, slot) + 1e-9) continue;     // slow_carbs breakfast cap
       const c = makeCand(db, r, v, slot, liked.has(r.id));
-      if (c.eggs > P.eggs_per_week_max + 1e-9) continue;       // could never fit the weekly egg cap
       out[slot].push(c);
     }
   }
@@ -211,7 +209,7 @@ function makeCand(db, r, v, slot, liked) {
   const bases = r.batch === "fresh" ? new Set()
     : new Set(ings.filter(([i]) => BASE_AISLES.has(db.ing[i].aisle)).map(([i]) => i));
   const serveActive = v.steps.filter((s) => s.phase === "serve" && !s.overnight).reduce((n, s) => n + (s.active || 0), 0);
-  return { id: r.id, r, slot, variants: v.variants, macros: v.macros, eggs: eggsOf(ings), cuisine: r.cuisine,
+  return { id: r.id, r, slot, variants: v.variants, macros: v.macros, cuisine: r.cuisine,
     produce, bases, serveActive, liked, steps: v.steps, ingredients: ings, carb: carbBase(db, ings) };
 }
 
@@ -298,17 +296,13 @@ function cellOk(ctx, cells, d, si, c) {
   const slot = P.meals[si];
   const row = cells[d];
   for (let j = 0; j < row.length; j++) if (j !== si && row[j] && row[j].id === c.id) return false;   // twice a day
-  // eggs: the cells still empty need at least their slot's least-egg dish (keeps the search out of
-  // branches that can't finish under the weekly cap)
-  let cnt = 0, eggs = c.eggs;
+  let cnt = 0;
   cells.forEach((rw, dd) => rw.forEach((x, sj) => {
     if (dd === d && sj === si) return;
-    if (!x) { eggs += ctx.bounds[P.meals[sj]] ? ctx.bounds[P.meals[sj]].emin : 0; return; }
+    if (!x) return;
     if (sj === si && x.id === c.id) cnt++;
-    eggs += x.eggs;
   }));
   if (cnt + 1 > ctx.cap[slot]) return false;
-  if (eggs > P.eggs_per_week_max + 1e-9) return false;
   if (!keepsOk(c.r, dayOffset(d, P), P)) return false;
   // the day can still stay under the limit (kcal_max) with the lightest dishes in its empty slots
   if (ctx.limit !== Infinity) {
@@ -327,7 +321,6 @@ export function checkWeek(db, prefs, season, days) {
   const P = normalizePrefs(prefs);
   const errs = [];
   if (days.length !== 7) errs.push(`expected 7 days, got ${days.length}`);
-  let eggs = 0;
   const perSlot = new Map();
   days.forEach((day, d) => {
     let k = 0, p = 0;
@@ -342,7 +335,7 @@ export function checkWeek(db, prefs, season, days) {
       const v = pickVersion(r, P, slot, season, { db });
       if (!v || v.variants.join("+") !== (m.variants || []).join("+")) errs.push(`${DAYS[d]} ${slot}: ${r.id} version ${m.variants} is not the user's version`);
       else {
-        k += v.macros.kcal; p += v.macros.p; eggs += eggsOf(v.ingredients);
+        k += v.macros.kcal; p += v.macros.p;
         if (slot === "dinner" && P.mild_dinners && v.flags.has("spicy")) errs.push(`${DAYS[d]} dinner: ${r.id} is spicy`);
         if (v.macros.c > carbCap(P, slot) + 1e-9) errs.push(`${DAYS[d]} ${slot}: ${r.id} has ${v.macros.c} g net carbs (max ${carbCap(P, slot)})`);
       }
@@ -355,7 +348,6 @@ export function checkWeek(db, prefs, season, days) {
     // the calorie maximum is a rule; the protein target is not (weekReport lists the shortfalls)
     if (P.kcal_max != null && k > P.kcal_max + 1e-9) errs.push(`${DAYS[d]}: ${k.toFixed(1)} kcal over the ${P.kcal_max} kcal maximum`);
   });
-  if (eggs > P.eggs_per_week_max + 1e-9) errs.push(`eggs ${eggs.toFixed(1)} > ${P.eggs_per_week_max}`);
   const cand = candidates(db, P, season);
   for (const [ks, n] of perSlot) {
     const slot = ks.split("|")[0], cap = slotCap(P, slot, cand[slot].length);
@@ -419,7 +411,7 @@ function generateOnce(db, P, season, seed, opts, limit) {
     const cs = cand[slot];
     if (!cs.length) throw new Error(`no ${slot} recipe fits these preferences in ${season}`);
     ctx.cap[slot] = slotCap(P, slot, cs.length);
-    ctx.bounds[slot] = { kmin: Math.min(...cs.map((c) => c.macros.kcal)), emin: Math.min(...cs.map((c) => c.eggs)) };
+    ctx.bounds[slot] = { kmin: Math.min(...cs.map((c) => c.macros.kcal)) };
   }
   const nS = P.meals.length;
   const cells = Array.from({ length: 7 }, () => Array(nS).fill(null));

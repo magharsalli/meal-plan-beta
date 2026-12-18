@@ -85,7 +85,7 @@ def tables():
                                     keeps_days=r.get("keeps_days"), freezes=bool(r.get("freezes")),
                                     cook_servings=r.get("cook_servings", 1), taste_flags=r.get("flags", []),
                                     diet_specific=r.get("diet_specific"), default_diet=rb.diet_of(ings, ING)[0], note=r.get("note"),
-                                    swap={k: r[k] for k in ("gf_alt", "gf_exclude", "name_by") if k in r} or None))
+                                    swap={k: r[k] for k in ("gf_alt", "gf_exclude", "name_by", "switch_exclude") if k in r} or None))
             T["text_i18n"] += [dict(key=f"r.{r['id']}.name", lang="en", text=r["name"]),
                                dict(key=f"r.{r['id']}.desc", lang="en", text=r.get("desc", ""))]
             for k, t in (r.get("name_by") or {}).items():

@@ -265,7 +265,15 @@
      "equip": "hob",
      "after": [
       "s1"
-     ]
+     ],
+     "by": {
+      "egg:tofu": {
+       "text": "Crumble in the tofu and stir until hot."
+      },
+      "tofu:egg": {
+       "text": "Crack in the eggs and stir until just set."
+      }
+     }
     },
     {
      "id": "s3",
@@ -318,7 +326,12 @@
      ],
      "steps": {
       "s2": {
-       "text": "Crumble in the tofu and stir until hot."
+       "text": "Crumble in the tofu and stir until hot.",
+       "by": {
+        "tofu:egg": {
+         "text": "Crack in the eggs and stir until just set."
+        }
+       }
       }
      }
     },
@@ -337,7 +350,12 @@
      ],
      "steps": {
       "s2": {
-       "text": "Crack in the eggs and stir until just set."
+       "text": "Crack in the eggs and stir until just set.",
+       "by": {
+        "egg:tofu": {
+         "text": "Crumble in the tofu and stir until hot."
+        }
+       }
       }
      }
     }
@@ -1110,7 +1128,12 @@
       "s3"
      ],
      "end_text": "Check the sauce: the spinach should have thawed and the sauce thickened. Then crack in the eggs.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "egg:tofu": {
+       "end_text": "Check the sauce: the spinach should have thawed and the sauce thickened. Then add the tofu."
+      }
+     }
     },
     {
      "id": "s5",
@@ -1123,7 +1146,16 @@
       "s4"
      ],
      "end_text": "Check the eggs: the whites should be set.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "egg:tofu": {
+       "text": "Add the tofu cubes, cover and simmer until hot through.",
+       "active": 2,
+       "passive": 4,
+       "end_text": "Check the tofu: it should be hot through.",
+       "doneness": true
+      }
+     }
     },
     {
      "id": "s6",
@@ -1165,7 +1197,14 @@
        "text": "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
        "active": 2,
        "end_text": "Check the eggs: the whites should be set.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the tofu cubes, cover and simmer until hot through.",
+         "end_text": "Check the tofu: it should be hot through.",
+         "doneness": true
+        }
+       }
       }
      }
     },
@@ -1205,7 +1244,14 @@
       "s5": {
        "text": "Make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
        "end_text": "Check the eggs: the whites should be set.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the tofu cubes, cover and simmer until hot through.",
+         "end_text": "Check the tofu: it should be hot through.",
+         "doneness": true
+        }
+       }
       }
      }
     },
@@ -1229,7 +1275,14 @@
       "s5": {
        "text": "Add the prawns, make a hollow, crack in the egg, cover and cook on low until the prawns are pink and the white is set.",
        "end_text": "Check the ojja: the prawns should be pink and the egg white set.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the prawns and the tofu cubes, cover and cook on low until the prawns are pink and the tofu is hot.",
+         "end_text": "Check the ojja: the prawns should be pink and the tofu hot.",
+         "doneness": true
+        }
+       }
       }
      }
     },
@@ -1251,7 +1304,14 @@
        "active": 2,
        "passive": 4,
        "end_text": "Check the tofu: it should be hot through.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the tofu cubes, cover and simmer until hot through.",
+         "end_text": "Check the tofu: it should be hot through.",
+         "doneness": true
+        }
+       }
       }
      }
     }
@@ -1850,6 +1910,7 @@
    "id": "tn_brik_carrot",
    "name": "Oven briks + carrot-orange salad",
    "desc": "Two crisp baked briks filled with tuna, potato, capers and a runny egg, with a carrot-orange salad.",
+   "switch_exclude": ["egg"],
    "slot": "lunch",
    "season": "winter",
    "batch": "fresh",
@@ -4598,7 +4659,16 @@
       "s6"
      ],
      "end_text": "Check the eggs: the whites should be set.",
-     "doneness": true
+     "doneness": true,
+     "by": {
+      "egg:tofu": {
+       "text": "Add the tofu cubes, cover and simmer until hot through.",
+       "active": 2,
+       "passive": 4,
+       "end_text": "Check the tofu: it should be hot through.",
+       "doneness": true
+      }
+     }
     },
     {
      "id": "s8",
@@ -4643,7 +4713,14 @@
        "text": "Add the tofu cubes, make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
        "active": 2,
        "end_text": "Check the eggs: the whites should be set.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the tofu cubes, cover and simmer until hot through.",
+         "end_text": "Check the tofu: it should be hot through.",
+         "doneness": true
+        }
+       }
       },
       "s8": {
        "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the {bread}."
@@ -4691,7 +4768,14 @@
       "s7": {
        "text": "Make 2 hollows, crack in the eggs, cover and cook on low until the whites are set.",
        "end_text": "Check the eggs: the whites should be set.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the tofu cubes, cover and simmer until hot through.",
+         "end_text": "Check the tofu: it should be hot through.",
+         "doneness": true
+        }
+       }
       }
      },
      "add_steps": [
@@ -4727,7 +4811,14 @@
        "active": 2,
        "passive": 4,
        "end_text": "Check the tofu: it should be hot through.",
-       "doneness": true
+       "doneness": true,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the tofu cubes, cover and simmer until hot through.",
+         "end_text": "Check the tofu: it should be hot through.",
+         "doneness": true
+        }
+       }
       },
       "s8": {
        "text": "Grate the carrot on the side, drizzle the raw rapeseed oil over the pan, sprinkle with the pumpkin seeds and eat with the {bread}."
@@ -5134,6 +5225,7 @@
    "id": "tn_brik_salad",
    "name": "Oven briks + salade tunisienne",
    "desc": "Two crisp baked briks filled with tuna, potato, capers and a runny egg, with a salade tunisienne.",
+   "switch_exclude": ["egg"],
    "slot": "lunch",
    "season": "summer",
    "batch": "fresh",
@@ -7035,7 +7127,12 @@
        "every": 3,
        "text": "Give the vegetables a stir."
       }
-     ]
+     ],
+     "by": {
+      "egg:tofu": {
+       "end_text": "Check the vegetables: they should be soft. Then add the tofu."
+      }
+     }
     },
     {
      "id": "s3",
@@ -7046,7 +7143,13 @@
      "equip": "hob",
      "after": [
       "s2"
-     ]
+     ],
+     "by": {
+      "egg:tofu": {
+       "text": "Add the caraway, cumin and crumbled tofu and cook for 3 minutes.",
+       "active": 3
+      }
+     }
     },
     {
      "id": "s4",
@@ -7098,7 +7201,13 @@
       },
       "s3": {
        "text": "Add the caraway, cumin and crumbled tofu for 2 minutes, then crack in the egg and scramble for 1 minute.",
-       "active": 3
+       "active": 3,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the caraway, cumin and crumbled tofu and cook for 3 minutes.",
+         "active": 3
+        }
+       }
       }
      }
     },
@@ -7142,7 +7251,13 @@
       },
       "s3": {
        "text": "Add the caraway, cumin and crumbled tofu and cook for 3 minutes.",
-       "active": 3
+       "active": 3,
+       "by": {
+        "egg:tofu": {
+         "text": "Add the caraway, cumin and crumbled tofu and cook for 3 minutes.",
+         "active": 3
+        }
+       }
       },
       "s4": {
        "text": "Chop everything together on the board, the kafteji way, and eat with the {bread}; soy yogurt with chopped mint on the side."
@@ -7382,6 +7497,7 @@
    "id": "tn_malsouqa",
    "name": "Tajine malsouqa with spinach & a green salad",
    "desc": "Tunisian tajine malsouqa: a spinach, egg and cottage cheese filling baked in crisp brick sheets, with baby spinach and fromage blanc.",
+   "switch_exclude": ["egg"],
    "slot": "dinner",
    "season": "all",
    "batch": "partial",
